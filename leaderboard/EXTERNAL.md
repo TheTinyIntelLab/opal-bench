@@ -16,7 +16,7 @@ Point ranks describe the score order. “Indistinguishable” means the Holm-adj
 
 ## Run status by model
 
-The registered comparison uses 17 rebuilt development labs. ABBVIE25 was excluded because its original construct counts could not be verified. [Cohort amendment](../PREREG_EXTERNAL_AMENDMENT_11.md)
+The registered comparison uses 17 rebuilt development labs. ABBVIE25 was excluded because its original construct counts could not be verified. [Archived amendments](external-receipts.zip)
 
 | Model | Shipped pilot | Clean development | Locked test | SHEN26 |
 | --- | --- | --- | --- | --- |

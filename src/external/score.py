@@ -13,6 +13,7 @@ import platform
 import subprocess
 import sys
 import time
+from zipfile import ZipFile
 
 from ..opal_v1 import API_METHOD as OPAL
 
@@ -72,8 +73,13 @@ def load_json(path):
 
 
 def protocol_hash(document="PREREG_EXTERNAL"):
-    receipt = load_json(ROOT / f"{document}.sha256.json")
-    actual = digest(ROOT / f"{document}.md")
+    if document in AMENDMENTS:
+        with ZipFile(ROOT / "leaderboard" / "external-receipts.zip") as archive:
+            receipt = json.loads(archive.read(f"protocol/{document}.sha256.json"))
+            actual = hashlib.sha256(archive.read(f"protocol/{document}.md")).hexdigest()
+    else:
+        receipt = load_json(ROOT / f"{document}.sha256.json")
+        actual = digest(ROOT / f"{document}.md")
     if receipt["sha256"] != actual:
         raise ValueError("Preregistration hash mismatch")
     return actual

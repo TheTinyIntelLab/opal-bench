@@ -21,7 +21,11 @@ def main():
 
     with TemporaryDirectory() as work, ZipFile(leaderboard / "external-receipts.zip") as archive:
         root = Path(work)
+        protocol_entries = {f"protocol/{document}{suffix}" for document in AMENDMENTS
+                            for suffix in (".md", ".sha256.json")}
         for entry in archive.infolist():
+            if entry.filename in protocol_entries:
+                continue
             if not re.fullmatch(r"(?:bundle\.json|(?:pilot|registered)/[A-Za-z0-9][A-Za-z0-9_. -]*\.json)",
                                 entry.filename):
                 raise ValueError(f"Unexpected receipt path: {entry.filename}")

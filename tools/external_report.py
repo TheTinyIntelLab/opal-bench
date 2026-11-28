@@ -278,7 +278,7 @@ def main(argv=None):
         "not separate a method from the point leader. A singleton cohort has no sampling interval.", "",
         "## Run status by model", "",
         "The registered comparison uses 17 rebuilt development labs. ABBVIE25 was excluded because its original "
-        "construct counts could not be verified. [Cohort amendment](../PREREG_EXTERNAL_AMENDMENT_11.md)", "",
+        "construct counts could not be verified. [Archived amendments](external-receipts.zip)", "",
         "| Model | Shipped pilot | Clean development | Locked test | SHEN26 |",
         "| --- | --- | --- | --- | --- |",
         *(f"| {name} | {row['pilot']} | {row['dev']} | {row['test']} | {row['fresh']} |" for name, row in statuses.items()),
