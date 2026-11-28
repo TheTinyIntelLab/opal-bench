@@ -68,7 +68,7 @@ def main(argv=None):
 
     leaderboard = score.ROOT / "leaderboard"
     subprocess.run([sys.executable, "-m", "tools.external_report", "--runs", str(args.pilot_runs),
-                    "--registered-runs", str(args.output), "--out", str(leaderboard / "EXTERNAL.md"),
+                    "--registered-runs", str(args.output),
                     "--json", str(leaderboard / "external-results.json"),
                     "--leaderboard", str(leaderboard / "LEADERBOARD.md")], check=True)
 

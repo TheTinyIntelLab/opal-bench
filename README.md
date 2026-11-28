@@ -61,11 +61,11 @@ opal-bench-score tracks --split test --budget 20 --baseline-intervals --training
 opal-bench-score table leaderboard/rows.csv.gz
 ```
 
-The import is `opal_bench`. The `opal-bench-score` examples above use the shipped historical inputs and reproduce the historical results. For the registered retrospective tables, run `python -m pytest -q tests/test_reproduce_external.py` from the checkout. This test regenerates both leaderboard files and the result JSON from the bundled error summaries. To regenerate the figures, install Matplotlib and run `python tools/plot_readme.py`.
+The import is `opal_bench`. The `opal-bench-score` examples above use the shipped historical inputs and reproduce the historical results. For the registered retrospective tables, run `python -m pytest -q tests/test_reproduce_external.py` from the checkout. This test regenerates the leaderboard and the result JSON from the bundled error summaries. To regenerate the figures, install Matplotlib and run `python tools/plot_readme.py`.
 
 ## Results
 
-**Conflict of interest.** The Tiny Intelligence Lab developed Opal-Bench and Opal-v1-API-K562. The team had already seen every public track before the external comparison. New entrants may have had less access. The registered holdouts cover four labs and one lab, respectively, and no pairwise comparison reached Holm-adjusted significance. [External leaderboard](leaderboard/EXTERNAL.md) · [Dataset limitations](DATASET_CARD.md)
+**Conflict of interest.** The Tiny Intelligence Lab developed Opal-Bench and Opal-v1-API-K562. The team had already seen every public track before the external comparison. New entrants may have had less access. The registered holdouts cover four labs and one lab, respectively, and no pairwise comparison reached Holm-adjusted significance. [External leaderboard](leaderboard/LEADERBOARD.md#external-model-comparison) · [Dataset limitations](DATASET_CARD.md)
 
 Of the two networks on the locked test, only NET_ATT's rank interval overlaps the six-coefficient ridge's at k = 20.
 

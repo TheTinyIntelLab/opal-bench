@@ -60,7 +60,6 @@ def main():
         with threadpool_limits(limits=1):
             external_report.main(["--runs", str(root / "pilot"), "--registered-runs", str(registered),
                                   "--hardware", metadata["hardware"], "--leaderboard", str(board),
-                                  "--out", str(args.output / "EXTERNAL.md"),
                                   "--json", str(args.output / "external-results.json")])
 
 

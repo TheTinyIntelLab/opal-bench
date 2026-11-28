@@ -1,10 +1,26 @@
 # Opal-Bench leaderboard
 
-**Conflict of interest.** The Tiny Intelligence Lab developed Opal-Bench and Opal-v1-API-K562. The team had already seen every public track before the external comparison. The model status table gives the execution state of each track. The external report also recalculates confidence intervals and paired comparisons from the historical archive. [External report](EXTERNAL.md)
+The registered comparison, shipped pilot, and historical results are below. [Model status](#run-status-by-model) · [Machine-readable results](external-results.json)
 
 The external pilot uses the shipped development folds for both selection and reporting. The legacy normalization issue applies to those inputs. Treat its ranks as development evidence and use the paired tests to see which methods the pilot can separate.
 
 <!-- begin generated external comparison -->
+
+## External model comparison
+
+**Conflict of interest.** The Tiny Intelligence Lab developed Opal-Bench and Opal-v1-API-K562. The team had seen every public track before this round. Outside entrants may have had less access.
+
+The shipped development pilot and the archived results use their historical inputs. Registered results require the rebuilt development cohort and a completed attempt receipt for each holdout.
+
+The sole researcher completed the test holdout attempt under the retrospective protocol. Independent validation was unavailable.
+
+The sole researcher completed the fresh holdout attempt under the retrospective protocol. Independent validation was unavailable.
+
+The [machine-readable report](external-results.json) contains full-precision estimates, method input receipts and the Holm-adjusted p-value for every evaluated method pair.
+
+On the pilot, `FS_LIN5_lam` is the original few-shot fit, and the k-shot MID row uses the common MID-anchored ridge correction.
+
+Point ranks describe the score order. “Indistinguishable” means the Holm-adjusted paired lab test did not separate a method from the point leader. A singleton cohort has no sampling interval.
 
 ## Run status by model
 
@@ -1059,6 +1075,222 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | AE-Linear | frozen | 45 | 1.942 [1.368, 2.724] |  |
 | GenePert | frozen | 46 | 2.569 [1.644, 4.015] |  |
 | DeKegel-RF | frozen | 47 | 2.758 [1.628, 4.607] |  |
+
+## Published historical rows
+
+### dev, k = 0 (zero-shot)
+
+18 labs, 18 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader |
+| --- | ---: | ---: | --- |
+| MID | 1 | 1.000 [1.000, 1.000] |  |
+| GBM | 2 | 1.086 [0.807, 1.575] | indistinguishable |
+| MIN | 3 | 1.135 [0.831, 1.598] | indistinguishable |
+| ADD | 4 | 1.389 [1.094, 1.767] | indistinguishable |
+| LIN5x | 5 | 1.564 [1.159, 2.274] | indistinguishable |
+| EMB_Geneformer | 6 | 1.792 [1.329, 2.670] |  |
+| EMB_scGPT | 7 | 1.840 [1.353, 2.709] |  |
+| EMB_GenePT | 8 | 1.935 [1.481, 2.624] |  |
+| GRAPH | 9 | 1.965 [1.461, 2.853] |  |
+| MLP | 10 | 2.080 [1.362, 3.619] |  |
+
+### dev, k = 10
+
+18 labs, 18 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader |
+| --- | ---: | ---: | --- |
+| NET_ATT | 1 | 0.549 [0.434, 0.678] |  |
+| NET_MLP | 2 | 0.586 [0.459, 0.737] | indistinguishable |
+| FS_LIN5x | 3 | 0.660 [0.462, 0.901] | indistinguishable |
+| FS_LIN5_lam | 4 | 0.661 [0.457, 0.911] | indistinguishable |
+| FS_GBM | 5 | 0.670 [0.490, 0.907] | indistinguishable |
+| FS_EMB_Geneformer | 6 | 0.710 [0.514, 0.968] | indistinguishable |
+| FS_GRAPH | 7 | 0.715 [0.513, 0.980] | indistinguishable |
+| FS_EMB_GenePT | 8 | 0.722 [0.528, 0.974] | indistinguishable |
+| FS_EMB_scGPT | 9 | 0.727 [0.534, 0.986] | indistinguishable |
+| FS_MLP | 10 | 0.752 [0.561, 1.017] |  |
+| MID | 11 | 1.000 [1.000, 1.000] |  |
+| MIN | 12 | 1.135 [0.831, 1.598] |  |
+| ADD | 13 | 1.388 [1.094, 1.767] |  |
+
+### dev, k = 20
+
+18 labs, 18 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader |
+| --- | ---: | ---: | --- |
+| NET_ATT | 1 | 0.472 [0.344, 0.619] |  |
+| NET_MLP | 2 | 0.505 [0.371, 0.667] | indistinguishable |
+| FS_LIN5_lam | 3 | 0.507 [0.339, 0.710] | indistinguishable |
+| FS_LIN5x | 4 | 0.513 [0.347, 0.714] | indistinguishable |
+| FS_GBM | 5 | 0.523 [0.365, 0.718] | indistinguishable |
+| FS_EMB_Geneformer | 6 | 0.562 [0.389, 0.775] |  |
+| FS_GRAPH | 7 | 0.564 [0.388, 0.785] | indistinguishable |
+| FS_EMB_scGPT | 8 | 0.569 [0.397, 0.782] |  |
+| FS_EMB_GenePT | 9 | 0.590 [0.406, 0.819] |  |
+| FS_MLP | 10 | 0.605 [0.413, 0.845] |  |
+| MID | 11 | 1.000 [1.000, 1.000] |  |
+| MIN | 12 | 1.135 [0.831, 1.597] |  |
+| ADD | 13 | 1.388 [1.093, 1.768] |  |
+
+### dev, k = 50
+
+18 labs, 18 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader |
+| --- | ---: | ---: | --- |
+| NET_ATT | 1 | 0.410 [0.299, 0.541] |  |
+| FS_LIN5_lam | 2 | 0.427 [0.281, 0.601] | indistinguishable |
+| FS_GBM | 3 | 0.431 [0.296, 0.590] | indistinguishable |
+| FS_MLP | 4 | 0.433 [0.285, 0.609] | indistinguishable |
+| FS_LIN5x | 5 | 0.433 [0.287, 0.608] | indistinguishable |
+| FS_GRAPH | 6 | 0.435 [0.284, 0.615] | indistinguishable |
+| FS_EMB_GenePT | 7 | 0.436 [0.285, 0.618] | indistinguishable |
+| NET_MLP | 8 | 0.438 [0.318, 0.582] | indistinguishable |
+| FS_EMB_Geneformer | 9 | 0.438 [0.288, 0.617] | indistinguishable |
+| FS_EMB_scGPT | 10 | 0.438 [0.286, 0.620] | indistinguishable |
+| MID | 11 | 1.000 [1.000, 1.000] |  |
+| MIN | 12 | 1.134 [0.830, 1.597] |  |
+| ADD | 13 | 1.389 [1.095, 1.767] |  |
+
+### test, k = 0 (zero-shot)
+
+4 labs, 31 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader |
+| --- | ---: | ---: | --- |
+| MID | 1 | 1.000 [1.000, 1.000] |  |
+| GBM | 2 | 1.083 [0.832, 1.520] | indistinguishable |
+| MIN | 3 | 1.172 [0.727, 2.094] | indistinguishable |
+| ADD | 4 | 1.265 [0.604, 2.067] | indistinguishable |
+| LIN5x | 5 | 1.604 [1.106, 2.340] | indistinguishable |
+| GRAPH | 6 | 1.811 [1.172, 2.969] | indistinguishable |
+| EMB_Geneformer | 7 | 1.889 [1.206, 3.176] | indistinguishable |
+| EMB_scGPT | 8 | 1.951 [1.257, 3.241] | indistinguishable |
+| EMB_GenePT | 9 | 1.993 [1.166, 3.681] | indistinguishable |
+| MLP | 10 | 2.121 [1.055, 5.183] | indistinguishable |
+
+### test, k = 10
+
+4 labs, 31 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader |
+| --- | ---: | ---: | --- |
+| NET_ATT | 1 | 0.515 [0.264, 0.797] |  |
+| NET_MLP | 2 | 0.517 [0.264, 0.793] | indistinguishable |
+| FS_LIN5x | 3 | 0.670 [0.360, 1.010] | indistinguishable |
+| FS_LIN5_lam | 4 | 0.674 [0.375, 0.984] | indistinguishable |
+| FS_GBM | 5 | 0.720 [0.393, 1.081] | indistinguishable |
+| FS_GRAPH | 6 | 0.745 [0.370, 1.250] | indistinguishable |
+| FS_EMB_scGPT | 7 | 0.758 [0.360, 1.319] | indistinguishable |
+| FS_EMB_GenePT | 8 | 0.767 [0.375, 1.317] | indistinguishable |
+| FS_EMB_Geneformer | 9 | 0.769 [0.379, 1.321] | indistinguishable |
+| FS_MLP | 10 | 0.836 [0.408, 1.474] | indistinguishable |
+| MID | 11 | 1.000 [1.000, 1.000] | indistinguishable |
+| MIN | 12 | 1.172 [0.727, 2.095] | indistinguishable |
+| ADD | 13 | 1.265 [0.604, 2.067] | indistinguishable |
+
+### test, k = 20
+
+4 labs, 31 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader |
+| --- | ---: | ---: | --- |
+| NET_MLP | 1 | 0.424 [0.190, 0.698] |  |
+| NET_ATT | 2 | 0.425 [0.189, 0.705] | indistinguishable |
+| FS_LIN5x | 3 | 0.456 [0.210, 0.760] | indistinguishable |
+| FS_LIN5_lam | 4 | 0.460 [0.211, 0.765] | indistinguishable |
+| FS_GBM | 5 | 0.499 [0.216, 0.820] | indistinguishable |
+| FS_GRAPH | 6 | 0.504 [0.219, 0.838] | indistinguishable |
+| FS_EMB_Geneformer | 7 | 0.511 [0.219, 0.854] | indistinguishable |
+| FS_EMB_GenePT | 8 | 0.513 [0.222, 0.856] | indistinguishable |
+| FS_EMB_scGPT | 9 | 0.514 [0.221, 0.861] | indistinguishable |
+| FS_MLP | 10 | 0.529 [0.236, 0.868] | indistinguishable |
+| MID | 11 | 1.000 [1.000, 1.000] | indistinguishable |
+| MIN | 12 | 1.172 [0.727, 2.094] | indistinguishable |
+| ADD | 13 | 1.265 [0.604, 2.067] | indistinguishable |
+
+### test, k = 50
+
+4 labs, 31 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader |
+| --- | ---: | ---: | --- |
+| NET_MLP | 1 | 0.381 [0.176, 0.629] |  |
+| NET_ATT | 2 | 0.381 [0.176, 0.630] | indistinguishable |
+| FS_LIN5_lam | 3 | 0.393 [0.181, 0.655] | indistinguishable |
+| FS_LIN5x | 4 | 0.410 [0.183, 0.674] | indistinguishable |
+| FS_GRAPH | 5 | 0.416 [0.184, 0.688] | indistinguishable |
+| FS_EMB_scGPT | 6 | 0.417 [0.186, 0.688] | indistinguishable |
+| FS_EMB_GenePT | 7 | 0.418 [0.186, 0.687] | indistinguishable |
+| FS_EMB_Geneformer | 8 | 0.419 [0.188, 0.688] | indistinguishable |
+| FS_GBM | 9 | 0.419 [0.187, 0.696] | indistinguishable |
+| FS_MLP | 10 | 0.420 [0.189, 0.691] | indistinguishable |
+| MID | 11 | 1.000 [1.000, 1.000] | indistinguishable |
+| MIN | 12 | 1.172 [0.727, 2.094] | indistinguishable |
+| ADD | 13 | 1.265 [0.604, 2.067] | indistinguishable |
+
+### fresh, k = 0 (zero-shot)
+
+1 labs, 2 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader |
+| --- | ---: | ---: | --- |
+| MID | 1 | 1.000 [1.000, 1.000] |  |
+| ADD | 2 | 1.028 [1.003, 1.054] | indistinguishable |
+| MIN | 3 | 1.177 [1.170, 1.183] | indistinguishable |
+
+### fresh, k = 5
+
+1 labs, 2 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader |
+| --- | ---: | ---: | --- |
+| MID | 1 | 1.000 [1.000, 1.000] |  |
+| ADD | 2 | 1.028 [1.003, 1.055] | indistinguishable |
+| MIN | 3 | 1.177 [1.170, 1.184] | indistinguishable |
+| FS_LIN5_lam | 4 | 1.350 [1.155, 1.577] | indistinguishable |
+
+### fresh, k = 20
+
+1 labs, 2 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader |
+| --- | ---: | ---: | --- |
+| MID | 1 | 1.000 [1.000, 1.000] |  |
+| ADD | 2 | 1.029 [1.003, 1.055] | indistinguishable |
+| FS_LIN5_lam | 3 | 1.046 [0.950, 1.151] | indistinguishable |
+| MIN | 4 | 1.177 [1.170, 1.184] | indistinguishable |
+
+## Rank agreement across tracks
+
+| Cohort | Track and k | Track and k | Common methods | Kendall τ-b |
+| --- | --- | --- | ---: | ---: |
+| registered | dev/0 | fresh/0 | 23 | 0.032 |
+| registered | dev/0 | test/0 | 23 | 0.659 |
+| registered | dev/5 | fresh/5 | 47 | -0.071 |
+| registered | dev/5 | test/5 | 47 | 0.756 |
+| registered | dev/10 | fresh/10 | 47 | -0.114 |
+| registered | dev/10 | test/10 | 47 | 0.843 |
+| registered | dev/20 | fresh/20 | 47 | 0.008 |
+| registered | dev/20 | test/20 | 47 | 0.850 |
+| registered | dev/50 | fresh/50 | 47 | 0.548 |
+| registered | dev/50 | test/50 | 47 | 0.869 |
+| registered | fresh/0 | test/0 | 23 | 0.167 |
+| registered | fresh/5 | test/5 | 47 | -0.053 |
+| registered | fresh/10 | test/10 | 47 | -0.105 |
+| registered | fresh/20 | test/20 | 47 | -0.001 |
+| registered | fresh/50 | test/50 | 47 | 0.550 |
+| historical | dev/0 | fresh/0 | 3 | 0.333 |
+| historical | dev/0 | test/0 | 10 | 0.867 |
+| historical | dev/10 | test/10 | 13 | 0.897 |
+| historical | dev/20 | fresh/20 | 4 | 0.000 |
+| historical | dev/20 | test/20 | 13 | 0.897 |
+| historical | dev/50 | test/50 | 13 | 0.513 |
+| historical | fresh/0 | test/0 | 3 | 0.333 |
+| historical | fresh/20 | test/20 | 4 | 0.000 |
 
 <!-- end generated external comparison -->
 

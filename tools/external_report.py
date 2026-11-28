@@ -195,11 +195,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, required=True, help="Shipped development pilot checkpoints")
     parser.add_argument("--registered-runs", type=Path, help="Clean development and locked checkpoints")
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path, help="Write a standalone comparison report")
     parser.add_argument("--json", type=Path, required=True)
     parser.add_argument("--hardware", help="Verified CPU model for this run")
-    parser.add_argument("--leaderboard", type=Path, help="Replace the marked pilot section in the main leaderboard")
+    parser.add_argument("--leaderboard", type=Path, help="Replace the marked comparison section in the main leaderboard")
     args = parser.parse_args(argv)
+    if args.out is None and args.leaderboard is None:
+        parser.error("Pass --leaderboard or --out for the Markdown report")
     frontier = "scBIG-module-ridge"
     models = (*RULES, *METHODS, *LEGACY_HEADS, OPAL)
     pilot_rows, footprints, receipts = load_runs(args.runs, {"dev"})
@@ -302,15 +304,11 @@ def main(argv=None):
             status = failed[-1]["reason"] if failed else "No completed pilot checkpoint"
             text.append(f"| {name} | {status} | — | — | — | — | — | — |")
     text.extend(["", f"{frontier} transfers the module representation into a scalar readout. See the model card for the adaptation.", ""])
-    pilot_start = text.index("## Run status by model")
     titles = (("registered", "Registered development and holdout evaluation"), ("pilot", "Shipped development pilot"),
               ("historical", "Published historical rows"))
-    published_start = None
     for label, title in titles:
         if not results[label]:
             continue
-        if label == "historical":
-            published_start = len(text)
         text.extend([f"## {title}", ""])
         for track in ("dev", "test", "fresh"):
             for k in BUDGETS:
@@ -323,7 +321,8 @@ def main(argv=None):
     for row in agreement:
         value = f"{row['tau']:.3f}" if row["tau"] is not None else "unavailable"
         text.append(f"| {row['cohort']} | {row['a']} | {row['b']} | {row['methods']} | {value} |")
-    args.out.write_text("\n".join(text) + "\n", encoding="utf-8")
+    if args.out:
+        args.out.write_text("\n".join(text) + "\n", encoding="utf-8")
     if args.leaderboard:
         begin = "<!-- begin generated external comparison -->"
         end = "<!-- end generated external comparison -->"
@@ -332,7 +331,7 @@ def main(argv=None):
         _, closing, suffix = body.partition(end)
         if not opening or not closing:
             raise ValueError("The main leaderboard must have external comparison markers")
-        section = "\n".join(text[pilot_start:published_start]).rstrip()
+        section = "\n".join(["## External model comparison", *text[1:]]).rstrip()
         args.leaderboard.write_text(f"{prefix}{begin}\n\n{section}\n\n{end}{suffix}", encoding="utf-8", newline="\n")
     by_track = {split: {name: f for (track, name), f in (footprints if split == "dev" else registered_footprints).items()
                        if track == split}
