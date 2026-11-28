@@ -22,6 +22,8 @@ On the pilot, `FS_LIN5_lam` is the original few-shot fit, and the k-shot MID row
 
 Point ranks describe the score order. “Indistinguishable” means the Holm-adjusted paired lab test did not separate a method from the point leader. A singleton cohort has no sampling interval.
 
+Reporting amendment, 2026-11-29. The 17-lab development comparison now uses exact two-sided sign flips. The prior 20,000-pattern calculation could not resolve a Holm-adjusted p-value below 0.05 across 1,081 comparisons. The updated report uses the original saved errors, with the original effect estimates and bootstrap intervals.
+
 ## Run status by model
 
 The registered comparison uses 17 rebuilt development labs. ABBVIE25 was excluded because its original construct counts could not be verified. [Archived amendments](external-receipts.zip)
@@ -117,7 +119,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | ESM2-ridge | 19 | 1.914 [1.413, 2.632] | indistinguishable |
 | scPRINT-ridge | 20 | 1.981 [1.413, 2.879] | indistinguishable |
 | GenePert | 21 | 2.007 [1.337, 2.918] | indistinguishable |
-| GenePT-ridge | 22 | 2.139 [1.507, 3.155] | indistinguishable |
+| GenePT-ridge | 22 | 2.139 [1.507, 3.155] |  |
 | DeKegel-RF | 23 | 2.347 [1.423, 3.824] | indistinguishable |
 
 ### dev, k = 5
@@ -143,7 +145,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | NG-MC | k-shot | 15 | 1.003 [0.696, 1.392] | indistinguishable |
 | Opal-v1-API-K562 | frozen | 16 | 1.011 [1.003, 1.022] | indistinguishable |
 | scGPT-human-ridge | k-shot | 17 | 1.023 [0.720, 1.386] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 18 | 1.027 [0.707, 1.406] | indistinguishable |
+| Geneformer-104M-ridge | k-shot | 18 | 1.027 [0.707, 1.406] |  |
 | scGPT-pancancer-ridge | k-shot | 19 | 1.031 [0.727, 1.399] | indistinguishable |
 | scPRINT-ridge | k-shot | 20 | 1.110 [0.792, 1.498] | indistinguishable |
 | AE-Linear | k-shot | 21 | 1.116 [0.826, 1.467] | indistinguishable |
@@ -154,7 +156,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | ADD | frozen | 26 | 1.317 [0.968, 1.769] | indistinguishable |
 | NG-MC | frozen | 27 | 1.415 [1.023, 1.923] | indistinguishable |
 | Geneformer-104M-ridge | frozen | 28 | 1.512 [1.095, 2.071] | indistinguishable |
-| GenePert | k-shot | 29 | 1.530 [1.158, 2.030] | indistinguishable |
+| GenePert | k-shot | 29 | 1.530 [1.158, 2.030] |  |
 | scGPT-PCA-ridge | frozen | 30 | 1.570 [1.128, 2.163] | indistinguishable |
 | AE-Linear | frozen | 31 | 1.619 [1.168, 2.192] | indistinguishable |
 | DeKegel-RF | k-shot | 32 | 1.629 [1.128, 2.368] | indistinguishable |
@@ -192,20 +194,20 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GeneCompass-ridge | k-shot | 10 | 0.782 [0.540, 1.037] | indistinguishable |
 | Geneformer-v2-ridge | k-shot | 11 | 0.783 [0.529, 1.049] | indistinguishable |
 | scGPT-human-ridge | k-shot | 12 | 0.825 [0.588, 1.088] | indistinguishable |
-| NG-MC | k-shot | 13 | 0.838 [0.601, 1.107] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 14 | 0.838 [0.586, 1.117] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 15 | 0.849 [0.600, 1.134] | indistinguishable |
-| scPRINT-ridge | k-shot | 16 | 0.893 [0.632, 1.188] | indistinguishable |
-| AE-Linear | k-shot | 17 | 0.908 [0.676, 1.166] | indistinguishable |
-| ESM2-ridge | k-shot | 18 | 0.922 [0.651, 1.230] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 19 | 0.956 [0.727, 1.215] | indistinguishable |
+| NG-MC | k-shot | 13 | 0.838 [0.601, 1.107] |  |
+| scGPT-pancancer-ridge | k-shot | 14 | 0.838 [0.586, 1.117] |  |
+| Geneformer-104M-ridge | k-shot | 15 | 0.849 [0.600, 1.134] |  |
+| scPRINT-ridge | k-shot | 16 | 0.893 [0.632, 1.188] |  |
+| AE-Linear | k-shot | 17 | 0.908 [0.676, 1.166] |  |
+| ESM2-ridge | k-shot | 18 | 0.922 [0.651, 1.230] |  |
+| scGPT-PCA-ridge | k-shot | 19 | 0.956 [0.727, 1.215] |  |
 | GenePT-ridge | k-shot | 20 | 0.977 [0.700, 1.299] | indistinguishable |
 | NetProp | k-shot | 21 | 0.997 [0.994, 1.000] | indistinguishable |
 | MID | frozen | 22 | 1.000 [1.000, 1.000] | indistinguishable |
 | NetProp | frozen | 22 | 1.000 [1.000, 1.000] | indistinguishable |
 | Opal-v1-API-K562 | frozen | 24 | 1.011 [1.003, 1.022] | indistinguishable |
 | MIN | frozen | 25 | 1.207 [0.929, 1.617] | indistinguishable |
-| GenePert | k-shot | 26 | 1.256 [0.956, 1.660] | indistinguishable |
+| GenePert | k-shot | 26 | 1.256 [0.956, 1.660] |  |
 | ADD | frozen | 27 | 1.317 [0.968, 1.770] | indistinguishable |
 | DeKegel-RF | k-shot | 28 | 1.409 [1.002, 2.040] | indistinguishable |
 | NG-MC | frozen | 29 | 1.416 [1.024, 1.924] | indistinguishable |
@@ -244,21 +246,21 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | scFoundation-ridge | k-shot | 8 | 0.591 [0.386, 0.808] | indistinguishable |
 | Geneformer-v2-ridge | k-shot | 9 | 0.621 [0.415, 0.844] | indistinguishable |
 | scBIG-module-ridge | k-shot | 10 | 0.622 [0.424, 0.831] | indistinguishable |
-| GeneCompass-ridge | k-shot | 11 | 0.627 [0.435, 0.839] | indistinguishable |
+| GeneCompass-ridge | k-shot | 11 | 0.627 [0.435, 0.839] |  |
 | scGPT-human-ridge | k-shot | 12 | 0.662 [0.465, 0.894] | indistinguishable |
 | scGPT-pancancer-ridge | k-shot | 13 | 0.664 [0.459, 0.906] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 14 | 0.676 [0.478, 0.901] | indistinguishable |
-| NG-MC | k-shot | 15 | 0.686 [0.493, 0.921] | indistinguishable |
-| scPRINT-ridge | k-shot | 16 | 0.723 [0.504, 0.986] | indistinguishable |
-| AE-Linear | k-shot | 17 | 0.728 [0.546, 0.939] | indistinguishable |
-| ESM2-ridge | k-shot | 18 | 0.747 [0.519, 1.013] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 19 | 0.760 [0.572, 0.978] | indistinguishable |
+| Geneformer-104M-ridge | k-shot | 14 | 0.676 [0.478, 0.901] |  |
+| NG-MC | k-shot | 15 | 0.686 [0.493, 0.921] |  |
+| scPRINT-ridge | k-shot | 16 | 0.723 [0.504, 0.986] |  |
+| AE-Linear | k-shot | 17 | 0.728 [0.546, 0.939] |  |
+| ESM2-ridge | k-shot | 18 | 0.747 [0.519, 1.013] |  |
+| scGPT-PCA-ridge | k-shot | 19 | 0.760 [0.572, 0.978] |  |
 | GenePT-ridge | k-shot | 20 | 0.791 [0.560, 1.070] | indistinguishable |
 | NetProp | k-shot | 21 | 0.995 [0.988, 0.999] | indistinguishable |
 | MID | frozen | 22 | 1.000 [1.000, 1.000] | indistinguishable |
 | NetProp | frozen | 22 | 1.000 [1.000, 1.000] | indistinguishable |
-| GenePert | k-shot | 24 | 1.010 [0.747, 1.359] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 25 | 1.011 [1.003, 1.022] | indistinguishable |
+| GenePert | k-shot | 24 | 1.010 [0.747, 1.359] |  |
+| Opal-v1-API-K562 | frozen | 25 | 1.011 [1.003, 1.022] |  |
 | DeKegel-RF | k-shot | 26 | 1.140 [0.797, 1.653] | indistinguishable |
 | MIN | frozen | 27 | 1.206 [0.928, 1.616] | indistinguishable |
 | GEARS-fitness | k-shot | 28 | 1.247 [0.871, 1.792] | indistinguishable |
@@ -269,17 +271,17 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | AE-Linear | frozen | 33 | 1.619 [1.167, 2.191] | indistinguishable |
 | Singles-ridge | frozen | 34 | 1.658 [1.199, 2.393] | indistinguishable |
 | scBIG-module-ridge | frozen | 35 | 1.726 [1.236, 2.505] | indistinguishable |
-| scFoundation-ridge | frozen | 36 | 1.820 [1.354, 2.509] | indistinguishable |
-| GeneCompass-ridge | frozen | 37 | 1.830 [1.355, 2.554] | indistinguishable |
-| UCE-33L-ridge | frozen | 38 | 1.836 [1.369, 2.536] | indistinguishable |
+| scFoundation-ridge | frozen | 36 | 1.820 [1.354, 2.509] |  |
+| GeneCompass-ridge | frozen | 37 | 1.830 [1.355, 2.554] |  |
+| UCE-33L-ridge | frozen | 38 | 1.836 [1.369, 2.536] |  |
 | GEARS-fitness | frozen | 39 | 1.856 [1.273, 2.856] | indistinguishable |
-| scGPT-human-ridge | frozen | 40 | 1.880 [1.378, 2.642] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 41 | 1.891 [1.401, 2.653] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 42 | 1.894 [1.386, 2.666] | indistinguishable |
-| ESM2-ridge | frozen | 43 | 1.913 [1.413, 2.632] | indistinguishable |
-| scPRINT-ridge | frozen | 44 | 1.980 [1.412, 2.879] | indistinguishable |
+| scGPT-human-ridge | frozen | 40 | 1.880 [1.378, 2.642] |  |
+| Geneformer-v2-ridge | frozen | 41 | 1.891 [1.401, 2.653] |  |
+| scGPT-pancancer-ridge | frozen | 42 | 1.894 [1.386, 2.666] |  |
+| ESM2-ridge | frozen | 43 | 1.913 [1.413, 2.632] |  |
+| scPRINT-ridge | frozen | 44 | 1.980 [1.412, 2.879] |  |
 | GenePert | frozen | 45 | 2.006 [1.337, 2.916] | indistinguishable |
-| GenePT-ridge | frozen | 46 | 2.138 [1.509, 3.154] | indistinguishable |
+| GenePT-ridge | frozen | 46 | 2.138 [1.509, 3.154] |  |
 | DeKegel-RF | frozen | 47 | 2.347 [1.422, 3.822] | indistinguishable |
 
 ### dev, k = 50
@@ -300,41 +302,41 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | scBIG-module-ridge | k-shot | 10 | 0.533 [0.361, 0.717] | indistinguishable |
 | GeneCompass-ridge | k-shot | 11 | 0.533 [0.365, 0.715] | indistinguishable |
 | scGPT-human-ridge | k-shot | 12 | 0.564 [0.387, 0.765] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 13 | 0.572 [0.389, 0.778] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 14 | 0.588 [0.412, 0.793] | indistinguishable |
-| NG-MC | k-shot | 15 | 0.595 [0.421, 0.811] | indistinguishable |
-| scPRINT-ridge | k-shot | 16 | 0.622 [0.430, 0.858] | indistinguishable |
-| AE-Linear | k-shot | 17 | 0.626 [0.461, 0.815] | indistinguishable |
-| ESM2-ridge | k-shot | 18 | 0.631 [0.431, 0.864] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 19 | 0.655 [0.488, 0.850] | indistinguishable |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.572 [0.389, 0.778] |  |
+| Geneformer-104M-ridge | k-shot | 14 | 0.588 [0.412, 0.793] |  |
+| NG-MC | k-shot | 15 | 0.595 [0.421, 0.811] |  |
+| scPRINT-ridge | k-shot | 16 | 0.622 [0.430, 0.858] |  |
+| AE-Linear | k-shot | 17 | 0.626 [0.461, 0.815] |  |
+| ESM2-ridge | k-shot | 18 | 0.631 [0.431, 0.864] |  |
+| scGPT-PCA-ridge | k-shot | 19 | 0.655 [0.488, 0.850] |  |
 | GenePT-ridge | k-shot | 20 | 0.672 [0.470, 0.916] | indistinguishable |
-| GenePert | k-shot | 21 | 0.889 [0.644, 1.213] | indistinguishable |
-| NetProp | k-shot | 22 | 0.988 [0.973, 0.998] | indistinguishable |
-| MID | frozen | 23 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 23 | 1.000 [1.000, 1.000] | indistinguishable |
+| GenePert | k-shot | 21 | 0.889 [0.644, 1.213] |  |
+| NetProp | k-shot | 22 | 0.988 [0.973, 0.998] |  |
+| MID | frozen | 23 | 1.000 [1.000, 1.000] |  |
+| NetProp | frozen | 23 | 1.000 [1.000, 1.000] |  |
 | DeKegel-RF | k-shot | 25 | 1.003 [0.684, 1.468] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 26 | 1.011 [1.003, 1.022] | indistinguishable |
+| Opal-v1-API-K562 | frozen | 26 | 1.011 [1.003, 1.022] |  |
 | GEARS-fitness | k-shot | 27 | 1.091 [0.746, 1.587] | indistinguishable |
-| MIN | frozen | 28 | 1.206 [0.928, 1.616] | indistinguishable |
+| MIN | frozen | 28 | 1.206 [0.928, 1.616] |  |
 | ADD | frozen | 29 | 1.318 [0.969, 1.769] | indistinguishable |
 | NG-MC | frozen | 30 | 1.413 [1.023, 1.918] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 31 | 1.512 [1.095, 2.071] | indistinguishable |
-| scGPT-PCA-ridge | frozen | 32 | 1.571 [1.128, 2.163] | indistinguishable |
-| AE-Linear | frozen | 33 | 1.620 [1.169, 2.191] | indistinguishable |
+| Geneformer-104M-ridge | frozen | 31 | 1.512 [1.095, 2.071] |  |
+| scGPT-PCA-ridge | frozen | 32 | 1.571 [1.128, 2.163] |  |
+| AE-Linear | frozen | 33 | 1.620 [1.169, 2.191] |  |
 | Singles-ridge | frozen | 34 | 1.659 [1.200, 2.398] | indistinguishable |
-| scBIG-module-ridge | frozen | 35 | 1.729 [1.238, 2.506] | indistinguishable |
-| scFoundation-ridge | frozen | 36 | 1.822 [1.357, 2.509] | indistinguishable |
-| GeneCompass-ridge | frozen | 37 | 1.832 [1.358, 2.554] | indistinguishable |
-| UCE-33L-ridge | frozen | 38 | 1.838 [1.372, 2.537] | indistinguishable |
+| scBIG-module-ridge | frozen | 35 | 1.729 [1.238, 2.506] |  |
+| scFoundation-ridge | frozen | 36 | 1.822 [1.357, 2.509] |  |
+| GeneCompass-ridge | frozen | 37 | 1.832 [1.358, 2.554] |  |
+| UCE-33L-ridge | frozen | 38 | 1.838 [1.372, 2.537] |  |
 | GEARS-fitness | frozen | 39 | 1.857 [1.274, 2.854] | indistinguishable |
-| scGPT-human-ridge | frozen | 40 | 1.882 [1.380, 2.645] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 41 | 1.893 [1.403, 2.655] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 42 | 1.896 [1.390, 2.667] | indistinguishable |
-| ESM2-ridge | frozen | 43 | 1.916 [1.415, 2.634] | indistinguishable |
-| scPRINT-ridge | frozen | 44 | 1.982 [1.415, 2.882] | indistinguishable |
-| GenePert | frozen | 45 | 2.008 [1.337, 2.918] | indistinguishable |
-| GenePT-ridge | frozen | 46 | 2.140 [1.509, 3.156] | indistinguishable |
-| DeKegel-RF | frozen | 47 | 2.348 [1.425, 3.825] | indistinguishable |
+| scGPT-human-ridge | frozen | 40 | 1.882 [1.380, 2.645] |  |
+| Geneformer-v2-ridge | frozen | 41 | 1.893 [1.403, 2.655] |  |
+| scGPT-pancancer-ridge | frozen | 42 | 1.896 [1.390, 2.667] |  |
+| ESM2-ridge | frozen | 43 | 1.916 [1.415, 2.634] |  |
+| scPRINT-ridge | frozen | 44 | 1.982 [1.415, 2.882] |  |
+| GenePert | frozen | 45 | 2.008 [1.337, 2.918] |  |
+| GenePT-ridge | frozen | 46 | 2.140 [1.509, 3.156] |  |
+| DeKegel-RF | frozen | 47 | 2.348 [1.425, 3.825] |  |
 
 ### test, k = 0 (zero-shot)
 

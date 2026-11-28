@@ -47,9 +47,11 @@ def summarize(rows):
     ci = np.exp(np.quantile(resamples / len(labs), (0.025, 0.975), axis=0))
 
     n = len(labs)
-    if n <= 16:
-        numbers = np.arange(2**n, dtype=np.uint32)[:, None]
-        signs = 2 * ((numbers >> np.arange(n)) & 1).astype(np.int8) - 1
+    if n <= 17:
+        # A two-sided test gives opposite patterns the same absolute statistic.
+        # Fix the last sign and enumerate one pattern from each opposite pair.
+        numbers = np.arange(2 ** (n - 1), dtype=np.uint32)[:, None]
+        signs = 1 - 2 * ((numbers >> np.arange(n)) & 1).astype(float)
     else:
         signs = np.r_[np.ones((1, n)), 2 * rng.integers(2, size=(19999, n)) - 1]
     comparisons = []
@@ -278,6 +280,9 @@ def main(argv=None):
         "MID-anchored ridge correction.", "",
         "Point ranks describe the score order. “Indistinguishable” means the Holm-adjusted paired lab test did "
         "not separate a method from the point leader. A singleton cohort has no sampling interval.", "",
+        "Reporting amendment, 2026-11-29. The 17-lab development comparison now uses exact two-sided sign flips. "
+        "The prior 20,000-pattern calculation could not resolve a Holm-adjusted p-value below 0.05 across 1,081 comparisons. "
+        "The updated report uses the original saved errors, with the original effect estimates and bootstrap intervals.", "",
         "## Run status by model", "",
         "The registered comparison uses 17 rebuilt development labs. ABBVIE25 was excluded because its original "
         "construct counts could not be verified. [Archived amendments](external-receipts.zip)", "",

@@ -13,6 +13,21 @@ from opal_bench.external.normalization import independent_log_fold_change
 from opal_bench.external.score import AMENDMENTS, protocol_hash
 
 
+def test_seventeen_labs_resolve_holm_significance_for_full_family():
+    from threadpoolctl import threadpool_limits
+
+    from tools.external_report import summarize
+
+    models = {"MID": 1.0, **{f"model{i}": float(i + 2) for i in range(46)}}
+    rows = pd.DataFrame([(str(lab), str(lab), 0, name, mse, 1.0)
+                         for lab in range(17) for name, mse in models.items()],
+                        columns=["lab", "unit", "draw", "model", "mse", "mid"])
+    with threadpool_limits(limits=1):
+        result = summarize(rows)
+    assert len(result["comparisons"]) == 1081
+    assert min(pair["p_holm"] for pair in result["comparisons"]) == 1081 / 2**16
+
+
 def test_doubles_cannot_affect_single_normalization():
     initial = np.array([[100, 120], [75, 40], [110, 90]])
     final = np.array([[105, 130], [50, 30], [90, 105]])
