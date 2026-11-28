@@ -13,10 +13,11 @@ dependencies = ["numpy>=1.24", "pandas>=2.0"]
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
+external = ["scipy>=1.10", "scikit-learn>=1.3", "psutil>=5.9", "safetensors>=0.4", "threadpoolctl>=3.1"]
 
 [project.scripts]
 opal-bench-score = "opal_bench.score:main"
 
 [tool.setuptools]
-packages = ["opal_bench"]
+packages = ["opal_bench", "opal_bench.external", "opal_bench.external.ae_linear", "opal_bench.external.genepert", "opal_bench.external.geneformer", "opal_bench.external.scgpt", "opal_bench.external.gears", "opal_bench.external.ng_mc", "opal_bench.external.dekegel_rf", "opal_bench.external.netprop", "opal_bench.external.scbig", "opal_bench.external.singles_ridge", "opal_bench.external.opal_v1"]
 package-dir = {"opal_bench" = "src"}
