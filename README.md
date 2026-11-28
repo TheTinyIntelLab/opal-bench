@@ -53,7 +53,7 @@ Supplemental metrics average draws within cell lines, then cell lines within lab
 Use Python 3.10 or newer. Create a virtual environment with `python -m venv .venv`, activate it for your shell, then run:
 
 ```bash
-python -m pip install -e ".[test]"
+python -m pip install -e ".[external,test]"
 python -X utf8 -m pytest -q
 opal-bench-score fewshot
 opal-bench-score tasks
@@ -61,13 +61,15 @@ opal-bench-score tracks --split test --budget 20 --baseline-intervals --training
 opal-bench-score table leaderboard/rows.csv.gz
 ```
 
-The import is `opal_bench`. The tests reproduce the shipped baseline scores, published leaderboard tables and auxiliary tasks. To regenerate the figures, install Matplotlib and run `python tools/plot_readme.py`.
+The import is `opal_bench`. The `opal-bench-score` examples above use the shipped historical inputs and reproduce the historical results. For the registered retrospective tables, run `python -m pytest -q tests/test_reproduce_external.py` from the checkout. This test regenerates the leaderboard and the result JSON from the bundled error summaries. To regenerate the figures, install Matplotlib and run `python tools/plot_readme.py`.
 
 ## Results
 
+**Conflict of interest.** The Tiny Intelligence Lab developed Opal-Bench and Opal-v1-API-K562. The team had already seen every public track before the external comparison. New entrants may have had less access. The registered holdouts cover four labs and one lab, respectively, and no pairwise comparison reached Holm-adjusted significance. [External leaderboard](leaderboard/LEADERBOARD.md#external-model-comparison) · [Dataset limitations](DATASET_CARD.md)
+
 Of the two networks on the locked test, only NET_ATT's rank interval overlaps the six-coefficient ridge's at k = 20.
 
-<img src="images/label_budget.svg" width="100%" alt="Ridge and Opal K562 API scores across shipped calibration budgets." />
+<img src="images/label_budget.svg" width="100%" alt="Ridge and Opal-v1-API-K562 scores across shipped calibration budgets." />
 
 The budget curves use [shipped scores](leaderboard/shipped-fewshot.json). The locked-test figure uses [historical per-draw rows](leaderboard/rows.csv.gz), including the restricted labs' aggregate results. The locked-test figure keeps its published ranks. The table command recomputes ranks for displayed methods.
 
@@ -95,9 +97,11 @@ Expose `make_method(train)` returning a predictor `predict(cal, ev)`. Both input
 opal-bench-score fewshot --method mypackage.mymodule:make_method --name MYMODEL --rows my_rows.csv.gz
 ```
 
-Tune by nested leave-one-lab-out on the allowed training labs. Keep the splits, published md5 seeds, budgets and metric fixed. Use the locked test and SHEN26 for evaluation after tuning. An uncertainty entry must return finite, ordered bounds for every evaluation pair at a budget it enters. For unseen-gene scoring, train on the supplied pair outcomes, disclose external resources and opt in with `--unseen-method MYMODEL`.
+Use the two supplied singles, the assigned k measured target pairs, the authorized training labs and disclosed public gene annotations, embeddings or networks. Keep the split, seeds, draws and metric fixed. Tune only by leave-one-lab-out on the development labs and record all three candidate configurations under the same 600 CPU-second per-config cap, one thread and 8 GB RAM. Fixed rules or fixed comparators may use fewer choices. Freeze the adapter, weights and dependencies before the one-time locked evaluation. Disclose all prior screen exposure and any known or unknown pretraining overlap. An uncertainty entry must return finite, ordered bounds for every evaluation pair at a budget it enters.
 
 Submit a pull request with scored rows for the 22 benchmark labs, your adapter import path, training-data declaration and any pinned dependencies in `submissions/requirements.txt`. A maintainer runs **Score a reviewed submission** on the reviewed revision. The run summary posts the main and supplemental scores, and the workflow artifact contains machine-readable results. Auxiliary tasks `a` through `c` use a predictions CSV. Run `python -m opal_bench.template --help` for the schema.
+
+For the registered external comparison, submit reproducible adapter code, asset and dependency checksums, seeds, all dev trials, code and asset licences, and footprint measurements. Keep restricted data local and run frozen adapters offline. The retrospective round uses 17 rebuilt development labs because ABBVIE25's original counts could not be verified. Attempt receipts disclose who reviewed the inputs. The prospective track uses an independent custodian. Results include joint-cohort CIs, indistinguishable methods, zero-shot and positive-k runs, and any failed entries. [Registration](PREREG_EXTERNAL.md) · [Archived amendments](leaderboard/external-receipts.zip)
 
 ## Data and reproduction
 
@@ -113,7 +117,7 @@ The public locked test is BURGOLD25, HT-29, with 16,940 cell-line rows. SHEN26 a
 
 ## Limitations
 
-The locked-test labs appeared in earlier zero-shot pilots. SHEN26 supplies a fresh check with a weaker interaction signal. Median agreement between labs is 0.21. The benchmark measures growth prediction under a fixed data-access protocol. Treat the scores as evidence about prediction error on these screens. Claims about causal interactions or transfer to other screens require separate evidence.
+The locked-test labs appeared in earlier zero-shot pilots. SHEN26 was fresh for the earlier comparison and is now a public retrospective check. Median agreement between labs is 0.21. The benchmark measures growth prediction under a fixed data-access protocol. Treat the scores as evidence about prediction error on these screens. Claims about causal interactions or transfer to other screens require separate evidence.
 
 ## Foundation-model adapters
 

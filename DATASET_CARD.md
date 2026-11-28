@@ -65,7 +65,7 @@ In these units, the additive prediction is sa + sb. The scorer compares each met
 
 - Development uses 18 labs with nested leave-one-lab-out evaluation, so each target lab is excluded from training.
 - The locked test uses BURGOLD25, HAN17, KLINGBEIL24 and SCHEMATIC25 at cell-line level, covering 31 lines.
-- Fresh SHEN26 covers two cell lines and was never used during development.
+- SHEN26 covers two cell lines. It was held out of the original development and is public and retrospective for the external comparison.
 
 The locked-test labs appeared in earlier zero-shot pilots, but weren't used to develop or tune a few-shot method. Their held-out status applies to the few-shot task, not to every earlier research experiment.
 
@@ -73,13 +73,13 @@ The locked-test labs appeared in earlier zero-shot pilots, but weren't used to d
 
 Each source keeps its own terms, listed in [DATA_LICENSES.md](DATA_LICENSES.md). Ten SLKB-derived labs use GPL-3.0-or-later terms. The remaining shipped sources use CC BY 4.0, CC0 or GEO public-data terms.
 
-ABBVIE25, KLINGBEIL24, SCHEMATIC25, DU17 and HAN17 aren't included because their licenses restrict or don't clearly allow redistribution. Their per-draw MSE summaries are in the leaderboard, but their source tables and raw-source preprocessing scripts aren't bundled.
+The source tables for ABBVIE25, KLINGBEIL24, SCHEMATIC25, DU17 and HAN17 stay outside the checkout because their licenses restrict redistribution or leave it unclear. The checkout includes rebuild scripts and aggregate error summaries where available. [Source licenses](DATA_LICENSES.md)
 
 ## Limits of the data
 
 Lab-level means hide differences between cell lines. Gene symbols are kept as published, and library designs differ substantially across sources, including paralog-focused, random and functional gene sets. A model that does well on one source may fail on another.
 
-The main benchmark labs were used at some point in the research behind Opal-Bench. SHEN26 is the fresh check. Don't use its outcomes or locked-test outcomes to tune a method.
+The Tiny Intelligence Lab built both Opal-Bench and Opal-v1-API-K562 and had already seen every public track before the external comparison. The study split holds out labs, so a pair, gene or cell line can recur in another lab. Tune only on development. Historical library totals let measured doubles influence the supplied singles. The registered round computes size factors from controls and singles. [Split and input checks](leaderboard/external-audit.json) · [Prospective protocol](PROSPECTIVE.md)
 
 ## Citation
 

@@ -63,7 +63,7 @@ def budget_curves(ratios):
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.4), gridspec_kw={"wspace": 0.28})
     fig.subplots_adjust(top=0.74, bottom=0.19)
     fig.suptitle("A few measured pairs change the comparison", x=0.08, y=1.01, ha="left", fontsize=16, weight="bold")
-    series = [("FS_LIN5_lam", "Six-coefficient ridge", TEAL, "o"), (API_METHOD, "Opal K562 API", GOLD, "s")]
+    series = [("FS_LIN5_lam", "Six-coefficient ridge", TEAL, "o"), (API_METHOD, API_METHOD, GOLD, "s")]
     for ax, split, title, ks in zip(axes, ("test", "fresh"), ("Shipped locked test · 1 cell line", "Fresh SHEN26 · 2 cell lines"), ([0, 10, 20, 50], [0, 5, 20])):
         ax.set_title(title, loc="left", fontsize=11, pad=16)
         ax.axhline(1, color=INK, linewidth=1, linestyle=(0, (4, 3)))
