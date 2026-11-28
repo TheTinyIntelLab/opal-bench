@@ -12,7 +12,10 @@ from zipfile import ZipFile
 
 import pandas as pd
 
-from .prepare_count_screens import normalize_unit, write_candidates
+if __package__:
+    from .prepare_count_screens import normalize_unit, write_candidates
+else:
+    from prepare_count_screens import normalize_unit, write_candidates
 
 
 STUDIES = {

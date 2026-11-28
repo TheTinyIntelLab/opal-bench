@@ -10,7 +10,11 @@ from zipfile import ZipFile
 from threadpoolctl import threadpool_limits
 
 from opal_bench.external.score import AMENDMENTS, ROOT, digest, load_json, protocol_hash
-from . import external_report
+
+if __package__:
+    from . import external_report
+else:
+    import external_report
 
 
 def main():

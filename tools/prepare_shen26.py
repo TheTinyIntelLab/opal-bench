@@ -65,6 +65,8 @@ def rebuild(workbook, cohort):
                                                         validate="one_to_one")
         pairs["sa"], pairs["sb"] = pairs.gene_a.map(singles) / scale, pairs.gene_b.map(singles) / scale
         pairs = pairs.dropna(subset=["sa", "sb"])
+        if len(pairs) != historical_sizes[unit]:
+            raise ValueError(f"{unit} rebuilt {len(pairs)} pairs, expected {historical_sizes[unit]}")
         pairs["y"] = pairs[reps].mean(axis=1)
         audit[unit] = {"pairs": len(pairs), "historical_pairs": int(historical_sizes[unit]),
                        "replicates": 2, "noise_mse": float((pairs[reps[0]] - pairs[reps[1]]).pow(2).mean() / 4),

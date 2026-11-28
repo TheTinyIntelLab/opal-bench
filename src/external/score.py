@@ -162,8 +162,8 @@ def _lock_worker_io(data):
         if event in {"socket.connect", "socket.getaddrinfo", "socket.gethostbyname", "socket.sendto",
                      "subprocess.Popen", "os.system", "os.exec", "os.spawn", "os.posix_spawn"}:
             raise PermissionError(f"Locked worker cannot perform {event}")
-        if event == "open" and isinstance(arguments[0], (str, bytes)):
-            path = Path(os.fsdecode(arguments[0])).resolve()
+        if event == "open" and isinstance(arguments[0], (str, bytes, os.PathLike)):
+            path = Path(os.fsdecode(os.fspath(arguments[0]))).resolve()
             if any(path.is_relative_to(root) for root in protected):
                 raise PermissionError("Locked worker cannot reopen cohort or source files")
 

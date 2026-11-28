@@ -25,7 +25,7 @@ def make_method(train, config=CONFIGS[1]):
 
     a, b, x, pair = features(train)
     w = row_weights(train)
-    residual = (train.y - train.ADD).to_numpy()
+    residual = (train.y - train.ADD).to_numpy(copy=True)
     coefficients = ridge(x * np.sqrt(w[:, None]), residual * np.sqrt(w), penalty)
     residual -= x @ coefficients
     denom = np.bincount(np.r_[a, b], weights=np.tile(w, 2), minlength=classes + 1) + penalty

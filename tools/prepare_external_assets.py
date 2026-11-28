@@ -127,11 +127,10 @@ def main():
     parser.add_argument("--only", choices=("embeddings", "string", "go", "dekegel"))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    for name, build in (("embeddings", embeddings), ("string", string_edges), ("go", go_edges)):
+    for name, build in (("embeddings", embeddings), ("string", string_edges), ("go", go_edges),
+                        ("dekegel", paralogs_and_complexes)):
         if args.only in (None, name):
             build(args.source, args.output)
-    if args.only == "dekegel":
-        paralogs_and_complexes(args.source, args.output)
 
 
 if __name__ == "__main__":
