@@ -1,0 +1,1138 @@
+{
+  "timestamp_ist": "2026-11-28T21:26:32+05:30",
+  "label_artifact_sha256": {
+    "data/redistributable/bench_pairs.csv.gz": "2328c2efd9be4c4a01fa7946f9616a4201865b63113c735517f7a3f57c017d0c",
+    "data/redistributable/test_units.csv.gz": "87a6f14878b21fde82d8a4763f3adbcb623378483ba7a7f377bd4f4dcf8937d7",
+    "data/fresh/SHEN26.csv.gz": "17575643c7e44a74652bcb385be3291504591963bc8fb6d58d43e2236ba8bddb"
+  },
+  "tracked_restricted_lab_hits": [],
+  "public_split_overlap": {
+    "dev_folds": {
+      "CHYMERA20": {
+        "labs_shared": [],
+        "shared_genes": 1187,
+        "holdout_genes": 1353,
+        "shared_pairs": 572,
+        "holdout_pairs": 686,
+        "holdout_rows": 686
+      },
+      "DEDE20": {
+        "labs_shared": [],
+        "shared_genes": 766,
+        "holdout_genes": 789,
+        "shared_pairs": 378,
+        "holdout_pairs": 403,
+        "holdout_rows": 403
+      },
+      "DIEHL21": {
+        "labs_shared": [],
+        "shared_genes": 131,
+        "holdout_genes": 200,
+        "shared_pairs": 87,
+        "holdout_pairs": 10720,
+        "holdout_rows": 10720
+      },
+      "HARLE25": {
+        "labs_shared": [],
+        "shared_genes": 707,
+        "holdout_genes": 843,
+        "shared_pairs": 288,
+        "holdout_pairs": 472,
+        "holdout_rows": 472
+      },
+      "HORLBECK18": {
+        "labs_shared": [],
+        "shared_genes": 155,
+        "holdout_genes": 458,
+        "shared_pairs": 974,
+        "holdout_pairs": 103953,
+        "holdout_rows": 103953
+      },
+      "IN4MER24": {
+        "labs_shared": [],
+        "shared_genes": 2825,
+        "holdout_genes": 4073,
+        "shared_pairs": 1620,
+        "holdout_pairs": 4521,
+        "holdout_rows": 4521
+      },
+      "ITO21": {
+        "labs_shared": [],
+        "shared_genes": 2044,
+        "holdout_genes": 3284,
+        "shared_pairs": 1316,
+        "holdout_pairs": 5065,
+        "holdout_rows": 5065
+      },
+      "NAJM18": {
+        "labs_shared": [],
+        "shared_genes": 25,
+        "holdout_genes": 25,
+        "shared_pairs": 111,
+        "holdout_pairs": 300,
+        "holdout_rows": 300
+      },
+      "PARRISH21": {
+        "labs_shared": [],
+        "shared_genes": 1496,
+        "holdout_genes": 2060,
+        "shared_pairs": 701,
+        "holdout_pairs": 1030,
+        "holdout_rows": 1030
+      },
+      "SHEN17": {
+        "labs_shared": [],
+        "shared_genes": 63,
+        "holdout_genes": 73,
+        "shared_pairs": 217,
+        "holdout_pairs": 2628,
+        "holdout_rows": 2628
+      },
+      "SLC25": {
+        "labs_shared": [],
+        "shared_genes": 155,
+        "holdout_genes": 272,
+        "shared_pairs": 108,
+        "holdout_pairs": 33162,
+        "holdout_rows": 33162
+      },
+      "SPIDR25": {
+        "labs_shared": [],
+        "shared_genes": 248,
+        "holdout_genes": 548,
+        "shared_pairs": 1191,
+        "holdout_pairs": 149878,
+        "holdout_rows": 149878
+      },
+      "TANG22": {
+        "labs_shared": [],
+        "shared_genes": 43,
+        "holdout_genes": 50,
+        "shared_pairs": 85,
+        "holdout_pairs": 1225,
+        "holdout_rows": 1225
+      },
+      "THOMPSON21": {
+        "labs_shared": [],
+        "shared_genes": 1180,
+        "holdout_genes": 1670,
+        "shared_pairs": 478,
+        "holdout_pairs": 1186,
+        "holdout_rows": 1186
+      },
+      "WONG16": {
+        "labs_shared": [],
+        "shared_genes": 45,
+        "holdout_genes": 50,
+        "shared_pairs": 67,
+        "holdout_pairs": 1225,
+        "holdout_rows": 1225
+      },
+      "ZHAO18": {
+        "labs_shared": [],
+        "shared_genes": 43,
+        "holdout_genes": 51,
+        "shared_pairs": 28,
+        "holdout_pairs": 1275,
+        "holdout_rows": 1275
+      }
+    },
+    "test": {
+      "labs_shared": [],
+      "shared_genes": 364,
+      "holdout_genes": 444,
+      "shared_pairs": 1095,
+      "holdout_pairs": 16940,
+      "holdout_rows": 16940
+    },
+    "fresh": {
+      "labs_shared": [],
+      "shared_genes": 1092,
+      "holdout_genes": 1364,
+      "shared_pairs": 496,
+      "holdout_pairs": 765,
+      "holdout_rows": 1530
+    },
+    "test_to_fresh": {
+      "labs_shared": [],
+      "shared_genes": 82,
+      "holdout_genes": 1364,
+      "shared_pairs": 13,
+      "holdout_pairs": 765,
+      "holdout_rows": 1530
+    }
+  },
+  "dev_overlap_ranges": {
+    "shared_genes": [
+      25.0,
+      2825.0
+    ],
+    "shared_pairs": [
+      28.0,
+      1620.0
+    ]
+  },
+  "archived_scoring": {
+    "dev": {
+      "distinct_labs": [
+        "ABBVIE25",
+        "CHYMERA20",
+        "DEDE20",
+        "DIEHL21",
+        "DU17",
+        "HARLE25",
+        "HORLBECK18",
+        "IN4MER24",
+        "ITO21",
+        "NAJM18",
+        "PARRISH21",
+        "SHEN17",
+        "SLC25",
+        "SPIDR25",
+        "TANG22",
+        "THOMPSON21",
+        "WONG16",
+        "ZHAO18"
+      ],
+      "units": 18,
+      "budgets": [
+        0,
+        10,
+        20,
+        50
+      ],
+      "per_draw_rows": 17496
+    },
+    "fresh": {
+      "distinct_labs": [
+        "SHEN26"
+      ],
+      "units": 2,
+      "budgets": [
+        0,
+        5,
+        20
+      ],
+      "per_draw_rows": 1410
+    },
+    "test": {
+      "distinct_labs": [
+        "BURGOLD25",
+        "HAN17",
+        "KLINGBEIL24",
+        "SCHEMATIC25"
+      ],
+      "units": 31,
+      "budgets": [
+        0,
+        10,
+        20,
+        50
+      ],
+      "per_draw_rows": 30132
+    }
+  },
+  "external_locked_attempts": {
+    "fresh.locked-attempt.json": {
+      "timestamp_ist": "2026-11-28T21:22:24+05:30",
+      "manifest_sha256": "1ab501cb960f12dcdb81a50e46ea3cd91533f88f613efa20ee467bbe75c73ebe",
+      "review_mode": "sole-researcher-retrospective",
+      "review_sha256": "7f183fddb224036e86845dbb68ab9cc26648ca547623427a8c7b4d93d4870d57",
+      "methods": {
+        "ADD": 0,
+        "MIN": 0,
+        "MID": 0,
+        "FS_LIN5_lam": 0,
+        "AE-Linear": 2,
+        "GenePert": 2,
+        "Geneformer-104M-ridge": 0,
+        "scGPT-PCA-ridge": 0,
+        "GEARS-fitness": 0,
+        "NG-MC": 0,
+        "DeKegel-RF": 0,
+        "NetProp": 1,
+        "scBIG-module-ridge": 0,
+        "Singles-ridge": 2,
+        "GenePT-ridge": 0,
+        "ESM2-ridge": 0,
+        "Geneformer-v2-ridge": 0,
+        "scGPT-human-ridge": 0,
+        "scGPT-pancancer-ridge": 0,
+        "GeneCompass-ridge": 0,
+        "UCE-33L-ridge": 0,
+        "scFoundation-ridge": 0,
+        "scPRINT-ridge": 0,
+        "Opal-v1-API-K562": 0
+      }
+    },
+    "test.locked-attempt.json": {
+      "timestamp_ist": "2026-11-28T21:13:20+05:30",
+      "manifest_sha256": "7ac98406410b252cf0497b717e83f7bf1d16670eb24a2c6c7ddfe58b7dd06130",
+      "review_mode": "sole-researcher-retrospective",
+      "review_sha256": "7f183fddb224036e86845dbb68ab9cc26648ca547623427a8c7b4d93d4870d57",
+      "methods": {
+        "ADD": 0,
+        "MIN": 0,
+        "MID": 0,
+        "FS_LIN5_lam": 0,
+        "AE-Linear": 2,
+        "GenePert": 2,
+        "Geneformer-104M-ridge": 0,
+        "scGPT-PCA-ridge": 0,
+        "GEARS-fitness": 0,
+        "NG-MC": 0,
+        "DeKegel-RF": 0,
+        "NetProp": 1,
+        "scBIG-module-ridge": 0,
+        "Singles-ridge": 2,
+        "GenePT-ridge": 0,
+        "ESM2-ridge": 0,
+        "Geneformer-v2-ridge": 0,
+        "scGPT-human-ridge": 0,
+        "scGPT-pancancer-ridge": 0,
+        "GeneCompass-ridge": 0,
+        "UCE-33L-ridge": 0,
+        "scFoundation-ridge": 0,
+        "scPRINT-ridge": 0,
+        "Opal-v1-API-K562": 0
+      }
+    }
+  },
+  "replicate_rebuilds": {
+    "burgold-noise": {
+      "source_sha256": "824e9504b74d9d4643fafc104f1249988a3b14d68db4bea9a38019ef2b5cd829",
+      "rebuilt_label_sha256": "a5b131ef53b77c83ed68129c9a3390046582ff2da99d9ad2d070ab0952fb6527",
+      "pairs": 16940,
+      "replicates": 3,
+      "noise_mse": 1.1496289586707062,
+      "scale": 0.1
+    },
+    "shen26-noise": {
+      "workbook_sha256": "4b23672aa50585f325e429c3910898adf032f30b0cecb81670800082e7f33de7",
+      "rebuilt_label_sha256": "9f21301e657df420fced47b4bce1762e2ccaa8a4acd6e9bd527264b9a2bd33d6",
+      "units": {
+        "SHEN26_HCT116": {
+          "pairs": 765,
+          "historical_pairs": 765,
+          "replicates": 2,
+          "noise_mse": 0.01378691023129801,
+          "scale": 1.9764246843975681
+        },
+        "SHEN26_GM12878": {
+          "pairs": 765,
+          "historical_pairs": 765,
+          "replicates": 2,
+          "noise_mse": 0.018919559779601823,
+          "scale": 2.299047273101213
+        }
+      }
+    },
+    "CHYMERA20.audit": {
+      "source_sha256": "20db0c0fd0f42af3a69257ddb3531df7e13db65f1f51c404ffca672f13fd9938",
+      "rebuilt_label_sha256": "311fa4b58ad006735582f064e3206e228b957c68bee247f25c5b1fe25d6521f2",
+      "design_sha256": [],
+      "units": {
+        "CHYMERA20_HAP1": {
+          "pairs": 685,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.006156794700789937,
+          "scale_c": 1.6898857964414564
+        },
+        "CHYMERA20_RPE1": {
+          "pairs": 686,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.005328020844861962,
+          "scale_c": 1.5389527688664617
+        }
+      }
+    },
+    "DEDE20.audit": {
+      "source_sha256": "74cb8e0792f3de216fc97949ad56cad5c1c4877a8aef9181bbc788c95c7b9746",
+      "rebuilt_label_sha256": "7d6529953c3ec0abe4fbdd0bf2799111ed9732cf993a1029efb6a4e23ed429f1",
+      "design_sha256": [
+        "aea97a25b312b8af83862ab7da0e32798d2b03366bd7dd945642a45d4996db2e"
+      ],
+      "units": {
+        "DEDE20_A549": {
+          "pairs": 403,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0011082828162464885,
+          "scale_c": 1.524842327971457
+        },
+        "DEDE20_HT29": {
+          "pairs": 403,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0005656802793979539,
+          "scale_c": 1.702193266951647
+        },
+        "DEDE20_OVCAR8": {
+          "pairs": 403,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0003727925548453515,
+          "scale_c": 1.8754827861552827
+        }
+      }
+    },
+    "DU17.audit": {
+      "source_sha256": "969d452be2e5c782b6bf330414e6508c1dcb0485833e074cf47d40a4d48f8784",
+      "rebuilt_label_sha256": "3748b3cf5ee21c8c5d3d21fae9ea61b22e81800cc9e2504154d86050040d7214",
+      "design_sha256": [],
+      "units": {
+        "DU17_HEK293": {
+          "pairs": 6587,
+          "endpoint_replicates": 8,
+          "noise_mse": 0.4236868890110546,
+          "scale_c": 1.1547908753396703
+        }
+      }
+    },
+    "HAN17.audit": {
+      "source_sha256": "9275950cdd6e67c0439f1991a0cc73ef6c5ff8db9debe179f95cba8b2e9c95d9",
+      "rebuilt_label_sha256": "30ad4d853b133e406f7f27cd8e0a3ae8d066ee740cce1e7d6ead26ac5a3b8f15",
+      "design_sha256": [],
+      "units": {
+        "HAN17": {
+          "pairs": 20791,
+          "endpoint_replicates": null,
+          "noise_mse": null,
+          "scale_c": 9.0411938518
+        }
+      }
+    },
+    "HARLE25.audit": {
+      "source_sha256": "297ed1ee52a753ea82b42fc46ffe196889a4a15e1725ae93b98a27eba1135aa9",
+      "rebuilt_label_sha256": "f0eda031ecd45151dcb68b3ef3322225a70e4930135ee26d67687c7eb879f338",
+      "design_sha256": [],
+      "units": {
+        "HARLE25_A-375": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0009822714884514933,
+          "scale_c": 3.7891966831464683
+        },
+        "HARLE25_A2058": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0006468544744902062,
+          "scale_c": 3.283174183245631
+        },
+        "HARLE25_A549": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0010647016579615448,
+          "scale_c": 2.340266311374264
+        },
+        "HARLE25_AsPC-1": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.00041871679201268907,
+          "scale_c": 2.7119710469419394
+        },
+        "HARLE25_BxPC-3": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0005739258569790728,
+          "scale_c": 2.5529838435291623
+        },
+        "HARLE25_C092": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.001389369604596732,
+          "scale_c": 3.3029257600314237
+        },
+        "HARLE25_CFPAC-1": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0006104958963954675,
+          "scale_c": 2.868301855208585
+        },
+        "HARLE25_CHL-1": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.004104018288710082,
+          "scale_c": 1.390405653688688
+        },
+        "HARLE25_COR-L23": {
+          "pairs": 472,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.002323207681626261,
+          "scale_c": 2.9235710213524526
+        },
+        "HARLE25_Capan-1": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0042780092071925905,
+          "scale_c": 2.969916936448561
+        },
+        "HARLE25_EBC-1": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0010068954805665016,
+          "scale_c": 2.425749511134834
+        },
+        "HARLE25_HPAF-II": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0036899907452563347,
+          "scale_c": 2.7144832739624407
+        },
+        "HARLE25_KP-1N": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0018684816413686975,
+          "scale_c": 2.8892602440291015
+        },
+        "HARLE25_KP4": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0011208936690275683,
+          "scale_c": 2.720799684723248
+        },
+        "HARLE25_LCLC-97TM1": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0009973587018696835,
+          "scale_c": 2.348308227175913
+        },
+        "HARLE25_LK-2": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0008227344193592687,
+          "scale_c": 2.6284921696300576
+        },
+        "HARLE25_MIA PaCa-2": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0004601992222824313,
+          "scale_c": 2.512899506417559
+        },
+        "HARLE25_MeWo": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.008572022785844059,
+          "scale_c": 1.873561129411969
+        },
+        "HARLE25_NCI-H1299": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.00048310972613238226,
+          "scale_c": 2.382163034393156
+        },
+        "HARLE25_NCI-H1568": {
+          "pairs": 472,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.0008960822347372821,
+          "scale_c": 2.4559674329189467
+        },
+        "HARLE25_NCI-H1975": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0018253708575390146,
+          "scale_c": 2.8351948294908764
+        },
+        "HARLE25_NCI-H23": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0021585812510220214,
+          "scale_c": 2.7220242565539645
+        },
+        "HARLE25_SK-MEL-2": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0005854765741613437,
+          "scale_c": 3.799323806843386
+        },
+        "HARLE25_SK-MEL-28": {
+          "pairs": 472,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.004061481994377006,
+          "scale_c": 2.465579272557037
+        },
+        "HARLE25_SK-MEL-5": {
+          "pairs": 472,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.003696223175692177,
+          "scale_c": 2.9713035578209936
+        },
+        "HARLE25_SK-MES-1": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0007156396738999359,
+          "scale_c": 2.686403062349181
+        },
+        "HARLE25_SU.86.86": {
+          "pairs": 472,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0012153578119689947,
+          "scale_c": 2.712151189611252
+        }
+      }
+    },
+    "IN4MER24.audit": {
+      "source_sha256": "4c7b733272e2a22942985287f268f76c6213bd9289663aeca3eb5789deba1616",
+      "rebuilt_label_sha256": "e2a0ce3f4d8da4b07a8cb947565bd31909025747b29ca6b17596b5f08d2b315c",
+      "design_sha256": [
+        "3643590a6a1733b5e5eae188ded2fc42bb11954ff3ed646e39b53c894d04925f",
+        "04ea5511783e9ff3a291efae6d9bdd11cf6339b24665320f35107cb0532409fd"
+      ],
+      "units": {
+        "IN4MER24_K562": {
+          "pairs": 2066,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.007586675590400462,
+          "scale_c": 2.1544654309281324
+        },
+        "IN4MER24_A549": {
+          "pairs": 2066,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.010254402976398165,
+          "scale_c": 1.6646612397140232
+        },
+        "IN4MER24_A375": {
+          "pairs": 4385,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.005862356586373944,
+          "scale_c": 3.3416793281466584
+        },
+        "IN4MER24_MELJUSO": {
+          "pairs": 4385,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.0038111124109319887,
+          "scale_c": 2.675172229161389
+        }
+      }
+    },
+    "KLINGBEIL24.audit": {
+      "source_sha256": "a0e5f2342c9f1983fcafaf593de744b042f79aea902ae0addf2154a4e5c3260a",
+      "rebuilt_label_sha256": "9a8ff1f52a7704a3e10d1136eb5825d711eca60c03e61bedb5c09c43f1cb18e6",
+      "design_sha256": [],
+      "units": {
+        "KLINGBEIL_A549": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 2.089686613182576
+        },
+        "KLINGBEIL_ASPC1": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 1.9666076074646874
+        },
+        "KLINGBEIL_CORL311": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 3.039608340119816
+        },
+        "KLINGBEIL_CTR": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 2.498202800984231
+        },
+        "KLINGBEIL_H1048": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 2.149742017227453
+        },
+        "KLINGBEIL_H1299": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 1.598851402652413
+        },
+        "KLINGBEIL_H1436": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 1.8360247575611566
+        },
+        "KLINGBEIL_H1836": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 1.4045767318967957
+        },
+        "KLINGBEIL_H209": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 2.2359542575231197
+        },
+        "KLINGBEIL_H211": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 1.9989819372930817
+        },
+        "KLINGBEIL_HEL": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 1.8143347328532065
+        },
+        "KLINGBEIL_HPAFII": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 2.471587249614817
+        },
+        "KLINGBEIL_K562": {
+          "pairs": 2529,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.008015339456220825,
+          "scale_c": 1.2991088633994683
+        },
+        "KLINGBEIL_MDAMB231": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 2.184254088295794
+        },
+        "KLINGBEIL_MOLM13": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 1.7783569706909825
+        },
+        "KLINGBEIL_NOMO1": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 1.4251968732643074
+        },
+        "KLINGBEIL_PATU8902": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 3.4424890631223657
+        },
+        "KLINGBEIL_RD": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 2.216430906165442
+        },
+        "KLINGBEIL_RH30": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 2.4915362578479594
+        },
+        "KLINGBEIL_SET2": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 1.857537871316693
+        },
+        "KLINGBEIL_T3M4": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 1.327172084564132
+        },
+        "KLINGBEIL_YAPC": {
+          "pairs": 2529,
+          "endpoint_replicates": 1,
+          "noise_mse": null,
+          "scale_c": 3.149262107782813
+        }
+      }
+    },
+    "SCHEMATIC25.audit": {
+      "source_sha256": "b406381dc961859d59753a693a0224098378fc83165a25645f4bfe4ac0f6d0bb",
+      "rebuilt_label_sha256": "2bdde1a9a459c0b10743a139ec60025dae002442db9b5803f02ebe4e7cf0f65a",
+      "design_sha256": [],
+      "units": {
+        "SCHEMATIC_A427": {
+          "pairs": 11621,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.08281017359911338,
+          "scale_c": 0.6780076298745707
+        },
+        "SCHEMATIC_A549": {
+          "pairs": 11621,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.012393879530624478,
+          "scale_c": 1.8373960876207696
+        },
+        "SCHEMATIC_CAL27": {
+          "pairs": 11621,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.0031869223373629557,
+          "scale_c": 3.6561564112017217
+        },
+        "SCHEMATIC_CAL33": {
+          "pairs": 11621,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.006387921703657954,
+          "scale_c": 3.6236878575122966
+        },
+        "SCHEMATIC_MCF10A": {
+          "pairs": 11621,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.0151843276422089,
+          "scale_c": 3.3937445937923383
+        },
+        "SCHEMATIC_MCF7": {
+          "pairs": 11621,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.005957349286537305,
+          "scale_c": 2.872117827859696
+        },
+        "SCHEMATIC_MDAMB231": {
+          "pairs": 11621,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.009818601977065527,
+          "scale_c": 3.78947448075177
+        }
+      }
+    },
+    "SLC25.audit": {
+      "source_sha256": "7a030efe5d11c7d5724b0144e9707a380f9c276c2804046692975fec73d98eb8",
+      "rebuilt_label_sha256": "c6fc4f86b27a80e01cd42d43e955c26676b0bb0811713469e41100808c91a670",
+      "design_sha256": [],
+      "units": {
+        "SLC25_HCT116-Cas9": {
+          "pairs": 33162,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.0016715529909376026,
+          "scale_c": 3.0470106116029116
+        }
+      }
+    },
+    "SLKB.audit": {
+      "source_sha256": "05ece8a60b58916fcfb576be1b5a824773b42471f21e2c6b141b81de7da72576",
+      "rebuilt_label_sha256": "1d397389efb9bb84233212447a5d393db3a1b7a0541286027afaf6238fd300b6",
+      "design_sha256": [],
+      "units": {
+        "WONG16|OVCAR8": {
+          "pairs": 1225,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.06570279400908699,
+          "scale_c": 0.31921377353126207,
+          "dropped_incomplete_constructs": {
+            "Dual": 573,
+            "Single": 23
+          }
+        },
+        "SHEN17|293T": {
+          "pairs": 2628,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.05372397247360556,
+          "scale_c": 2.3771795593137623,
+          "dropped_incomplete_constructs": {}
+        },
+        "SHEN17|A549": {
+          "pairs": 2628,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.17021214826135428,
+          "scale_c": 1.3698940555338246,
+          "dropped_incomplete_constructs": {}
+        },
+        "SHEN17|HELA": {
+          "pairs": 2628,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.117362941045389,
+          "scale_c": 1.2815480556203727,
+          "dropped_incomplete_constructs": {}
+        },
+        "NAJM18|786O": {
+          "pairs": 300,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0005247132293409918,
+          "scale_c": 1.8639222626763172,
+          "dropped_incomplete_constructs": {}
+        },
+        "NAJM18|A375": {
+          "pairs": 300,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.00020163018438299014,
+          "scale_c": 2.7094981746044735,
+          "dropped_incomplete_constructs": {}
+        },
+        "NAJM18|A549": {
+          "pairs": 300,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.0008425014796777302,
+          "scale_c": 2.4967150197658463,
+          "dropped_incomplete_constructs": {}
+        },
+        "NAJM18|HT29": {
+          "pairs": 300,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.0005950423294756007,
+          "scale_c": 2.700582678374683,
+          "dropped_incomplete_constructs": {}
+        },
+        "NAJM18|MELJUSO": {
+          "pairs": 300,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.00020648727068625582,
+          "scale_c": 2.2170946054906397,
+          "dropped_incomplete_constructs": {}
+        },
+        "NAJM18|OVCAR8": {
+          "pairs": 300,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.00033386632615111056,
+          "scale_c": 1.9352219872237295,
+          "dropped_incomplete_constructs": {}
+        },
+        "ZHAO18|A549": {
+          "pairs": 1275,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.08528006557058519,
+          "scale_c": 1.0818491239414665,
+          "dropped_incomplete_constructs": {}
+        },
+        "ZHAO18|HELA": {
+          "pairs": 1275,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.058344581074749616,
+          "scale_c": 1.0577102694205058,
+          "dropped_incomplete_constructs": {}
+        },
+        "HORLBECK18|JURKAT": {
+          "pairs": 75078,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.0022145319712063897,
+          "scale_c": 2.7146991109783336,
+          "dropped_incomplete_constructs": {}
+        },
+        "HORLBECK18|K562": {
+          "pairs": 100128,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.002257662227857676,
+          "scale_c": 4.171496887431107,
+          "dropped_incomplete_constructs": {}
+        },
+        "THOMPSON21|A375": {
+          "pairs": 1186,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0056836727599985796,
+          "scale_c": 0.7771330349812992,
+          "dropped_incomplete_constructs": {}
+        },
+        "THOMPSON21|MEWO": {
+          "pairs": 1186,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.009699547354286122,
+          "scale_c": 0.4796418110896094,
+          "dropped_incomplete_constructs": {}
+        },
+        "THOMPSON21|RPE1": {
+          "pairs": 1186,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.03179384840288626,
+          "scale_c": 0.6156015005786231,
+          "dropped_incomplete_constructs": {}
+        },
+        "DIEHL21|RPE1": {
+          "pairs": 10720,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.9933661987392393,
+          "scale_c": 0.27765639550175114,
+          "dropped_incomplete_constructs": {}
+        },
+        "PARRISH21|HELA": {
+          "pairs": 1030,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.004036196026470028,
+          "scale_c": 1.6307899620789177,
+          "dropped_incomplete_constructs": {}
+        },
+        "PARRISH21|PC9": {
+          "pairs": 1030,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.013115884155398048,
+          "scale_c": 0.7182262815094469,
+          "dropped_incomplete_constructs": {}
+        },
+        "ITO21|A549": {
+          "pairs": 5065,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0016925001823335853,
+          "scale_c": 0.7734791409000966,
+          "dropped_incomplete_constructs": {}
+        },
+        "ITO21|GI1": {
+          "pairs": 5065,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.011861672144590293,
+          "scale_c": 0.8159604292550012,
+          "dropped_incomplete_constructs": {}
+        },
+        "ITO21|HS936T": {
+          "pairs": 5065,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.006950706696661112,
+          "scale_c": 1.0761534621572524,
+          "dropped_incomplete_constructs": {}
+        },
+        "ITO21|HS944T": {
+          "pairs": 5065,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.005180158462168612,
+          "scale_c": 0.6311311851085604,
+          "dropped_incomplete_constructs": {}
+        },
+        "ITO21|HSC5": {
+          "pairs": 5065,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0016037851518526114,
+          "scale_c": 0.802916283170259,
+          "dropped_incomplete_constructs": {}
+        },
+        "ITO21|IPC298": {
+          "pairs": 5065,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0012657523181293954,
+          "scale_c": 0.9617712177646959,
+          "dropped_incomplete_constructs": {}
+        },
+        "ITO21|MEL202": {
+          "pairs": 5065,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.003711901926942977,
+          "scale_c": 0.6276365640939522,
+          "dropped_incomplete_constructs": {}
+        },
+        "ITO21|MELJUSO": {
+          "pairs": 5065,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0032234945454837614,
+          "scale_c": 0.5691447143869924,
+          "dropped_incomplete_constructs": {}
+        },
+        "ITO21|MEWO": {
+          "pairs": 5065,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.006405847019112729,
+          "scale_c": 0.407553148173483,
+          "dropped_incomplete_constructs": {}
+        },
+        "ITO21|PATU8988S": {
+          "pairs": 5065,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.005279498032417314,
+          "scale_c": 0.6039658436671393,
+          "dropped_incomplete_constructs": {}
+        },
+        "ITO21|PK1": {
+          "pairs": 5065,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.0046500523632060685,
+          "scale_c": 0.9103003835688505,
+          "dropped_incomplete_constructs": {}
+        },
+        "TANG22|22RV1": {
+          "pairs": 1225,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.0019187104378444821,
+          "scale_c": 0.8205583255931691,
+          "dropped_incomplete_constructs": {}
+        }
+      }
+    },
+    "SPIDR25.audit": {
+      "source_sha256": "b5787ff1721e2f6471759e9d468b67e71ed887b768274cb984ed842875f95463",
+      "rebuilt_label_sha256": "785bf55a4280c3263e47fb54ff2cdb61e2b371bce8cbe0a1927be36f94eb351f",
+      "design_sha256": [],
+      "units": {
+        "SPIDR25_RPE1": {
+          "pairs": 149878,
+          "endpoint_replicates": 2,
+          "noise_mse": 0.0015114853184724,
+          "scale_c": 4.207438834494837
+        }
+      }
+    }
+  },
+  "unapproved_candidate_cohorts": {
+    "test": {
+      "input_sha256": "8ca2d3ef98be05a6a7dd42b22f715452cd2989065c79b9f1e6ddc72c84ce24a9",
+      "labels_sha256": "86233e239a04cecdff558b304a4b21bb4a66f091d647e4562cf086b46b53f90e",
+      "labs": 4,
+      "units": 31,
+      "pairs": 174716
+    },
+    "fresh": {
+      "input_sha256": "8720bd8b20c30d7e4410e76562e54592d65d40c9d17ca6c4930d1c3646ba0843",
+      "labels_sha256": "9f21301e657df420fced47b4bce1762e2ccaa8a4acd6e9bd527264b9a2bd33d6",
+      "labs": 1,
+      "units": 2,
+      "pairs": 1530
+    }
+  },
+  "rebuilt_development": {
+    "input_sha256": "53092735b99f0f79f5a5cb0fbfb5cc34466219defcda0e1394289a026d42651e",
+    "labs": [
+      "CHYMERA20",
+      "DEDE20",
+      "DIEHL21",
+      "DU17",
+      "HARLE25",
+      "HORLBECK18",
+      "IN4MER24",
+      "ITO21",
+      "NAJM18",
+      "PARRISH21",
+      "SHEN17",
+      "SLC25",
+      "SPIDR25",
+      "TANG22",
+      "THOMPSON21",
+      "WONG16",
+      "ZHAO18"
+    ],
+    "lab_pair_rows": 324316
+  },
+  "rebuilt_split_overlap": {
+    "test": {
+      "labs_shared": [],
+      "shared_genes": 1589,
+      "holdout_genes": 2170,
+      "shared_pairs": 5663,
+      "holdout_pairs": 50304,
+      "holdout_rows": 174716
+    },
+    "fresh": {
+      "labs_shared": [],
+      "shared_genes": 1092,
+      "holdout_genes": 1364,
+      "shared_pairs": 496,
+      "holdout_pairs": 765,
+      "holdout_rows": 1530
+    }
+  },
+  "registered_noise_vs_mid": {
+    "test": {
+      "units": 31,
+      "covered_units": 9,
+      "covered_ratio_vs_mid": 0.13547561895230403,
+      "by_unit": {
+        "BURGOLD25": 0.05716495446957854,
+        "KLINGBEIL_K562": 0.1355516527839058,
+        "SCHEMATIC_A427": 0.3579885365034059,
+        "SCHEMATIC_A549": 0.35411395335639057,
+        "SCHEMATIC_CAL27": 0.24449003790578885,
+        "SCHEMATIC_CAL33": 0.34508364824465654,
+        "SCHEMATIC_MCF10A": 0.3435945026949596,
+        "SCHEMATIC_MCF7": 0.29853383221392926,
+        "SCHEMATIC_MDAMB231": 0.31930358559062005
+      }
+    },
+    "fresh": {
+      "units": 2,
+      "covered_units": 2,
+      "covered_ratio_vs_mid": 0.2580756135643111,
+      "by_unit": {
+        "SHEN26_GM12878": 0.3030016173692655,
+        "SHEN26_HCT116": 0.21981078152275038
+      }
+    }
+  }
+}
