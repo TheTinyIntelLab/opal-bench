@@ -21,6 +21,11 @@ def api_method(root):
     from opal.trained_growth import TrainedGrowth
 
     model = TrainedGrowth.load(root, expected_manifest_sha256=GROWTH_MANIFEST_SHA256).model(K562_TASK)
+    return k562_method(model)
+
+
+def k562_method(model):
+    """Bind the frozen K562 model to the benchmark's fallback and scale."""
     scale = max(-np.quantile(model.stored_singles(), 0.05), 0.1)
     values = {}
 

@@ -73,7 +73,8 @@ def run(split, methods, data, budgets=None, unseen_methods=None, interval_method
                 rosters[method] = training_genes.union(extra_genes)
         unique_rosters = set(rosters.values())
         source_sizes = train.groupby("lab", sort=True).size() if training_intervals else None
-        predict = {name: factory(train) for name, factory in methods.items()}
+        predictors = fewshot.predictor_inputs(train, labeled=True)
+        predict = {name: factory(predictors.copy()) for name, factory in methods.items()}
         for k, draw, mask in fewshot.draws(screen, split, seed):
             if (budgets is not None and k not in budgets) or mask.all():
                 continue

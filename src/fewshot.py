@@ -65,10 +65,10 @@ def load_test_units(path=None):
             return _basic(pd.read_csv(os.path.join(d, "test_units.csv.gz")))
     raise FileNotFoundError("test_units.csv.gz not found")
 
-def load_fresh():
-    return _basic(pd.read_csv(os.path.join(ROOT, "data", "fresh", "SHEN26.csv.gz")))
+def load_fresh(path=None):
+    return _basic(pd.read_csv(path or os.path.join(ROOT, "data", "fresh", "SHEN26.csv.gz")))
 
-def units(split, data=None):
+def units(split, data=None, *, fresh_path=None):
     """Yields (unit, lab, D, train, seedfn) in the fixed order used for the leaderboard."""
     P = load_pairs(data); P["unit"] = P.lab
     if split == "dev":
@@ -80,16 +80,18 @@ def units(split, data=None):
         for u, D in T.groupby("unit", sort=True):
             yield u, D.lab.iloc[0], D.reset_index(drop=True), tr, (lambda k, r, u=u: mseed("conf19", u, k, r))
     elif split == "fresh":
-        F = load_fresh()
+        F = load_fresh(fresh_path)
         for u, D in F.groupby("unit", sort=True):
             yield u, "SHEN26", D.reset_index(drop=True), P, (lambda k, r, u=u: mseed("conf32", u, k, r))
     else:
         raise ValueError(split)
 
-def draws(D, split, seedfn):
+def draws(D, split, seedfn, *, budgets=None, repeats=None):
     cfg = SPLITS[split]
-    for k in cfg["ks"]:
-        for r in (range(cfg["draws"]) if k else [0]):
+    budgets = cfg["ks"] if budgets is None else budgets
+    repeats = cfg["draws"] if repeats is None else repeats
+    for k in budgets:
+        for r in (range(repeats) if k else [0]):
             ci = np.random.default_rng(seedfn(k, r)).choice(len(D), min(k, len(D)), replace=False) if k else np.array([], int)
             m = np.zeros(len(D), bool); m[ci] = True
             yield k, r, m
@@ -122,7 +124,8 @@ def run(split, methods=None, data=None, with_builtin=True, verbose=False):
     """methods: {name: make_method}. Returns rows (unit, lab, k, draw, model, mse)."""
     methods = methods or {}; rows = []
     for u, lab, D, train, seedfn in units(split, data):
-        preds = {n: mk(train) for n, mk in methods.items()}
+        predictors = predictor_inputs(train, labeled=True)
+        preds = {n: mk(predictors.copy()) for n, mk in methods.items()}
         for k, r, m in draws(D, split, seedfn):
             if m.all():
                 continue
