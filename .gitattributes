@@ -1,0 +1,2 @@
+# Preregistration receipts hash the original bytes, including line endings.
+/PREREG_EXTERNAL*.md -text
