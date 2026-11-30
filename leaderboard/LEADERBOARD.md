@@ -19,6 +19,8 @@ Each method contributes its k-shot MSE / MID on the locked test and retrospectiv
 
 Higher is better. A ratio of 1.000 in every cell gives 100 points. The track columns show each holdout's geometric mean across the four budgets. Equal displayed scores share a rank. Development, zero-shot, supplemental and historical results appear in the detailed tables.
 
+Setting aside the calibrated ADD, MIN and MID rules, the top three by overall score are Singles-ridge, NG-MC and UCE-33L-ridge, in that order.
+
 The scoring formula was defined after the registered round. No method pair reached Holm significance on either holdout at any individual budget. [Scoring code](../tools/external_report.py) · [Full-precision scores](external-results.json)
 
 - Locked test. Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.

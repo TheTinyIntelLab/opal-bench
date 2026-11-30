@@ -359,6 +359,7 @@ def main(argv=None):
     statuses = model_status(models, results["pilot"], results["registered"], locks,
                             pilot_failures, registered_failures)
     overall = overall_scores(results["registered"], models)
+    beyond_rules = [row["model"] for row in overall["scores"] if row["model"] not in {"ADD", "MIN", "MID"}]
     agreement = []
     for cohort, tables in results.items():
         for a, b in combinations(tables, 2):
@@ -402,6 +403,9 @@ def main(argv=None):
         "Higher is better. A ratio of 1.000 in every cell gives 100 points. The track columns show each "
         "holdout's geometric mean across the four budgets. Equal displayed scores share a rank. Development, "
         "zero-shot, supplemental and historical results appear in the detailed tables.", "",
+        *(["Setting aside the calibrated ADD, MIN and MID rules, the top three by overall score are "
+           f"{beyond_rules[0]}, {beyond_rules[1]} and {beyond_rules[2]}, in that order.", ""]
+          if len(beyond_rules) >= 3 else []),
         "The scoring formula was defined after the registered round. No method pair reached Holm significance "
         "on either holdout at any individual budget. [Scoring code](../tools/external_report.py) · "
         "[Full-precision scores](external-results.json)", "",
