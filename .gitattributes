@@ -1,2 +1,5 @@
 # Preregistration receipts hash the original bytes, including line endings.
 /PREREG_EXTERNAL.md -text
+# Hash-checked Python inputs must retain the registered LF bytes.
+/tools/score_supplemental.py text eol=lf
+/submissions/template/adapter.py text eol=lf

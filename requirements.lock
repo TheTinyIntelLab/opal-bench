@@ -1,0 +1,23 @@
+# Python 3.14.0. The registered-run review archived the numerical runtime
+# versions in leaderboard/external-receipts.zip (registered/source-review.json).
+# Torch is needed for a full GEARS rescore and is pinned separately below.
+colorama==0.4.6 ; sys_platform == "win32"
+iniconfig==2.3.0
+joblib==1.5.3
+narwhals==2.14.0
+numpy==2.3.5
+packaging==25.0
+pandas==2.3.3
+pluggy==1.6.0
+psutil==7.2.2
+Pygments==2.19.2
+pytest==9.0.2
+python-dateutil==2.9.0.post0
+pytz==2025.2
+safetensors==0.8.0
+scikit-learn==1.9.1
+scipy==1.18.1
+setuptools==82.0.1
+six==1.17.0
+threadpoolctl==3.6.0
+tzdata==2025.3

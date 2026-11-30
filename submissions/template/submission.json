@@ -1,0 +1,9 @@
+{
+  "adapter": "adapter.py",
+  "code_license": "MIT",
+  "restricted_data_included": false,
+  "external_assets": [],
+  "files": {
+    "adapter.py": "accdab39a8f41a9da4ea7a3ad5bcf8b6618439e6b7ee30e0628ba081fe1699a8"
+  }
+}
