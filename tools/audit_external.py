@@ -10,6 +10,7 @@ import subprocess
 import numpy as np
 import pandas as pd
 
+from opal_bench.data import gene_fold, gene_split_rows
 from opal_bench.fewshot import TEST_LABS
 from opal_bench.external.score import IST, ROOT, digest, load_json, write_json
 
@@ -113,6 +114,17 @@ def main():
         "external_locked_attempts": {path.name: load_json(path)
                                      for path in sorted(args.runs.glob("*.locked-attempt.json"))} if args.runs else None,
         "replicate_rebuilds": {path.stem: load_json(path) for path in args.replicates},
+        "disclosures": {
+            "leakage_checks": (
+                "For count-based rebuilds, controls and singles set the normalization factors. Query outcomes stay "
+                "with the scorer, and the registered adapters receive labels only in training and calibration. "
+                "Gene and pair overlap is allowed across labs, and some embedding pretraining overlap is unknown."
+            ),
+            "conflict_of_interest": (
+                "The Tiny Intelligence Lab built Opal-Bench and the Opal-v1-API-K562 entry. The team had seen every "
+                "public track before the retrospective round. The same researcher reviewed and ran both holdouts."
+            ),
+        },
     }
     if args.candidate_cohort:
         candidates = {}
@@ -125,15 +137,28 @@ def main():
         result["unapproved_candidate_cohorts"] = candidates
         dev_path = args.candidate_cohort / "bench_pairs.csv.gz"
         if dev_path.is_file():
-            train = pd.read_csv(dev_path, usecols=["lab", "a", "b"])
+            train = pd.read_csv(dev_path, usecols=["lab", "key", "a", "b"])
             result["rebuilt_development"] = {"input_sha256": digest(dev_path), "labs": sorted(set(train.lab)),
                                              "lab_pair_rows": len(train)}
+            held = gene_split_rows(train.assign(fa=train.a.map(gene_fold), fb=train.b.map(gene_fold)))
+            result["supplemental_gene_folds"] = {
+                lab: {str(fold): int(n) for fold, n in rows.groupby("fold").size().items()}
+                for lab, rows in held.groupby("lab")
+            }
             result["rebuilt_split_overlap"] = {
                 split: compare(train, pd.read_csv(args.candidate_cohort / filename, usecols=["lab", "a", "b"]))
                 for split, filename in (("test", "test_units.csv.gz"), ("fresh", "SHEN26.csv.gz"))
             }
     if args.runs:
         result["registered_noise_vs_mid"] = registered_noise_summary(args.runs, result["replicate_rebuilds"])
+    supplemental = ROOT / "leaderboard/supplemental-results.json"
+    if supplemental.is_file():
+        receipts = load_json(supplemental)
+        completed = len(receipts["completed"])
+        earlier = len(receipts["previous_attempts"])
+        failed = sum(item["attempt"] is not None for item in receipts["failed"])
+        result["supplemental_attempts"] = {"completed": completed, "attempted": completed + earlier + failed,
+                                           "earlier_attempts": earlier}
     write_json(args.out, result)
     print(json.dumps({key: value for key, value in result.items() if key != "public_split_overlap"}, indent=2))
 

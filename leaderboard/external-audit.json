@@ -1049,6 +1049,31 @@
           "scale_c": 4.207438834494837
         }
       }
+    },
+    "ABBVIE25.published.audit": {
+      "source_sha256": "971af40eb583de7ceab8ef8e4bf579836ce22862998df360375b9fd48ae445de",
+      "rebuilt_label_sha256": "6d5c9a4c52e26028a9b818489da5912d55ef016e1cd5bec4455096be0032a110",
+      "design_sha256": [],
+      "units": {
+        "ABBVIE25_H1299": {
+          "pairs": 34901,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.12604171956972435,
+          "scale_c": 1.0847554002543696,
+          "input_kind": "published_abundance",
+          "plasmid_cutoff": 2,
+          "duplicate_reference_rows_removed": 56942
+        },
+        "ABBVIE25_MDAMB231": {
+          "pairs": 34901,
+          "endpoint_replicates": 3,
+          "noise_mse": 0.03794530525672393,
+          "scale_c": 0.898796182687727,
+          "input_kind": "published_abundance",
+          "plasmid_cutoff": 2,
+          "duplicate_reference_rows_removed": 56942
+        }
+      }
     }
   },
   "unapproved_candidate_cohorts": {
@@ -1133,6 +1158,108 @@
         "SHEN26_GM12878": 0.3030016173692655,
         "SHEN26_HCT116": 0.21981078152275038
       }
+    }
+  },
+  "disclosures": {
+    "leakage_checks": "For count-based rebuilds, controls and singles set the normalization factors. Query outcomes stay with the scorer, and the registered adapters receive labels only in training and calibration. Gene and pair overlap is allowed across labs, and some embedding pretraining overlap is unknown.",
+    "conflict_of_interest": "The Tiny Intelligence Lab built Opal-Bench and the Opal-v1-API-K562 entry. The team had seen every public track before the retrospective round. The same researcher reviewed and ran both holdouts."
+  },
+  "supplemental_attempts": {
+    "completed": 24,
+    "attempted": 34,
+    "earlier_attempts": 10
+  },
+  "supplemental_gene_folds": {
+    "DIEHL21": {
+      "0": 403,
+      "1": 610,
+      "2": 231,
+      "3": 612,
+      "4": 245
+    },
+    "DU17": {
+      "0": 231,
+      "1": 351,
+      "2": 325,
+      "3": 158,
+      "4": 229
+    },
+    "HORLBECK18": {
+      "0": 3204,
+      "1": 6748,
+      "2": 4806,
+      "3": 2692,
+      "4": 3726
+    },
+    "IN4MER24": {
+      "0": 207,
+      "1": 167,
+      "2": 175,
+      "3": 184,
+      "4": 167
+    },
+    "ITO21": {
+      "0": 193,
+      "1": 146,
+      "2": 207,
+      "3": 252,
+      "4": 195
+    },
+    "PARRISH21": {
+      "0": 47,
+      "1": 35,
+      "2": 37,
+      "3": 41,
+      "4": 45
+    },
+    "SHEN17": {
+      "0": 55,
+      "1": 120,
+      "2": 153,
+      "3": 66,
+      "4": 120
+    },
+    "SLC25": {
+      "0": 1378,
+      "1": 1129,
+      "2": 1225,
+      "3": 1770,
+      "4": 1082
+    },
+    "SPIDR25": {
+      "0": 5995,
+      "1": 5995,
+      "2": 6105,
+      "3": 5151,
+      "4": 6555
+    },
+    "TANG22": {
+      "0": 28,
+      "1": 120,
+      "2": 28,
+      "3": 36,
+      "4": 36
+    },
+    "THOMPSON21": {
+      "0": 36,
+      "1": 41,
+      "2": 49,
+      "3": 28,
+      "4": 78
+    },
+    "WONG16": {
+      "0": 28,
+      "1": 15,
+      "2": 55,
+      "3": 78,
+      "4": 66
+    },
+    "ZHAO18": {
+      "0": 36,
+      "1": 36,
+      "2": 78,
+      "3": 78,
+      "4": 21
     }
   }
 }

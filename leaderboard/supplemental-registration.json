@@ -1,0 +1,196 @@
+{
+  "plan": {
+    "timestamp_ist": "2026-11-30T15:50:02+05:30",
+    "scope": "Retrospective supplemental evaluation; the registered main cohort, scores and selections are unchanged.",
+    "prior_attempts": "The registered test and SHEN26 each have one archived attempt. No supplemental scoring has started.",
+    "methods": [
+      "ADD",
+      "MIN",
+      "MID",
+      "FS_LIN5_lam",
+      "AE-Linear",
+      "GenePert",
+      "Geneformer-104M-ridge",
+      "scGPT-PCA-ridge",
+      "GEARS-fitness",
+      "NG-MC",
+      "DeKegel-RF",
+      "NetProp",
+      "scBIG-module-ridge",
+      "Singles-ridge",
+      "GenePT-ridge",
+      "ESM2-ridge",
+      "Geneformer-v2-ridge",
+      "scGPT-human-ridge",
+      "scGPT-pancancer-ridge",
+      "GeneCompass-ridge",
+      "UCE-33L-ridge",
+      "scFoundation-ridge",
+      "scPRINT-ridge",
+      "Opal-v1-API-K562"
+    ],
+    "frozen_receipts_sha256": "4bd47f2e005574841cec2d94ad03c08883af759868eb92dc417ec1602af47211",
+    "runner_sha256": "8792a601d353285a0f3ccb50d1ae1735133121fed0f4167aac055ec9357d2762",
+    "release_code_overrides": {
+      "src\\external\\scbig\\__init__.py": "2bb4e827e9d6ae44365770fb5bba1a88c260b11746f36b465cd3c24b1bfb5419",
+      "src\\external\\score.py": "a9c33b390aefadb23ab4afad41eb6c1f839a09c508fcc52c365b1fbd186a6c30"
+    },
+    "release_code_notes": "Use the release scBIG writable-array fix and scorer path-type access guard from dedab39.",
+    "input_sha256": {
+      "dev": "53092735b99f0f79f5a5cb0fbfb5cc34466219defcda0e1394289a026d42651e",
+      "abbvie": "381f50cd02baffabdc28cb3e74b311b7cc09ad771e40d565990418ab28203ea9",
+      "abbvie_source": "971af40eb583de7ceab8ef8e4bf579836ce22862998df360375b9fd48ae445de"
+    },
+    "abbvie": "Restricted exploratory holdout on the pre-existing published-abundance candidate. Its two cell lines use single/control normalization and the published-abundance cutoff of 2. Original integer counts remain unverified. Fit on the frozen rebuilt 17-lab cohort and evaluate k = 0, 5, 10, 20, 50 with 20 seeded positive-k draws; aggregate log MSE/MID over draws then lines. Keep only aggregate errors and attempt receipts in the checkout.",
+    "parpi": "Pending a verified source, licence and a separate hash-stamped input receipt before scoring.",
+    "task_b": "Use the existing within-lab MD5 gene folds, minimum 1,000 pairs per lab. Fit on same-lab pairs with neither gene in the held-out fold and choose 20 calibration pairs from those allowed rows with the existing MD5 pair-order mask. Score on pairs with both genes in the held-out fold. Use MID as the Opal frozen prediction because the checkpoint cannot be restricted to the training folds. Pool squared errors over folds per lab, then take the geometric mean of per-lab MSE/MID.",
+    "task_c": "Use existing robust-z <= -2 strong-negative labels on the rebuilt development cohort. Fit on other labs, calibrate on 20 measured pairs with the existing MD5 pair-order mask and compute AUROC on the remainder using ADD minus predicted growth. Report median per-lab AUROC over labs with both classes.",
+    "analysis": "Use frozen registered hyperparameters without new tuning. Rank by the displayed three-decimal value with shared ranks. Publish per-method errors, AUROCs and failures with attempt times. Noise comparisons require matched replicate and metric aggregation.",
+    "limits": "Run methods serially, each in a fresh process with one CPU thread, 600 process CPU seconds and 8 GB RAM. No network and no reopening label files after load."
+  },
+  "sha256": "0ffbbf8563b48332213759079e7cb9bb688db5fb6c39109080d45a6e5cebbd98",
+  "amendment": {
+    "plan": {
+      "timestamp_ist": "2026-11-30T15:58:42+05:30",
+      "original_sha256": "0ffbbf8563b48332213759079e7cb9bb688db5fb6c39109080d45a6e5cebbd98",
+      "completed_methods": [
+        "ADD",
+        "MIN",
+        "MID",
+        "FS_LIN5_lam",
+        "AE-Linear"
+      ],
+      "methods": [
+        "GenePert",
+        "Geneformer-104M-ridge",
+        "scGPT-PCA-ridge",
+        "GEARS-fitness",
+        "NG-MC",
+        "DeKegel-RF",
+        "NetProp",
+        "scBIG-module-ridge",
+        "Singles-ridge",
+        "GenePT-ridge",
+        "ESM2-ridge",
+        "Geneformer-v2-ridge",
+        "scGPT-human-ridge",
+        "scGPT-pancancer-ridge",
+        "GeneCompass-ridge",
+        "UCE-33L-ridge",
+        "scFoundation-ridge",
+        "scPRINT-ridge",
+        "Opal-v1-API-K562"
+      ],
+      "previous_attempts": [
+        {
+          "model": "GenePert",
+          "attempt": {
+            "timestamp_ist": "2026-11-30T15:50:54+05:30",
+            "registration_sha256": "0ffbbf8563b48332213759079e7cb9bb688db5fb6c39109080d45a6e5cebbd98"
+          },
+          "outcome": "Stopped during the first attempt to reuse identical lab sufficient statistics before retrying. No completed score receipt."
+        }
+      ],
+      "changes": "Reuse the registered per-lab GenePert moments for ABBVIE25 and task c. Keep separate fits in task b because the training rows change by gene fold. Protect ABBVIE25 inputs under the existing worker guard. Permit up to three simultaneous supplemental workers, each in a separate one-thread process with the original per-worker limits. Supplemental runs do not publish resource footprints.",
+      "runner_sha256": "32205bc5163a64b0f3fb1f0d40cb09e689c891ef83bbe5089abe5bb4dce8c845"
+    },
+    "sha256": "12804809efdf34c3e919bf0504fe249d99da5bd1c2b8f5fdda34fe06ca28109c"
+  },
+  "embedding_head_retry": {
+    "plan": {
+      "timestamp_ist": "2026-11-30T16:03:48+05:30",
+      "original_sha256": "12804809efdf34c3e919bf0504fe249d99da5bd1c2b8f5fdda34fe06ca28109c",
+      "methods": [
+        "GenePT-ridge",
+        "ESM2-ridge",
+        "Geneformer-v2-ridge",
+        "scGPT-human-ridge",
+        "scGPT-pancancer-ridge",
+        "GeneCompass-ridge",
+        "UCE-33L-ridge",
+        "scFoundation-ridge",
+        "scPRINT-ridge"
+      ],
+      "previous_attempts": [
+        {
+          "model": "GenePT-ridge",
+          "attempt": {
+            "timestamp_ist": "2026-11-30T16:02:34+05:30",
+            "registration_sha256": "12804809efdf34c3e919bf0504fe249d99da5bd1c2b8f5fdda34fe06ca28109c"
+          },
+          "outcome": "ValueError: The embedding head needs at least two training screens and a calibration reference"
+        },
+        {
+          "model": "ESM2-ridge",
+          "attempt": {
+            "timestamp_ist": "2026-11-30T16:02:39+05:30",
+            "registration_sha256": "12804809efdf34c3e919bf0504fe249d99da5bd1c2b8f5fdda34fe06ca28109c"
+          },
+          "outcome": "ValueError: The embedding head needs at least two training screens and a calibration reference"
+        },
+        {
+          "model": "Geneformer-v2-ridge",
+          "attempt": {
+            "timestamp_ist": "2026-11-30T16:02:40+05:30",
+            "registration_sha256": "12804809efdf34c3e919bf0504fe249d99da5bd1c2b8f5fdda34fe06ca28109c"
+          },
+          "outcome": "ValueError: The embedding head needs at least two training screens and a calibration reference"
+        },
+        {
+          "model": "scGPT-human-ridge",
+          "attempt": {
+            "timestamp_ist": "2026-11-30T16:02:44+05:30",
+            "registration_sha256": "12804809efdf34c3e919bf0504fe249d99da5bd1c2b8f5fdda34fe06ca28109c"
+          },
+          "outcome": "ValueError: The embedding head needs at least two training screens and a calibration reference"
+        },
+        {
+          "model": "scGPT-pancancer-ridge",
+          "attempt": {
+            "timestamp_ist": "2026-11-30T16:02:45+05:30",
+            "registration_sha256": "12804809efdf34c3e919bf0504fe249d99da5bd1c2b8f5fdda34fe06ca28109c"
+          },
+          "outcome": "ValueError: The embedding head needs at least two training screens and a calibration reference"
+        },
+        {
+          "model": "GeneCompass-ridge",
+          "attempt": {
+            "timestamp_ist": "2026-11-30T16:02:49+05:30",
+            "registration_sha256": "12804809efdf34c3e919bf0504fe249d99da5bd1c2b8f5fdda34fe06ca28109c"
+          },
+          "outcome": "ValueError: The embedding head needs at least two training screens and a calibration reference"
+        },
+        {
+          "model": "UCE-33L-ridge",
+          "attempt": {
+            "timestamp_ist": "2026-11-30T16:02:51+05:30",
+            "registration_sha256": "12804809efdf34c3e919bf0504fe249d99da5bd1c2b8f5fdda34fe06ca28109c"
+          },
+          "outcome": "ValueError: The embedding head needs at least two training screens and a calibration reference"
+        },
+        {
+          "model": "scFoundation-ridge",
+          "attempt": {
+            "timestamp_ist": "2026-11-30T16:02:54+05:30",
+            "registration_sha256": "12804809efdf34c3e919bf0504fe249d99da5bd1c2b8f5fdda34fe06ca28109c"
+          },
+          "outcome": "ValueError: The embedding head needs at least two training screens and a calibration reference"
+        },
+        {
+          "model": "scPRINT-ridge",
+          "attempt": {
+            "timestamp_ist": "2026-11-30T16:02:56+05:30",
+            "registration_sha256": "12804809efdf34c3e919bf0504fe249d99da5bd1c2b8f5fdda34fe06ca28109c"
+          },
+          "outcome": "ValueError: The embedding head needs at least two training screens and a calibration reference"
+        }
+      ],
+      "changes": "Retry the nine interval-capable embedding heads after their task-b failures. The task scores only point estimates, so fit the same frozen feature ridge on the eligible within-lab fold without reserving a second lab for uncertainty intervals. Use the same shared k-shot residual correction. ABBVIE25 and task c still use the unchanged interval-capable factory and the original multi-lab training sets.",
+      "code_overrides": {
+        "src\\embedding_heads.py": "3ef5bd5927917077cdbf330d9565919b338acbc5775ffb43898735cc294480db"
+      },
+      "runner_sha256": "91456e96e4f570aebe752481d2bb2b54610eb1867bd477d968a4453ed5eb02ae"
+    },
+    "sha256": "a479ee65335e99909ffae33c0ab5c10ba6b042bf0a8788bcb0a16ad2c1839c58"
+  }
+}

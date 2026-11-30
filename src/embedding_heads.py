@@ -103,7 +103,7 @@ def _presage_bank(name):
         return pd.Index(data["genes"]), data["embedding"]
 
 
-def _factory(name, train):
+def _factory(name, train, *, intervals=True):
     if name in HUB_BANKS:
         gene_index, bank = _hub_bank(Path(os.environ["OPAL_BENCH_GENE_HUB"]), name)
     else:
@@ -117,15 +117,16 @@ def _factory(name, train):
         return np.column_stack((fewshot.X6(rows), a + b, a * b,
                                 (ia >= 0).astype(int) + (ib >= 0)))
 
-    labs = train.groupby("lab", sort=True).size()
-    eligible = labs[(labs >= max(fewshot.SPLITS["dev"]["ks"]) + 9) & (labs < len(train))]
-    if eligible.empty:
-        raise ValueError("The embedding head needs at least two training screens and a calibration reference")
-    source = eligible.idxmax()
-    reference = train[train.lab == source]
-    fit = train[train.lab != source]
+    fit = train
+    if intervals:
+        labs = train.groupby("lab", sort=True).size()
+        eligible = labs[(labs >= max(fewshot.SPLITS["dev"]["ks"]) + 9) & (labs < len(train))]
+        if eligible.empty:
+            raise ValueError("The embedding head needs at least two training screens and a calibration reference")
+        source = eligible.idxmax()
+        reference = train[train.lab == source]
+        fit = train[train.lab != source]
     weights = fewshot.ridge(features(fit), (fit.y - fit.MID).to_numpy(), RIDGE)
-    reference_radii = {}
 
     def point(cal, ev):
         adjustment = weights
@@ -134,6 +135,10 @@ def _factory(name, train):
             residual = (cal.y - cal.MID).to_numpy() - x @ weights
             adjustment = weights + fewshot.ridge(x, residual, RIDGE)
         return ev.MID.to_numpy() + features(ev) @ adjustment
+
+    if not intervals:
+        return point
+    reference_radii = {}
 
     def predict(cal, ev):
         prediction = point(cal, ev)
