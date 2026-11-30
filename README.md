@@ -20,7 +20,7 @@
   <a href="#citation">Citation</a>
 </p>
 
-Opal-Bench tests whether a method can predict pair growth in a held-out CRISPR screen from single-gene scores and up to k measured pairs. The full benchmark covers 411,098 pairs across 22 labs, spanning CRISPRi, Cas9, paired Cas9, Cas12a and CHyMErA. The public checkout ships 334,669 pairs from 17 labs and aggregate results for the five restricted labs.
+Opal-Bench tests whether a method can predict pair growth in a held-out CRISPR screen from single-gene scores and up to k measured pairs. The registered round compares 24 methods on 17 rebuilt development labs, a four-lab locked test and retrospective SHEN26. All three tracks use k = 0, 5, 10, 20, 50. [Registered leaderboard](leaderboard/LEADERBOARD.md#leaderboard-views)
 
 ## How it works
 
@@ -28,15 +28,15 @@ Opal-Bench tests whether a method can predict pair growth in a held-out CRISPR s
 
 | Track | Evaluation units | Allowed training | k | Draws |
 | --- | --- | --- | --- | --- |
-| Development | 18 labs | Other development labs | 0, 10, 20, 50 | 20 |
-| Locked test | 4 labs, 31 cell lines | 18 development labs | 0, 10, 20, 50 | 20 |
-| Fresh SHEN26 | 2 cell lines | Labs in the benchmark table | 0, 5, 20 | 50 |
+| Development | 17 rebuilt labs | Other rebuilt development labs | 0, 5, 10, 20, 50 | 20 |
+| Locked test | 4 labs, 31 cell lines | 17 rebuilt development labs | 0, 5, 10, 20, 50 | 20 |
+| Retrospective SHEN26 | 2 cell lines | 17 rebuilt development labs | 0, 5, 10, 20, 50 | 50 |
 
 Methods share calibration draws, and scores exclude the calibration pairs. At k = 0 the scorer uses one draw. The main score geometrically averages MSE/MSE(MID) across draws, cell lines and labs, with equal weight per lab. MID is the mean of ADD and MIN. Rank intervals use 2,000 bootstrap replicates. Bootstrap resampling covers labs, then cell lines where applicable.
 
-For each screen, compute log2 fold change from CPM, center on controls or singles, then divide by the negative fifth percentile of single-gene log fold changes, floored at 0.1. ADD sums the two singles. MIN takes the smaller single.
+For count-based rebuilds, compute sample CPM denominators from controls and singles, then center log2 fold changes on controls or singles and divide by the negative fifth percentile of single-gene log fold changes, floored at 0.1. ADD sums the two singles. MIN takes the smaller single.
 
-The [leaderboard](leaderboard/LEADERBOARD.md) also covers zero-shot held-out-lab prediction (`a`), 20-pair calibration (`a_fs20`), held-out genes (`b`), strong-negative interaction AUROC (`c`) and cross-lab reproducibility (`d`).
+The [leaderboard](leaderboard/LEADERBOARD.md) also covers held-out genes (`b`) and strong-negative interaction AUROC (`c`).
 
 ### Supplemental tracks
 
@@ -50,32 +50,45 @@ Supplemental metrics average draws within cell lines, then cell lines within lab
 
 ## Install
 
-Use Python 3.10 or newer. Create a virtual environment with `python -m venv .venv`, activate it for your shell, then run:
+Use Python 3.14.0 to reproduce the published environment. Create and activate a virtual environment, then install the pinned dependencies and run the tests.
 
 ```bash
-python -m pip install -e ".[external,test]"
+python -m pip install -r requirements.lock
+python -m pip install --no-build-isolation --no-deps -e .
 python -X utf8 -m pytest -q
-opal-bench-score fewshot
-opal-bench-score tasks
-opal-bench-score tracks --split test --budget 20 --baseline-intervals --training-intervals
-opal-bench-score table leaderboard/rows.csv.gz
+python -m tools.reproduce_external_report --output /path/to/replayed-report
 ```
 
-The import is `opal_bench`. The `opal-bench-score` examples above use the shipped historical inputs and reproduce the historical results. For the registered retrospective tables, run `python -m pytest -q tests/test_reproduce_external.py` from the checkout. This test regenerates the leaderboard and the result JSON from the bundled error summaries. To regenerate the figures, install Matplotlib and run `python tools/plot_readme.py`.
+The report command rebuilds the registered leaderboard from archived error summaries and receipts. For local scoring in the published Windows environment, install `requirements-scoring.lock` and verify the registered Opal wheel before installing it with `--no-deps`. The Windows footprint measurements also depend on the original host and its BLAS runtime.
 
 ## Results
 
-**Conflict of interest.** The Tiny Intelligence Lab developed Opal-Bench and Opal-v1-API-K562. The team had already seen every public track before the external comparison. New entrants may have had less access. The registered holdouts cover four labs and one lab, respectively, and no pairwise comparison reached Holm-adjusted significance. [External leaderboard](leaderboard/LEADERBOARD.md#external-model-comparison) · [Dataset limitations](DATASET_CARD.md)
+Open **Overall score** in the leaderboard views for the headline ranking and its formula. Open a holdout or development budget to inspect its detailed scores, noise ceiling and Opal fallback. No method pair reached Holm significance on the locked test or retrospective SHEN26 at any individual budget. [Leaderboard views](leaderboard/LEADERBOARD.md#leaderboard-views)
 
-Of the two networks on the locked test, only NET_ATT's rank interval overlaps the six-coefficient ridge's at k = 20.
+### Audit
 
-<img src="images/label_budget.svg" width="100%" alt="Ridge and Opal-v1-API-K562 scores across shipped calibration budgets." />
+<!-- begin generated audit -->
 
-The budget curves use [shipped scores](leaderboard/shipped-fewshot.json). The locked-test figure uses [historical per-draw rows](leaderboard/rows.csv.gz), including the restricted labs' aggregate results. The locked-test figure keeps its published ranks. The table command recomputes ranks for displayed methods.
+- Locked test shares 1,589 of 2,170 genes, 5,663 of 50,304 pairs and 0 labs with rebuilt development. Its noise ceiling (replicate MSE / MID) is 0.135 over 9 of 31 units at k = 0. The audit records 1 locked attempt.
+- SHEN26 shares 1,092 of 1,364 genes, 496 of 765 pairs and 0 labs with rebuilt development. Its noise ceiling (replicate MSE / MID) is 0.258 over 2 of 2 units at k = 0. The audit records 1 locked attempt.
 
-### Locked test, k = 20
+The audit found 0 restricted-lab hits in tracked input tables. For count-based rebuilds, controls and singles set the normalization factors. Query outcomes stay with the scorer, and the registered adapters receive labels only in training and calibration. Gene and pair overlap is allowed across labs, and some embedding pretraining overlap is unknown.
 
-| Method | MSE / MID | Rank [95% CI] |
+The Tiny Intelligence Lab built Opal-Bench and the Opal-v1-API-K562 entry. The team had seen every public track before the retrospective round. The same researcher reviewed and ran both holdouts.
+
+[External audit record](leaderboard/external-audit.json)
+
+The supplemental evaluation completed 24 methods across 34 attempts, including 10 interrupted or failed attempts before a retry. [Supplemental receipts](leaderboard/supplemental-results.json)
+
+<!-- end generated audit -->
+
+The registered roster excludes NET_MLP, NET_ATT, LIN5x, GBM, MLP, GRAPH, the historical EMB_* learners and their FS_* variants because their training code is unavailable in this checkout. It includes Opal-v1-API-K562 as its sole Opal entry. The first registration named Opal 2.0.0 and the first pre-scoring amendment replaced it with the released v1 checkpoint. The earlier Opal variants remain outside the registered comparison, which uses the fixed released adapter and shared target calibration. [Registration](PREREG_EXTERNAL.md) · [Archived amendments](leaderboard/external-receipts.zip)
+
+### Historical (not the official ranking)
+
+The archived NET_MLP and NET_ATT locked-test scores at k = 20 were 0.424 and 0.425 MSE / MID on a different cohort with historical normalization. Their training code is unavailable in the checkout. The pilot used the shipped development labs for both selection and reporting. [Historical and shipped-pilot tables](leaderboard/LEADERBOARD.md#historical-not-the-official-ranking)
+
+| Historical locked test, k = 20 | MSE / MID | Rank [95% CI] |
 | --- | ---: | ---: |
 | NET_MLP | 0.424 | 1 [1–3] |
 | NET_ATT | 0.425 | 2 [1–4] |
@@ -83,11 +96,9 @@ The budget curves use [shipped scores](leaderboard/shipped-fewshot.json). The lo
 | Six-coefficient ridge (FS_LIN5_lam) | 0.460 | 5 [4–5] |
 | MID | 1.000 | 12 [12–13] |
 
-<img src="images/locked_test.svg" width="100%" alt="Locked-test MSE and rank intervals. Of the two networks, only NET_ATT's interval overlaps the ridge's." />
+<img src="images/label_budget.svg" width="100%" alt="Ridge and Opal-v1-API-K562 scores across historical calibration budgets." />
 
-See the [leaderboard](leaderboard/LEADERBOARD.md) for model provenance, parameter counts, peak RAM and CPU seconds, and [negative results](NEGATIVE_RESULTS.md) for methods that failed to transfer.
-
-The singles-only ridge scored 1.046 relative to MID on fresh SHEN26 at k = 20. On the locked test at k = 0, every tested learner lost to MID.
+<img src="images/locked_test.svg" width="100%" alt="Historical locked-test MSE and rank intervals." />
 
 ## Submit a method
 
@@ -99,7 +110,7 @@ opal-bench-score fewshot --method mypackage.mymodule:make_method --name MYMODEL 
 
 Use the two supplied singles, the assigned k measured target pairs, the authorized training labs and disclosed public gene annotations, embeddings or networks. Keep the split, seeds, draws and metric fixed. Tune only by leave-one-lab-out on the development labs and record all three candidate configurations under the same 600 CPU-second per-config cap, one thread and 8 GB RAM. Fixed rules or fixed comparators may use fewer choices. Freeze the adapter, weights and dependencies before the one-time locked evaluation. Disclose all prior screen exposure and any known or unknown pretraining overlap. An uncertainty entry must return finite, ordered bounds for every evaluation pair at a budget it enters.
 
-Submit a pull request with scored rows for the 22 benchmark labs, your adapter import path, training-data declaration and any pinned dependencies in `submissions/requirements.txt`. A maintainer runs **Score a reviewed submission** on the reviewed revision. The run summary posts the main and supplemental scores, and the workflow artifact contains machine-readable results. Auxiliary tasks `a` through `c` use a predictions CSV. Run `python -m opal_bench.template --help` for the schema.
+Start with [the submission template](submissions/template/submission.json). Supply code and licence declarations, SHA-256 checksums for every bundled file and external asset, and the source of each asset. Keep data and weights outside the submission directory. Run `python -m submissions.check submissions/your-method` on reviewed code to check the manifest and try the adapter at every registered budget on synthetic pairs. A maintainer can run **Score a reviewed submission** on the shipped screens.
 
 For the registered external comparison, submit reproducible adapter code, asset and dependency checksums, seeds, all dev trials, code and asset licences, and footprint measurements. Keep restricted data local and run frozen adapters offline. The retrospective round uses 17 rebuilt development labs because ABBVIE25's original counts could not be verified. Attempt receipts disclose who reviewed the inputs. The prospective track uses an independent custodian. Results include joint-cohort CIs, indistinguishable methods, zero-shot and positive-k runs, and any failed entries. [Registration](PREREG_EXTERNAL.md) · [Archived amendments](leaderboard/external-receipts.zip)
 
@@ -107,17 +118,25 @@ For the registered external comparison, submit reproducible adapter code, asset 
 
 <img src="images/data_coverage.svg" width="100%" alt="Pair counts for the 17 shipped labs, including the locked-test lab BURGOLD25." />
 
-The [dataset card](DATASET_CARD.md) covers input schemas, normalization and files in `data/redistributable/` and `data/fresh/`. The [source licenses](DATA_LICENSES.md) explain why ABBVIE25, DU17, HAN17, KLINGBEIL24 and SCHEMATIC25 are absent. If you prepare compatible tables under those terms, merge them with the shipped data:
+The [dataset card](DATASET_CARD.md) covers the public historical inputs in `data/redistributable/` and `data/fresh/`. The shipped locked test is BURGOLD25 HT-29 with 16,940 rows. SHEN26 adds 1,530 rows across HCT116 and GM12878.
+
+DU17, HAN17, KLINGBEIL24 and SCHEMATIC25 are in the registered round under restricted licences. Reproduction in this checkout is receipts-only for those labs. All 24 methods also completed the separate exploratory ABBVIE25 holdout on published abundances and both supplemental tracks at k = 20. PARPI25 awaits source verification. [Source licences](DATA_LICENSES.md) · [Restricted-licence scores](leaderboard/LEADERBOARD.md#restricted-licence-labs) · [File checksums](SHA256SUMS.txt)
+
+### Rerun the supplemental evaluation locally
+
+Use the frozen rebuilt development inputs and the recorded ABBVIE25 input in the guarded `rebuild-sources` directory next to the development directory. Prepare an empty output directory outside the checkout before starting any method. The prepare step writes a SHA-256 and IST timestamp for the full roster. Set the registered asset paths for the methods you run.
 
 ```bash
-python -m opal_bench.prepare --extra <dir>/bench_pairs.csv.gz --extra-priors <dir>/bench_priors.csv.gz --test-units <dir>/test_units.csv.gz
+python -m tools.score_supplemental --data /path/to/candidate-cohort --abbvie /path/to/rebuild-sources/ABBVIE25.csv.gz --output /path/to/rerun --prepare
+python -m tools.score_supplemental --data /path/to/candidate-cohort --abbvie /path/to/rebuild-sources/ABBVIE25.csv.gz --output /path/to/rerun --method ADD
+python -m tools.collect_supplemental --rerun /path/to/rerun --output /path/to/rerun/summary.json
 ```
 
-The public locked test is BURGOLD25, HT-29, with 16,940 cell-line rows. SHEN26 adds 1,530 rows across HCT116 and GM12878. The scorer uses `data/full/` when present. See [file checksums](SHA256SUMS.txt) and [figure data](images/figure_data.json).
+Run one worker per method and use the roster in `rerun-plan.json`. The collector checks exact draw IDs, gene-fold counts and lab coverage. It records missing methods and keeps rerun summaries outside the published leaderboard.
 
 ## Limitations
 
-The locked-test labs appeared in earlier zero-shot pilots. SHEN26 was fresh for the earlier comparison and is now a public retrospective check. Median agreement between labs is 0.21. The benchmark measures growth prediction under a fixed data-access protocol. Treat the scores as evidence about prediction error on these screens. Claims about causal interactions or transfer to other screens require separate evidence.
+The locked-test labs appeared in earlier zero-shot pilots. SHEN26 is a public retrospective holdout. Median agreement between labs is 0.21. The benchmark measures growth prediction under a fixed data-access protocol. Treat the scores as evidence about prediction error on these screens. Claims about causal interactions or transfer to other screens require separate evidence.
 
 ## Foundation-model adapters
 
@@ -146,7 +165,7 @@ opal-bench-score tracks --data data/redistributable --embedding-heads --opal-v1 
 
 ### Official Opal v1 API
 
-Install the [v1.0.0 wheel](https://github.com/TheTinyIntelLab/opal/releases/tag/v1.0.0), download the [pinned growth bundle](https://huggingface.co/TheTinyIntelLab/opal-growth/tree/e8660c075632d50cb0b4ba4b59dd881eaf91ca78) and pass its directory as `--opal-v1 DIR`. The scorer divides outputs by the negative fifth percentile of the checkpoint's stored singles, floored at 0.1. It uses MID on the source screen, HORLBECK18, and when the API abstains. The API returned estimates on 849 of 213,776 non-source development rows and 57 of 16,940 shipped locked-test rows. It abstained on every SHEN26 pair.
+Install the [v1.0.0 wheel](https://github.com/TheTinyIntelLab/opal/releases/tag/v1.0.0), download the [pinned growth bundle](https://huggingface.co/TheTinyIntelLab/opal-growth/tree/e8660c075632d50cb0b4ba4b59dd881eaf91ca78) and pass its directory as `--opal-v1 DIR`. The scorer divides outputs by the negative fifth percentile of the checkpoint's stored singles, floored at 0.1. It uses MID on the source screen, HORLBECK18, and when the API abstains. The shipped coverage check recorded 849 API estimates on 213,776 non-source development rows and 57 on 16,940 shipped locked-test rows. The API abstained on every SHEN26 pair.
 
 ## Roadmap
 

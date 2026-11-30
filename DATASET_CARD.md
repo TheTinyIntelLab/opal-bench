@@ -43,6 +43,8 @@ configs:
 
 Predict combinatorial CRISPR pair growth from single-gene scores and a small set of measured pairs in a new screen. Opal-Bench is a benchmark from The Tiny Intelligence Lab. The [GitHub repository](https://github.com/TheTinyIntelLab/opal-bench) contains the scorer, tests and full leaderboard.
 
+The registered round compares 24 methods on 17 rebuilt development labs, four locked-test labs and retrospective SHEN26, with k = 0, 5, 10, 20, 50 on each track. No method pair reached Holm significance on the locked test or SHEN26. [Registered results](https://github.com/TheTinyIntelLab/opal-bench/blob/main/leaderboard/LEADERBOARD.md#leaderboard-views)
+
 ## Choose a configuration
 
 | Config | File | Rows | What |
@@ -51,9 +53,9 @@ Predict combinatorial CRISPR pair growth from single-gene scores and a small set
 | priors | data/redistributable/bench_priors.csv.gz | 328,777 | STRING v12 combined score, Ensembl paralog identity (%) |
 | test_units | data/redistributable/test_units.csv.gz | 16,940 | cell-line rows of the shipped locked-test lab (BURGOLD25, HT-29) |
 | fresh_shen26 | data/fresh/SHEN26.csv.gz | 1,530 | Shen et al. 2026: 765 paralog pairs × HCT116 and GM12878, plus scale_c and priors |
-| leaderboard_rows | leaderboard/rows.csv.gz | 49,038 | per-draw MSE of every leaderboard method on all 22 labs |
+| leaderboard_rows | leaderboard/rows.csv.gz | 49,038 | historical per-draw MSE on 22 labs |
 
-The `by_source/` directory also has one file for each shipped lab. The `train` and `test` names above are dataset-loader split names; the benchmark's development and locked-test assignments are defined separately by lab.
+The `by_source/` directory also has one file for each shipped lab. The dataset loader keeps the existing `fresh_shen26` configuration name for retrospective SHEN26. The benchmark assigns development and locked-test splits by lab, independently of the loader's `train` and `test` names.
 
 ## How the scores were made
 
@@ -63,7 +65,7 @@ In these units, the additive prediction is sa + sb. The scorer compares each met
 
 ## Benchmark splits
 
-- Development uses 18 labs with nested leave-one-lab-out evaluation, so each target lab is excluded from training.
+- Registered development uses 17 rebuilt labs with nested leave-one-lab-out evaluation. The locked test and SHEN26 use these same 17 training labs.
 - The locked test uses BURGOLD25, HAN17, KLINGBEIL24 and SCHEMATIC25 at cell-line level, covering 31 lines.
 - SHEN26 covers two cell lines. It was held out of the original development and is public and retrospective for the external comparison.
 
@@ -73,7 +75,7 @@ The locked-test labs appeared in earlier zero-shot pilots, but weren't used to d
 
 Each source keeps its own terms, listed in [DATA_LICENSES.md](DATA_LICENSES.md). Ten SLKB-derived labs use GPL-3.0-or-later terms. The remaining shipped sources use CC BY 4.0, CC0 or GEO public-data terms.
 
-The source tables for ABBVIE25, KLINGBEIL24, SCHEMATIC25, DU17 and HAN17 stay outside the checkout because their licenses restrict redistribution or leave it unclear. The checkout includes rebuild scripts and aggregate error summaries where available. [Source licenses](DATA_LICENSES.md)
+DU17, HAN17, KLINGBEIL24 and SCHEMATIC25 stay in the registered evaluation under restricted licences. Their source tables stay local. The checkout reproduces their scores from checksums, receipts and archived aggregate errors. ABBVIE25 is outside registered development because the original counts could not be verified. PARPI25 awaits source verification. [Source licenses](DATA_LICENSES.md)
 
 ## Limits of the data
 

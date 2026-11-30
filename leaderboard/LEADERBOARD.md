@@ -1,98 +1,78 @@
 # Opal-Bench leaderboard
 
-The registered comparison, shipped pilot, and historical results are below. [Model status](#run-status-by-model) · [Machine-readable results](external-results.json)
-
-The external pilot uses the shipped development folds for both selection and reporting. The legacy normalization issue applies to those inputs. Treat its ranks as development evidence and use the paired tests to see which methods the pilot can separate.
+[Leaderboard views](#leaderboard-views) · [Machine-readable results](external-results.json) · [Audit](external-audit.json)
 
 <!-- begin generated external comparison -->
 
-## External model comparison
+## Registered external comparison
+
+24 registered methods, 17 rebuilt development labs, and k = 0, 5, 10, 20, 50 on every main track.
+
+## Leaderboard views
+
+<details>
+<summary>Overall score</summary>
+
+Each method contributes its k-shot MSE / MID on the locked test and retrospective SHEN26 at k = 5, 10, 20 and 50. The eight ratios receive equal weight. Pass all eight evaluations to receive a rank.
+
+`Opal-Bench score = 100 / geometric_mean(the eight MSE / MID ratios)`
+
+Higher is better. A ratio of 1.000 in every cell gives 100 points. The track columns show each holdout's geometric mean across the four budgets. Equal displayed scores share a rank. Development, zero-shot, supplemental and historical results appear in the detailed tables.
+
+The scoring formula was defined after the registered round. No method pair reached Holm significance on either holdout at any individual budget. [Scoring code](../tools/external_report.py) · [Full-precision scores](external-results.json)
+
+- Locked test. Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
+- SHEN26. Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
+
+| Rank | Method | Opal-Bench score ↑ | Locked test MSE / MID ↓ | SHEN26 MSE / MID ↓ |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | ADD | 123.215 | 0.589 | 1.119 |
+| 2 | MID | 122.780 | 0.598 | 1.110 |
+| 3 | Singles-ridge | 121.073 | 0.607 | 1.125 |
+| 4 | NG-MC | 119.409 | 0.612 | 1.147 |
+| 5 | UCE-33L-ridge | 118.796 | 0.625 | 1.133 |
+| 6 | MIN | 118.277 | 0.642 | 1.113 |
+| 7 | Opal-v1-API-K562 | 117.847 | 0.649 | 1.110 |
+| 8 | scFoundation-ridge | 117.460 | 0.634 | 1.142 |
+| 9 | Geneformer-v2-ridge | 115.998 | 0.655 | 1.134 |
+| 10 | FS_LIN5_lam | 115.143 | 0.667 | 1.131 |
+| 11 | GeneCompass-ridge | 112.605 | 0.688 | 1.145 |
+| 12 | scGPT-pancancer-ridge | 111.919 | 0.690 | 1.157 |
+| 13 | scGPT-human-ridge | 111.699 | 0.687 | 1.167 |
+| 14 | scPRINT-ridge | 106.388 | 0.747 | 1.183 |
+| 15 | scBIG-module-ridge | 105.818 | 0.783 | 1.140 |
+| 16 | Geneformer-104M-ridge | 105.586 | 0.778 | 1.152 |
+| 17 | scGPT-PCA-ridge | 104.551 | 0.769 | 1.190 |
+| 18 | ESM2-ridge | 104.078 | 0.756 | 1.221 |
+| 19 | AE-Linear | 102.954 | 0.751 | 1.256 |
+| 20 | NetProp | 100.061 | 0.999 | 1.000 |
+| 21 | GenePT-ridge | 94.758 | 0.834 | 1.335 |
+| 22 | DeKegel-RF | 89.913 | 1.042 | 1.188 |
+| 23 | GenePert | 78.119 | 1.119 | 1.464 |
+| 24 | GEARS-fitness | 66.982 | 1.596 | 1.396 |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
 
 **Conflict of interest.** The Tiny Intelligence Lab developed Opal-Bench and Opal-v1-API-K562. The team had seen every public track before this round. Outside entrants may have had less access.
 
-The shipped development pilot and the archived results use their historical inputs. Registered results require the rebuilt development cohort and a completed attempt receipt for each holdout.
+The sole researcher completed the locked test attempt under the retrospective protocol. Independent validation was unavailable.
 
-The sole researcher completed the test holdout attempt under the retrospective protocol. Independent validation was unavailable.
-
-The sole researcher completed the fresh holdout attempt under the retrospective protocol. Independent validation was unavailable.
+The sole researcher completed the SHEN26 attempt under the retrospective protocol. Independent validation was unavailable.
 
 The [machine-readable report](external-results.json) contains full-precision estimates, method input receipts and the Holm-adjusted p-value for every evaluated method pair.
 
-On the pilot, `FS_LIN5_lam` is the original few-shot fit, and the k-shot MID row uses the common MID-anchored ridge correction.
+Point ranks use the displayed three-decimal score. Equal displayed scores share a rank. The Holm-adjusted test uses full-precision paired lab errors. A singleton cohort has no sampling interval.
 
-Point ranks describe the score order. “Indistinguishable” means the Holm-adjusted paired lab test did not separate a method from the point leader. A singleton cohort has no sampling interval.
-
-Reporting amendment, 2026-11-29. The 17-lab development comparison now uses exact two-sided sign flips. The prior 20,000-pattern calculation could not resolve a Holm-adjusted p-value below 0.05 across 1,081 comparisons. The updated report uses the original saved errors, with the original effect estimates and bootstrap intervals.
-
-## Run status by model
-
-The registered comparison uses 17 rebuilt development labs. ABBVIE25 was excluded because its original construct counts could not be verified. [Archived amendments](external-receipts.zip)
-
-| Model | Shipped pilot | Clean development | Locked test | SHEN26 |
-| --- | --- | --- | --- | --- |
-| ADD | Scored | Scored | Scored | Scored |
-| MIN | Scored | Scored | Scored | Scored |
-| MID | Scored | Scored | Scored | Scored |
-| FS_LIN5_lam | Scored | Scored | Scored | Scored |
-| AE-Linear | Scored | Scored | Scored | Scored |
-| GenePert | Scored | Scored | Scored | Scored |
-| Geneformer-104M-ridge | Scored | Scored | Scored | Scored |
-| scGPT-PCA-ridge | Scored | Scored | Scored | Scored |
-| GEARS-fitness | Scored | Scored | Scored | Scored |
-| NG-MC | Scored | Scored | Scored | Scored |
-| DeKegel-RF | Scored | Scored | Scored | Scored |
-| NetProp | Scored | Scored | Scored | Scored |
-| scBIG-module-ridge | Scored | Scored | Scored | Scored |
-| Singles-ridge | Scored | Scored | Scored | Scored |
-| GenePT-ridge | Scored | Scored | Scored | Scored |
-| ESM2-ridge | Scored | Scored | Scored | Scored |
-| Geneformer-v2-ridge | Scored | Scored | Scored | Scored |
-| scGPT-human-ridge | Scored | Scored | Scored | Scored |
-| scGPT-pancancer-ridge | Scored | Scored | Scored | Scored |
-| GeneCompass-ridge | Scored | Scored | Scored | Scored |
-| UCE-33L-ridge | Scored | Scored | Scored | Scored |
-| scFoundation-ridge | Scored | Scored | Scored | Scored |
-| scPRINT-ridge | Scored | Scored | Scored | Scored |
-| Opal-v1-API-K562 | Scored | Scored | Scored | Scored |
-
-## External roster and development footprint
-
-Footprints use one CPU thread. The published byte count covers the embedding or pretrained files used by the scorer. Training CPU time sums the development-fold fits. Inference timing includes target calibration.
-
-GenePert and Opal-v1-API-K562 cache frozen predictions during the repeated-draw report. GenePert's uncached development-trial times are in the machine-readable report.
-
-| Model | Status | Fitted + target params | Embedding MiB | Peak MiB | Train CPU s | CPU s / 1k | Hardware |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| ADD | Registered development | 0 + 6 | 0.00 | 366.61 | 0.438 | 0.00006 | Intel Core i7-14700K |
-| MIN | Registered development | 0 + 6 | 0.00 | 366.22 | 0.391 | 0.00006 | Intel Core i7-14700K |
-| MID | Registered development | 0 + 6 | 0.00 | 366.69 | 0.406 | 0.00006 | Intel Core i7-14700K |
-| FS_LIN5_lam | Registered development | 0 + 6 | 0.00 | 366.36 | 0.391 | 0.00006 | Intel Core i7-14700K |
-| AE-Linear | Registered development | 99904 + 6 | 98.84 | 577.73 | 14.547 | 0.00063 | Intel Core i7-14700K |
-| GenePert | Registered development | 3072 + 6 | 98.84 | 2095.73 | 81.625 | 0.00057 | Intel Core i7-14700K |
-| Geneformer-104M-ridge | Registered development | 13088 + 6 | 54.43 | 502.62 | 6.578 | 0.00041 | Intel Core i7-14700K |
-| scGPT-PCA-ridge | Registered development | 8736 + 6 | 34.95 | 480.61 | 5.500 | 0.00041 | Intel Core i7-14700K |
-| GEARS-fitness | Registered development | 69449 + 6 | 0.00 | 701.56 | 162.938 | 0.00031 | Intel Core i7-14700K |
-| NG-MC | Registered development | 138128 + 6 | 0.00 | 429.84 | 91.766 | 0.00023 | Intel Core i7-14700K |
-| DeKegel-RF | Registered development | 19679 + 6 | 0.00 | 523.72 | 69.719 | 0.00344 | Intel Core i7-14700K |
-| NetProp | Registered development | 0 + 0 | 0.00 | 371.47 | 0.516 | 0.00175 | Intel Core i7-14700K |
-| scBIG-module-ridge | Registered development | 159 + 6 | 0.00 | 448.33 | 3.391 | 0.00021 | Intel Core i7-14700K |
-| Singles-ridge | Registered development | 6 + 6 | 0.00 | 367.93 | 1.328 | 0.00011 | Intel Core i7-14700K |
-| GenePT-ridge | Registered development | 39 + 6 | 3.74 | 467.87 | 3.500 | 0.00057 | Intel Core i7-14700K |
-| ESM2-ridge | Registered development | 39 + 6 | 1.18 | 441.97 | 2.938 | 0.00059 | Intel Core i7-14700K |
-| Geneformer-v2-ridge | Registered development | 39 + 6 | 81.55 | 444.98 | 3.688 | 0.00058 | Intel Core i7-14700K |
-| scGPT-human-ridge | Registered development | 39 + 6 | 34.88 | 444.13 | 3.234 | 0.00057 | Intel Core i7-14700K |
-| scGPT-pancancer-ridge | Registered development | 39 + 6 | 34.51 | 443.77 | 3.219 | 0.00057 | Intel Core i7-14700K |
-| GeneCompass-ridge | Registered development | 39 + 6 | 45.08 | 441.64 | 3.469 | 0.00057 | Intel Core i7-14700K |
-| UCE-33L-ridge | Registered development | 39 + 6 | 85.57 | 442.84 | 3.547 | 0.00060 | Intel Core i7-14700K |
-| scFoundation-ridge | Registered development | 39 + 6 | 51.72 | 442.60 | 3.250 | 0.00055 | Intel Core i7-14700K |
-| scPRINT-ridge | Registered development | 39 + 6 | 18.11 | 443.11 | 3.219 | 0.00057 | Intel Core i7-14700K |
-| Opal-v1-API-K562 | Registered development | 91809 + 6 | 0.63 | 565.88 | 1.969 | 0.00033 | Intel Core i7-14700K |
-
-scBIG-module-ridge transfers the module representation into a scalar readout. See the model card for the adaptation.
+The 17-lab development comparison uses exact two-sided sign flips as of the 2026-11-29 reporting amendment. This uses the original saved errors and bootstrap intervals.
 
 ## Registered development and holdout evaluation
 
-### dev, k = 0 (zero-shot)
+<details>
+<summary>Development, k = 0 (zero-shot)</summary>
+
+Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 17 labs, 17 units.
 
@@ -122,7 +102,14 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePT-ridge | 22 | 2.139 [1.507, 3.155] |  |
 | DeKegel-RF | 23 | 2.347 [1.423, 3.824] | indistinguishable |
 
-### dev, k = 5
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Development, k = 5</summary>
+
+Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 17 labs, 17 units.
 
@@ -176,7 +163,14 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePT-ridge | frozen | 46 | 2.139 [1.507, 3.155] | indistinguishable |
 | DeKegel-RF | frozen | 47 | 2.346 [1.423, 3.823] | indistinguishable |
 
-### dev, k = 10
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Development, k = 10</summary>
+
+Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 17 labs, 17 units.
 
@@ -195,7 +189,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | Geneformer-v2-ridge | k-shot | 11 | 0.783 [0.529, 1.049] | indistinguishable |
 | scGPT-human-ridge | k-shot | 12 | 0.825 [0.588, 1.088] | indistinguishable |
 | NG-MC | k-shot | 13 | 0.838 [0.601, 1.107] |  |
-| scGPT-pancancer-ridge | k-shot | 14 | 0.838 [0.586, 1.117] |  |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.838 [0.586, 1.117] |  |
 | Geneformer-104M-ridge | k-shot | 15 | 0.849 [0.600, 1.134] |  |
 | scPRINT-ridge | k-shot | 16 | 0.893 [0.632, 1.188] |  |
 | AE-Linear | k-shot | 17 | 0.908 [0.676, 1.166] |  |
@@ -230,7 +224,14 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePT-ridge | frozen | 46 | 2.139 [1.507, 3.155] | indistinguishable |
 | DeKegel-RF | frozen | 47 | 2.347 [1.423, 3.825] | indistinguishable |
 
-### dev, k = 20
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Development, k = 20</summary>
+
+Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 17 labs, 17 units.
 
@@ -284,7 +285,14 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePT-ridge | frozen | 46 | 2.138 [1.509, 3.154] |  |
 | DeKegel-RF | frozen | 47 | 2.347 [1.422, 3.822] | indistinguishable |
 
-### dev, k = 50
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Development, k = 50</summary>
+
+Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 17 labs, 17 units.
 
@@ -300,7 +308,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | scFoundation-ridge | k-shot | 8 | 0.501 [0.320, 0.692] | indistinguishable |
 | Geneformer-v2-ridge | k-shot | 9 | 0.531 [0.350, 0.727] | indistinguishable |
 | scBIG-module-ridge | k-shot | 10 | 0.533 [0.361, 0.717] | indistinguishable |
-| GeneCompass-ridge | k-shot | 11 | 0.533 [0.365, 0.715] | indistinguishable |
+| GeneCompass-ridge | k-shot | 10 | 0.533 [0.365, 0.715] | indistinguishable |
 | scGPT-human-ridge | k-shot | 12 | 0.564 [0.387, 0.765] | indistinguishable |
 | scGPT-pancancer-ridge | k-shot | 13 | 0.572 [0.389, 0.778] |  |
 | Geneformer-104M-ridge | k-shot | 14 | 0.588 [0.412, 0.793] |  |
@@ -338,7 +346,14 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePT-ridge | frozen | 46 | 2.140 [1.509, 3.156] |  |
 | DeKegel-RF | frozen | 47 | 2.348 [1.425, 3.825] |  |
 
-### test, k = 0 (zero-shot)
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Locked test, k = 0 (zero-shot)</summary>
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
 
 4 labs, 31 units.
 
@@ -368,7 +383,14 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GEARS-fitness | 22 | 2.309 [1.561, 4.307] | indistinguishable |
 | GenePert | 23 | 2.312 [1.376, 3.371] | indistinguishable |
 
-### test, k = 5
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Locked test, k = 5</summary>
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
 
 4 labs, 31 units.
 
@@ -382,18 +404,18 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | UCE-33L-ridge | k-shot | 6 | 0.985 [0.759, 1.242] | indistinguishable |
 | scFoundation-ridge | k-shot | 7 | 0.996 [0.767, 1.259] | indistinguishable |
 | NetProp | k-shot | 8 | 1.000 [1.000, 1.000] | indistinguishable |
-| MID | frozen | 9 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 9 | 1.000 [1.000, 1.000] | indistinguishable |
+| MID | frozen | 8 | 1.000 [1.000, 1.000] | indistinguishable |
+| NetProp | frozen | 8 | 1.000 [1.000, 1.000] | indistinguishable |
 | Geneformer-v2-ridge | k-shot | 11 | 1.023 [0.761, 1.296] | indistinguishable |
 | scGPT-human-ridge | k-shot | 12 | 1.056 [0.775, 1.337] | indistinguishable |
 | MIN | k-shot | 13 | 1.062 [0.806, 1.380] | indistinguishable |
 | Opal-v1-API-K562 | frozen | 14 | 1.064 [1.000, 1.190] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 15 | 1.064 [0.777, 1.366] | indistinguishable |
+| scGPT-pancancer-ridge | k-shot | 14 | 1.064 [0.777, 1.366] | indistinguishable |
 | GeneCompass-ridge | k-shot | 16 | 1.102 [0.816, 1.405] | indistinguishable |
 | AE-Linear | k-shot | 17 | 1.112 [0.802, 1.478] | indistinguishable |
 | MIN | frozen | 18 | 1.123 [0.604, 2.143] | indistinguishable |
 | scGPT-PCA-ridge | k-shot | 19 | 1.147 [0.837, 1.511] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 20 | 1.147 [0.837, 1.493] | indistinguishable |
+| Geneformer-104M-ridge | k-shot | 19 | 1.147 [0.837, 1.493] | indistinguishable |
 | ESM2-ridge | k-shot | 21 | 1.161 [0.820, 1.508] | indistinguishable |
 | scPRINT-ridge | k-shot | 22 | 1.173 [0.835, 1.537] | indistinguishable |
 | FS_LIN5_lam | k-shot | 23 | 1.180 [0.832, 1.567] | indistinguishable |
@@ -422,7 +444,14 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GEARS-fitness | frozen | 46 | 2.309 [1.561, 4.307] | indistinguishable |
 | GenePert | frozen | 47 | 2.312 [1.376, 3.371] | indistinguishable |
 
-### test, k = 10
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Locked test, k = 10</summary>
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
 
 4 labs, 31 units.
 
@@ -449,8 +478,8 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | scBIG-module-ridge | k-shot | 19 | 0.820 [0.404, 1.310] | indistinguishable |
 | GenePT-ridge | k-shot | 20 | 0.868 [0.411, 1.380] | indistinguishable |
 | NetProp | k-shot | 21 | 1.000 [0.999, 1.000] | indistinguishable |
-| MID | frozen | 22 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 22 | 1.000 [1.000, 1.000] | indistinguishable |
+| MID | frozen | 21 | 1.000 [1.000, 1.000] | indistinguishable |
+| NetProp | frozen | 21 | 1.000 [1.000, 1.000] | indistinguishable |
 | Opal-v1-API-K562 | frozen | 24 | 1.064 [1.000, 1.190] | indistinguishable |
 | DeKegel-RF | k-shot | 25 | 1.118 [0.452, 1.993] | indistinguishable |
 | MIN | frozen | 26 | 1.123 [0.604, 2.144] | indistinguishable |
@@ -476,7 +505,14 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GEARS-fitness | frozen | 46 | 2.309 [1.561, 4.308] | indistinguishable |
 | GenePert | frozen | 47 | 2.312 [1.376, 3.371] | indistinguishable |
 
-### test, k = 20
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Locked test, k = 20</summary>
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
 
 4 labs, 31 units.
 
@@ -489,7 +525,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | UCE-33L-ridge | k-shot | 5 | 0.527 [0.267, 0.859] | indistinguishable |
 | MIN | k-shot | 6 | 0.532 [0.265, 0.865] | indistinguishable |
 | scFoundation-ridge | k-shot | 7 | 0.534 [0.266, 0.864] | indistinguishable |
-| NG-MC | k-shot | 8 | 0.534 [0.270, 0.894] | indistinguishable |
+| NG-MC | k-shot | 7 | 0.534 [0.270, 0.894] | indistinguishable |
 | Geneformer-v2-ridge | k-shot | 9 | 0.550 [0.267, 0.902] | indistinguishable |
 | Opal-v1-API-K562 | k-shot | 10 | 0.558 [0.275, 0.890] | indistinguishable |
 | GeneCompass-ridge | k-shot | 11 | 0.573 [0.268, 0.938] | indistinguishable |
@@ -530,14 +566,21 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GEARS-fitness | frozen | 46 | 2.310 [1.561, 4.307] | indistinguishable |
 | GenePert | frozen | 47 | 2.312 [1.376, 3.371] | indistinguishable |
 
-### test, k = 50
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Locked test, k = 50</summary>
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
 
 4 labs, 31 units.
 
 | Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
 | --- | --- | ---: | ---: | --- |
 | ADD | k-shot | 1 | 0.445 [0.227, 0.740] |  |
-| Singles-ridge | k-shot | 2 | 0.445 [0.227, 0.741] | indistinguishable |
+| Singles-ridge | k-shot | 1 | 0.445 [0.227, 0.741] | indistinguishable |
 | MID | k-shot | 3 | 0.446 [0.227, 0.742] | indistinguishable |
 | MIN | k-shot | 4 | 0.449 [0.227, 0.746] | indistinguishable |
 | FS_LIN5_lam | k-shot | 5 | 0.450 [0.227, 0.747] | indistinguishable |
@@ -584,7 +627,14 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GEARS-fitness | frozen | 46 | 2.310 [1.561, 4.307] | indistinguishable |
 | GenePert | frozen | 47 | 2.312 [1.376, 3.370] | indistinguishable |
 
-### fresh, k = 0 (zero-shot)
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Retrospective SHEN26, k = 0 (zero-shot)</summary>
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
 
 1 labs, 2 units.
 
@@ -600,7 +650,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GeneCompass-ridge | 8 | 1.043 [1.013, 1.074] | indistinguishable |
 | scGPT-human-ridge | 9 | 1.051 [1.029, 1.074] | indistinguishable |
 | UCE-33L-ridge | 10 | 1.052 [1.012, 1.093] | indistinguishable |
-| Singles-ridge | 11 | 1.052 [1.043, 1.062] | indistinguishable |
+| Singles-ridge | 10 | 1.052 [1.043, 1.062] | indistinguishable |
 | scFoundation-ridge | 12 | 1.059 [1.024, 1.096] | indistinguishable |
 | scBIG-module-ridge | 13 | 1.069 [1.051, 1.088] | indistinguishable |
 | ADD | 14 | 1.104 [1.041, 1.169] | indistinguishable |
@@ -614,23 +664,30 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | DeKegel-RF | 22 | 1.410 [1.283, 1.549] | indistinguishable |
 | GenePert | 23 | 1.579 [1.426, 1.748] | indistinguishable |
 
-### fresh, k = 5
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Retrospective SHEN26, k = 5</summary>
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
 
 1 labs, 2 units.
 
 | Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
 | --- | --- | ---: | ---: | --- |
 | NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  |
-| MID | frozen | 2 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 2 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 2 | 1.000 [1.000, 1.000] | indistinguishable |
+| MID | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
+| NetProp | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
+| Opal-v1-API-K562 | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
 | scPRINT-ridge | frozen | 5 | 1.017 [0.990, 1.044] | indistinguishable |
 | scGPT-pancancer-ridge | frozen | 6 | 1.029 [0.997, 1.062] | indistinguishable |
 | ESM2-ridge | frozen | 7 | 1.033 [0.995, 1.072] | indistinguishable |
 | Geneformer-v2-ridge | frozen | 8 | 1.035 [0.998, 1.074] | indistinguishable |
 | GeneCompass-ridge | frozen | 9 | 1.043 [1.013, 1.074] | indistinguishable |
 | scGPT-human-ridge | frozen | 10 | 1.051 [1.029, 1.074] | indistinguishable |
-| UCE-33L-ridge | frozen | 11 | 1.051 [1.012, 1.093] | indistinguishable |
+| UCE-33L-ridge | frozen | 10 | 1.051 [1.012, 1.093] | indistinguishable |
 | Singles-ridge | frozen | 12 | 1.052 [1.043, 1.062] | indistinguishable |
 | scFoundation-ridge | frozen | 13 | 1.059 [1.023, 1.096] | indistinguishable |
 | scBIG-module-ridge | frozen | 14 | 1.070 [1.051, 1.089] | indistinguishable |
@@ -648,7 +705,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | Singles-ridge | k-shot | 26 | 1.251 [1.138, 1.375] | indistinguishable |
 | scBIG-module-ridge | k-shot | 27 | 1.256 [1.164, 1.356] | indistinguishable |
 | UCE-33L-ridge | k-shot | 28 | 1.267 [1.141, 1.407] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 29 | 1.267 [1.145, 1.403] | indistinguishable |
+| Geneformer-v2-ridge | k-shot | 28 | 1.267 [1.145, 1.403] | indistinguishable |
 | NG-MC | k-shot | 30 | 1.270 [1.173, 1.375] | indistinguishable |
 | scFoundation-ridge | k-shot | 31 | 1.271 [1.156, 1.397] | indistinguishable |
 | FS_LIN5_lam | k-shot | 32 | 1.281 [1.137, 1.444] | indistinguishable |
@@ -668,23 +725,30 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GEARS-fitness | k-shot | 46 | 1.588 [1.533, 1.646] | indistinguishable |
 | GenePert | k-shot | 47 | 1.688 [1.564, 1.822] | indistinguishable |
 
-### fresh, k = 10
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Retrospective SHEN26, k = 10</summary>
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
 
 1 labs, 2 units.
 
 | Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
 | --- | --- | ---: | ---: | --- |
 | NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  |
-| MID | frozen | 2 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 2 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 2 | 1.000 [1.000, 1.000] | indistinguishable |
+| MID | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
+| NetProp | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
+| Opal-v1-API-K562 | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
 | scPRINT-ridge | frozen | 5 | 1.016 [0.990, 1.044] | indistinguishable |
 | scGPT-pancancer-ridge | frozen | 6 | 1.028 [0.997, 1.061] | indistinguishable |
 | ESM2-ridge | frozen | 7 | 1.033 [0.996, 1.072] | indistinguishable |
 | Geneformer-v2-ridge | frozen | 8 | 1.035 [0.998, 1.073] | indistinguishable |
 | GeneCompass-ridge | frozen | 9 | 1.043 [1.013, 1.073] | indistinguishable |
 | scGPT-human-ridge | frozen | 10 | 1.051 [1.029, 1.073] | indistinguishable |
-| UCE-33L-ridge | frozen | 11 | 1.051 [1.012, 1.092] | indistinguishable |
+| UCE-33L-ridge | frozen | 10 | 1.051 [1.012, 1.092] | indistinguishable |
 | Singles-ridge | frozen | 12 | 1.052 [1.043, 1.062] | indistinguishable |
 | scFoundation-ridge | frozen | 13 | 1.058 [1.023, 1.095] | indistinguishable |
 | scBIG-module-ridge | frozen | 14 | 1.069 [1.050, 1.088] | indistinguishable |
@@ -695,20 +759,20 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | Geneformer-104M-ridge | frozen | 19 | 1.159 [1.065, 1.260] | indistinguishable |
 | MID | k-shot | 20 | 1.167 [1.110, 1.226] | indistinguishable |
 | Opal-v1-API-K562 | k-shot | 20 | 1.167 [1.110, 1.226] | indistinguishable |
-| MIN | k-shot | 22 | 1.167 [1.107, 1.230] | indistinguishable |
+| MIN | k-shot | 20 | 1.167 [1.107, 1.230] | indistinguishable |
 | ADD | k-shot | 23 | 1.177 [1.122, 1.235] | indistinguishable |
 | FS_LIN5_lam | k-shot | 24 | 1.190 [1.127, 1.257] | indistinguishable |
 | Singles-ridge | k-shot | 25 | 1.191 [1.132, 1.252] | indistinguishable |
 | UCE-33L-ridge | k-shot | 26 | 1.198 [1.134, 1.265] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 27 | 1.198 [1.138, 1.261] | indistinguishable |
+| Geneformer-v2-ridge | k-shot | 26 | 1.198 [1.138, 1.261] | indistinguishable |
 | NG-MC | k-shot | 28 | 1.203 [1.150, 1.259] | indistinguishable |
 | Geneformer-104M-ridge | k-shot | 29 | 1.207 [1.168, 1.246] | indistinguishable |
-| scBIG-module-ridge | k-shot | 30 | 1.207 [1.155, 1.262] | indistinguishable |
+| scBIG-module-ridge | k-shot | 29 | 1.207 [1.155, 1.262] | indistinguishable |
 | GeneCompass-ridge | k-shot | 31 | 1.212 [1.161, 1.265] | indistinguishable |
-| scFoundation-ridge | k-shot | 32 | 1.212 [1.148, 1.278] | indistinguishable |
+| scFoundation-ridge | k-shot | 31 | 1.212 [1.148, 1.278] | indistinguishable |
 | AE-Linear | frozen | 33 | 1.214 [1.126, 1.310] | indistinguishable |
 | scGPT-PCA-ridge | frozen | 34 | 1.217 [1.110, 1.333] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 35 | 1.217 [1.162, 1.276] | indistinguishable |
+| scGPT-pancancer-ridge | k-shot | 34 | 1.217 [1.162, 1.276] | indistinguishable |
 | scGPT-human-ridge | k-shot | 36 | 1.234 [1.190, 1.278] | indistinguishable |
 | scGPT-PCA-ridge | k-shot | 37 | 1.239 [1.186, 1.293] | indistinguishable |
 | DeKegel-RF | k-shot | 38 | 1.241 [1.197, 1.288] | indistinguishable |
@@ -722,23 +786,30 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePert | k-shot | 46 | 1.522 [1.465, 1.581] | indistinguishable |
 | GenePert | frozen | 47 | 1.579 [1.426, 1.749] | indistinguishable |
 
-### fresh, k = 20
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Retrospective SHEN26, k = 20</summary>
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
 
 1 labs, 2 units.
 
 | Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
 | --- | --- | ---: | ---: | --- |
 | NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  |
-| MID | frozen | 2 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 2 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 2 | 1.000 [1.000, 1.000] | indistinguishable |
+| MID | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
+| NetProp | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
+| Opal-v1-API-K562 | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
 | scPRINT-ridge | frozen | 5 | 1.017 [0.989, 1.045] | indistinguishable |
 | scGPT-pancancer-ridge | frozen | 6 | 1.028 [0.996, 1.062] | indistinguishable |
 | ESM2-ridge | frozen | 7 | 1.033 [0.994, 1.073] | indistinguishable |
 | Geneformer-v2-ridge | frozen | 8 | 1.035 [0.998, 1.074] | indistinguishable |
 | GeneCompass-ridge | frozen | 9 | 1.043 [1.013, 1.075] | indistinguishable |
 | scGPT-human-ridge | frozen | 10 | 1.051 [1.028, 1.075] | indistinguishable |
-| UCE-33L-ridge | frozen | 11 | 1.051 [1.011, 1.093] | indistinguishable |
+| UCE-33L-ridge | frozen | 10 | 1.051 [1.011, 1.093] | indistinguishable |
 | Singles-ridge | frozen | 12 | 1.053 [1.044, 1.061] | indistinguishable |
 | scFoundation-ridge | frozen | 13 | 1.059 [1.023, 1.097] | indistinguishable |
 | scBIG-module-ridge | frozen | 14 | 1.070 [1.052, 1.088] | indistinguishable |
@@ -755,7 +826,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GeneCompass-ridge | k-shot | 25 | 1.126 [1.062, 1.193] | indistinguishable |
 | scFoundation-ridge | k-shot | 26 | 1.127 [1.062, 1.196] | indistinguishable |
 | scBIG-module-ridge | k-shot | 27 | 1.130 [1.074, 1.189] | indistinguishable |
-| GEARS-fitness | frozen | 28 | 1.130 [1.114, 1.147] | indistinguishable |
+| GEARS-fitness | frozen | 27 | 1.130 [1.114, 1.147] | indistinguishable |
 | GenePT-ridge | frozen | 29 | 1.138 [1.122, 1.155] | indistinguishable |
 | NG-MC | k-shot | 30 | 1.140 [1.076, 1.207] | indistinguishable |
 | Geneformer-104M-ridge | k-shot | 31 | 1.142 [1.095, 1.192] | indistinguishable |
@@ -776,18 +847,25 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePert | k-shot | 46 | 1.429 [1.402, 1.457] | indistinguishable |
 | GenePert | frozen | 47 | 1.579 [1.426, 1.750] | indistinguishable |
 
-### fresh, k = 50
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+</details>
+
+<details>
+<summary>Retrospective SHEN26, k = 50</summary>
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
 
 1 labs, 2 units.
 
 | Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
 | --- | --- | ---: | ---: | --- |
 | MIN | k-shot | 1 | 0.966 [0.934, 0.998] |  |
-| FS_LIN5_lam | k-shot | 2 | 0.966 [0.933, 0.999] | indistinguishable |
+| FS_LIN5_lam | k-shot | 1 | 0.966 [0.933, 0.999] | indistinguishable |
 | MID | k-shot | 3 | 0.967 [0.936, 0.998] | indistinguishable |
 | Opal-v1-API-K562 | k-shot | 3 | 0.967 [0.936, 0.998] | indistinguishable |
 | Singles-ridge | k-shot | 5 | 0.968 [0.937, 0.999] | indistinguishable |
-| ADD | k-shot | 6 | 0.968 [0.938, 0.999] | indistinguishable |
+| ADD | k-shot | 5 | 0.968 [0.938, 0.999] | indistinguishable |
 | UCE-33L-ridge | k-shot | 7 | 0.973 [0.939, 1.008] | indistinguishable |
 | Geneformer-v2-ridge | k-shot | 8 | 0.975 [0.939, 1.013] | indistinguishable |
 | scFoundation-ridge | k-shot | 9 | 0.981 [0.952, 1.012] | indistinguishable |
@@ -811,8 +889,8 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GeneCompass-ridge | frozen | 27 | 1.044 [1.014, 1.074] | indistinguishable |
 | ESM2-ridge | k-shot | 28 | 1.051 [1.012, 1.092] | indistinguishable |
 | scGPT-human-ridge | frozen | 29 | 1.052 [1.029, 1.074] | indistinguishable |
-| UCE-33L-ridge | frozen | 30 | 1.052 [1.013, 1.092] | indistinguishable |
-| Singles-ridge | frozen | 31 | 1.052 [1.045, 1.060] | indistinguishable |
+| UCE-33L-ridge | frozen | 29 | 1.052 [1.013, 1.092] | indistinguishable |
+| Singles-ridge | frozen | 29 | 1.052 [1.045, 1.060] | indistinguishable |
 | scFoundation-ridge | frozen | 32 | 1.059 [1.025, 1.095] | indistinguishable |
 | scBIG-module-ridge | frozen | 33 | 1.069 [1.051, 1.086] | indistinguishable |
 | AE-Linear | k-shot | 34 | 1.090 [1.076, 1.103] | indistinguishable |
@@ -830,9 +908,496 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | DeKegel-RF | frozen | 46 | 1.408 [1.285, 1.542] | indistinguishable |
 | GenePert | frozen | 47 | 1.579 [1.428, 1.746] | indistinguishable |
 
-## Shipped development pilot
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
-### dev, k = 0 (zero-shot)
+</details>
+
+## Restricted-licence labs
+
+These tables report per-lab scores for the registered methods. Each cell shows MSE / MID and its within-lab rank. Raw inputs and rebuilt labels stay outside the checkout. The public checkout reproduces these scores from aggregate error summaries and checksummed receipts.
+
+DU17 is part of registered development. HAN17, KLINGBEIL24 and SCHEMATIC25 are part of the registered locked test. ABBVIE25 was excluded from the 17-lab round because its original integer construct counts could not be verified. The supplemental ABBVIE25 evaluation uses the published-abundance candidate as an exploratory holdout. PARPI25 is pending a verified source and licence. [Supplemental registration](supplemental-registration.json)
+
+### DU17 (restricted licence)
+
+Noise ceiling (replicate MSE / MID, k = 0). 2.236 over 1 of 1 units.
+
+| Method | Variant | k = 0 | k = 5 | k = 10 | k = 20 | k = 50 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| ADD | frozen | 2.441 (#17) | 2.441 (#41) | 2.441 (#41) | 2.441 (#41) | 2.441 (#41) |
+| ADD | k-shot | — | 0.770 (#11) | 0.577 (#7) | 0.546 (#7) | 0.483 (#2) |
+| AE-Linear | frozen | 2.906 (#23) | 2.907 (#47) | 2.906 (#47) | 2.907 (#47) | 2.907 (#47) |
+| AE-Linear | k-shot | — | 0.818 (#18) | 0.624 (#20) | 0.567 (#18) | 0.502 (#18) |
+| DeKegel-RF | frozen | 2.706 (#21) | 2.706 (#45) | 2.705 (#45) | 2.706 (#45) | 2.706 (#45) |
+| DeKegel-RF | k-shot | — | 1.249 (#29) | 0.983 (#24) | 0.932 (#23) | 0.792 (#23) |
+| ESM2-ridge | frozen | 2.179 (#14) | 2.179 (#38) | 2.179 (#38) | 2.179 (#38) | 2.179 (#38) |
+| ESM2-ridge | k-shot | — | 0.790 (#14) | 0.600 (#17) | 0.566 (#17) | 0.506 (#20) |
+| FS_LIN5_lam | k-shot | — | 0.743 (#6) | 0.575 (#5) | 0.540 (#2) | 0.482 (#1) |
+| GEARS-fitness | frozen | 1.197 (#5) | 1.197 (#28) | 1.197 (#29) | 1.197 (#29) | 1.197 (#29) |
+| GEARS-fitness | k-shot | — | 1.125 (#27) | 0.941 (#23) | 0.932 (#23) | 0.799 (#24) |
+| GeneCompass-ridge | frozen | 2.111 (#10) | 2.111 (#34) | 2.111 (#34) | 2.111 (#34) | 2.111 (#34) |
+| GeneCompass-ridge | k-shot | — | 0.725 (#2) | 0.578 (#9) | 0.546 (#7) | 0.486 (#7) |
+| GenePT-ridge | frozen | 2.253 (#16) | 2.253 (#40) | 2.253 (#40) | 2.252 (#40) | 2.253 (#40) |
+| GenePT-ridge | k-shot | — | 0.783 (#12) | 0.586 (#15) | 0.556 (#16) | 0.501 (#17) |
+| GenePert | frozen | 2.521 (#19) | 2.521 (#43) | 2.521 (#43) | 2.521 (#43) | 2.521 (#43) |
+| GenePert | k-shot | — | 0.868 (#21) | 0.658 (#22) | 0.594 (#21) | 0.530 (#21) |
+| Geneformer-104M-ridge | frozen | 2.637 (#20) | 2.637 (#44) | 2.636 (#44) | 2.637 (#44) | 2.637 (#44) |
+| Geneformer-104M-ridge | k-shot | — | 0.810 (#16) | 0.600 (#17) | 0.555 (#14) | 0.497 (#16) |
+| Geneformer-v2-ridge | frozen | 2.142 (#13) | 2.142 (#37) | 2.142 (#37) | 2.142 (#37) | 2.142 (#37) |
+| Geneformer-v2-ridge | k-shot | — | 0.748 (#10) | 0.582 (#12) | 0.547 (#12) | 0.488 (#11) |
+| MID | frozen | 1.000 (#2) | 1.000 (#24) | 1.000 (#26) | 1.000 (#26) | 1.000 (#26) |
+| MID | k-shot | — | 0.786 (#13) | 0.575 (#5) | 0.546 (#7) | 0.483 (#2) |
+| MIN | frozen | 0.485 (#1) | 0.485 (#1) | 0.485 (#1) | 0.485 (#1) | 0.485 (#6) |
+| MIN | k-shot | — | 0.820 (#19) | 0.579 (#11) | 0.546 (#7) | 0.484 (#5) |
+| NG-MC | frozen | 2.462 (#18) | 2.462 (#42) | 2.462 (#42) | 2.462 (#42) | 2.462 (#42) |
+| NG-MC | k-shot | — | 0.816 (#17) | 0.585 (#13) | 0.546 (#7) | 0.486 (#7) |
+| NetProp | frozen | 1.000 (#2) | 1.000 (#24) | 1.000 (#26) | 1.000 (#26) | 1.000 (#26) |
+| NetProp | k-shot | — | 0.999 (#23) | 0.998 (#25) | 0.996 (#25) | 0.990 (#25) |
+| Opal-v1-API-K562 | frozen | 1.027 (#4) | 1.027 (#26) | 1.027 (#28) | 1.027 (#28) | 1.027 (#28) |
+| Opal-v1-API-K562 | k-shot | — | 0.949 (#22) | 0.623 (#19) | 0.628 (#22) | 0.532 (#22) |
+| Singles-ridge | frozen | 1.448 (#6) | 1.448 (#30) | 1.448 (#30) | 1.447 (#30) | 1.448 (#30) |
+| Singles-ridge | k-shot | — | 0.745 (#9) | 0.570 (#2) | 0.543 (#4) | 0.483 (#2) |
+| UCE-33L-ridge | frozen | 2.117 (#12) | 2.117 (#36) | 2.117 (#36) | 2.117 (#36) | 2.117 (#36) |
+| UCE-33L-ridge | k-shot | — | 0.729 (#3) | 0.574 (#4) | 0.543 (#4) | 0.487 (#9) |
+| scBIG-module-ridge | frozen | 1.529 (#7) | 1.529 (#31) | 1.529 (#31) | 1.529 (#31) | 1.529 (#31) |
+| scBIG-module-ridge | k-shot | — | 0.809 (#15) | 0.585 (#13) | 0.573 (#20) | 0.496 (#15) |
+| scFoundation-ridge | frozen | 2.102 (#9) | 2.102 (#33) | 2.102 (#33) | 2.102 (#33) | 2.102 (#33) |
+| scFoundation-ridge | k-shot | — | 0.733 (#5) | 0.571 (#3) | 0.542 (#3) | 0.487 (#9) |
+| scGPT-PCA-ridge | frozen | 2.869 (#22) | 2.869 (#46) | 2.869 (#46) | 2.869 (#46) | 2.869 (#46) |
+| scGPT-PCA-ridge | k-shot | — | 0.828 (#20) | 0.630 (#21) | 0.572 (#19) | 0.504 (#19) |
+| scGPT-human-ridge | frozen | 2.111 (#10) | 2.111 (#34) | 2.111 (#34) | 2.111 (#34) | 2.111 (#34) |
+| scGPT-human-ridge | k-shot | — | 0.743 (#6) | 0.578 (#9) | 0.553 (#13) | 0.488 (#11) |
+| scGPT-pancancer-ridge | frozen | 2.099 (#8) | 2.099 (#32) | 2.099 (#32) | 2.099 (#32) | 2.099 (#32) |
+| scGPT-pancancer-ridge | k-shot | — | 0.732 (#4) | 0.577 (#7) | 0.545 (#6) | 0.488 (#11) |
+| scPRINT-ridge | frozen | 2.195 (#15) | 2.195 (#39) | 2.195 (#39) | 2.195 (#39) | 2.195 (#39) |
+| scPRINT-ridge | k-shot | — | 0.744 (#8) | 0.586 (#15) | 0.555 (#14) | 0.491 (#14) |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+### HAN17 (restricted licence)
+
+Noise ceiling (replicate MSE / MID). No matched replicate units.
+
+| Method | Variant | k = 0 | k = 5 | k = 10 | k = 20 | k = 50 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| ADD | frozen | 0.424 (#1) | 0.424 (#1) | 0.424 (#1) | 0.424 (#1) | 0.424 (#1) |
+| ADD | k-shot | — | 0.635 (#3) | 0.543 (#3) | 0.532 (#4) | 0.450 (#3) |
+| AE-Linear | frozen | 0.843 (#3) | 0.843 (#6) | 0.843 (#13) | 0.843 (#16) | 0.843 (#17) |
+| AE-Linear | k-shot | — | 1.283 (#20) | 1.069 (#24) | 1.039 (#24) | 0.881 (#20) |
+| DeKegel-RF | frozen | 2.383 (#9) | 2.383 (#31) | 2.383 (#31) | 2.383 (#31) | 2.382 (#32) |
+| DeKegel-RF | k-shot | — | 1.942 (#30) | 1.993 (#30) | 1.647 (#30) | 1.506 (#30) |
+| ESM2-ridge | frozen | 4.314 (#15) | 4.314 (#38) | 4.314 (#38) | 4.314 (#39) | 4.313 (#39) |
+| ESM2-ridge | k-shot | — | 1.479 (#24) | 1.055 (#22) | 0.995 (#20) | 0.880 (#19) |
+| FS_LIN5_lam | k-shot | — | 1.667 (#28) | 0.915 (#17) | 0.550 (#7) | 0.468 (#8) |
+| GEARS-fitness | frozen | 6.000 (#23) | 6.000 (#47) | 6.000 (#47) | 6.000 (#47) | 5.997 (#47) |
+| GEARS-fitness | k-shot | — | 5.534 (#46) | 5.192 (#46) | 4.309 (#38) | 3.598 (#36) |
+| GeneCompass-ridge | frozen | 4.715 (#21) | 4.715 (#44) | 4.715 (#44) | 4.715 (#45) | 4.713 (#45) |
+| GeneCompass-ridge | k-shot | — | 1.388 (#22) | 0.857 (#15) | 0.727 (#14) | 0.640 (#13) |
+| GenePT-ridge | frozen | 4.325 (#17) | 4.325 (#40) | 4.325 (#40) | 4.325 (#41) | 4.324 (#41) |
+| GenePT-ridge | k-shot | — | 1.744 (#29) | 1.374 (#29) | 1.256 (#28) | 1.054 (#28) |
+| GenePert | frozen | 3.662 (#13) | 3.662 (#36) | 3.662 (#36) | 3.662 (#36) | 3.661 (#37) |
+| GenePert | k-shot | — | 2.950 (#34) | 2.623 (#32) | 2.602 (#32) | 2.009 (#31) |
+| Geneformer-104M-ridge | frozen | 0.983 (#5) | 0.983 (#10) | 0.983 (#18) | 0.983 (#19) | 0.982 (#23) |
+| Geneformer-104M-ridge | k-shot | — | 1.504 (#25) | 1.222 (#26) | 1.219 (#27) | 1.033 (#27) |
+| Geneformer-v2-ridge | frozen | 4.514 (#19) | 4.514 (#42) | 4.514 (#42) | 4.514 (#43) | 4.512 (#43) |
+| Geneformer-v2-ridge | k-shot | — | 1.086 (#16) | 0.723 (#9) | 0.641 (#11) | 0.585 (#11) |
+| MID | frozen | 1.000 (#6) | 1.000 (#12) | 1.000 (#19) | 1.000 (#21) | 1.000 (#25) |
+| MID | k-shot | — | 0.787 (#5) | 0.569 (#5) | 0.537 (#6) | 0.454 (#5) |
+| MIN | frozen | 2.830 (#11) | 2.830 (#33) | 2.830 (#34) | 2.830 (#34) | 2.829 (#34) |
+| MIN | k-shot | — | 1.326 (#21) | 0.755 (#11) | 0.598 (#9) | 0.465 (#6) |
+| NG-MC | frozen | 0.430 (#2) | 0.430 (#2) | 0.430 (#2) | 0.430 (#2) | 0.430 (#2) |
+| NG-MC | k-shot | — | 0.646 (#4) | 0.554 (#4) | 0.536 (#5) | 0.465 (#6) |
+| NetProp | frozen | 1.000 (#6) | 1.000 (#12) | 1.000 (#19) | 1.000 (#21) | 1.000 (#25) |
+| NetProp | k-shot | — | 1.000 (#12) | 1.000 (#19) | 1.000 (#21) | 0.999 (#24) |
+| Opal-v1-API-K562 | frozen | 1.261 (#8) | 1.261 (#19) | 1.261 (#27) | 1.261 (#29) | 1.262 (#29) |
+| Opal-v1-API-K562 | k-shot | — | 1.008 (#15) | 0.748 (#10) | 0.690 (#12) | 0.619 (#12) |
+| Singles-ridge | frozen | 2.725 (#10) | 2.725 (#32) | 2.726 (#33) | 2.725 (#33) | 2.725 (#33) |
+| Singles-ridge | k-shot | — | 0.898 (#8) | 0.577 (#6) | 0.518 (#3) | 0.452 (#4) |
+| UCE-33L-ridge | frozen | 4.651 (#20) | 4.651 (#43) | 4.651 (#43) | 4.651 (#44) | 4.650 (#44) |
+| UCE-33L-ridge | k-shot | — | 0.981 (#9) | 0.629 (#7) | 0.562 (#8) | 0.486 (#9) |
+| scBIG-module-ridge | frozen | 3.168 (#12) | 3.168 (#35) | 3.169 (#35) | 3.168 (#35) | 3.167 (#35) |
+| scBIG-module-ridge | k-shot | — | 1.588 (#27) | 1.281 (#28) | 1.136 (#26) | 0.975 (#22) |
+| scFoundation-ridge | frozen | 4.736 (#22) | 4.737 (#45) | 4.737 (#45) | 4.736 (#46) | 4.735 (#46) |
+| scFoundation-ridge | k-shot | — | 0.992 (#11) | 0.663 (#8) | 0.598 (#9) | 0.527 (#10) |
+| scGPT-PCA-ridge | frozen | 0.845 (#4) | 0.845 (#7) | 0.845 (#14) | 0.845 (#17) | 0.845 (#18) |
+| scGPT-PCA-ridge | k-shot | — | 1.476 (#23) | 1.132 (#25) | 1.083 (#25) | 0.927 (#21) |
+| scGPT-human-ridge | frozen | 4.386 (#18) | 4.386 (#41) | 4.386 (#41) | 4.386 (#42) | 4.384 (#42) |
+| scGPT-human-ridge | k-shot | — | 1.177 (#18) | 0.872 (#16) | 0.724 (#13) | 0.671 (#15) |
+| scGPT-pancancer-ridge | frozen | 4.213 (#14) | 4.213 (#37) | 4.214 (#37) | 4.213 (#37) | 4.212 (#38) |
+| scGPT-pancancer-ridge | k-shot | — | 1.165 (#17) | 0.788 (#12) | 0.800 (#15) | 0.669 (#14) |
+| scPRINT-ridge | frozen | 4.319 (#16) | 4.319 (#39) | 4.319 (#39) | 4.319 (#40) | 4.318 (#40) |
+| scPRINT-ridge | k-shot | — | 1.542 (#26) | 1.061 (#23) | 0.871 (#18) | 0.813 (#16) |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+### KLINGBEIL24 (restricted licence)
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.136 over 1 of 22 units.
+
+| Method | Variant | k = 0 | k = 5 | k = 10 | k = 20 | k = 50 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| ADD | frozen | 1.450 (#16) | 1.450 (#37) | 1.450 (#38) | 1.450 (#39) | 1.450 (#39) |
+| ADD | k-shot | — | 0.966 (#6) | 0.849 (#4) | 0.739 (#4) | 0.647 (#2) |
+| AE-Linear | frozen | 1.375 (#13) | 1.375 (#34) | 1.375 (#35) | 1.375 (#36) | 1.376 (#36) |
+| AE-Linear | k-shot | — | 1.085 (#17) | 0.945 (#16) | 0.815 (#14) | 0.712 (#14) |
+| DeKegel-RF | frozen | 1.228 (#8) | 1.228 (#28) | 1.228 (#29) | 1.229 (#30) | 1.229 (#31) |
+| DeKegel-RF | k-shot | — | 1.665 (#46) | 1.471 (#39) | 1.244 (#31) | 1.095 (#29) |
+| ESM2-ridge | frozen | 1.343 (#12) | 1.343 (#33) | 1.343 (#34) | 1.343 (#35) | 1.343 (#35) |
+| ESM2-ridge | k-shot | — | 1.197 (#27) | 1.025 (#26) | 0.853 (#19) | 0.753 (#19) |
+| FS_LIN5_lam | k-shot | — | 1.191 (#26) | 0.897 (#8) | 0.741 (#5) | 0.648 (#3) |
+| GEARS-fitness | frozen | 1.599 (#21) | 1.599 (#43) | 1.599 (#44) | 1.599 (#44) | 1.600 (#45) |
+| GEARS-fitness | k-shot | — | 2.380 (#47) | 2.099 (#47) | 1.765 (#47) | 1.589 (#44) |
+| GeneCompass-ridge | frozen | 1.576 (#20) | 1.577 (#42) | 1.577 (#43) | 1.576 (#43) | 1.577 (#43) |
+| GeneCompass-ridge | k-shot | — | 1.103 (#18) | 0.920 (#13) | 0.774 (#10) | 0.679 (#10) |
+| GenePT-ridge | frozen | 1.302 (#9) | 1.302 (#29) | 1.302 (#31) | 1.301 (#32) | 1.302 (#32) |
+| GenePT-ridge | k-shot | — | 1.311 (#31) | 1.092 (#27) | 0.914 (#21) | 0.799 (#20) |
+| GenePert | frozen | 1.103 (#7) | 1.103 (#18) | 1.103 (#28) | 1.103 (#29) | 1.103 (#30) |
+| GenePert | k-shot | — | 1.486 (#39) | 1.272 (#30) | 1.092 (#28) | 0.958 (#23) |
+| Geneformer-104M-ridge | frozen | 1.312 (#11) | 1.312 (#32) | 1.312 (#33) | 1.312 (#34) | 1.312 (#34) |
+| Geneformer-104M-ridge | k-shot | — | 1.141 (#23) | 0.986 (#20) | 0.847 (#18) | 0.746 (#18) |
+| Geneformer-v2-ridge | frozen | 1.561 (#19) | 1.562 (#41) | 1.562 (#42) | 1.561 (#42) | 1.562 (#42) |
+| Geneformer-v2-ridge | k-shot | — | 1.068 (#16) | 0.904 (#10) | 0.764 (#9) | 0.664 (#9) |
+| MID | frozen | 1.000 (#4) | 1.000 (#8) | 1.000 (#23) | 1.000 (#25) | 1.000 (#26) |
+| MID | k-shot | — | 0.931 (#3) | 0.834 (#1) | 0.735 (#1) | 0.648 (#3) |
+| MIN | frozen | 0.899 (#1) | 0.899 (#1) | 0.899 (#9) | 0.899 (#20) | 0.899 (#21) |
+| MIN | k-shot | — | 0.988 (#7) | 0.847 (#3) | 0.736 (#3) | 0.649 (#6) |
+| NG-MC | frozen | 1.447 (#15) | 1.447 (#36) | 1.447 (#37) | 1.447 (#38) | 1.447 (#38) |
+| NG-MC | k-shot | — | 1.001 (#12) | 0.915 (#12) | 0.795 (#13) | 0.695 (#13) |
+| NetProp | frozen | 1.000 (#4) | 1.000 (#8) | 1.000 (#23) | 1.000 (#25) | 1.000 (#26) |
+| NetProp | k-shot | — | 1.000 (#8) | 0.999 (#22) | 0.998 (#24) | 0.996 (#25) |
+| Opal-v1-API-K562 | frozen | 1.000 (#4) | 1.000 (#8) | 1.000 (#23) | 1.000 (#25) | 1.000 (#26) |
+| Opal-v1-API-K562 | k-shot | — | 0.931 (#3) | 0.834 (#1) | 0.735 (#1) | 0.648 (#3) |
+| Singles-ridge | frozen | 0.914 (#2) | 0.914 (#2) | 0.914 (#11) | 0.914 (#21) | 0.914 (#22) |
+| Singles-ridge | k-shot | — | 1.026 (#13) | 0.871 (#5) | 0.742 (#6) | 0.646 (#1) |
+| UCE-33L-ridge | frozen | 1.605 (#22) | 1.606 (#44) | 1.606 (#45) | 1.605 (#45) | 1.606 (#46) |
+| UCE-33L-ridge | k-shot | — | 1.053 (#14) | 0.886 (#6) | 0.752 (#8) | 0.655 (#7) |
+| scBIG-module-ridge | frozen | 0.964 (#3) | 0.964 (#5) | 0.964 (#17) | 0.964 (#23) | 0.964 (#24) |
+| scBIG-module-ridge | k-shot | — | 1.142 (#24) | 0.970 (#18) | 0.820 (#15) | 0.713 (#15) |
+| scFoundation-ridge | frozen | 1.606 (#23) | 1.607 (#45) | 1.607 (#46) | 1.606 (#46) | 1.607 (#47) |
+| scFoundation-ridge | k-shot | — | 1.062 (#15) | 0.895 (#7) | 0.751 (#7) | 0.657 (#8) |
+| scGPT-PCA-ridge | frozen | 1.302 (#9) | 1.302 (#29) | 1.302 (#31) | 1.302 (#33) | 1.302 (#32) |
+| scGPT-PCA-ridge | k-shot | — | 1.107 (#22) | 0.977 (#19) | 0.838 (#16) | 0.735 (#16) |
+| scGPT-human-ridge | frozen | 1.514 (#18) | 1.514 (#40) | 1.514 (#41) | 1.514 (#41) | 1.514 (#41) |
+| scGPT-human-ridge | k-shot | — | 1.103 (#18) | 0.933 (#15) | 0.790 (#12) | 0.686 (#12) |
+| scGPT-pancancer-ridge | frozen | 1.473 (#17) | 1.473 (#38) | 1.473 (#40) | 1.473 (#40) | 1.473 (#40) |
+| scGPT-pancancer-ridge | k-shot | — | 1.106 (#21) | 0.930 (#14) | 0.781 (#11) | 0.683 (#11) |
+| scPRINT-ridge | frozen | 1.417 (#14) | 1.417 (#35) | 1.417 (#36) | 1.417 (#37) | 1.417 (#37) |
+| scPRINT-ridge | k-shot | — | 1.190 (#25) | 0.997 (#21) | 0.839 (#17) | 0.738 (#17) |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+### SCHEMATIC25 (restricted licence)
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.321 over 7 of 7 units.
+
+| Method | Variant | k = 0 | k = 5 | k = 10 | k = 20 | k = 50 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| ADD | frozen | 1.635 (#14) | 1.635 (#34) | 1.635 (#35) | 1.635 (#35) | 1.635 (#38) |
+| ADD | k-shot | — | 1.312 (#6) | 1.089 (#5) | 0.955 (#1) | 0.847 (#1) |
+| AE-Linear | frozen | 1.787 (#18) | 1.787 (#39) | 1.787 (#39) | 1.787 (#42) | 1.787 (#42) |
+| AE-Linear | k-shot | — | 1.605 (#31) | 1.317 (#22) | 1.142 (#22) | 1.017 (#21) |
+| DeKegel-RF | frozen | 3.252 (#23) | 3.252 (#47) | 3.252 (#47) | 3.252 (#47) | 3.252 (#47) |
+| DeKegel-RF | k-shot | — | 2.257 (#43) | 1.932 (#41) | 1.670 (#37) | 1.504 (#33) |
+| ESM2-ridge | frozen | 1.506 (#12) | 1.506 (#27) | 1.506 (#33) | 1.506 (#33) | 1.506 (#34) |
+| ESM2-ridge | k-shot | — | 1.525 (#29) | 1.235 (#18) | 1.085 (#18) | 0.961 (#14) |
+| FS_LIN5_lam | k-shot | — | 1.431 (#16) | 1.140 (#11) | 0.976 (#8) | 0.854 (#5) |
+| GEARS-fitness | frozen | 1.871 (#19) | 1.871 (#40) | 1.871 (#40) | 1.871 (#43) | 1.871 (#43) |
+| GEARS-fitness | k-shot | — | 2.283 (#44) | 2.067 (#45) | 1.735 (#38) | 1.572 (#35) |
+| GeneCompass-ridge | frozen | 1.473 (#8) | 1.473 (#23) | 1.473 (#29) | 1.474 (#29) | 1.474 (#29) |
+| GeneCompass-ridge | k-shot | — | 1.411 (#13) | 1.170 (#15) | 1.026 (#15) | 0.910 (#11) |
+| GenePT-ridge | frozen | 1.607 (#13) | 1.607 (#33) | 1.607 (#34) | 1.607 (#34) | 1.607 (#37) |
+| GenePT-ridge | k-shot | — | 1.709 (#36) | 1.375 (#24) | 1.202 (#24) | 1.079 (#24) |
+| GenePert | frozen | 2.693 (#22) | 2.693 (#46) | 2.693 (#46) | 2.693 (#46) | 2.693 (#46) |
+| GenePert | k-shot | — | 2.489 (#45) | 1.971 (#43) | 1.751 (#39) | 1.580 (#36) |
+| Geneformer-104M-ridge | frozen | 1.954 (#20) | 1.954 (#41) | 1.954 (#42) | 1.954 (#44) | 1.954 (#44) |
+| Geneformer-104M-ridge | k-shot | — | 1.466 (#20) | 1.246 (#20) | 1.095 (#20) | 0.974 (#16) |
+| Geneformer-v2-ridge | frozen | 1.471 (#7) | 1.471 (#22) | 1.471 (#28) | 1.471 (#28) | 1.471 (#28) |
+| Geneformer-v2-ridge | k-shot | — | 1.395 (#11) | 1.161 (#13) | 1.003 (#12) | 0.891 (#9) |
+| MID | frozen | 1.000 (#1) | 1.000 (#1) | 1.000 (#1) | 1.000 (#9) | 1.000 (#18) |
+| MID | k-shot | — | 1.306 (#5) | 1.105 (#7) | 0.962 (#3) | 0.849 (#3) |
+| MIN | frozen | 1.445 (#4) | 1.445 (#17) | 1.445 (#25) | 1.445 (#25) | 1.445 (#25) |
+| MIN | k-shot | — | 1.420 (#14) | 1.144 (#12) | 0.972 (#5) | 0.852 (#4) |
+| NG-MC | frozen | 1.649 (#15) | 1.649 (#35) | 1.649 (#36) | 1.649 (#36) | 1.649 (#39) |
+| NG-MC | k-shot | — | 1.404 (#12) | 1.162 (#14) | 1.019 (#14) | 0.906 (#10) |
+| NetProp | frozen | 1.000 (#1) | 1.000 (#1) | 1.000 (#1) | 1.000 (#9) | 1.000 (#18) |
+| NetProp | k-shot | — | 1.000 (#1) | 1.000 (#1) | 1.000 (#9) | 0.999 (#17) |
+| Opal-v1-API-K562 | frozen | 1.014 (#3) | 1.014 (#4) | 1.014 (#4) | 1.014 (#13) | 1.014 (#20) |
+| Opal-v1-API-K562 | k-shot | — | 1.318 (#7) | 1.121 (#10) | 0.974 (#6) | 0.866 (#7) |
+| Singles-ridge | frozen | 1.774 (#16) | 1.774 (#37) | 1.774 (#37) | 1.774 (#40) | 1.774 (#40) |
+| Singles-ridge | k-shot | — | 1.331 (#8) | 1.095 (#6) | 0.958 (#2) | 0.848 (#2) |
+| UCE-33L-ridge | frozen | 1.475 (#9) | 1.475 (#24) | 1.475 (#30) | 1.475 (#30) | 1.475 (#30) |
+| UCE-33L-ridge | k-shot | — | 1.351 (#9) | 1.119 (#9) | 0.975 (#7) | 0.866 (#7) |
+| scBIG-module-ridge | frozen | 1.995 (#21) | 1.995 (#42) | 1.995 (#44) | 1.995 (#45) | 1.995 (#45) |
+| scBIG-module-ridge | k-shot | — | 1.606 (#32) | 1.325 (#23) | 1.134 (#21) | 1.028 (#22) |
+| scFoundation-ridge | frozen | 1.463 (#5) | 1.463 (#18) | 1.463 (#26) | 1.463 (#26) | 1.463 (#26) |
+| scFoundation-ridge | k-shot | — | 1.371 (#10) | 1.114 (#8) | 0.968 (#4) | 0.862 (#6) |
+| scGPT-PCA-ridge | frozen | 1.780 (#17) | 1.780 (#38) | 1.780 (#38) | 1.780 (#41) | 1.780 (#41) |
+| scGPT-PCA-ridge | k-shot | — | 1.530 (#30) | 1.306 (#21) | 1.161 (#23) | 1.030 (#23) |
+| scGPT-human-ridge | frozen | 1.463 (#5) | 1.463 (#18) | 1.463 (#26) | 1.463 (#26) | 1.463 (#26) |
+| scGPT-human-ridge | k-shot | — | 1.423 (#15) | 1.171 (#16) | 1.039 (#16) | 0.921 (#12) |
+| scGPT-pancancer-ridge | frozen | 1.484 (#11) | 1.484 (#26) | 1.484 (#32) | 1.484 (#32) | 1.484 (#32) |
+| scGPT-pancancer-ridge | k-shot | — | 1.466 (#20) | 1.206 (#17) | 1.058 (#17) | 0.939 (#13) |
+| scPRINT-ridge | frozen | 1.481 (#10) | 1.481 (#25) | 1.481 (#31) | 1.481 (#31) | 1.481 (#31) |
+| scPRINT-ridge | k-shot | — | 1.515 (#28) | 1.242 (#19) | 1.094 (#19) | 0.968 (#15) |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+### ABBVIE25 (restricted licence)
+
+Noise ceiling (replicate MSE / MID, k = 0). 0.161 over 2 of 2 units.
+
+| Method | Variant | k = 0 | k = 5 | k = 10 | k = 20 | k = 50 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| ADD | frozen | 1.107 (#16) | 1.107 (#35) | 1.107 (#40) | 1.107 (#40) | 1.107 (#40) |
+| ADD | k-shot | — | 1.056 (#16) | 0.901 (#11) | 0.776 (#3) | 0.638 (#1) |
+| AE-Linear | frozen | 1.105 (#15) | 1.105 (#34) | 1.105 (#39) | 1.105 (#39) | 1.105 (#39) |
+| AE-Linear | k-shot | — | 1.077 (#29) | 0.907 (#14) | 0.784 (#14) | 0.651 (#16) |
+| DeKegel-RF | frozen | 1.441 (#23) | 1.441 (#47) | 1.441 (#47) | 1.441 (#47) | 1.441 (#47) |
+| DeKegel-RF | k-shot | — | 1.204 (#45) | 1.061 (#38) | 0.878 (#29) | 0.732 (#23) |
+| ESM2-ridge | frozen | 0.921 (#8) | 0.921 (#8) | 0.921 (#22) | 0.921 (#31) | 0.921 (#31) |
+| ESM2-ridge | k-shot | — | 1.086 (#31) | 0.937 (#26) | 0.825 (#24) | 0.668 (#18) |
+| FS_LIN5_lam | k-shot | — | 1.071 (#24) | 0.905 (#13) | 0.781 (#9) | 0.638 (#1) |
+| GEARS-fitness | frozen | 1.171 (#20) | 1.171 (#42) | 1.171 (#44) | 1.171 (#44) | 1.171 (#44) |
+| GEARS-fitness | k-shot | — | 1.168 (#41) | 1.029 (#37) | 0.849 (#28) | 0.699 (#22) |
+| GeneCompass-ridge | frozen | 0.814 (#4) | 0.814 (#4) | 0.814 (#4) | 0.813 (#21) | 0.814 (#27) |
+| GeneCompass-ridge | k-shot | — | 1.063 (#20) | 0.921 (#22) | 0.786 (#15) | 0.644 (#11) |
+| GenePT-ridge | frozen | 0.958 (#9) | 0.958 (#9) | 0.958 (#27) | 0.958 (#32) | 0.958 (#32) |
+| GenePT-ridge | k-shot | — | 1.129 (#39) | 1.002 (#35) | 0.832 (#27) | 0.682 (#20) |
+| GenePert | frozen | 1.297 (#22) | 1.297 (#46) | 1.297 (#46) | 1.297 (#46) | 1.297 (#46) |
+| GenePert | k-shot | — | 1.181 (#43) | 0.991 (#29) | 0.830 (#26) | 0.696 (#21) |
+| Geneformer-104M-ridge | frozen | 1.196 (#21) | 1.196 (#44) | 1.196 (#45) | 1.196 (#45) | 1.196 (#45) |
+| Geneformer-104M-ridge | k-shot | — | 1.114 (#37) | 0.968 (#28) | 0.825 (#24) | 0.674 (#19) |
+| Geneformer-v2-ridge | frozen | 0.796 (#1) | 0.796 (#1) | 0.796 (#1) | 0.796 (#17) | 0.796 (#24) |
+| Geneformer-v2-ridge | k-shot | — | 1.076 (#28) | 0.912 (#20) | 0.781 (#9) | 0.640 (#8) |
+| MID | frozen | 1.000 (#11) | 1.000 (#11) | 1.000 (#31) | 1.000 (#34) | 1.000 (#34) |
+| MID | k-shot | — | 1.056 (#16) | 0.895 (#9) | 0.775 (#2) | 0.638 (#1) |
+| MIN | frozen | 1.117 (#18) | 1.117 (#38) | 1.117 (#42) | 1.117 (#42) | 1.117 (#42) |
+| MIN | k-shot | — | 1.063 (#20) | 0.890 (#8) | 0.774 (#1) | 0.638 (#1) |
+| NG-MC | frozen | 1.109 (#17) | 1.109 (#36) | 1.109 (#41) | 1.109 (#41) | 1.109 (#41) |
+| NG-MC | k-shot | — | 1.074 (#26) | 0.904 (#12) | 0.777 (#4) | 0.642 (#10) |
+| NetProp | frozen | 1.000 (#11) | 1.000 (#11) | 1.000 (#31) | 1.000 (#34) | 1.000 (#34) |
+| NetProp | k-shot | — | 1.000 (#11) | 1.000 (#31) | 1.000 (#34) | 1.000 (#34) |
+| Opal-v1-API-K562 | frozen | 1.000 (#11) | 1.000 (#11) | 1.000 (#31) | 1.000 (#34) | 1.000 (#34) |
+| Opal-v1-API-K562 | k-shot | — | 1.058 (#18) | 0.897 (#10) | 0.777 (#4) | 0.639 (#6) |
+| Singles-ridge | frozen | 1.011 (#14) | 1.011 (#15) | 1.011 (#36) | 1.011 (#38) | 1.011 (#38) |
+| Singles-ridge | k-shot | — | 1.062 (#19) | 0.909 (#15) | 0.780 (#8) | 0.638 (#1) |
+| UCE-33L-ridge | frozen | 0.796 (#1) | 0.796 (#1) | 0.796 (#1) | 0.796 (#17) | 0.796 (#24) |
+| UCE-33L-ridge | k-shot | — | 1.064 (#23) | 0.910 (#18) | 0.781 (#9) | 0.640 (#8) |
+| scBIG-module-ridge | frozen | 0.999 (#10) | 0.999 (#10) | 0.999 (#30) | 0.999 (#33) | 0.999 (#33) |
+| scBIG-module-ridge | k-shot | — | 1.090 (#32) | 0.911 (#19) | 0.779 (#6) | 0.644 (#11) |
+| scFoundation-ridge | frozen | 0.797 (#3) | 0.797 (#3) | 0.797 (#3) | 0.797 (#19) | 0.797 (#26) |
+| scFoundation-ridge | k-shot | — | 1.063 (#20) | 0.909 (#15) | 0.779 (#6) | 0.639 (#6) |
+| scGPT-PCA-ridge | frozen | 1.145 (#19) | 1.145 (#40) | 1.145 (#43) | 1.145 (#43) | 1.145 (#43) |
+| scGPT-PCA-ridge | k-shot | — | 1.072 (#25) | 0.909 (#15) | 0.783 (#12) | 0.648 (#15) |
+| scGPT-human-ridge | frozen | 0.819 (#5) | 0.819 (#5) | 0.819 (#5) | 0.819 (#22) | 0.819 (#28) |
+| scGPT-human-ridge | k-shot | — | 1.079 (#30) | 0.916 (#21) | 0.789 (#16) | 0.645 (#13) |
+| scGPT-pancancer-ridge | frozen | 0.820 (#6) | 0.820 (#6) | 0.820 (#6) | 0.820 (#23) | 0.820 (#29) |
+| scGPT-pancancer-ridge | k-shot | — | 1.075 (#27) | 0.923 (#24) | 0.783 (#12) | 0.646 (#14) |
+| scPRINT-ridge | frozen | 0.878 (#7) | 0.878 (#7) | 0.878 (#7) | 0.878 (#29) | 0.878 (#30) |
+| scPRINT-ridge | k-shot | — | 1.093 (#33) | 0.935 (#25) | 0.807 (#20) | 0.655 (#17) |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+## Held-out genes and strong interactions
+
+These supplemental evaluations use the frozen registered configurations on rebuilt development with 20 calibration pairs per fold or lab. Task b excludes both held-out genes from in-lab training and calibration. Task c ranks strong-negative interactions by ADD minus predicted growth. The [registration](supplemental-registration.json) defines both protocols.
+
+### Held-out genes
+
+Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
+
+| Method | Point rank | MSE / MID | Labs |
+| --- | ---: | ---: | ---: |
+| scBIG-module-ridge | 1 | 0.548 | 13 |
+| scGPT-human-ridge | 2 | 0.565 | 13 |
+| scGPT-pancancer-ridge | 3 | 0.567 | 13 |
+| ESM2-ridge | 4 | 0.568 | 13 |
+| Singles-ridge | 5 | 0.572 | 13 |
+| scPRINT-ridge | 6 | 0.574 | 13 |
+| MIN | 7 | 0.578 | 13 |
+| GEARS-fitness | 8 | 0.580 | 13 |
+| FS_LIN5_lam | 9 | 0.584 | 13 |
+| MID | 9 | 0.584 | 13 |
+| Opal-v1-API-K562 | 9 | 0.584 | 13 |
+| UCE-33L-ridge | 12 | 0.586 | 13 |
+| Geneformer-v2-ridge | 13 | 0.587 | 13 |
+| GenePT-ridge | 14 | 0.593 | 13 |
+| scFoundation-ridge | 15 | 0.595 | 13 |
+| GeneCompass-ridge | 16 | 0.597 | 13 |
+| ADD | 17 | 0.599 | 13 |
+| AE-Linear | 18 | 0.603 | 13 |
+| GenePert | 19 | 0.634 | 13 |
+| DeKegel-RF | 20 | 0.644 | 13 |
+| Geneformer-104M-ridge | 21 | 0.657 | 13 |
+| scGPT-PCA-ridge | 22 | 0.674 | 13 |
+| NG-MC | 23 | 0.771 | 13 |
+| NetProp | 24 | 1.000 | 13 |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+### Strong-negative interactions
+
+Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
+
+| Method | Point rank | Median AUROC | Labs |
+| --- | ---: | ---: | ---: |
+| GEARS-fitness | 1 | 0.735 | 17 |
+| Geneformer-104M-ridge | 2 | 0.676 | 17 |
+| NetProp | 3 | 0.663 | 17 |
+| scGPT-PCA-ridge | 4 | 0.654 | 17 |
+| ESM2-ridge | 5 | 0.650 | 17 |
+| MIN | 5 | 0.650 | 17 |
+| GenePT-ridge | 5 | 0.650 | 17 |
+| AE-Linear | 8 | 0.646 | 17 |
+| MID | 9 | 0.640 | 17 |
+| Opal-v1-API-K562 | 9 | 0.640 | 17 |
+| scBIG-module-ridge | 11 | 0.638 | 17 |
+| NG-MC | 11 | 0.638 | 17 |
+| FS_LIN5_lam | 13 | 0.636 | 17 |
+| scPRINT-ridge | 14 | 0.632 | 17 |
+| ADD | 15 | 0.629 | 17 |
+| GeneCompass-ridge | 16 | 0.626 | 17 |
+| Singles-ridge | 17 | 0.623 | 17 |
+| scGPT-human-ridge | 18 | 0.621 | 17 |
+| GenePert | 19 | 0.620 | 17 |
+| UCE-33L-ridge | 20 | 0.618 | 17 |
+| scFoundation-ridge | 21 | 0.617 | 17 |
+| DeKegel-RF | 22 | 0.605 | 17 |
+| Geneformer-v2-ridge | 23 | 0.584 | 17 |
+| scGPT-pancancer-ridge | 24 | 0.570 | 17 |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+Task b uses the MID fallback for Opal because its fixed checkpoint has no verified fold-specific training roster. Its k-shot correction uses eligible calibration pairs. The nine embedding heads fit their point estimates on the eligible fold and omit the second-lab interval reference.
+
+24 of 24 methods completed the supplement. The [supplemental receipts](supplemental-results.json) include attempt times and failures.
+
+## Run status by model
+
+The [archived amendments](external-receipts.zip) document the registered roster and attempts.
+
+| Model | Rebuilt development | Locked test | SHEN26 |
+| --- | --- | --- | --- |
+| ADD | Scored | Scored | Scored |
+| MIN | Scored | Scored | Scored |
+| MID | Scored | Scored | Scored |
+| FS_LIN5_lam | Scored | Scored | Scored |
+| AE-Linear | Scored | Scored | Scored |
+| GenePert | Scored | Scored | Scored |
+| Geneformer-104M-ridge | Scored | Scored | Scored |
+| scGPT-PCA-ridge | Scored | Scored | Scored |
+| GEARS-fitness | Scored | Scored | Scored |
+| NG-MC | Scored | Scored | Scored |
+| DeKegel-RF | Scored | Scored | Scored |
+| NetProp | Scored | Scored | Scored |
+| scBIG-module-ridge | Scored | Scored | Scored |
+| Singles-ridge | Scored | Scored | Scored |
+| GenePT-ridge | Scored | Scored | Scored |
+| ESM2-ridge | Scored | Scored | Scored |
+| Geneformer-v2-ridge | Scored | Scored | Scored |
+| scGPT-human-ridge | Scored | Scored | Scored |
+| scGPT-pancancer-ridge | Scored | Scored | Scored |
+| GeneCompass-ridge | Scored | Scored | Scored |
+| UCE-33L-ridge | Scored | Scored | Scored |
+| scFoundation-ridge | Scored | Scored | Scored |
+| scPRINT-ridge | Scored | Scored | Scored |
+| Opal-v1-API-K562 | Scored | Scored | Scored |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+## Registered development footprint
+
+Footprints use one CPU thread. The byte count covers the embedding or pretrained files used by the scorer. Training CPU time sums the development-fold fits. Inference timing includes target calibration. GenePert and Opal cache frozen predictions in the repeated-draw report.
+
+| Model | Fitted + target params | Embedding MiB | Peak MiB | Train CPU s | CPU s / 1k | Hardware |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| ADD | 0 + 6 | 0.00 | 366.61 | 0.438 | 0.00006 | Intel Core i7-14700K |
+| MIN | 0 + 6 | 0.00 | 366.22 | 0.391 | 0.00006 | Intel Core i7-14700K |
+| MID | 0 + 6 | 0.00 | 366.69 | 0.406 | 0.00006 | Intel Core i7-14700K |
+| FS_LIN5_lam | 0 + 6 | 0.00 | 366.36 | 0.391 | 0.00006 | Intel Core i7-14700K |
+| AE-Linear | 99904 + 6 | 98.84 | 577.73 | 14.547 | 0.00063 | Intel Core i7-14700K |
+| GenePert | 3072 + 6 | 98.84 | 2095.73 | 81.625 | 0.00057 | Intel Core i7-14700K |
+| Geneformer-104M-ridge | 13088 + 6 | 54.43 | 502.62 | 6.578 | 0.00041 | Intel Core i7-14700K |
+| scGPT-PCA-ridge | 8736 + 6 | 34.95 | 480.61 | 5.500 | 0.00041 | Intel Core i7-14700K |
+| GEARS-fitness | 69449 + 6 | 0.00 | 701.56 | 162.938 | 0.00031 | Intel Core i7-14700K |
+| NG-MC | 138128 + 6 | 0.00 | 429.84 | 91.766 | 0.00023 | Intel Core i7-14700K |
+| DeKegel-RF | 19679 + 6 | 0.00 | 523.72 | 69.719 | 0.00344 | Intel Core i7-14700K |
+| NetProp | 0 + 0 | 0.00 | 371.47 | 0.516 | 0.00175 | Intel Core i7-14700K |
+| scBIG-module-ridge | 159 + 6 | 0.00 | 448.33 | 3.391 | 0.00021 | Intel Core i7-14700K |
+| Singles-ridge | 6 + 6 | 0.00 | 367.93 | 1.328 | 0.00011 | Intel Core i7-14700K |
+| GenePT-ridge | 39 + 6 | 3.74 | 467.87 | 3.500 | 0.00057 | Intel Core i7-14700K |
+| ESM2-ridge | 39 + 6 | 1.18 | 441.97 | 2.938 | 0.00059 | Intel Core i7-14700K |
+| Geneformer-v2-ridge | 39 + 6 | 81.55 | 444.98 | 3.688 | 0.00058 | Intel Core i7-14700K |
+| scGPT-human-ridge | 39 + 6 | 34.88 | 444.13 | 3.234 | 0.00057 | Intel Core i7-14700K |
+| scGPT-pancancer-ridge | 39 + 6 | 34.51 | 443.77 | 3.219 | 0.00057 | Intel Core i7-14700K |
+| GeneCompass-ridge | 39 + 6 | 45.08 | 441.64 | 3.469 | 0.00057 | Intel Core i7-14700K |
+| UCE-33L-ridge | 39 + 6 | 85.57 | 442.84 | 3.547 | 0.00060 | Intel Core i7-14700K |
+| scFoundation-ridge | 39 + 6 | 51.72 | 442.60 | 3.250 | 0.00055 | Intel Core i7-14700K |
+| scPRINT-ridge | 39 + 6 | 18.11 | 443.11 | 3.219 | 0.00057 | Intel Core i7-14700K |
+| Opal-v1-API-K562 | 91809 + 6 | 0.63 | 565.88 | 1.969 | 0.00033 | Intel Core i7-14700K |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+scBIG-module-ridge transfers a module representation into a scalar readout.
+
+## Rank agreement across tracks
+
+| Cohort | Track and k | Track and k | Common methods | Kendall τ-b |
+| --- | --- | --- | ---: | ---: |
+| registered | dev/0 | fresh/0 | 23 | 0.032 |
+| registered | dev/0 | test/0 | 23 | 0.659 |
+| registered | dev/5 | fresh/5 | 47 | -0.071 |
+| registered | dev/5 | test/5 | 47 | 0.756 |
+| registered | dev/10 | fresh/10 | 47 | -0.114 |
+| registered | dev/10 | test/10 | 47 | 0.843 |
+| registered | dev/20 | fresh/20 | 47 | 0.008 |
+| registered | dev/20 | test/20 | 47 | 0.850 |
+| registered | dev/50 | fresh/50 | 47 | 0.548 |
+| registered | dev/50 | test/50 | 47 | 0.869 |
+| registered | fresh/0 | test/0 | 23 | 0.167 |
+| registered | fresh/5 | test/5 | 47 | -0.053 |
+| registered | fresh/10 | test/10 | 47 | -0.105 |
+| registered | fresh/20 | test/20 | 47 | -0.001 |
+| registered | fresh/50 | test/50 | 47 | 0.550 |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+## Historical (not the official ranking)
+
+The shipped pilot selected and reported on the same historically normalized development folds. The archived runs used an earlier cohort. NET_MLP and NET_ATT training code is unavailable in this checkout.
+
+### Shipped pilot status
+
+| Model | Shipped pilot |
+| --- | --- |
+| ADD | Scored |
+| MIN | Scored |
+| MID | Scored |
+| FS_LIN5_lam | Scored |
+| AE-Linear | Scored |
+| GenePert | Scored |
+| Geneformer-104M-ridge | Scored |
+| scGPT-PCA-ridge | Scored |
+| GEARS-fitness | Scored |
+| NG-MC | Scored |
+| DeKegel-RF | Scored |
+| NetProp | Scored |
+| scBIG-module-ridge | Scored |
+| Singles-ridge | Scored |
+| GenePT-ridge | Scored |
+| ESM2-ridge | Scored |
+| Geneformer-v2-ridge | Scored |
+| scGPT-human-ridge | Scored |
+| scGPT-pancancer-ridge | Scored |
+| GeneCompass-ridge | Scored |
+| UCE-33L-ridge | Scored |
+| scFoundation-ridge | Scored |
+| scPRINT-ridge | Scored |
+| Opal-v1-API-K562 | Scored |
+
+### Shipped development pilot
+
+#### Development, k = 0
 
 16 labs, 16 units.
 
@@ -862,7 +1427,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePert | 22 | 2.565 [1.638, 4.012] | indistinguishable |
 | DeKegel-RF | 23 | 2.760 [1.628, 4.620] | indistinguishable |
 
-### dev, k = 5
+#### Development, k = 5
 
 16 labs, 16 units.
 
@@ -874,14 +1439,14 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | Singles-ridge | k-shot | 4 | 0.814 [0.530, 1.176] | indistinguishable |
 | MIN | k-shot | 5 | 0.835 [0.552, 1.201] | indistinguishable |
 | UCE-33L-ridge | k-shot | 6 | 0.864 [0.570, 1.248] | indistinguishable |
-| scFoundation-ridge | k-shot | 7 | 0.864 [0.568, 1.235] | indistinguishable |
+| scFoundation-ridge | k-shot | 6 | 0.864 [0.568, 1.235] | indistinguishable |
 | FS_LIN5_lam | k-shot | 8 | 0.910 [0.596, 1.346] | indistinguishable |
 | scBIG-module-ridge | k-shot | 9 | 0.953 [0.671, 1.302] | indistinguishable |
 | GeneCompass-ridge | k-shot | 10 | 0.969 [0.680, 1.347] |  |
 | scGPT-human-ridge | k-shot | 11 | 0.976 [0.663, 1.405] | indistinguishable |
 | Geneformer-v2-ridge | k-shot | 12 | 0.982 [0.675, 1.400] |  |
 | scGPT-pancancer-ridge | k-shot | 13 | 0.999 [0.681, 1.414] | indistinguishable |
-| NetProp | k-shot | 14 | 0.999 [0.997, 1.000] | indistinguishable |
+| NetProp | k-shot | 13 | 0.999 [0.997, 1.000] | indistinguishable |
 | MID | frozen | 15 | 1.000 [1.000, 1.000] | indistinguishable |
 | NetProp | frozen | 15 | 1.000 [1.000, 1.000] | indistinguishable |
 | Opal-v1-API-K562 | frozen | 17 | 1.008 [0.999, 1.019] | indistinguishable |
@@ -916,7 +1481,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePert | frozen | 46 | 2.564 [1.638, 4.010] | indistinguishable |
 | DeKegel-RF | frozen | 47 | 2.760 [1.628, 4.618] | indistinguishable |
 
-### dev, k = 10
+#### Development, k = 10
 
 16 labs, 16 units.
 
@@ -970,7 +1535,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePert | frozen | 46 | 2.565 [1.638, 4.015] | indistinguishable |
 | DeKegel-RF | frozen | 47 | 2.761 [1.629, 4.623] | indistinguishable |
 
-### dev, k = 20
+#### Development, k = 20
 
 16 labs, 16 units.
 
@@ -1011,7 +1576,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | UCE-33L-ridge | frozen | 33 | 1.718 [1.225, 2.387] |  |
 | ESM2-ridge | frozen | 34 | 1.725 [1.330, 2.276] | indistinguishable |
 | NG-MC | frozen | 35 | 1.738 [1.180, 2.679] |  |
-| GeneCompass-ridge | frozen | 36 | 1.738 [1.251, 2.382] |  |
+| GeneCompass-ridge | frozen | 35 | 1.738 [1.251, 2.382] |  |
 | scBIG-module-ridge | frozen | 37 | 1.743 [1.207, 2.707] | indistinguishable |
 | scGPT-human-ridge | frozen | 38 | 1.772 [1.272, 2.447] |  |
 | Geneformer-v2-ridge | frozen | 39 | 1.801 [1.309, 2.484] |  |
@@ -1024,7 +1589,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePert | frozen | 46 | 2.563 [1.634, 4.013] |  |
 | DeKegel-RF | frozen | 47 | 2.763 [1.628, 4.625] |  |
 
-### dev, k = 50
+#### Development, k = 50
 
 16 labs, 16 units.
 
@@ -1032,7 +1597,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | --- | --- | ---: | ---: | --- |
 | ADD | k-shot | 1 | 0.410 [0.239, 0.618] |  |
 | Singles-ridge | k-shot | 2 | 0.411 [0.241, 0.619] | indistinguishable |
-| MID | k-shot | 3 | 0.411 [0.241, 0.619] | indistinguishable |
+| MID | k-shot | 2 | 0.411 [0.241, 0.619] | indistinguishable |
 | MIN | k-shot | 4 | 0.415 [0.245, 0.622] | indistinguishable |
 | FS_LIN5_lam | k-shot | 5 | 0.416 [0.248, 0.623] | indistinguishable |
 | Opal-v1-API-K562 | k-shot | 6 | 0.427 [0.249, 0.644] | indistinguishable |
@@ -1078,9 +1643,9 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GenePert | frozen | 46 | 2.569 [1.644, 4.015] |  |
 | DeKegel-RF | frozen | 47 | 2.758 [1.628, 4.607] |  |
 
-## Published historical rows
+### Published historical rows
 
-### dev, k = 0 (zero-shot)
+#### Development, k = 0
 
 18 labs, 18 units.
 
@@ -1097,7 +1662,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | GRAPH | 9 | 1.965 [1.461, 2.853] |  |
 | MLP | 10 | 2.080 [1.362, 3.619] |  |
 
-### dev, k = 10
+#### Development, k = 10
 
 18 labs, 18 units.
 
@@ -1117,7 +1682,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | MIN | 12 | 1.135 [0.831, 1.598] |  |
 | ADD | 13 | 1.388 [1.094, 1.767] |  |
 
-### dev, k = 20
+#### Development, k = 20
 
 18 labs, 18 units.
 
@@ -1137,7 +1702,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | MIN | 12 | 1.135 [0.831, 1.597] |  |
 | ADD | 13 | 1.388 [1.093, 1.768] |  |
 
-### dev, k = 50
+#### Development, k = 50
 
 18 labs, 18 units.
 
@@ -1147,17 +1712,17 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | FS_LIN5_lam | 2 | 0.427 [0.281, 0.601] | indistinguishable |
 | FS_GBM | 3 | 0.431 [0.296, 0.590] | indistinguishable |
 | FS_MLP | 4 | 0.433 [0.285, 0.609] | indistinguishable |
-| FS_LIN5x | 5 | 0.433 [0.287, 0.608] | indistinguishable |
+| FS_LIN5x | 4 | 0.433 [0.287, 0.608] | indistinguishable |
 | FS_GRAPH | 6 | 0.435 [0.284, 0.615] | indistinguishable |
 | FS_EMB_GenePT | 7 | 0.436 [0.285, 0.618] | indistinguishable |
 | NET_MLP | 8 | 0.438 [0.318, 0.582] | indistinguishable |
-| FS_EMB_Geneformer | 9 | 0.438 [0.288, 0.617] | indistinguishable |
-| FS_EMB_scGPT | 10 | 0.438 [0.286, 0.620] | indistinguishable |
+| FS_EMB_Geneformer | 8 | 0.438 [0.288, 0.617] | indistinguishable |
+| FS_EMB_scGPT | 8 | 0.438 [0.286, 0.620] | indistinguishable |
 | MID | 11 | 1.000 [1.000, 1.000] |  |
 | MIN | 12 | 1.134 [0.830, 1.597] |  |
 | ADD | 13 | 1.389 [1.095, 1.767] |  |
 
-### test, k = 0 (zero-shot)
+#### Locked test, k = 0
 
 4 labs, 31 units.
 
@@ -1174,7 +1739,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | EMB_GenePT | 9 | 1.993 [1.166, 3.681] | indistinguishable |
 | MLP | 10 | 2.121 [1.055, 5.183] | indistinguishable |
 
-### test, k = 10
+#### Locked test, k = 10
 
 4 labs, 31 units.
 
@@ -1194,7 +1759,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | MIN | 12 | 1.172 [0.727, 2.095] | indistinguishable |
 | ADD | 13 | 1.265 [0.604, 2.067] | indistinguishable |
 
-### test, k = 20
+#### Locked test, k = 20
 
 4 labs, 31 units.
 
@@ -1214,27 +1779,27 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | MIN | 12 | 1.172 [0.727, 2.094] | indistinguishable |
 | ADD | 13 | 1.265 [0.604, 2.067] | indistinguishable |
 
-### test, k = 50
+#### Locked test, k = 50
 
 4 labs, 31 units.
 
 | Method | Point rank | MSE / MID [95% CI] | vs point leader |
 | --- | ---: | ---: | --- |
 | NET_MLP | 1 | 0.381 [0.176, 0.629] |  |
-| NET_ATT | 2 | 0.381 [0.176, 0.630] | indistinguishable |
+| NET_ATT | 1 | 0.381 [0.176, 0.630] | indistinguishable |
 | FS_LIN5_lam | 3 | 0.393 [0.181, 0.655] | indistinguishable |
 | FS_LIN5x | 4 | 0.410 [0.183, 0.674] | indistinguishable |
 | FS_GRAPH | 5 | 0.416 [0.184, 0.688] | indistinguishable |
 | FS_EMB_scGPT | 6 | 0.417 [0.186, 0.688] | indistinguishable |
 | FS_EMB_GenePT | 7 | 0.418 [0.186, 0.687] | indistinguishable |
 | FS_EMB_Geneformer | 8 | 0.419 [0.188, 0.688] | indistinguishable |
-| FS_GBM | 9 | 0.419 [0.187, 0.696] | indistinguishable |
+| FS_GBM | 8 | 0.419 [0.187, 0.696] | indistinguishable |
 | FS_MLP | 10 | 0.420 [0.189, 0.691] | indistinguishable |
 | MID | 11 | 1.000 [1.000, 1.000] | indistinguishable |
 | MIN | 12 | 1.172 [0.727, 2.094] | indistinguishable |
 | ADD | 13 | 1.265 [0.604, 2.067] | indistinguishable |
 
-### fresh, k = 0 (zero-shot)
+#### Retrospective SHEN26, k = 0
 
 1 labs, 2 units.
 
@@ -1244,7 +1809,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | ADD | 2 | 1.028 [1.003, 1.054] | indistinguishable |
 | MIN | 3 | 1.177 [1.170, 1.183] | indistinguishable |
 
-### fresh, k = 5
+#### Retrospective SHEN26, k = 5
 
 1 labs, 2 units.
 
@@ -1255,7 +1820,7 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | MIN | 3 | 1.177 [1.170, 1.184] | indistinguishable |
 | FS_LIN5_lam | 4 | 1.350 [1.155, 1.577] | indistinguishable |
 
-### fresh, k = 20
+#### Retrospective SHEN26, k = 20
 
 1 labs, 2 units.
 
@@ -1266,25 +1831,10 @@ scBIG-module-ridge transfers the module representation into a scalar readout. Se
 | FS_LIN5_lam | 3 | 1.046 [0.950, 1.151] | indistinguishable |
 | MIN | 4 | 1.177 [1.170, 1.184] | indistinguishable |
 
-## Rank agreement across tracks
+### Rank agreement across tracks
 
 | Cohort | Track and k | Track and k | Common methods | Kendall τ-b |
 | --- | --- | --- | ---: | ---: |
-| registered | dev/0 | fresh/0 | 23 | 0.032 |
-| registered | dev/0 | test/0 | 23 | 0.659 |
-| registered | dev/5 | fresh/5 | 47 | -0.071 |
-| registered | dev/5 | test/5 | 47 | 0.756 |
-| registered | dev/10 | fresh/10 | 47 | -0.114 |
-| registered | dev/10 | test/10 | 47 | 0.843 |
-| registered | dev/20 | fresh/20 | 47 | 0.008 |
-| registered | dev/20 | test/20 | 47 | 0.850 |
-| registered | dev/50 | fresh/50 | 47 | 0.548 |
-| registered | dev/50 | test/50 | 47 | 0.869 |
-| registered | fresh/0 | test/0 | 23 | 0.167 |
-| registered | fresh/5 | test/5 | 47 | -0.053 |
-| registered | fresh/10 | test/10 | 47 | -0.105 |
-| registered | fresh/20 | test/20 | 47 | -0.001 |
-| registered | fresh/50 | test/50 | 47 | 0.550 |
 | historical | dev/0 | fresh/0 | 3 | 0.333 |
 | historical | dev/0 | test/0 | 10 | 0.867 |
 | historical | dev/10 | test/10 | 13 | 0.897 |
@@ -1302,12 +1852,12 @@ Lower ratios mean lower error. Each ratio compares a method's MSE with MID. The 
 
 Rank intervals are 95% bootstrap intervals from 2,000 replicates with seed 0. Development resamples labs; the test and fresh tracks resample labs, then cell lines. "Units better than MID" counts labs on development and cell lines on test and fresh.
 
-## Where the rows come from
+### Where the rows come from
 
 - Unmarked methods are built-in baselines you can re-score with `opal-bench-score fewshot`.
 - ³ marks cross-lab learners from the original run. Each had the same tuning budget, grouped four-fold cross-validation over training labs and a few-shot ridge head on [1, lo, hi, lo·hi, f] for FS_* methods. Their per-draw rows are published; their training code isn't included here.
 
-## Measured baseline footprint
+### Measured baseline footprint
 
 The few-shot footprint covers one end-to-end pass over shipped dev, locked test and fresh splits at each supported budget. Each auxiliary row covers one pass of its named task on the shipped data. Each method ran in a fresh CPU process with one BLAS thread on Windows 10 build 19045, Intel Core i7-14700K, Python 3.14.0, NumPy 2.3.5 and pandas 2.3.3. CPU seconds measure process user plus system time during imports, data loading, fitting or calibration, prediction and error computation. Peak RAM is the process peak working set in MiB. Both include scorer overhead.
 
@@ -1317,7 +1867,7 @@ The measured `Opal-v1-API-K562` entry uses the official API and the pinned publi
 
 Reproduce the footprint JSON with `python -X utf8 tools/measure_footprint.py --opal-v1 DIR --out leaderboard/footprint.json`. On Windows the profiling tool uses `psutil` for the peak working set. The Opal-v1-API-K562 runs used the public growth bundle's `horlbeck_K562` checkpoint and schema. Pass `--embedding-heads` with the locally supplied banks to include the embedding heads. Their measurements include bank loading, any projection and interval generation. Their parameter counts describe the fitted head, and the precomputed embeddings are inputs. Timings and RAM vary by host and run.
 
-### Few-shot
+#### Few-shot
 
 | Method | Params | Peak RAM (MiB) | CPU seconds |
 |---|---|---|---|
@@ -1345,7 +1895,7 @@ The historical run recorded parameter counts for these two networks.
 
 Only historical scores are available for `EMB_GenePT`, `EMB_Geneformer`, `EMB_scGPT`, `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EMB_scGPT`, `FS_GBM`, `FS_GRAPH`, `FS_LIN5x`, `FS_MLP`, `GBM`, `GRAPH`, `LIN5x`, `MLP`.
 
-### Auxiliary baselines
+#### Auxiliary baselines
 
 | Task | Method | Params | Peak RAM (MiB) | CPU seconds |
 |---|---|---|---|---|
@@ -1374,19 +1924,19 @@ Only historical scores are available for `EMB_GenePT`, `EMB_Geneformer`, `EMB_sc
 | c | BEST_RULE | 0 | 259.18 | 1.500 |
 | c | ATLAS | 328,752 | 258.03 | 6.344 |
 
-## Method names
+### Method names
 
 ADD = sa + sb. MIN = min(sa, sb). MID = ½(ADD + MIN). FS_LIN5_lam fits a ridge with λ = 0.1 to the k target pairs, using [1, lo, hi, lo+hi, lo·hi, |hi−lo|].
 
 LIN5x, GBM and MLP use singles, STRING and paralog features. EMB_* uses frozen GenePT, Geneformer or scGPT embeddings, while GRAPH uses GEARS-style STRING propagation. NET_ATT is an 844,801-parameter set-attention meta-learner; NET_MLP is a 582,657-parameter residual MLP.
 
-The first tables show published results from the 22-lab benchmark. Ranks and intervals retain their original comparison sets. Shipped-data tables appear separately below. Run `opal-bench-score table leaderboard/rows.csv.gz` to recompute ranks over the displayed methods.
+The first tables show published results from the 22-lab benchmark. Ranks and intervals retain their original comparison sets. Equal displayed scores share the highest original rank among the tied entries. Shipped-data tables appear separately below. Run `opal-bench-score table leaderboard/rows.csv.gz` to recompute ranks over the displayed methods.
 
-## Main track: few-shot held-out lab
+### Main track: few-shot held-out lab
 
-### Development: 18 labs, nested leave-one-lab-out, 20 draws
+#### Development: 18 labs, nested leave-one-lab-out, 20 draws
 
-#### k = 0
+##### k = 0
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1401,7 +1951,7 @@ The first tables show published results from the 22-lab benchmark. Ranks and int
 | GRAPH ³ | 1.965 | 11 [9–12] | 0.000 | 2/18 |
 | MLP ³ | 2.080 | 12 [6–12] | 0.000 | 2/18 |
 
-#### k = 10
+##### k = 10
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1419,7 +1969,7 @@ The first tables show published results from the 22-lab benchmark. Ranks and int
 | MIN | 1.135 | 13 [12–15] | 0.000 | 8/18 |
 | ADD | 1.388 | 15 [13–16] | 0.000 | 3/18 |
 
-#### k = 20
+##### k = 20
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1437,7 +1987,7 @@ The first tables show published results from the 22-lab benchmark. Ranks and int
 | MIN | 1.135 | 13 [12–15] | 0.000 | 8/18 |
 | ADD | 1.388 | 15 [13–16] | 0.000 | 3/18 |
 
-#### k = 50
+##### k = 50
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1445,21 +1995,21 @@ The first tables show published results from the 22-lab benchmark. Ranks and int
 | FS_LIN5_lam | 0.427 | 2 [1–5] | 0.168 | 18/18 |
 | FS_GBM ³ | 0.431 | 4 [2–11] | 0.006 | 18/18 |
 | FS_MLP ³ | 0.433 | 5 [2–9] | 0.023 | 18/18 |
-| FS_LIN5x ³ | 0.433 | 6 [3–8] | 0.002 | 17/18 |
+| FS_LIN5x ³ | 0.433 | 5 [3–8] | 0.002 | 17/18 |
 | FS_GRAPH ³ | 0.435 | 7 [2–10] | 0.008 | 17/18 |
 | FS_EMB_GenePT ³ | 0.436 | 8 [3–11] | 0.001 | 17/18 |
 | NET_MLP ³ | 0.438 | 9 [2–11] | 0.001 | 18/18 |
-| FS_EMB_Geneformer ³ | 0.438 | 10 [6–11] | 0.000 | 17/18 |
-| FS_EMB_scGPT ³ | 0.438 | 11 [4–11] | 0.000 | 17/18 |
+| FS_EMB_Geneformer ³ | 0.438 | 9 [6–11] | 0.000 | 17/18 |
+| FS_EMB_scGPT ³ | 0.438 | 9 [4–11] | 0.000 | 17/18 |
 | MID | 1.000 | 12 [12–14] | 0.000 | 0/18 |
 | MIN | 1.134 | 13 [12–15] | 0.000 | 8/18 |
 | ADD | 1.389 | 15 [13–16] | 0.000 | 3/18 |
 
-### Locked test: 4 labs, 31 cell lines, 20 draws
+#### Locked test: 4 labs, 31 cell lines, 20 draws
 
 These labs were never used to choose or tune any few-shot method. They were used in earlier zero-shot pilots, so the test is unused for this task but not pristine.
 
-#### k = 0
+##### k = 0
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1474,7 +2024,7 @@ These labs were never used to choose or tune any few-shot method. They were used
 | EMB_GenePT ³ | 1.993 | 11 [6–12] | 0.000 | 11/31 |
 | MLP ³ | 2.121 | 12 [4–12] | 0.000 | 3/31 |
 
-#### k = 10
+##### k = 10
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1492,7 +2042,7 @@ These labs were never used to choose or tune any few-shot method. They were used
 | MIN | 1.172 | 13 [12–16] | 0.000 | 24/31 |
 | ADD | 1.265 | 14 [2–16] | 0.004 | 1/31 |
 
-#### k = 20
+##### k = 20
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1510,29 +2060,29 @@ These labs were never used to choose or tune any few-shot method. They were used
 | MIN | 1.172 | 13 [12–16] | 0.000 | 24/31 |
 | ADD | 1.265 | 14 [6–16] | 0.004 | 1/31 |
 
-#### k = 50
+##### k = 50
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
 | NET_MLP ³ | 0.381 | 1 [1–3] | 0.370 | 31/31 |
-| NET_ATT ³ | 0.381 | 2 [1–4] | 0.360 | 31/31 |
+| NET_ATT ³ | 0.381 | 1 [1–4] | 0.360 | 31/31 |
 | FS_LIN5_lam | 0.393 | 4 [3–5] | 0.000 | 31/31 |
 | FS_LIN5x ³ | 0.410 | 5 [3–5] | 0.000 | 29/31 |
 | FS_GRAPH ³ | 0.416 | 6 [4–11] | 0.000 | 28/31 |
 | FS_EMB_scGPT ³ | 0.417 | 7 [6–9] | 0.000 | 28/31 |
 | FS_EMB_GenePT ³ | 0.418 | 8 [6–9] | 0.000 | 28/31 |
 | FS_EMB_Geneformer ³ | 0.419 | 9 [7–10] | 0.000 | 28/31 |
-| FS_GBM ³ | 0.419 | 10 [6–11] | 0.000 | 28/31 |
+| FS_GBM ³ | 0.419 | 9 [6–11] | 0.000 | 28/31 |
 | FS_MLP ³ | 0.420 | 11 [9–11] | 0.000 | 29/31 |
 | MID | 1.000 | 12 [12–13] | 0.000 | 0/31 |
 | MIN | 1.172 | 13 [12–16] | 0.000 | 24/31 |
 | ADD | 1.265 | 14 [12–16] | 0.001 | 1/31 |
 
-### Fresh screen: SHEN26, 2 cell lines, 50 draws
+#### Retrospective SHEN26, 2 cell lines, 50 draws
 
 This 2026 screen was never used during development and is not one of the 22 labs.
 
-#### k = 0
+##### k = 0
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1540,7 +2090,7 @@ This 2026 screen was never used during development and is not one of the 22 labs
 | ADD | 1.028 | 2 [2–2] | 0.000 | 0/2 |
 | MIN | 1.177 | 4 [4–4] | 0.000 | 0/2 |
 
-#### k = 5
+##### k = 5
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1549,7 +2099,7 @@ This 2026 screen was never used during development and is not one of the 22 labs
 | MIN | 1.177 | 5 [5–6] | 0.000 | 0/2 |
 | FS_LIN5_lam | 1.350 | 7 [5–7] | 0.000 | 0/2 |
 
-#### k = 20
+##### k = 20
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1558,9 +2108,9 @@ This 2026 screen was never used during development and is not one of the 22 labs
 | FS_LIN5_lam | 1.046 | 4 [2–5] | 0.000 | 1/2 |
 | MIN | 1.177 | 6 [6–6] | 0.000 | 0/2 |
 
-## Zero-shot and auxiliary tasks (22 labs)
+### Zero-shot and auxiliary tasks (22 labs)
 
-### Task a: held-out lab (LOLO), zero-shot pair-score MSE
+#### Task a: held-out lab (LOLO), zero-shot pair-score MSE
 22 labs, 411,098 pairs. Ratios < 1 favour the method. CI = lab bootstrap.
 
 | method | geo-mean MSE | vs MID (best fixed rule): ratio [95% CI] wins | vs MIN: ratio [95% CI] wins |
@@ -1572,7 +2122,7 @@ This 2026 screen was never used during development and is not one of the 22 labs
 | ADD | 0.0990 | 1.361 [1.086, 1.729] 4/22 | 1.174 [0.727, 1.897] 7/22 |
 | LIN5 | 0.1175 | 1.616 [1.195, 2.262] 7/22 | 1.394 [1.008, 1.953] 11/22 |
 
-### Task a_fs20: held-out lab, few-shot track (20 calibration pairs per lab; scored on the rest)
+#### Task a_fs20: held-out lab, few-shot track (20 calibration pairs per lab; scored on the rest)
 
 | method | geo-mean MSE | vs FS_BEST_RULE: ratio [95% CI] wins | vs MID (best fixed rule): ratio [95% CI] wins |
 |---|---|---|---|
@@ -1585,7 +2135,7 @@ This 2026 screen was never used during development and is not one of the 22 labs
 | ADD | 0.0990 | 1.736 [1.349, 2.361] 1/22 | 1.360 [1.086, 1.727] 4/22 |
 | LIN5 | 0.1176 | 2.063 [1.400, 3.138] 5/22 | 1.616 [1.195, 2.262] 7/22 |
 
-### Task b: held-out genes within lab (both genes unseen in-lab), MSE
+#### Task b: held-out genes within lab (both genes unseen in-lab), MSE
 18 labs with >= 1,000 pairs, 81,885 test pairs.
 
 | method | geo-mean MSE | vs LIN5: ratio [95% CI] wins | vs MID (best fixed rule): ratio [95% CI] wins |
@@ -1597,7 +2147,7 @@ This 2026 screen was never used during development and is not one of the 22 labs
 | ATLAS | 0.1002 | 3.281 [2.401, 4.475] 0/18 | 1.256 [1.091, 1.516] 3/18 |
 | ADD | 0.1061 | 3.474 [2.292, 5.578] 0/18 | 1.330 [1.000, 1.786] 4/18 |
 
-### Task c: strong negative interaction (robust z of gA <= -2), per-lab AUROC
+#### Task c: strong negative interaction (robust z of gA <= -2), per-lab AUROC
 
 | method | median AUROC [95% CI] | wins vs rule | median ΔAUROC vs rule |
 |---|---|---|---|
@@ -1606,7 +2156,7 @@ This 2026 screen was never used during development and is not one of the 22 labs
 | RULE_ADD_MINUS_MIN | 0.708 [0.583, 0.814] | 0/22 | +0.000 |
 | LIN5 | 0.621 [0.521, 0.747] | 4/22 | -0.055 |
 
-### Task d: cross-lab reproducibility (descriptive)
+#### Task d: cross-lab reproducibility (descriptive)
 93 lab pairs with >= 20 shared pairs. Median between-lab Spearman rho of gA = 0.211 (lab-bootstrap 95% CI 0.128 to 0.280). rho vs log(overlap): -0.052.
 
 | lab | median rho with other labs |
@@ -1634,13 +2184,13 @@ This 2026 screen was never used during development and is not one of the 22 labs
 | SLC25 | -0.017 |
 | DIEHL21 | -0.240 |
 
-## Shipped data only: 17 labs, reproduced by `pytest`
+### Shipped data only: 17 labs, reproduced by `pytest`
 
 These are the numbers anyone can regenerate from this repo alone. dev here is the 16 shipped dev labs, and test is BURGOLD25, the only shipped test lab.
 
-### dev: 16 labs, 16 units
+#### dev: 16 labs, 16 units
 
-#### k = 0
+##### k = 0
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1648,7 +2198,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | MIN | 1.199 | 2 [1–3] | 0.139 | 7/16 |
 | ADD | 1.357 | 3 [2–3] | 0.011 | 3/16 |
 
-#### k = 10
+##### k = 10
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1657,7 +2207,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | MIN | 1.200 | 3 [2–4] | 0.000 | 7/16 |
 | ADD | 1.357 | 4 [3–4] | 0.003 | 3/16 |
 
-#### k = 20
+##### k = 20
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1666,7 +2216,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | MIN | 1.199 | 3 [2–4] | 0.000 | 7/16 |
 | ADD | 1.357 | 4 [3–4] | 0.000 | 3/16 |
 
-#### k = 50
+##### k = 50
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1675,9 +2225,9 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | MIN | 1.198 | 3 [2–4] | 0.000 | 7/16 |
 | ADD | 1.357 | 4 [3–4] | 0.000 | 3/16 |
 
-### test: 1 labs, 1 units
+#### test: 1 labs, 1 units
 
-#### k = 0
+##### k = 0
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1685,7 +2235,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | MID | 1.000 | 2 [2–2] | 0.000 | 0/1 |
 | ADD | 1.745 | 3 [3–3] | 0.000 | 0/1 |
 
-#### k = 10
+##### k = 10
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1694,7 +2244,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | MID | 1.000 | 3 [3–3] | 0.000 | 0/1 |
 | ADD | 1.745 | 4 [4–4] | 0.000 | 0/1 |
 
-#### k = 20
+##### k = 20
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1703,7 +2253,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | MID | 1.000 | 3 [3–3] | 0.000 | 0/1 |
 | ADD | 1.745 | 4 [4–4] | 0.000 | 0/1 |
 
-#### k = 50
+##### k = 50
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1712,9 +2262,9 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | MID | 1.000 | 3 [3–3] | 0.000 | 0/1 |
 | ADD | 1.745 | 4 [4–4] | 0.000 | 0/1 |
 
-### fresh: 1 labs, 2 units
+#### Retrospective SHEN26: 1 lab, 2 units
 
-#### k = 0
+##### k = 0
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1722,7 +2272,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | ADD | 1.028 | 2 [2–2] | 0.000 | 0/2 |
 | MIN | 1.177 | 3 [3–3] | 0.000 | 0/2 |
 
-#### k = 5
+##### k = 5
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1731,7 +2281,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | MIN | 1.177 | 3 [3–4] | 0.000 | 0/2 |
 | FS_LIN5_lam | 1.350 | 4 [3–4] | 0.000 | 0/2 |
 
-#### k = 20
+##### k = 20
 
 | method | ratio vs MID | rank [95% CI] | P(rank 1) | units better than MID |
 |---|---|---|---|---|
@@ -1740,9 +2290,9 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | FS_LIN5_lam | 1.046 | 3 [1–3] | 0.227 | 1/2 |
 | MIN | 1.177 | 4 [4–4] | 0.000 | 0/2 |
 
-### Tasks a–d on the 17 shipped labs
+#### Tasks a–d on the 17 shipped labs
 
-#### Task a: held-out lab (LOLO), zero-shot pair-score MSE
+##### Task a: held-out lab (LOLO), zero-shot pair-score MSE
 17 labs, 334,669 pairs. Ratios < 1 favour the method. CI = lab bootstrap.
 
 | method | geo-mean MSE | vs MID (best fixed rule): ratio [95% CI] wins | vs MIN: ratio [95% CI] wins |
@@ -1754,7 +2304,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | ADD | 0.1145 | 1.377 [1.087, 1.758] 3/17 | 1.192 [0.713, 2.040] 5/17 |
 | LIN5 | 0.1527 | 1.836 [1.242, 2.892] 7/17 | 1.589 [1.076, 2.434] 8/17 |
 
-#### Task a_fs20: held-out lab, few-shot track (20 calibration pairs per lab; scored on the rest)
+##### Task a_fs20: held-out lab, few-shot track (20 calibration pairs per lab; scored on the rest)
 
 | method | geo-mean MSE | vs FS_BEST_RULE: ratio [95% CI] wins | vs MID (best fixed rule): ratio [95% CI] wins |
 |---|---|---|---|
@@ -1767,7 +2317,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | ADD | 0.1145 | 1.697 [1.261, 2.392] 1/17 | 1.376 [1.086, 1.757] 3/17 |
 | LIN5 | 0.1528 | 2.265 [1.411, 3.874] 4/17 | 1.836 [1.242, 2.893] 6/17 |
 
-#### Task b: held-out genes within lab (both genes unseen in-lab), MSE
+##### Task b: held-out genes within lab (both genes unseen in-lab), MSE
 13 labs with >= 1,000 pairs, 66,676 test pairs.
 
 | method | geo-mean MSE | vs LIN5: ratio [95% CI] wins | vs MID (best fixed rule): ratio [95% CI] wins |
@@ -1779,7 +2329,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | MIN | 0.1181 | 3.254 [2.227, 5.093] 0/13 | 1.189 [0.796, 1.789] 6/13 |
 | ADD | 0.1329 | 3.661 [2.153, 6.693] 0/13 | 1.338 [0.962, 1.884] 3/13 |
 
-#### Task c: strong negative interaction (robust z of gA <= -2), per-lab AUROC
+##### Task c: strong negative interaction (robust z of gA <= -2), per-lab AUROC
 
 | method | median AUROC [95% CI] | wins vs rule | median ΔAUROC vs rule |
 |---|---|---|---|
@@ -1788,7 +2338,7 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | RULE_ADD_MINUS_MIN | 0.722 [0.573, 0.823] | 0/17 | +0.000 |
 | LIN5 | 0.665 [0.530, 0.799] | 4/17 | -0.043 |
 
-#### Task d: cross-lab reproducibility (descriptive)
+##### Task d: cross-lab reproducibility (descriptive)
 46 lab pairs with >= 20 shared pairs. Median between-lab Spearman rho of gA = 0.261 (lab-bootstrap 95% CI 0.198 to 0.350). rho vs log(overlap): +0.025.
 
 | lab | median rho with other labs |
@@ -1810,11 +2360,11 @@ These are the numbers anyone can regenerate from this repo alone. dev here is th
 | SLC25 | -0.090 |
 | DIEHL21 | -0.300 |
 
-## Shipped few-shot comparison
+### Shipped few-shot comparison
 
 Nine embedding baselines use the same ridge head on distinct, pinned banks. The shipped comparison also includes the official K562 API run, `Opal-v1-API-K562`. The [few-shot comparison](shipped-fewshot.json) gives ratios against MID for each method and ships alongside the original full-data leaderboard. The [adapter documentation](../README.md#foundation-model-adapters) records the checkpoint representations and how to reproduce the comparison.
 
-### At k = 20
+#### At k = 20
 
 | Method | Development | Locked test | Fresh SHEN26 |
 |---|---:|---:|---:|
@@ -1830,7 +2380,7 @@ Nine embedding baselines use the same ridge head on distinct, pinned banks. The 
 | scFoundation-ridge | 1.409 | 0.373 | 1.918 |
 | scPRINT-ridge | 1.434 | 0.369 | 1.957 |
 
-## Supplemental tracks
+### Supplemental tracks
 
 These tables cover every shipped split and calibration budget. They retain the historical model roster at each budget. A method with only published aggregate error rows is listed below the relevant supplemental table because its pair predictions can't be reconstructed from MSE.
 
@@ -1840,9 +2390,9 @@ MSE and mean interval width are in normalized growth units squared and normalize
 
 Reproduce the tables with `opal-bench-score tracks --data data/redistributable --opal-v1 DIR --baseline-intervals --training-intervals --historical-rows leaderboard/rows.csv.gz`. Add `--embedding-heads` with the banks described in the [README](../README.md#foundation-model-adapters) to reproduce their rows.
 
-### Shipped development
+#### Shipped development
 
-#### Measured pairs, k = 0
+##### Measured pairs, k = 0
 
 | method | MSE | unseen MSE | one unseen MSE | both unseen MSE | synergy precision | synergy recall | buffering precision | buffering recall | 90% coverage | mean interval width |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1862,7 +2412,7 @@ Reproduce the tables with `opal-bench-score tracks --data data/redistributable -
 
 Historical few-shot scores only for `EMB_GenePT`, `EMB_Geneformer`, `EMB_scGPT`, `GBM`, `GRAPH`, `LIN5x`, `MLP`.
 
-#### Measured pairs, k = 10
+##### Measured pairs, k = 10
 
 | method | MSE | unseen MSE | one unseen MSE | both unseen MSE | synergy precision | synergy recall | buffering precision | buffering recall | 90% coverage | mean interval width |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1883,7 +2433,7 @@ Historical few-shot scores only for `EMB_GenePT`, `EMB_Geneformer`, `EMB_scGPT`,
 
 Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EMB_scGPT`, `FS_GBM`, `FS_GRAPH`, `FS_LIN5x`, `FS_MLP`, `NET_ATT`, `NET_MLP`.
 
-#### Measured pairs, k = 20
+##### Measured pairs, k = 20
 
 | method | MSE | unseen MSE | one unseen MSE | both unseen MSE | synergy precision | synergy recall | buffering precision | buffering recall | 90% coverage | mean interval width |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1904,7 +2454,7 @@ Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EM
 
 Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EMB_scGPT`, `FS_GBM`, `FS_GRAPH`, `FS_LIN5x`, `FS_MLP`, `NET_ATT`, `NET_MLP`.
 
-#### Measured pairs, k = 50
+##### Measured pairs, k = 50
 
 | method | MSE | unseen MSE | one unseen MSE | both unseen MSE | synergy precision | synergy recall | buffering precision | buffering recall | 90% coverage | mean interval width |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1925,9 +2475,9 @@ Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EM
 
 Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EMB_scGPT`, `FS_GBM`, `FS_GRAPH`, `FS_LIN5x`, `FS_MLP`, `NET_ATT`, `NET_MLP`.
 
-### Shipped locked test
+#### Shipped locked test
 
-#### Measured pairs, k = 0
+##### Measured pairs, k = 0
 
 | method | MSE | unseen MSE | one unseen MSE | both unseen MSE | synergy precision | synergy recall | buffering precision | buffering recall | 90% coverage | mean interval width |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1947,7 +2497,7 @@ Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EM
 
 Historical few-shot scores only for `EMB_GenePT`, `EMB_Geneformer`, `EMB_scGPT`, `GBM`, `GRAPH`, `LIN5x`, `MLP`.
 
-#### Measured pairs, k = 10
+##### Measured pairs, k = 10
 
 | method | MSE | unseen MSE | one unseen MSE | both unseen MSE | synergy precision | synergy recall | buffering precision | buffering recall | 90% coverage | mean interval width |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1968,7 +2518,7 @@ Historical few-shot scores only for `EMB_GenePT`, `EMB_Geneformer`, `EMB_scGPT`,
 
 Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EMB_scGPT`, `FS_GBM`, `FS_GRAPH`, `FS_LIN5x`, `FS_MLP`, `NET_ATT`, `NET_MLP`.
 
-#### Measured pairs, k = 20
+##### Measured pairs, k = 20
 
 | method | MSE | unseen MSE | one unseen MSE | both unseen MSE | synergy precision | synergy recall | buffering precision | buffering recall | 90% coverage | mean interval width |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1989,7 +2539,7 @@ Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EM
 
 Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EMB_scGPT`, `FS_GBM`, `FS_GRAPH`, `FS_LIN5x`, `FS_MLP`, `NET_ATT`, `NET_MLP`.
 
-#### Measured pairs, k = 50
+##### Measured pairs, k = 50
 
 | method | MSE | unseen MSE | one unseen MSE | both unseen MSE | synergy precision | synergy recall | buffering precision | buffering recall | 90% coverage | mean interval width |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -2010,9 +2560,9 @@ Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EM
 
 Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EMB_scGPT`, `FS_GBM`, `FS_GRAPH`, `FS_LIN5x`, `FS_MLP`, `NET_ATT`, `NET_MLP`.
 
-### Fresh SHEN26
+#### Retrospective SHEN26
 
-#### Measured pairs, k = 0
+##### Measured pairs, k = 0
 
 | method | MSE | unseen MSE | one unseen MSE | both unseen MSE | synergy precision | synergy recall | buffering precision | buffering recall | 90% coverage | mean interval width |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -2030,7 +2580,7 @@ Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EM
 | scGPT-pancancer-ridge | 0.2638 | 0.1920 | 0.1835 | 0.2064 | 0.1282 | 0.1282 | 0.2308 | 0.2308 | 0.5203 † | 0.6062 † |
 | scPRINT-ridge | 0.2538 | 0.1774 | 0.1654 | 0.1976 | 0.0897 | 0.0897 | 0.2179 | 0.2179 | 0.5105 † | 0.5793 † |
 
-#### Measured pairs, k = 5
+##### Measured pairs, k = 5
 
 | method | MSE | unseen MSE | one unseen MSE | both unseen MSE | synergy precision | synergy recall | buffering precision | buffering recall | 90% coverage | mean interval width |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -2049,7 +2599,7 @@ Historical few-shot scores only for `FS_EMB_GenePT`, `FS_EMB_Geneformer`, `FS_EM
 | scGPT-pancancer-ridge | 0.2989 | 0.2224 | 0.2171 | 0.2312 | 0.0842 | 0.0842 | 0.1595 | 0.1595 | 0.4749 † | 0.6031 † |
 | scPRINT-ridge | 0.2995 | 0.2288 | 0.2181 | 0.2470 | 0.0784 | 0.0784 | 0.1574 | 0.1574 | 0.4186 † | 0.5329 † |
 
-#### Measured pairs, k = 20
+##### Measured pairs, k = 20
 
 | method | MSE | unseen MSE | one unseen MSE | both unseen MSE | synergy precision | synergy recall | buffering precision | buffering recall | 90% coverage | mean interval width |
 |---|---|---|---|---|---|---|---|---|---|---|

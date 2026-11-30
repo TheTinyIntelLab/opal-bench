@@ -14,20 +14,20 @@ This audit records the source terms checked on 25 Nov 2026. It uses the Europe P
 | BURGOLD25 | Burgold 2025, Nat Commun | Cas9 | Zenodo 10.5281/zenodo.17191951; PMC12808759 | **CC BY 4.0** (article and deposit) | yes | data (+ test cell line) |
 | DEDE20 | Dede 2020, Genome Biol | enCas12a | figshare 13101142; PMC7558751 | CC BY 4.0 (article); CC BY + CC0 (deposit) | yes | data |
 | SLC25 | Wolf 2025, Mol Syst Biol | Cas9 | Dataset EV3, PMC12130552 | **CC BY 4.0** | yes | data |
-| ABBVIE25 | Cell Rep 2025 | enAsCas12a | Table S2, 10.1016/j.celrep.2025.116512 | **CC BY-NC-ND 4.0** | **no** (no derivatives) | excluded |
-| KLINGBEIL24 | Klingbeil 2024, Cancer Discov | paired SpCas9 | AACR figshare 27938723; PMC11609825 | article **CC BY-NC-ND 4.0**; figshare item says CC BY → conflict, stricter applied | **no** | excluded |
-| SCHEMATIC25 | Fong 2025, Nat Genet | Cas9 dual guide | Suppl. Data 1, 10.1038/s41588-024-01971-9 | publisher terms (no open licence) | **no** | excluded |
-| DU17 | Du 2017, Nat Methods | CRISPRi | Suppl. Data Set 3, 10.1038/nmeth.4286 | publisher terms | **no** | excluded |
-| HAN17 | Han 2017, Nat Biotechnol | Cas9 double knockout | Suppl. Table 4, 10.1038/nbt.3834 | publisher terms | **no** | excluded |
+| ABBVIE25 | Cell Rep 2025 | enAsCas12a | Table S2, 10.1016/j.celrep.2025.116512 | **CC BY-NC-ND 4.0** | **no** (no derivatives) | supplemental candidate |
+| KLINGBEIL24 | Klingbeil 2024, Cancer Discov | paired SpCas9 | AACR figshare 27938723; PMC11609825 | article **CC BY-NC-ND 4.0**; figshare item says CC BY → conflict, stricter applied | **no** | registered locked test |
+| SCHEMATIC25 | Fong 2025, Nat Genet | Cas9 dual guide | Suppl. Data 1, 10.1038/s41588-024-01971-9 | publisher terms (no open licence) | **no** | registered locked test |
+| DU17 | Du 2017, Nat Methods | CRISPRi | Suppl. Data Set 3, 10.1038/nmeth.4286 | publisher terms | **no** | registered development |
+| HAN17 | Han 2017, Nat Biotechnol | Cas9 double knockout | Suppl. Table 4, 10.1038/nbt.3834 | publisher terms | **no** | registered locked test |
 | PARPI25 | Restricted study ID in the external comparison brief | — | Source and terms pending verification | Restricted by the comparison rules | **no** | excluded; absent from the current split roster |
-| SHEN26 (fresh) | Shen 2026, Natl Sci Rev | Cas9 dual guide | PMC13715443 (10.1093/nsr/nwag565), Table S2 raw counts, rescored | **CC BY 4.0** | yes | data/fresh |
+| SHEN26 (retrospective) | Shen 2026, Natl Sci Rev | Cas9 dual guide | PMC13715443 (10.1093/nsr/nwag565), Table S2 raw counts, rescored | **CC BY 4.0** | yes | data/fresh |
 | Pair priors | STRING v12 combined score; Ensembl Compara paralog identity | – | string-db.org licensing; Ensembl disclaimer | STRING: attribution (CC BY terms); Ensembl: no restrictions | yes | bench_priors |
 
 ## What ships here
 
-The lab-level table contains 334,669 pairs from 17 labs. Fresh SHEN26 and the BURGOLD25 test cell-line table ship separately. Each data file keeps its source terms, including GPL-3.0-or-later requirements for the SLKB-derived files.
+The lab-level table contains 334,669 pairs from 17 labs. Retrospective SHEN26 and the BURGOLD25 test cell-line table ship separately. Each data file keeps its source terms, including GPL-3.0-or-later requirements for the SLKB-derived files.
 
-ABBVIE25, KLINGBEIL24, SCHEMATIC25, DU17, HAN17 and PARPI25 are excluded. `tools/audit_external.py` checks the tracked screen tables for all six IDs. The first five have archived aggregate errors. The [model cards](src/external) document the licences and provenance of model inputs.
+The checkout excludes input data from ABBVIE25, KLINGBEIL24, SCHEMATIC25, DU17, HAN17 and PARPI25. DU17 is in registered development. KLINGBEIL24, SCHEMATIC25 and HAN17 are in the registered locked test. ABBVIE25 has historical aggregate errors, and PARPI25 awaits source verification. `tools/audit_external.py` checks the tracked screen tables for all six IDs. The checkout keeps checksums and receipts for restricted evaluations. The [model cards](src/external) document the licences and provenance of model inputs.
 
 `leaderboard/rows.csv.gz` contains per-draw MSE summaries for all 22 labs. Those aggregate errors aren't the underlying screen data.
 

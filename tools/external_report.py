@@ -1,6 +1,7 @@
 """Summarize preregistered errors and historical rows without re-scoring labels."""
 
 import argparse
+import hashlib
 from itertools import combinations
 import json
 from pathlib import Path
@@ -15,6 +16,20 @@ from opal_bench.leaderboard import RETIRED_OPAL_METHODS
 
 ROOT = Path(ROOT)
 PREVIOUS_OPAL_LABEL = "Opal v1"
+TRACK_NAMES = {"dev": "Development", "test": "Locked test", "fresh": "Retrospective SHEN26"}
+OPAL_NOTE = (
+    "*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. "
+    "In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. "
+    "It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*"
+)
+
+
+def displayed_ranks(values, *, descending=False):
+    displayed = [f"{value:.3f}" for value in values]
+    ranks = {}
+    for rank, value in enumerate(sorted(displayed, key=float, reverse=descending), start=1):
+        ranks.setdefault(value, rank)
+    return [ranks[value] for value in displayed]
 
 
 def summarize(rows):
@@ -36,6 +51,8 @@ def summarize(rows):
     values = [group.to_numpy() for _, group in units.groupby(level="lab")]
     labs = np.asarray([v.mean(axis=0) for v in values])
     center = labs.mean(axis=0)
+    ratios = np.exp(center)
+    ranks = displayed_ranks(ratios)
     order = np.argsort(center, kind="stable")
     resamples = np.zeros((2000, len(names)))
     rng = np.random.default_rng(0)
@@ -70,9 +87,9 @@ def summarize(rows):
     for i in order:
         leader = names[order[0]]
         comparison = corrected.get(tuple(sorted((leader, names[i]))))
-        output.append(dict(model=names[i], ratio=float(np.exp(center[i])),
+        output.append(dict(model=names[i], ratio=float(ratios[i]),
                            interval=ci[:, i].tolist() if len(units) > 1 else None,
-                           rank=1 + int((center < center[i]).sum()),
+                           rank=ranks[i],
                            tied_with_leader=comparison is not None and comparison >= 0.05))
     return {"labs": n, "units": len(units), "scores": output,
             "omitted_incomplete": sorted(set(rows.model) - set(complete)),
@@ -174,6 +191,37 @@ def model_variant(name):
     return method, "k-shot" if method != name or method == "FS_LIN5_lam" else "frozen"
 
 
+def overall_scores(tables, methods):
+    """Score complete k-shot methods on both registered holdouts."""
+    tracks = ("test", "fresh")
+    budgets = [k for k in BUDGETS if k > 0]
+    cells = {}
+    for track in tracks:
+        for k in budgets:
+            table = tables.get(f"{track}/{k}")
+            if table is None:
+                continue
+            cells[(track, k)] = {method: row["ratio"] for row in table["scores"]
+                                 for method, variant in [model_variant(row["model"])]
+                                 if variant == "k-shot"}
+    expected = [(track, k) for track in tracks for k in budgets]
+    ranked, incomplete = [], {}
+    for method in methods:
+        missing = [f"{track}/{k}" for track, k in expected if method not in cells.get((track, k), {})]
+        if missing:
+            incomplete[method] = missing
+            continue
+        ratios = {track: [cells[(track, k)][method] for k in budgets] for track in tracks}
+        track_means = {track: float(np.exp(np.mean(np.log(values)))) for track, values in ratios.items()}
+        points = float(100 / np.exp(np.mean(np.log(list(track_means.values())))))
+        ranked.append({"model": method, "score": points, "track_ratios": track_means,
+                       "ratios_by_budget": {track: dict(zip(budgets, values)) for track, values in ratios.items()}})
+    ranked.sort(key=lambda row: (-row["score"], row["model"]))
+    for row, rank in zip(ranked, displayed_ranks([row["score"] for row in ranked], descending=True)):
+        row["rank"] = rank
+    return {"tracks": list(tracks), "budgets": budgets, "scores": ranked, "unranked": incomplete}
+
+
 def describe(report, show_variants):
     variant_column = " Variant |" if show_variants else ""
     variant_rule = " --- |" if show_variants else ""
@@ -191,6 +239,65 @@ def describe(report, show_variants):
     if report["omitted_incomplete"]:
         lines.extend(["Incomplete coverage. " + ", ".join(report["omitted_incomplete"]) + ".", ""])
     return lines
+
+
+def noise_note(estimate):
+    if estimate is None:
+        return "Noise ceiling (replicate MSE / MID). Unavailable for this aggregation."
+    if estimate["covered_units"] == 0:
+        return "Noise ceiling (replicate MSE / MID). No matched replicate units."
+    return (f"Noise ceiling (replicate MSE / MID, k = 0). {estimate['covered_ratio_vs_mid']:.3f} "
+            f"over {estimate['covered_units']} of {estimate['units']} units.")
+
+
+def lab_scores(rows):
+    rows = rows.assign(log_ratio=np.log(rows.mse / rows.mid))
+    ratios = np.exp(rows.groupby(["unit", "model", "k"]).log_ratio.mean()
+                    .groupby(["model", "k"]).mean().unstack("k"))
+    ranks = {}
+    for k, values in ratios.items():
+        scored = values.dropna()
+        ranks[k] = dict(zip(scored.index, displayed_ranks(scored)))
+    output = []
+    for name, row in ratios.iterrows():
+        model, variant = model_variant(name)
+        output.append({"model": model, "variant": variant,
+                       "scores": {str(k): {"ratio": float(ratio), "rank": ranks[k][name]}
+                                  for k, ratio in row.dropna().items()}})
+    return output
+
+
+def describe_lab(scores):
+    lines = ["| Method | Variant | " + " | ".join(f"k = {k}" for k in BUDGETS) + " |",
+             "| --- | --- |" + " ---: |" * len(BUDGETS)]
+    for row in scores:
+        cells = []
+        for k in BUDGETS:
+            entry = row["scores"].get(str(k))
+            cells.append(f"{entry['ratio']:.3f} (#{entry['rank']})" if entry else "—")
+        lines.append(f"| {row['model']} | {row['variant']} | " + " | ".join(cells) + " |")
+    return [*lines, "", OPAL_NOTE, ""]
+
+
+def restricted_reports(rows, audit):
+    reports = {}
+    for lab, track in (("DU17", "dev"), ("HAN17", "test"), ("KLINGBEIL24", "test"),
+                       ("SCHEMATIC25", "test")):
+        table = rows.loc[rows.lab.eq(lab) & rows.split.eq(track)]
+        if table.empty:
+            continue
+        baseline = table.loc[table.model.eq("MID") & table.k.eq(0), ["unit", "mid"]]
+        if track == "dev":
+            units = audit["replicate_rebuilds"][f"{lab}.audit"]["units"]
+            # DU17's lab mean is its single cell line.
+            ratios = [next(iter(units.values()))["noise_mse"] / baseline.mid.iat[0]]
+        else:
+            by_unit = audit["registered_noise_vs_mid"]["test"]["by_unit"]
+            ratios = [by_unit[unit] for unit in baseline.unit if unit in by_unit]
+        reports[lab] = {"track": track, "noise": {"units": len(baseline), "covered_units": len(ratios),
+                        "covered_ratio_vs_mid": float(np.exp(np.log(ratios).mean())) if ratios else None},
+                        "scores": lab_scores(table)}
+    return reports
 
 
 def main(argv=None):
@@ -251,6 +358,7 @@ def main(argv=None):
                     results[label][f"{track}/{k}"] = summarize(group)
     statuses = model_status(models, results["pilot"], results["registered"], locks,
                             pilot_failures, registered_failures)
+    overall = overall_scores(results["registered"], models)
     agreement = []
     for cohort, tables in results.items():
         for a, b in combinations(tables, 2):
@@ -262,70 +370,171 @@ def main(argv=None):
             tau = float(kendalltau(*common.to_numpy().T).statistic) if len(common) >= 2 else float("nan")
             agreement.append(dict(cohort=cohort, a=a, b=b, methods=len(common), tau=tau if np.isfinite(tau) else None))
 
+    audit = load_json(ROOT / "leaderboard/external-audit.json")
+    restricted = restricted_reports(registered_rows, audit) if not registered_rows.empty else {}
+    supplemental_path = ROOT / "leaderboard/supplemental-results.json"
+    supplemental = load_json(supplemental_path) if supplemental_path.is_file() else {}
+    if supplemental:
+        receipt = load_json(supplemental_path.with_name("supplemental-registration.json"))
+        payload = {name: value for name, value in supplemental.items() if name != "sha256"}
+        canonical = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+        if (hashlib.sha256(canonical).hexdigest() != supplemental["sha256"]
+                or supplemental["registration_sha256"] != receipt["sha256"]
+                or supplemental["amendment_sha256"] != receipt["amendment"]["sha256"]
+                or supplemental["embedding_retry_sha256"] != receipt["embedding_head_retry"]["sha256"]):
+            raise ValueError("Supplemental results do not match their checksummed receipt")
+        abbvie = pd.DataFrame([dict(row, model=item["model"] if row["variant"] == "frozen"
+                                    or item["model"] == "FS_LIN5_lam" else item["model"] + " + k-shot",
+                                    mse=row["ratio"], mid=1.0)
+                               for item in supplemental["completed"] for row in item["scores"]["abbvie"]])
+        if not abbvie.empty:
+            restricted["ABBVIE25"] = {"track": "exploratory", "noise": supplemental["abbvie_noise_vs_mid"],
+                                     "scores": lab_scores(abbvie)}
+
     text = [
-        "# External model comparison", "",
+        "# Registered external comparison", "",
+        "24 registered methods, 17 rebuilt development labs, and k = 0, 5, 10, 20, 50 on every main track.", "",
+        "## Leaderboard views", "",
+        "<details>", "<summary>Overall score</summary>", "",
+        "Each method contributes its k-shot MSE / MID on the locked test and retrospective SHEN26 at "
+        "k = 5, 10, 20 and 50. The eight ratios receive equal weight. Pass all eight evaluations to receive a rank.", "",
+        "`Opal-Bench score = 100 / geometric_mean(the eight MSE / MID ratios)`", "",
+        "Higher is better. A ratio of 1.000 in every cell gives 100 points. The track columns show each "
+        "holdout's geometric mean across the four budgets. Equal displayed scores share a rank. Development, "
+        "zero-shot, supplemental and historical results appear in the detailed tables.", "",
+        "The scoring formula was defined after the registered round. No method pair reached Holm significance "
+        "on either holdout at any individual budget. [Scoring code](../tools/external_report.py) · "
+        "[Full-precision scores](external-results.json)", "",
+        f"- Locked test. {noise_note(audit['registered_noise_vs_mid'].get('test'))}",
+        f"- SHEN26. {noise_note(audit['registered_noise_vs_mid'].get('fresh'))}", "",
+        "| Rank | Method | Opal-Bench score ↑ | Locked test MSE / MID ↓ | SHEN26 MSE / MID ↓ |",
+        "| ---: | --- | ---: | ---: | ---: |",
+        *(f"| {row['rank']} | {row['model']} | {row['score']:.3f} | {row['track_ratios']['test']:.3f} | "
+          f"{row['track_ratios']['fresh']:.3f} |" for row in overall["scores"]),
+        "", OPAL_NOTE, "",
+        *(["Unranked due to incomplete holdout coverage. " + ", ".join(overall["unranked"]) + ".", ""]
+          if overall["unranked"] else []),
+        "</details>", "",
         f"**Conflict of interest.** The Tiny Intelligence Lab developed Opal-Bench and {OPAL}. The team had seen "
         "every public track before this round. Outside entrants may have had less access.", "",
-        "The shipped development pilot and the archived results use their historical inputs. Registered results "
-        "require the rebuilt development cohort and a completed attempt receipt for each holdout.", "",
         *(line
           for split, record in locks.items()
           if record["attempt"] and record["attempt"].get("review_mode") == "sole-researcher-retrospective"
-          for line in (f"The sole researcher {'completed' if record['completion'] else 'started'} the {split} holdout "
+          for line in (f"The sole researcher {'completed' if record['completion'] else 'started'} the "
+                       f"{TRACK_NAMES[split].replace('Locked', 'locked').replace('Retrospective ', '')} "
                        "attempt under the retrospective protocol. "
                        "Independent validation was unavailable.", "")),
         "The [machine-readable report](external-results.json) contains full-precision estimates, method input "
         "receipts and the Holm-adjusted p-value for every evaluated method pair.", "",
-        "On the pilot, `FS_LIN5_lam` is the original few-shot fit, and the k-shot MID row uses the common "
-        "MID-anchored ridge correction.", "",
-        "Point ranks describe the score order. “Indistinguishable” means the Holm-adjusted paired lab test did "
-        "not separate a method from the point leader. A singleton cohort has no sampling interval.", "",
-        "Reporting amendment, 2026-11-29. The 17-lab development comparison now uses exact two-sided sign flips. "
-        "The prior 20,000-pattern calculation could not resolve a Holm-adjusted p-value below 0.05 across 1,081 comparisons. "
-        "The updated report uses the original saved errors, with the original effect estimates and bootstrap intervals.", "",
-        "## Run status by model", "",
-        "The registered comparison uses 17 rebuilt development labs. ABBVIE25 was excluded because its original "
-        "construct counts could not be verified. [Archived amendments](external-receipts.zip)", "",
-        "| Model | Shipped pilot | Clean development | Locked test | SHEN26 |",
-        "| --- | --- | --- | --- | --- |",
-        *(f"| {name} | {row['pilot']} | {row['dev']} | {row['test']} | {row['fresh']} |" for name, row in statuses.items()),
-        "", "## External roster and development footprint", "",
-        "Footprints use one CPU thread. The published byte count covers the embedding or pretrained files used "
-        "by the scorer. Training CPU time sums the development-fold fits. Inference timing includes target calibration.", "",
-        f"GenePert and {OPAL} cache frozen predictions during the repeated-draw report. GenePert's uncached "
-        "development-trial times are in the machine-readable report.", "",
-        "| Model | Status | Fitted + target params | Embedding MiB | Peak MiB | Train CPU s | CPU s / 1k | Hardware |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
+        "Point ranks use the displayed three-decimal score. Equal displayed scores share a rank. "
+        "The Holm-adjusted test uses full-precision paired lab errors. "
+        "A singleton cohort has no sampling interval.", "",
+        "The 17-lab development comparison uses exact two-sided sign flips as of the 2026-11-29 reporting "
+        "amendment. This uses the original saved errors and bootstrap intervals.", "",
+        "## Registered development and holdout evaluation", "",
     ]
+    for track, title in TRACK_NAMES.items():
+        for k in BUDGETS:
+            report = results["registered"].get(f"{track}/{k}")
+            if report is not None:
+                label = f"{title}, k = {k}" + (" (zero-shot)" if k == 0 else "")
+                text.extend(["<details>", f"<summary>{label}</summary>", "",
+                             noise_note(audit["registered_noise_vs_mid"].get(track)), "",
+                             *describe(report, show_variants=k > 0), OPAL_NOTE, "", "</details>", ""])
+
+    text.extend(["## Restricted-licence labs", "",
+                 "These tables report per-lab scores for the registered methods. Each cell shows MSE / MID "
+                 "and its within-lab rank. Raw inputs and rebuilt labels stay outside the checkout. The public "
+                 "checkout reproduces these scores from aggregate error summaries and checksummed receipts.", "",
+                 "DU17 is part of registered development. HAN17, KLINGBEIL24 and SCHEMATIC25 are part of the "
+                 "registered locked test. ABBVIE25 was excluded from the 17-lab round because its original "
+                 "integer construct counts could not be verified. The supplemental ABBVIE25 evaluation uses "
+                 "the published-abundance candidate as an exploratory holdout. PARPI25 is pending a verified "
+                 "source and licence. [Supplemental registration](supplemental-registration.json)", ""])
+    for lab, report in restricted.items():
+        text.extend([f"### {lab} (restricted licence)", "", noise_note(report["noise"]), "",
+                     *describe_lab(report["scores"])])
+
+    text.extend(["## Held-out genes and strong interactions", "",
+                 "These supplemental evaluations use the frozen registered configurations on rebuilt development "
+                 "with 20 calibration pairs per fold or lab. Task b excludes both held-out genes from in-lab "
+                 "training and calibration. Task c ranks strong-negative interactions by ADD minus predicted growth. "
+                 "The [registration](supplemental-registration.json) defines both protocols.", ""])
+    if supplemental:
+        for track, title, field, descending in (("b", "Held-out genes", "MSE / MID", False),
+                                                ("c", "Strong-negative interactions", "Median AUROC", True)):
+            entries = []
+            for item in supplemental["completed"]:
+                scores = pd.DataFrame(item["scores"][track])
+                if track == "b":
+                    totals = scores.groupby("lab")[["sse", "mid_sse"]].sum()
+                    values = totals.sse / totals.mid_sse
+                    value = float(np.exp(np.log(values).mean()))
+                else:
+                    values = scores.auroc.dropna()
+                    value = float(values.median())
+                entries.append((value, item["model"], len(values)))
+            entries.sort(key=lambda row: (-row[0] if descending else row[0], row[1]))
+            ranks = displayed_ranks([row[0] for row in entries], descending=descending)
+            text.extend([f"### {title}", "", noise_note(None), "",
+                         f"| Method | Point rank | {field} | Labs |", "| --- | ---: | ---: | ---: |"])
+            text.extend(f"| {name} | {rank} | {value:.3f} | {n} |"
+                        for (value, name, n), rank in zip(entries, ranks))
+            text.extend(["", OPAL_NOTE, ""])
+        text.extend(["Task b uses the MID fallback for Opal because its fixed checkpoint has no verified "
+                     "fold-specific training roster. Its k-shot correction uses eligible calibration pairs. "
+                     "The nine embedding heads fit their point estimates on the eligible fold and omit the "
+                     "second-lab interval reference.", ""])
+        n = len(supplemental["completed"])
+        text.extend([f"{n} of {len(models)} methods completed the supplement. "
+                     "The [supplemental receipts](supplemental-results.json) include attempt times and failures.", ""])
+
+    text.extend(["## Run status by model", "",
+                 "The [archived amendments](external-receipts.zip) document the registered roster and attempts.", "",
+                 "| Model | Rebuilt development | Locked test | SHEN26 |",
+                 "| --- | --- | --- | --- |",
+                 *(f"| {name} | {row['dev']} | {row['test']} | {row['fresh']} |" for name, row in statuses.items()),
+                 "", OPAL_NOTE, "", "## Registered development footprint", "",
+                 "Footprints use one CPU thread. The byte count covers the embedding or pretrained files used "
+                 "by the scorer. Training CPU time sums the development-fold fits. Inference timing includes "
+                 "target calibration. GenePert and Opal cache frozen predictions in the repeated-draw report.", "",
+                 "| Model | Fitted + target params | Embedding MiB | Peak MiB | Train CPU s | CPU s / 1k | Hardware |",
+                 "| --- | ---: | ---: | ---: | ---: | ---: | --- |"])
     for name in models:
-        if name in registered_dev or name in footprint:
-            f = registered_dev[name] if name in registered_dev else footprint[name]
-            label = "Registered development" if name in registered_dev else "Pilot scored"
-            text.append(f"| {name} | {label} | {f['params']} + {f['calibration_params']} | "
+        if name in registered_dev:
+            f = registered_dev[name]
+            text.append(f"| {name} | {f['params']} + {f['calibration_params']} | "
                         f"{f['embedding_input_bytes'] / 2**20:.2f} | {f['peak_ram_mib']:.2f} | "
                         f"{f['training_cpu_s']:.3f} | {f['inference_cpu_s_per_1000']:.5f} | {args.hardware or f['cpu']} |")
-        else:
-            failed = pilot_failures.get(("dev", name), [])
-            status = failed[-1]["reason"] if failed else "No completed pilot checkpoint"
-            text.append(f"| {name} | {status} | — | — | — | — | — | — |")
-    text.extend(["", f"{frontier} transfers the module representation into a scalar readout. See the model card for the adaptation.", ""])
-    titles = (("registered", "Registered development and holdout evaluation"), ("pilot", "Shipped development pilot"),
-              ("historical", "Published historical rows"))
-    for label, title in titles:
-        if not results[label]:
-            continue
-        text.extend([f"## {title}", ""])
-        for track in ("dev", "test", "fresh"):
-            for k in BUDGETS:
-                report = results[label].get(f"{track}/{k}")
-                if report is not None:
-                    text.extend([f"### {track}, k = {k}" + (" (zero-shot)" if k == 0 else ""), "",
-                                 *describe(report, show_variants=label != "historical" and k > 0)])
-    text.extend(["## Rank agreement across tracks", "", "| Cohort | Track and k | Track and k | Common methods | Kendall τ-b |",
-                 "| --- | --- | --- | ---: | ---: |"])
-    for row in agreement:
-        value = f"{row['tau']:.3f}" if row["tau"] is not None else "unavailable"
-        text.append(f"| {row['cohort']} | {row['a']} | {row['b']} | {row['methods']} | {value} |")
+    text.extend(["", OPAL_NOTE, "", f"{frontier} transfers a module representation into a scalar readout.", ""])
+    for cohorts, level in (({"registered"}, "##"), ({"pilot", "historical"}, "###")):
+        if level == "###":
+            text.extend(["## Historical (not the official ranking)", "",
+                         "The shipped pilot selected and reported on the same historically normalized development folds. "
+                         "The archived runs used an earlier cohort. NET_MLP and NET_ATT training code is unavailable "
+                         "in this checkout.", "",
+                         "### Shipped pilot status", "",
+                         "| Model | Shipped pilot |", "| --- | --- |",
+                         *(f"| {name} | {row['pilot']} |" for name, row in statuses.items()), ""])
+            for label, title in (("pilot", "Shipped development pilot"), ("historical", "Published historical rows")):
+                if not results[label]:
+                    continue
+                text.extend([f"### {title}", ""])
+                for track, track_name in TRACK_NAMES.items():
+                    for k in BUDGETS:
+                        report = results[label].get(f"{track}/{k}")
+                        if report is not None:
+                            text.extend([f"#### {track_name}, k = {k}", "",
+                                         *describe(report, show_variants=label == "pilot" and k > 0)])
+        text.extend([f"{level} Rank agreement across tracks", "",
+                     "| Cohort | Track and k | Track and k | Common methods | Kendall τ-b |",
+                     "| --- | --- | --- | ---: | ---: |"])
+        for row in agreement:
+            if row["cohort"] not in cohorts:
+                continue
+            value = f"{row['tau']:.3f}" if row["tau"] is not None else "unavailable"
+            text.append(f"| {row['cohort']} | {row['a']} | {row['b']} | {row['methods']} | {value} |")
+        text.extend(["", OPAL_NOTE, ""] if level == "##" else [""])
     if args.out:
         args.out.write_text("\n".join(text) + "\n", encoding="utf-8")
     if args.leaderboard:
@@ -336,7 +545,7 @@ def main(argv=None):
         _, closing, suffix = body.partition(end)
         if not opening or not closing:
             raise ValueError("The main leaderboard must have external comparison markers")
-        section = "\n".join(["## External model comparison", *text[1:]]).rstrip()
+        section = "\n".join(["## Registered external comparison", *text[1:]]).rstrip()
         args.leaderboard.write_text(f"{prefix}{begin}\n\n{section}\n\n{end}{suffix}", encoding="utf-8", newline="\n")
     by_track = {split: {name: f for (track, name), f in (footprints if split == "dev" else registered_footprints).items()
                        if track == split}
@@ -362,7 +571,7 @@ def main(argv=None):
             for pair in table["comparisons"]:
                 pair["a"], pair["a_variant"] = model_variant(pair["a"])
                 pair["b"], pair["b_variant"] = model_variant(pair["b"])
-    args.json.write_text(json.dumps({**results, "agreement": agreement, "footprint": by_track,
+    args.json.write_text(json.dumps({**results, "overall": overall, "agreement": agreement, "footprint": by_track,
                                     "hardware": args.hardware, "selections": selections["pilot"],
                                     "trial_profiles": trial_profiles["pilot"],
                                     "registered_selections": selections.get("registered", {}),
@@ -371,6 +580,7 @@ def main(argv=None):
                                     "registered_footprints": {split: {name: f for (track, name), f in registered_footprints.items()
                                                                      if track == split} for split in ("dev", "test", "fresh")},
                                     "model_status": statuses, "locked_attempts": locks,
+                                    "restricted_labs": restricted, "registered_noise_vs_mid": audit["registered_noise_vs_mid"],
                                     "failures": [failure for entries in (pilot_failures, registered_failures)
                                                  for group in entries.values() for failure in group]}, indent=2,
                                     allow_nan=False) + "\n", encoding="utf-8")
