@@ -59,13 +59,13 @@ The `by_source/` directory also has one file for each shipped lab. The dataset l
 
 ## How the scores were made
 
-Each screen starts with published counts or phenotype tables, never raw reads. Counts become CPM and then log2 fold changes. Scores are centered on control constructs, or on singles when there aren't enough controls. Each cell line is divided by c = −(the fifth percentile of single-gene log fold changes), floored at 0.1. Lab-level tables average the normalized cell-line scores.
+Screens start with published counts or phenotype tables. For count-based rebuilds, controls and singles set the CPM denominator, and the scorer computes log2 fold changes from those normalized counts. It centers scores on controls or, when there are too few controls, on singles. Each cell line is scaled by the negative fifth percentile of its single-gene log fold changes, floored at 0.1. Lab-level tables average the normalized cell-line scores. [Input audit](leaderboard/external-audit.json)
 
 In these units, the additive prediction is sa + sb. The scorer compares each method's MSE with MID and gives every lab equal weight. See the GitHub README for the metric and calibration seeds.
 
 ## Benchmark splits
 
-- Registered development uses 17 rebuilt labs with nested leave-one-lab-out evaluation. The locked test and SHEN26 use these same 17 training labs.
+- Registered development holds out one of 17 rebuilt labs in each fold. Development scores describe performance on the labs used for configuration selection. The locked test and SHEN26 use the frozen configurations and train on the same 17 development labs. [Selection protocol](PREREG_EXTERNAL.md)
 - The locked test uses BURGOLD25, HAN17, KLINGBEIL24 and SCHEMATIC25 at cell-line level, covering 31 lines.
 - SHEN26 covers two cell lines. It was held out of the original development and is public and retrospective for the external comparison.
 - SHEN26 and the four registered locked-test labs are Cas9 knockout screens, including paired Cas9. Development also includes CRISPRi, Cas12a and CHyMErA. The leaderboard records each lab's technology and separates zero-shot from adapted scores.

@@ -2,7 +2,7 @@
 
 [Leaderboard views](#leaderboard-views) · [Machine-readable results](external-results.json) · [Audit](external-audit.json)
 
-CellGemma was built to predict gene expression. Its preregistered adaptation targets growth and is awaiting GPU precomputation. [Registration and SHA-256](../PREREG_EXTERNAL.sha256.json)
+CellGemma was built to predict gene expression. Its preregistered growth adaptation remains unscored after GPU precomputation stopped with a CUDA error. [Registration and SHA-256](../PREREG_EXTERNAL.sha256.json)
 
 **BURGOLD25 erratum, 2 December 2026 IST.** The registered locked test run on 28 November used three Cas9-negative parental endpoints for HT-29. The corrected Cas9-positive endpoints preserve all 16,940 pair keys and correlate 0.9953 for pair growth and 0.9980 for 444 single-gene growth effects against the historical table. The correction changes BURGOLD25 errors and noise, locked-test scores, and both holdout rankings. The BURGOLD25 noise-to-MID ratio changed from 0.057 to 0.053, and the adapted Overall leader ADD changed from 123.215 to 126.757 points. [Preregistration](../PREREG_EXTERNAL.sha256.json)
 
@@ -25,7 +25,7 @@ Higher is better. A ratio of 1.000 in every cell gives 100 points. The track col
 
 Setting aside the calibrated ADD, MIN and MID rules, the top three by overall score are Singles-ridge, NG-MC and UCE-33L-ridge, in that order.
 
-The scoring formula was defined after the registered round. No method pair reached Holm significance on either holdout at any individual budget. [Scoring code](../tools/external_report.py) · [Full-precision scores](external-results.json)
+The Overall formula was introduced after the original round and preregistered for the corrected replay. No method pair reached Holm significance on either holdout at any individual budget. [Scoring code](../tools/external_report.py) · [Full-precision scores](external-results.json)
 
 - Locked test. Noise ceiling (replicate MSE / MID, k = 0). 0.132 over 9 of 31 units.
 - SHEN26. Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
@@ -4989,7 +4989,7 @@ Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 Task b uses the MID fallback for Opal because its fixed checkpoint has no verified fold-specific training roster. Its k-shot correction uses eligible calibration pairs. The nine embedding heads fit their point estimates on the eligible fold and omit the second-lab interval reference.
 
-24 of 25 methods completed the supplement. The [supplemental receipts](supplemental-results.json) include attempt times and failures.
+24 methods completed the original supplemental evaluation. The [supplemental receipts](supplemental-results.json) include attempt times and failures.
 
 ## Run status by model
 

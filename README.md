@@ -32,7 +32,7 @@ Opal-Bench tests whether a method can predict pair growth in a held-out CRISPR s
 | Locked test | 4 labs, 31 cell lines | 17 rebuilt development labs | 0, 5, 10, 20, 50 | 20 |
 | Retrospective SHEN26 | 2 cell lines | 17 rebuilt development labs | 0, 5, 10, 20, 50 | 50 |
 
-Methods share calibration draws, and scores exclude the calibration pairs. At k = 0 the scorer uses one draw. The main score geometrically averages MSE/MSE(MID) across draws, cell lines and labs, with equal weight per lab. MID is the mean of ADD and MIN. Rank intervals use 2,000 bootstrap replicates. Bootstrap resampling covers labs, then cell lines where applicable.
+Methods share calibration draws, and scores exclude the calibration pairs. At k = 0 the scorer uses one draw and receives no measured target pairs. The registered comparison averages log MSE / MID across draws, then cell lines within a lab, then labs, and converts back to a ratio. MID is the mean of ADD and MIN. The reported 95% score intervals come from 2,000 paired bootstrap replicates that resample labs and, where applicable, cell lines within each lab. Point ranks use scores displayed to three decimal places.
 
 For count-based rebuilds, compute sample CPM denominators from controls and singles, then center log2 fold changes on controls or singles and divide by the negative fifth percentile of single-gene log fold changes, floored at 0.1. ADD sums the two singles. MIN takes the smaller single.
 
@@ -69,6 +69,8 @@ Open the leaderboard views for separate zero-shot and adapted rankings. The adap
 
 SCimilarity-ridge uses the released encoder's first linear layer to represent each gene, with the same train-only PCA and ridge head as the registered Geneformer-104M and scGPT-PCA adaptations. Genentech released the model weights under CC BY-SA 4.0 and the source code under Apache 2.0. [Model archive](https://zenodo.org/records/10685499) · [Code licence](https://github.com/Genentech/scimilarity/blob/main/LICENSE)
 
+CellGemma was built to predict expression. Its preregistered growth adaptation remains unscored after GPU precomputation stopped with a CUDA error. [Registration and SHA-256](PREREG_EXTERNAL.sha256.json) · [Pending entries](leaderboard/LEADERBOARD.md#pending-or-incomplete-entries)
+
 ### Audit
 
 <!-- begin generated audit -->
@@ -90,7 +92,7 @@ The registered roster excludes NET_MLP, NET_ATT, LIN5x, GBM, MLP, GRAPH, the his
 
 ### Historical (not the official ranking)
 
-The archived NET_MLP and NET_ATT locked-test scores at k = 20 were 0.424 and 0.425 MSE / MID on a different cohort with historical normalization. Their training code is unavailable in the checkout. The pilot used the shipped development labs for both selection and reporting. [Historical and shipped-pilot tables](leaderboard/LEADERBOARD.md#historical-not-the-official-ranking)
+The archived NET_MLP and NET_ATT locked-test scores at k = 20 were 0.424 and 0.425 MSE / MID on a different cohort with historical normalization. Their training code is unavailable in the checkout. The shipped pilot used the same development labs for selection and reporting. [Historical and shipped-pilot tables](leaderboard/LEADERBOARD.md#historical-not-the-official-ranking) · [Earlier experiments](NEGATIVE_RESULTS.md)
 
 | Historical locked test, k = 20 | MSE / MID | Rank [95% CI] |
 | --- | ---: | ---: |

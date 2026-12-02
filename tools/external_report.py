@@ -556,7 +556,8 @@ def main(argv=None):
         *(["Setting aside the calibrated ADD, MIN and MID rules, the top three by overall score are "
            f"{beyond_rules[0]}, {beyond_rules[1]} and {beyond_rules[2]}, in that order.", ""]
           if len(beyond_rules) >= 3 else []),
-        "The scoring formula was defined after the registered round. "
+        ("The Overall formula was introduced after the original round and preregistered for the corrected replay. "
+         if burgold else "The scoring formula was defined after the registered round. ")
         + ("No method pair reached Holm significance on either holdout at any individual budget. "
            if not any(pair["p_holm"] < 0.05 for key, table in results["registered"].items()
                       if not key.startswith("dev/") for pair in table["comparisons"]) else "")
@@ -752,7 +753,7 @@ def main(argv=None):
                      "The nine embedding heads fit their point estimates on the eligible fold and omit the "
                      "second-lab interval reference.", ""])
         n = len(supplemental["completed"])
-        text.extend([f"{n} of {len(models) - int(cellgemma_runs is not None)} methods completed the supplement. "
+        text.extend([f"{n} methods completed the original supplemental evaluation. "
                      "The [supplemental receipts](supplemental-results.json) include attempt times and failures.", ""])
 
     text.extend(["## Run status by model", "",
