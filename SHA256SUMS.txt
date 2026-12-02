@@ -9,7 +9,7 @@ eeb8b1f2b45d3a98b1df18b52a484f212acdd3e014c68b1fa8a8838fda034df0  ./CITATION.cff
 b215e8f1170d9e01dd72a03a55f9c6078734a8e0b3662b84569d17b49026b4d5  ./LICENSE
 010bea2323b400cff148cc6229ed5ac8bdb4167935e9c5ed293e5a8bea6591ee  ./NEGATIVE_RESULTS.md
 35a43291609caca474599ef1e2aaacc883ddfe7d9df96e001cf1d797943f0c27  ./PREREG_EXTERNAL.md
-d0ce9d8a9369e359f9c9cc059b3995c34b4209e4dab19957c30c1b127208815d  ./PREREG_EXTERNAL.sha256.json
+8829efa8b6276adacc29f0f5053b432c43bc0296d60522003e02cc88c6f4b7c1  ./PREREG_EXTERNAL.sha256.json
 98491659bd132bd4122682aa52ebe0a47aae5e9724590a5c78658c743acb6591  ./PROSPECTIVE.md
 1a2a39915b8c35f868f66b64916f0372a0b72716d560a999c56bd095753466ef  ./README.md
 17575643c7e44a74652bcb385be3291504591963bc8fb6d58d43e2236ba8bddb  ./data/fresh/SHEN26.csv.gz
@@ -64,7 +64,8 @@ da942da6e8fc784f7ec54c842d628a0b0c75d9e2cb6d27b57cd3af146935e06f  ./src/__init__
 5a5365ec80d0a43eb36534a1af8d7bbb3ead4ea4db92f6633fcd6b0fdc6a654e  ./src/external/ae_linear/MODEL_CARD.md
 43ac4b8e73a3e3e39bddcbedc073c33db8caeacf251e6e79259550c3e082c1c0  ./src/external/ae_linear/__init__.py
 a820dbb8415a1cfd1a33d6b1f90d7311b3071b5d11a0b471e0eba157ade66647  ./src/external/ae_linear/requirements.txt
-08631c3c9a7aa84867df227a40649ca09ccd1c35c43640d2d76ce3d603321a9e  ./src/external/common.py
+2bea111ff2e6d120bca313ecff9809221817f3407ee3a3d47b9825d41c59fc13  ./src/external/cellgemma.py
+be5bbb0ab3d9b8743821bbee7d7c2c9e6359fbe40dbb1f5d4bf19dedc07e9399  ./src/external/common.py
 17c3905f9babbc84f367cf8dd4aa592954eaa35d47cd2f2c9529bd2e12882f00  ./src/external/dekegel_rf/MODEL_CARD.md
 89d83a7d5aba185db20c2242db0f5bb7ac2ebce706648a5a9b278226fdcd8145  ./src/external/dekegel_rf/__init__.py
 a820dbb8415a1cfd1a33d6b1f90d7311b3071b5d11a0b471e0eba157ade66647  ./src/external/dekegel_rf/requirements.txt
@@ -93,7 +94,7 @@ a820dbb8415a1cfd1a33d6b1f90d7311b3071b5d11a0b471e0eba157ade66647  ./src/external
 db8edf06a061f8960beea4f71d4584a951b1a404004d8e5608bf0606f27e6209  ./src/external/scgpt/MODEL_CARD.md
 299b445350c8fa8dc603077e90ba1b9af1b61870409d1259d39fe32eb96e1d78  ./src/external/scgpt/__init__.py
 a820dbb8415a1cfd1a33d6b1f90d7311b3071b5d11a0b471e0eba157ade66647  ./src/external/scgpt/requirements.txt
-a9c33b390aefadb23ab4afad41eb6c1f839a09c508fcc52c365b1fbd186a6c30  ./src/external/score.py
+807fed85d9e438002cf2ac20c5070360aa770cd0a1666b1d8198abd7995f96ae  ./src/external/score.py
 7418b0a6b939d8d1283dcfbe7617861530a904ed1efaa42535bb1f0935a9962f  ./src/external/singles_ridge/MODEL_CARD.md
 3e8b9608089b77bfc0ab6662ece080cd6ef0d84df21e783ec48857550bf4da31  ./src/external/singles_ridge/__init__.py
 6c7796c75d62bed74a0cf7e6da0b4fd1b8ee0cf10609d986025bb24a303d1877  ./src/external/singles_ridge/requirements.txt

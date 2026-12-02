@@ -1,5 +1,136 @@
 {
   "file": "PREREG_EXTERNAL.md",
   "sha256": "35a43291609caca474599ef1e2aaacc883ddfe7d9df96e001cf1d797943f0c27",
-  "timestamp_ist": "2026-11-28T12:31:57+05:30"
+  "timestamp_ist": "2026-11-28T12:31:57+05:30",
+  "cellgemma": {
+    "sha256": "d1efb9b0a85556b9d0ff1cbed7546fe34ad3d89f0d863b31ec70c5a340ffa291",
+    "timestamp_ist": "2026-12-02T19:29:16+05:30",
+    "amends": {
+      "sha256": "727cbbb1ca08759eaa90dafd15f9831b7544946477897104555160423f35eb44",
+      "timestamp_ist": "2026-12-02T19:25:30+05:30",
+      "prior_amendment": {
+        "sha256": "4d59d2479c41830389d70f463f9e42065843e1d71bfe02c6abd2824a33df6327",
+        "timestamp_ist": "2026-12-02T19:13:44+05:30",
+        "prior_amendment": {
+          "sha256": "eecfd14b4bc2bb372e3bb680707d34a224b3a6e0892bfaf09109736f296a0aca",
+          "timestamp_ist": "2026-12-02T19:10:22+05:30",
+          "reason": "Correct the checkpoint byte count against the pinned Hub shard sizes and make BF16 explicit."
+        },
+        "reason": "Register exact shard hashes, RTX 4060 host staging, and report-only grouping before any model inference or benchmark scoring."
+      },
+      "reason": "Freeze a deterministic sampling seed per query for restartable GPU precomputation before running any inference or scoring."
+    },
+    "protocol": {
+      "model": "google/cellgemma-e4b",
+      "revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+      "license": "Apache-2.0",
+      "license_url": "https://gemma.ai/resources/apache-2/",
+      "model_card": "https://huggingface.co/google/cellgemma-e4b",
+      "checkpoint_bytes": 15461140028,
+      "cohort_review": "registered/source-review.json in leaderboard/external-receipts.zip",
+      "cohort": "Exact rebuilt development, locked test and retrospective SHEN26 input hashes from the archived review. Same eligible rows, labs, units, seed functions and calibration complements as the existing registered board. Restricted input data and pair-keyed caches stay local.",
+      "budgets": [
+        0,
+        5,
+        10,
+        20,
+        50
+      ],
+      "routes": {
+        "CellGemma-A-token": {
+          "source": "Direct input embedding for exact uppercase extended-vocabulary HGNC tokens. Missing genes get zero after train-only PCA.",
+          "grid": [
+            [
+              16,
+              10
+            ],
+            [
+              32,
+              100
+            ],
+            [
+              64,
+              1000
+            ]
+          ]
+        },
+        "CellGemma-A-prompt": {
+          "source": "Mean final-layer hidden state over non-padding tokens of the unwrapped knockdown_perturbation_text(GENE) with a BOS. Use the released KG sentence with the literal uppercase symbol as fallback.",
+          "grid": [
+            [
+              16,
+              10
+            ],
+            [
+              32,
+              100
+            ],
+            [
+              64,
+              1000
+            ]
+          ]
+        },
+        "CellGemma-B-response": {
+          "source": "Use released controls_sample.json, index zero of the selected decoder, the matching released mean shift and the official prompt and reconstruction. Generate singles and lexicographically ordered dual knockdowns once per decoder and canonical gene or pair. Use the documented 0.7 sampling temperature and 8192 token limit, with deterministic traversal of sorted keys. Use the first eight bytes of SHA-256 of '371|decoder|canonical_key', interpreted big-endian, as the generation seed for each query.",
+          "features": "L2 norms of both single LFCs (sorted) and of the pair LFC, cosine of the singles (zero when either norm is zero), and L2 norm of the pair LFC minus the sum of the singles, plus sorted measured single growth.",
+          "grid": [
+            1,
+            10,
+            100
+          ],
+          "decoder_policy": "For exact matches use k562, jurkat, hepg2 or rpe1. Match erythroid/myeloid units HEL, MOLM13, NOMO1 and SET2 to k562 and lymphoid GM12878 to jurkat. Use rpe1 as a proxy for the remaining epithelial or unmatched contexts. For aggregated dev labs choose k562 if a component line is K562, with rpe1 for all other dev labs. Mixed-context proxy choices are fixed before scoring.",
+          "development_k562_labs": [
+            "HORLBECK18",
+            "IN4MER24"
+          ],
+          "locked_k562_labs_without_line_in_unit": [
+            "HAN17"
+          ]
+        }
+      },
+      "fitting": "Route A uses train-only randomized PCA (seed 371), sum and elementwise product of projected genes plus sorted measured single growth. All candidates fit lab-balanced ridge on pair growth residual over ADD. k=0 receives no target pair labels. Positive k uses the shared six-feature target residual ridge with lambda 0.1.",
+      "selection": "Leave one dev lab out. Choose the lowest mean log MSE/MID following the scorer, with the first listed config breaking ties. Require every grid trial to complete. Pick the better Route A representation and then choose the registered route against B by the same dev criterion, breaking ties in order A-token, A-prompt, B-response. Score the two route finalists once each on locked test and SHEN26. Board ranks and multiplicity include the dev-selected registered route only.",
+      "statistics": "Use MSE/MID, paper-board displayed ties, the registered scorer report's paired Holm and hierarchical bootstrap. Compare both finalists at each track and budget using the same scoring rows; report the runner-up separately.",
+      "resources": "Freeze and checksum GPU outputs and provenance before scoring. CPU scorer has the registered one-thread limits. Record checkpoint bytes, GPU model and hours, peak VRAM and RAM, and CPU seconds. Use the unquantized BF16 checkpoint on CUDA. No development or holdout scoring occurred before this amendment. Permit host RAM staging of unchanged BF16 blocks onto the RTX 4060 and host lookup of active per-layer embedding rows. Transformer blocks, the output head, and response decoding execute on CUDA. The synthetic CUDA smoke probe uses random token IDs and no benchmark examples. Checkpoint completed GPU responses and embedding banks locally. Resume only with identical inputs and precompute code, and reuse completed queries.",
+      "board_note": "CellGemma was built to predict gene expression and was adapted here to predict growth.",
+      "checkpoint_sha256": {
+        "model-00001-of-00003.safetensors": "d32c67754e1bf17fe98d5905fe069f31e4d713dd22851bb8e45ee54ff8bbe5b9",
+        "model-00002-of-00003.safetensors": "1169c1e380b2058920ef491f7d2ce07349d29ff0d7e8b7d628b65a287eeed088",
+        "model-00003-of-00003.safetensors": "8ca25d2f8050af10a6837ff7b281f2e7a890b800f39284ec2c50687eeb5bae37"
+      },
+      "reporting": {
+        "technology_sources": [
+          "https://doi.org/10.1093/nar/gkad806",
+          "DATA_LICENSES.md"
+        ],
+        "technologies": {
+          "BURGOLD25": "Cas9",
+          "DIEHL21": "Cas9",
+          "HAN17": "Cas9",
+          "HARLE25": "Cas9",
+          "ITO21": "Cas9",
+          "KLINGBEIL24": "Cas9",
+          "NAJM18": "Cas9",
+          "PARRISH21": "Cas9",
+          "SCHEMATIC25": "Cas9",
+          "SHEN17": "Cas9",
+          "SHEN26": "Cas9",
+          "SLC25": "Cas9",
+          "TANG22": "Cas9",
+          "THOMPSON21": "Cas9",
+          "WONG16": "Cas9",
+          "ZHAO18": "Cas9",
+          "DEDE20": "Cas12a",
+          "IN4MER24": "Cas12a",
+          "CHYMERA20": "Cas9 + Cas12a",
+          "DU17": "CRISPRi",
+          "HORLBECK18": "CRISPRi",
+          "SPIDR25": "CRISPRi"
+        },
+        "variance_strata": "After scoring and route selection, calculate population variance of pair growth within each registered unit. Assign track-relative low, middle and high bands by rank midpoint, using average ranks for equal variance. Use only group assignments in the report.",
+        "adaptation": "Display each track's k=0 ratio beside frozen and adapted ratios computed on identical positive-k draws."
+      }
+    }
+  }
 }

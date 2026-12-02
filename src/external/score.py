@@ -38,6 +38,7 @@ METHODS = {
     "Singles-ridge": "singles_ridge",
 }
 RULES = ("ADD", "MIN", "MID", "FS_LIN5_lam")
+CELLGEMMA = ("CellGemma-A-token", "CellGemma-A-prompt", "CellGemma-B-response")
 LEGACY_HEADS = ("GenePT-ridge", "ESM2-ridge", "Geneformer-v2-ridge", "scGPT-human-ridge",
                 "scGPT-pancancer-ridge", "GeneCompass-ridge", "UCE-33L-ridge",
                 "scFoundation-ridge", "scPRINT-ridge")
@@ -109,6 +110,11 @@ def _factory(name, configuration, split, stage):
     from .. import embedding_heads
     from ..fewshot import Prediction
     from .common import GrowthPredictor
+
+    if name in CELLGEMMA:
+        from .cellgemma import make_method
+
+        return lambda train: make_method(train, name, configuration)
 
     if name in METHODS:
         module = importlib.import_module(f"{__package__}.{METHODS[name]}")
@@ -236,6 +242,7 @@ def _worker(args):
             "inference_cpu_s_per_1000": round(1000 * inference_time / size, 6),
             "cpu": host_cpu,
             "platform": host_platform, "python": platform.python_version(), "threads": 1,
+            **({"scoring_cpu_s": round(time.process_time() - cpu_start, 5)} if args.method in CELLGEMMA else {}),
         },
     })
 
@@ -295,7 +302,7 @@ def _run_job(args, name, config, stage, fingerprint):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=("dev", "test", "fresh"), required=True)
-    parser.add_argument("--method", action="append", choices=(*RULES, *METHODS, *LEGACY_HEADS, OPAL),
+    parser.add_argument("--method", action="append", choices=(*RULES, *METHODS, *LEGACY_HEADS, OPAL, *CELLGEMMA),
                         required=True)
     parser.add_argument("--data", type=Path, default=SHIPPED)
     parser.add_argument("--output", type=Path, required=True)
@@ -317,6 +324,8 @@ def main(argv=None):
                 and os.environ.get("OPAL_BENCH_GENEPERT_REPORT") != report_amendment):
             parser.error("Restart the GenePert report with the documented pilot selection receipts")
         return _worker(argparse.Namespace(**{**vars(args), "method": args.method[0]}))
+    if any(name in CELLGEMMA for name in args.method):
+        parser.error("Run the CellGemma candidates through tools.score_cellgemma")
     args.data = args.data.resolve()
     if args.resume_dev_selection and (args.split != "dev" or args.method != ["GenePert"]
                                       or args.data != SHIPPED.resolve()):

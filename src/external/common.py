@@ -71,7 +71,8 @@ class GrowthPredictor:
         return self.predict_both(cal, ev)[1]
 
 
-def linear_embedding(train, name, config, *, additive=False, project=True, lab_moments=None, reuse_points=False):
+def linear_embedding(train, name, config, *, additive=False, project=True, lab_moments=None, reuse_points=False,
+                     include_singles=False):
     from sklearn.decomposition import PCA
 
     dimensions, penalty = config
@@ -91,10 +92,12 @@ def linear_embedding(train, name, config, *, additive=False, project=True, lab_m
 
     def features(rows):
         a, b = matrix[genes.get_indexer(rows.a)], matrix[genes.get_indexer(rows.b)]
+        if include_singles:
+            return np.column_stack((a + b, a * b, rows.lo, rows.hi))
         return a + b if additive else np.column_stack((a + b, a * b))
 
     # Accumulate the normal equations in bounded blocks for full-dimensional banks.
-    width = matrix.shape[1] * (1 if additive else 2)
+    width = matrix.shape[1] * (1 if additive else 2) + (2 if include_singles else 0)
     gram = np.zeros((width, width))
     rhs = np.zeros(width)
     if lab_moments is None:
