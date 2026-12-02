@@ -132,5 +132,57 @@
         "adaptation": "Display each track's k=0 ratio beside frozen and adapted ratios computed on identical positive-k draws."
       }
     }
+  },
+  "burgold_and_reporting": {
+    "sha256": "db77d8358ab7b759b33fef519526b4ea978ecf9e80a039e6005029b4d7fa939a",
+    "timestamp_ist": "2026-12-02T21:29:50+05:30",
+    "protocol": {
+      "burgold": "Replace Cas9-negative parental SIDM00136 columns CPID2437/2440/2443 with Cas9-positive CPID1020/1023/1026. Preserve the 20-read filter, singles/control normalization, split, seed and budgets. Verify Pearson correlations with historical growth on shared pairs and unique shared single genes, expected approximately .995 and .998 respectively. Rebuild replicate noise and disclose provenance, affected totals, ranks and the first affected round.",
+      "cohorts": "Replay the locked test for all available registered methods at k=0/5/10/20/50 with frozen dev choices from the checksummed archive. Add SCimilarity and CellGemma only after their own development selection and artifact gates pass. Recompute Overall from the eight adapted holdout ratios, and give zero-shot a separate two-holdout score. Keep the original draw definitions and hierarchical lab weighting. List every unavailable method or lab with a reason. Score restricted sources only from verified local inputs, and retain only aggregate errors, footprints, checksums and receipts for reporting. ABBVIE25 stays a separate exploratory cohort. PARPI25 needs verified source and licence before scoring.",
+      "technology": {
+        "CRISPRi": [
+          "DU17",
+          "HORLBECK18",
+          "SPIDR25"
+        ],
+        "Cas9": [
+          "BURGOLD25",
+          "DIEHL21",
+          "HARLE25",
+          "ITO21",
+          "PARRISH21",
+          "SHEN17",
+          "SHEN26",
+          "SLC25",
+          "TANG22",
+          "THOMPSON21",
+          "WONG16",
+          "ZHAO18"
+        ],
+        "paired Cas9": [
+          "HAN17",
+          "KLINGBEIL24",
+          "NAJM18",
+          "SCHEMATIC25"
+        ],
+        "Cas12a": [
+          "ABBVIE25",
+          "DEDE20",
+          "IN4MER24"
+        ],
+        "CHyMErA": [
+          "CHYMERA20"
+        ],
+        "unverified": [
+          "PARPI25"
+        ]
+      },
+      "technology_reports": "Compare Cas nuclease knockout screens with CRISPRi; retain a separate CHyMErA tag in the lab inventory. Disclose that SHEN26 and the four locked-test labs are Cas9 or paired Cas9 knockouts.",
+      "variance": "For each unordered pair, calculate the mean of the two endpoint population variances using the two single effects attached to that pair in each distinct independently rebuilt cell line where the pair occurs. Require at least two observations and exclude the entire held-out lab when defining dev terciles for that lab. For both locked tracks estimate variances and terciles on development only. Within each reference cohort rank ascending by average ranks, assign rank midpoint percentiles at one-third and two-thirds, and report unknown separately. Freeze strata before fitting; do not use double outcomes, other labs' holdout inputs, or change calibration draws.",
+      "selection_amendment": "Supersede the every-task five-percent improvement rule in growth_registration.md. Require lower aggregate MSE using equal-weighted labs and tasks within labs, an upper 95% paired cluster bootstrap bound below no gain, Holm-adjusted two-sided paired lab sign-flip p < 0.05 over candidate comparisons, and no lab-level MSE ratio above 1.05 versus the selected simple comparator. Preserve all other gates and date the superseded text.",
+      "scimilarity": "Genentech SCimilarity v1.1 encoder, Zenodo 10685499, model CC BY-SA 4.0 and code Apache-2.0. Use columns of the first input linear layer in released gene order as static gene vectors. Use the existing train-only PCA and symmetric sum/product foundation-model ridge head on growth residual above ADD, with configs (16, 10), (32, 100), (64, 1000), tuned only in leave-one-dev-lab-out selection. Verify and record the source asset and bank hashes and precompute and CPU footprint.",
+      "tables_and_statistics": "Use MSE/MID only, tie equal displayed scores, keep zero-shot and adapted boards separate, and give peak RAM and process CPU measurement for each scored method. Use the existing 2000 paired hierarchical bootstrap and lab-level Holm-adjusted sign flip tests, separately within each displayed track, budget and breakdown. No significance claim without an adjusted p-value.",
+      "release": "Use the name Opal-Bench in user-facing text. Update existing files only for prose, leave the blog untouched, and leave all edits in the local working tree for Arjun."
+    }
   }
 }
