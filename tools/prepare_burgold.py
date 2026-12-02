@@ -1,7 +1,10 @@
 """Rebuild public BURGOLD25 with independent normalization and estimate replicate noise."""
 
 import argparse
+import csv
+import gzip
 from hashlib import sha256
+import io
 from pathlib import Path
 import zipfile
 
@@ -12,7 +15,7 @@ from opal_bench.external.normalization import independent_log_fold_change
 from opal_bench.external.score import digest, write_json
 
 SOURCE_FILE = "COLO1_RUNMERGED_EXACT_ANNOTATED.txt"
-OUTCOMES = ("SIDM00136_CPID2437", "SIDM00136_CPID2440", "SIDM00136_CPID2443")
+OUTCOMES = ("SIDM00136_CPID1020", "SIDM00136_CPID1023", "SIDM00136_CPID1026")
 
 
 def rebuild(archive):
@@ -60,13 +63,64 @@ def rebuild(archive):
                      "noise_mse": float(noise), "scale": float(scale)}
 
 
+def historical_agreement(rebuilt, historical):
+    matched = rebuilt[["key", "y"]].merge(historical[["key", "y"]], on="key", validate="one_to_one")
+
+    def singles(rows):
+        a = rows[["a", "sa"]].set_axis(["gene", "effect"], axis=1)
+        b = rows[["b", "sb"]].set_axis(["gene", "effect"], axis=1)
+        return pd.concat([a, b]).groupby("gene").effect.mean()
+
+    single = pd.concat([singles(rebuilt), singles(historical)], axis=1).dropna()
+    return dict(matched_pairs=len(matched), pair_pearson=matched.y_x.corr(matched.y_y),
+                matched_singles=len(single), single_pearson=single.iloc[:, 0].corr(single.iloc[:, 1]))
+
+
+def replace_locked_burgold(rebuilt, original, output):
+    from opal_bench.external.score import ROOT
+
+    if output.resolve().is_relative_to(ROOT):
+        raise ValueError("Keep the combined locked cohort outside the checkout")
+    replacements = rebuilt.set_index("key")[["sa", "sb", "y"]]
+    count = 0
+    with gzip.open(original, "rt", encoding="utf-8", newline="") as source, output.open("xb") as target:
+        with gzip.GzipFile(fileobj=target, mode="wb", mtime=0) as compressed:
+            with io.TextIOWrapper(compressed, encoding="utf-8", newline="\n") as text:
+                header = source.readline()
+                text.write(header)
+                fields = next(csv.reader([header]))
+                lab_index, key_index = fields.index("lab"), fields.index("key")
+                indexes = [fields.index(name) for name in replacements.columns]
+                for line in source:
+                    row = next(csv.reader([line]))
+                    if row[lab_index] != "BURGOLD25":
+                        text.write(line)
+                        continue
+                    for index, value in zip(indexes, replacements.loc[row[key_index]], strict=True):
+                        row[index] = repr(float(value))
+                    csv.writer(text, lineterminator="\n").writerow(row)
+                    count += 1
+    if count != len(replacements):
+        raise ValueError("The corrected BURGOLD25 pair count differs from the archived locked input")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--output", type=Path, help="Optional local rebuilt table with replicate labels")
+    parser.add_argument("--historical", type=Path, help="Historical BURGOLD25 table for Pearson agreement")
+    parser.add_argument("--original-test", type=Path, help="Original local locked-test cohort")
+    parser.add_argument("--corrected-test", type=Path, help="Corrected local locked-test cohort")
     args = parser.parse_args()
+    if (args.original_test is None) != (args.corrected_test is None):
+        parser.error("--original-test and --corrected-test must be provided together")
     rebuilt, audit = rebuild(args.archive)
+    if args.historical:
+        audit["historical_agreement"] = historical_agreement(rebuilt, pd.read_csv(args.historical))
+    if args.original_test:
+        replace_locked_burgold(rebuilt, args.original_test, args.corrected_test)
+        audit["corrected_test_sha256"] = digest(args.corrected_test)
     if args.output:
         rebuilt.to_csv(args.output, index=False)
     labels = rebuilt[["unit", "key", "y"]].sort_values(["unit", "key"]).to_csv(index=False, lineterminator="\n")
