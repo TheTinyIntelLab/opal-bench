@@ -38,3 +38,28 @@ def test_reproduce_external_leaderboard(tmp_path):
                       if score["model"] == row["model"] and score["variant"] == "k-shot")
                  for track in overall["tracks"] for k in overall["budgets"]]
         assert math.isclose(row["score"], 100 / math.prod(cells) ** (1 / 8))
+
+    if correction := results.get("burgold_correction"):
+        assert "FS_LIN5_lam" not in {row["model"] for row in correction["zero_shot"]}
+        assert set(correction["adapted_tables"]) == {
+            f"{track}/{k}" for track in ("dev", "test", "fresh") for k in overall["budgets"]
+        }
+        for key, table in correction["adapted_tables"].items():
+            track, k = key.split("/")
+            assert len(table["scores"]) == len(results["model_status"])
+            for row in table["scores"]:
+                name = row["model"].removesuffix(" + k-shot")
+                assert row["model"].endswith(" + k-shot") or name == "FS_LIN5_lam"
+                if track in overall["tracks"]:
+                    method = next(method for method in overall["scores"] if method["model"] == name)
+                    assert row["ratio"] == method["ratios_by_budget"][track][k]
+        assert set(correction["footprints"]) == {
+            f"{track}/{method}" for method in results["model_status"] for track in ("dev", "test", "fresh")
+        }
+        for tables in correction["breakdowns"].values():
+            for table in tables:
+                ranks = {}
+                for row in table["scores"]:
+                    assert row["rank"] == ranks.setdefault(f"{row['ratio']:.3f}", row["rank"])
+                    assert row["model"].endswith(" + k-shot") or row["model"] == "FS_LIN5_lam" or table["k"] == 0
+                assert all(0 <= comparison["p_holm"] <= 1 for comparison in table["comparisons"])

@@ -32,12 +32,12 @@ def displayed_ranks(values, *, descending=False):
     return [ranks[value] for value in displayed]
 
 
-def summarize(rows):
+def summarize(rows, *, anchor="MID"):
     key = ["lab", "unit", "draw"]
     if rows.duplicated([*key, "model"]).any() or not (rows[["mse", "mid"]] > 0).all().all():
         raise ValueError("Expected unique rows and positive errors")
     # A method can enter only on the cohort and draws defined by the MID anchor.
-    expected = rows.loc[rows.model.eq("MID"), key].sort_values(key).reset_index(drop=True)
+    expected = rows.loc[rows.model.eq(anchor), key].sort_values(key).reset_index(drop=True)
     complete = []
     for name, method in rows.groupby("model"):
         if method[key].sort_values(key).reset_index(drop=True).equals(expected):
@@ -303,19 +303,30 @@ def overall_scores(tables, methods):
     return {"tracks": list(tracks), "budgets": budgets, "scores": ranked, "unranked": incomplete}
 
 
-def describe(report, show_variants):
+def describe(report, show_variants, footprints=None, track=None):
     variant_column = " Variant |" if show_variants else ""
     variant_rule = " --- |" if show_variants else ""
+    resource_columns = " Peak RAM MiB | CPU s |" if footprints is not None else ""
+    resource_rule = " ---: | ---: |" if footprints is not None else ""
     lines = [f"{report['labs']} labs, {report['units']} units.", "",
-             f"| Method |{variant_column} Point rank | MSE / MID [95% CI] | vs point leader |",
-             f"| --- |{variant_rule} ---: | ---: | --- |"]
+             f"| Method |{variant_column} Point rank | MSE / MID [95% CI] | vs point leader |{resource_columns}",
+             f"| --- |{variant_rule} ---: | ---: | --- |{resource_rule}"]
+    leader = report["scores"][0]["model"]
+    comparisons = {frozenset((entry["a"], entry["b"])): entry["p_holm"] for entry in report["comparisons"]}
     for row in report["scores"]:
         ci = row["interval"]
         interval = f" [{ci[0]:.3f}, {ci[1]:.3f}]" if ci else " [unavailable]"
         tag = "indistinguishable" if row["tied_with_leader"] else ""
         method, treatment = model_variant(row["model"])
         variant = f" {treatment} |" if show_variants else ""
-        lines.append(f"| {method} |{variant} {row['rank']} | {row['ratio']:.3f}{interval} | {tag} |")
+        resources = ""
+        if footprints is not None:
+            profile = footprints.get(f"{track}/{method}")
+            resources = (f" {profile['peak_ram_mib']:.2f} | {profile['cpu_s']:.2f} |" if profile else " — | — |")
+            adjusted_p = comparisons.get(frozenset((leader, row["model"])))
+            if adjusted_p is not None:
+                tag = f"Holm p = {adjusted_p:.6g}"
+        lines.append(f"| {method} |{variant} {row['rank']} | {row['ratio']:.3f}{interval} | {tag} |{resources}")
     lines.append("")
     if report["omitted_incomplete"]:
         lines.extend(["Incomplete coverage. " + ", ".join(report["omitted_incomplete"]) + ".", ""])
@@ -386,6 +397,7 @@ def main(argv=None):
     parser.add_argument("--runs", type=Path, required=True, help="Shipped development pilot checkpoints")
     parser.add_argument("--registered-runs", type=Path, help="Clean development and locked checkpoints")
     parser.add_argument("--cellgemma-runs", type=Path, help="Completed separate CellGemma scoring round")
+    parser.add_argument("--burgold-replay", type=Path, help="Checksummed corrected BURGOLD25 aggregate replay")
     parser.add_argument("--out", type=Path, help="Write a standalone comparison report")
     parser.add_argument("--json", type=Path, required=True)
     parser.add_argument("--hardware", help="Verified CPU model for this run")
@@ -393,6 +405,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.out is None and args.leaderboard is None:
         parser.error("Pass --leaderboard or --out for the Markdown report")
+    if args.burgold_replay and args.cellgemma_runs:
+        parser.error("CellGemma's original locked-test receipts require a corrected-cohort replay")
     frontier = "scBIG-module-ridge"
     models = (*RULES, *METHODS, *LEGACY_HEADS, OPAL)
     pilot_rows, footprints, receipts = load_runs(args.runs, {"dev"})
@@ -427,6 +441,24 @@ def main(argv=None):
         registered_footprints.update({key: value for key, value in extra_footprints.items() if key[1] == name})
         for split, receipts_by_method in extra_receipts.items():
             registered_receipts[split][name] = receipts_by_method[name]
+    burgold = None
+    if args.burgold_replay:
+        from tools.burgold_results import read_overlay, variants
+        from tools.replay_burgold import SCIMILARITY
+
+        burgold = read_overlay(args.burgold_replay)
+        corrected = pd.DataFrame(burgold["rows"])
+        registered_rows = pd.concat([registered_rows.loc[registered_rows.split.ne("test")], variants(corrected)],
+                                    ignore_index=True)
+        for key, profile in burgold["footprints"].items():
+            split, name = key.split("/", 1)
+            previous = registered_footprints.get((split, name), {})
+            asset_bytes = (burgold["attempts"][key]["assets"]["bank_bytes"] if name == SCIMILARITY
+                           else previous.get("embedding_input_bytes", 0))
+            registered_footprints[split, name] = {**previous, **profile, "cpu": args.hardware,
+                                                "embedding_input_bytes": asset_bytes}
+        if corrected.model.eq(SCIMILARITY).any():
+            models = (*models, SCIMILARITY)
     footprint = {name: f for (split, name), f in footprints.items() if split == "dev"}
     registered_dev = {name: f for (split, name), f in registered_footprints.items() if split == "dev"}
     pilot_failures, registered_failures = {}, {}
@@ -452,6 +484,21 @@ def main(argv=None):
     statuses = model_status(models, results["pilot"], results["registered"], locks,
                             pilot_failures, registered_failures)
     overall = overall_scores(results["registered"], models)
+    overall_resources = {}
+    if burgold:
+        for method in models:
+            profiles = [burgold["footprints"].get(f"{track}/{method}") for track in ("test", "fresh")]
+            if all(profiles):
+                overall_resources[method] = (max(profile["peak_ram_mib"] for profile in profiles),
+                                             sum(profile["cpu_s"] for profile in profiles))
+    resource_header = " Peak RAM MiB | CPU s |" if burgold else ""
+    resource_rule = " ---: | ---: |" if burgold else ""
+
+    def holdout_resources(method):
+        if not burgold:
+            return ""
+        return " {:.2f} | {:.2f} |".format(*overall_resources[method]) if method in overall_resources else " — | — |"
+
     beyond_rules = [row["model"] for row in overall["scores"] if row["model"] not in {"ADD", "MIN", "MID"}]
     agreement = []
     for cohort, tables in results.items():
@@ -465,6 +512,16 @@ def main(argv=None):
             agreement.append(dict(cohort=cohort, a=a, b=b, methods=len(common), tau=tau if np.isfinite(tau) else None))
 
     audit = load_json(ROOT / "leaderboard/external-audit.json")
+    if burgold:
+        test_noise = audit["registered_noise_vs_mid"]["test"]
+        baseline = registered_rows.loc[
+            registered_rows.split.eq("test") & registered_rows.model.eq("MID") & registered_rows.k.eq(0)
+        ]
+        anchor = baseline.loc[baseline.lab.eq("BURGOLD25"), "mid"].item()
+        test_noise["by_unit"]["BURGOLD25"] = burgold["burgold"]["noise_mse"] / anchor
+        ratios = baseline.assign(noise=baseline.unit.map(test_noise["by_unit"])).dropna(subset=["noise"])
+        test_noise["covered_ratio_vs_mid"] = (0.0 if ratios.noise.eq(0).any() else
+            float(np.exp(ratios.assign(log_noise=np.log(ratios.noise)).groupby("lab").log_noise.mean().mean())))
     restricted = restricted_reports(registered_rows, audit) if not registered_rows.empty else {}
     supplemental_path = ROOT / "leaderboard/supplemental-results.json"
     supplemental = load_json(supplemental_path) if supplemental_path.is_file() else {}
@@ -489,7 +546,7 @@ def main(argv=None):
         "# Registered external comparison", "",
         f"{len(models)} registered methods, 17 rebuilt development labs, and k = 0, 5, 10, 20, 50 on every main track.", "",
         "## Leaderboard views", "",
-        "<details>", "<summary>Overall score</summary>", "",
+        "<details>", f"<summary>{'Adapted leaderboard and Overall score' if burgold else 'Overall score'}</summary>", "",
         "Each method contributes its k-shot MSE / MID on the locked test and retrospective SHEN26 at "
         "k = 5, 10, 20 and 50. The eight ratios receive equal weight. Pass all eight evaluations to receive a rank.", "",
         "`Opal-Bench score = 100 / geometric_mean(the eight MSE / MID ratios)`", "",
@@ -507,10 +564,10 @@ def main(argv=None):
         "[Full-precision scores](external-results.json)", "",
         f"- Locked test. {noise_note(audit['registered_noise_vs_mid'].get('test'))}",
         f"- SHEN26. {noise_note(audit['registered_noise_vs_mid'].get('fresh'))}", "",
-        "| Rank | Method | Opal-Bench score ↑ | Locked test MSE / MID ↓ | SHEN26 MSE / MID ↓ |",
-        "| ---: | --- | ---: | ---: | ---: |",
+        "| Rank | Method | Opal-Bench score ↑ | Locked test MSE / MID ↓ | SHEN26 MSE / MID ↓ |" + resource_header,
+        "| ---: | --- | ---: | ---: | ---: |" + resource_rule,
         *(f"| {row['rank']} | {row['model']} | {row['score']:.3f} | {row['track_ratios']['test']:.3f} | "
-          f"{row['track_ratios']['fresh']:.3f} |" for row in overall["scores"]),
+          f"{row['track_ratios']['fresh']:.3f} |{holdout_resources(row['model'])}" for row in overall["scores"]),
         "", OPAL_NOTE, "",
         *(["Unranked due to incomplete holdout coverage. " + ", ".join(overall["unranked"]) + ".", ""]
           if overall["unranked"] else []),
@@ -533,14 +590,92 @@ def main(argv=None):
         "amendment. This uses the original saved errors and bootstrap intervals.", "",
         "## Registered development and holdout evaluation", "",
     ]
+    if burgold:
+        from tools.burgold_results import summarize_breakdowns
+        from tools.replay_burgold import registration
+
+        technology = {lab: title for title, labs in registration()["protocol"]["technology"].items() for lab in labs}
+        strata_rows = pd.DataFrame(burgold["strata"])
+        breakdowns = summarize_breakdowns(registered_rows, variants(strata_rows), technology)
+        adapted_tables = {}
+        for (track, k), block in registered_rows.loc[registered_rows.k.gt(0)].groupby(["split", "k"]):
+            adapted = block.model.str.endswith(" + k-shot") | block.model.eq("FS_LIN5_lam")
+            adapted_tables[f"{track}/{k}"] = summarize(block.loc[adapted], anchor="MID + k-shot")
+        zero = {}
+        for track in ("test", "fresh"):
+            zero[track] = {entry["model"]: entry["ratio"] for entry in results["registered"][f"{track}/0"]["scores"]}
+        common = set(zero["test"]) & set(zero["fresh"])
+        zero_rows = sorted(
+            (100 / np.sqrt(zero["test"][name] * zero["fresh"][name]), name) for name in common
+        )[::-1]
+        zero_ranks = displayed_ranks([points for points, _ in zero_rows], descending=True)
+        burgold_summary = {"zero_shot": [
+            dict(rank=rank, model=name, points=points, locked_test=zero["test"][name], shen26=zero["fresh"][name])
+            for rank, (points, name) in zip(zero_ranks, zero_rows, strict=True)
+        ], "adapted_tables": adapted_tables, "technology": technology, "breakdowns": breakdowns,
+            "footprints": burgold["footprints"],
+            "attempts": burgold["attempts"], "failures": burgold["failures"], "audit": burgold["burgold"],
+            "retries": burgold["retries"], "strata_source_sha256": burgold["strata_source_sha256"],
+            "scimilarity_selection": burgold.get("scimilarity_selection")}
+        zero_text = ["### Zero-shot leaderboard", "",
+                     "This score uses only k = 0 on the locked test and SHEN26, with equal weight for both tracks.", "",
+                     "| Rank | Method | Opal-Bench score | Locked test MSE / MID | SHEN26 MSE / MID |" + resource_header,
+                     "| ---: | --- | ---: | ---: | ---: |" + resource_rule]
+        zero_text.extend(
+            f"| {rank} | {name} | {points:.3f} | {zero['test'][name]:.3f} | {zero['fresh'][name]:.3f} |"
+            f"{holdout_resources(name)}"
+            for rank, (points, name) in zip(zero_ranks, zero_rows, strict=True)
+        )
+        position = text.index("## Registered development and holdout evaluation")
+        text[position:position] = [*zero_text, ""]
     for track, title in TRACK_NAMES.items():
         for k in BUDGETS:
             report = results["registered"].get(f"{track}/{k}")
             if report is not None:
                 label = f"{title}, k = {k}" + (" (zero-shot)" if k == 0 else "")
+                show_variants = k > 0
+                if burgold and k > 0:
+                    report = adapted_tables[f"{track}/{k}"]
+                    label += " (adapted)"
                 text.extend(["<details>", f"<summary>{label}</summary>", "",
                              noise_note(audit["registered_noise_vs_mid"].get(track)), "",
-                             *describe(report, show_variants=k > 0), OPAL_NOTE, "", "</details>", ""])
+                             *describe(report, show_variants=show_variants,
+                                       footprints=burgold["footprints"] if burgold else None, track=track),
+                             OPAL_NOTE, "", "</details>", ""])
+
+    if burgold:
+        text.extend(["## Technology and variance", "",
+                     "SHEN26 and all four locked-test labs use Cas9 knockouts, including paired Cas9. "
+                     "Those holdouts cannot establish performance on CRISPRi, Cas12a or CHyMErA.", "",
+                     "Pair variance uses independently rebuilt development lines and omits the target lab for "
+                     "development folds. The unknown stratum covers pairs seen in fewer than two reference lines. "
+                     "Resource figures measure the whole replay for each method and track.", "",
+                     "| Technology | Labs |", "| --- | --- |"])
+        from tools.audit_external import RESTRICTED
+
+        for title, labs in registration()["protocol"]["technology"].items():
+            labels = [f"{lab} (restricted)" if lab in RESTRICTED else lab for lab in labs]
+            text.append(f"| {title} | {', '.join(labels)} |")
+        text.append("")
+        for field, title in (("comparison", "Knockout and CRISPRi"), ("technology", "Technology"),
+                             ("stratum", "Single-effect variance")):
+            text.extend(["<details>", f"<summary>{title} by track and budget</summary>", ""])
+            for table in breakdowns[field]:
+                text.extend([f"#### {TRACK_NAMES[table['track']]}, k = {table['k']}, {table['group']}", "",
+                             *describe(table, show_variants=table["k"] > 0,
+                                       footprints=burgold["footprints"], track=table["track"])])
+            text.extend(["</details>", ""])
+        text.extend(["<details>", "<summary>Peak RAM and CPU by method and track</summary>", "",
+                     "| Track | Method | Peak RAM MiB | Process CPU s |",
+                     "| --- | --- | ---: | ---: |"])
+        for key, profile in sorted(burgold["footprints"].items()):
+            track, name = key.split("/", 1)
+            text.append(f"| {TRACK_NAMES[track]} | {name} | {profile['peak_ram_mib']:.2f} | {profile['cpu_s']:.2f} |")
+        text.extend(["", "</details>", ""])
+        if burgold["failures"]:
+            text.extend(["### Pending or incomplete entries", ""])
+            text.extend(f"- **{key}**. {reason}." for key, reason in sorted(burgold["failures"].items()))
+            text.append("")
 
     if cellgemma_runs:
         from opal_bench.external.cellgemma import registration
@@ -722,6 +857,7 @@ def main(argv=None):
                                                                      if track == split} for split in ("dev", "test", "fresh")},
                                     "model_status": statuses, "locked_attempts": locks,
                                     **({"cellgemma_round": cellgemma_runs} if cellgemma_runs else {}),
+                                    **({"burgold_correction": burgold_summary} if burgold else {}),
                                     "restricted_labs": restricted, "registered_noise_vs_mid": audit["registered_noise_vs_mid"],
                                     "failures": [failure for entries in (pilot_failures, registered_failures)
                                                  for group in entries.values() for failure in group]}, indent=2,

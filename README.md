@@ -20,7 +20,7 @@
   <a href="#citation">Citation</a>
 </p>
 
-Opal-Bench tests whether a method can predict pair growth in a held-out CRISPR screen from single-gene scores and up to k measured pairs. The registered round compares 24 methods on 17 rebuilt development labs, a four-lab locked test and retrospective SHEN26. All three tracks use k = 0, 5, 10, 20, 50. [Registered leaderboard](leaderboard/LEADERBOARD.md#leaderboard-views)
+Opal-Bench tests whether a method can predict pair growth in a held-out CRISPR screen from single-gene scores and up to k measured pairs. The corrected round compares 25 scored methods on 17 rebuilt development labs, a four-lab locked test and retrospective SHEN26. All three tracks use k = 0, 5, 10, 20, 50. [Registered leaderboard](leaderboard/LEADERBOARD.md#leaderboard-views)
 
 ## How it works
 
@@ -63,13 +63,17 @@ The report command rebuilds the registered leaderboard from archived error summa
 
 ## Results
 
-Open **Overall score** in the leaderboard views for the headline ranking and its formula. Open a holdout or development budget to inspect its detailed scores, noise ceiling and Opal fallback. No method pair reached Holm significance on the locked test or retrospective SHEN26 at any individual budget. [Leaderboard views](leaderboard/LEADERBOARD.md#leaderboard-views)
+Open the leaderboard views for separate zero-shot and adapted rankings. The adapted Overall score combines k = 5, 10, 20 and 50 across the locked test and SHEN26. SHEN26 and all four locked-test labs use Cas9 knockouts, including paired Cas9, so these holdouts do not establish performance on CRISPRi, Cas12a or CHyMErA. [Leaderboard views](leaderboard/LEADERBOARD.md#leaderboard-views)
+
+**BURGOLD25 erratum, 2 December 2026 IST.** The registered locked run on 28 November used Cas9-negative HT-29 parental endpoints CPID2437, CPID2440 and CPID2443. The rebuild now uses the Cas9-positive endpoints CPID1020, CPID1023 and CPID1026. Across 16,940 shared pairs and 444 shared singles, the corrected growth values correlate 0.9953 and 0.9980, respectively, with historical BURGOLD25. The correction changes BURGOLD25 errors and noise, locked-test scores, and both holdout rankings. The BURGOLD25 noise-to-MID ratio changed from 0.057 to 0.053, and the adapted Overall leader ADD changed from 123.215 to 126.757 points. Development, SHEN26, and explicitly historical scores retain their original inputs. [Preregistration](PREREG_EXTERNAL.sha256.json) · [Source archive](https://doi.org/10.5281/zenodo.17191951)
+
+SCimilarity-ridge uses the released encoder's first linear layer to represent each gene, with the same train-only PCA and ridge head as the registered Geneformer-104M and scGPT-PCA adaptations. Genentech released the model weights under CC BY-SA 4.0 and the source code under Apache 2.0. [Model archive](https://zenodo.org/records/10685499) · [Code licence](https://github.com/Genentech/scimilarity/blob/main/LICENSE)
 
 ### Audit
 
 <!-- begin generated audit -->
 
-- Locked test shares 1,589 of 2,170 genes, 5,663 of 50,304 pairs and 0 labs with rebuilt development. Its noise ceiling (replicate MSE / MID) is 0.135 over 9 of 31 units at k = 0. The audit records 1 locked attempt.
+- Locked test shares 1,589 of 2,170 genes, 5,663 of 50,304 pairs and 0 labs with rebuilt development. Its noise ceiling (replicate MSE / MID) is 0.132 over 9 of 31 units at k = 0. The audit records 2 locked attempts.
 - SHEN26 shares 1,092 of 1,364 genes, 496 of 765 pairs and 0 labs with rebuilt development. Its noise ceiling (replicate MSE / MID) is 0.258 over 2 of 2 units at k = 0. The audit records 1 locked attempt.
 
 The audit found 0 restricted-lab hits in tracked input tables. For count-based rebuilds, controls and singles set the normalization factors. Query outcomes stay with the scorer, and the registered adapters receive labels only in training and calibration. Gene and pair overlap is allowed across labs, and some embedding pretraining overlap is unknown.
@@ -120,7 +124,7 @@ For the registered external comparison, submit reproducible adapter code, asset 
 
 The [dataset card](DATASET_CARD.md) covers the public historical inputs in `data/redistributable/` and `data/fresh/`. The shipped locked test is BURGOLD25 HT-29 with 16,940 rows. SHEN26 adds 1,530 rows across HCT116 and GM12878.
 
-DU17, HAN17, KLINGBEIL24 and SCHEMATIC25 are in the registered round under restricted licences. Reproduction in this checkout is receipts-only for those labs. All 24 methods also completed the separate exploratory ABBVIE25 holdout on published abundances and both supplemental tracks at k = 20. PARPI25 awaits source verification. [Source licences](DATA_LICENSES.md) · [Restricted-licence scores](leaderboard/LEADERBOARD.md#restricted-licence-labs) · [File checksums](SHA256SUMS.txt)
+DU17, HAN17, KLINGBEIL24 and SCHEMATIC25 are in the registered round under restricted licences. Reproduction in this checkout is receipts-only for those labs. The 24 original methods also completed the separate exploratory ABBVIE25 holdout on published abundances and both supplemental tracks at k = 20. Princeton's GSE284018 is a plausible source for PARPI25. The repository history does not identify it as the benchmark lab, so PARPI25 remains unscored. [Source licences](DATA_LICENSES.md) · [Restricted-licence scores](leaderboard/LEADERBOARD.md#restricted-licence-labs) · [Candidate source](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284018)
 
 ### Rerun the supplemental evaluation locally
 

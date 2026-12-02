@@ -296,6 +296,12 @@
         "scPRINT-ridge": 0,
         "Opal-v1-API-K562": 0
       }
+    },
+    "test.burgold-correction.locked-attempt.json": {
+      "timestamp_ist": "2026-12-02T21:36:49+05:30",
+      "registered_methods": 25,
+      "registration_sha256": "db77d8358ab7b759b33fef519526b4ea978ecf9e80a039e6005029b4d7fa939a",
+      "input_sha256": "201078e28520ab7613dbe9cc2e22ae58fab777f981c5af301d76f6780b82cdcc"
     }
   },
   "replicate_rebuilds": {
@@ -1137,9 +1143,9 @@
     "test": {
       "units": 31,
       "covered_units": 9,
-      "covered_ratio_vs_mid": 0.13547561895230403,
+      "covered_ratio_vs_mid": 0.13186538063325784,
       "by_unit": {
-        "BURGOLD25": 0.05716495446957854,
+        "BURGOLD25": 0.05271555806552523,
         "KLINGBEIL_K562": 0.1355516527839058,
         "SCHEMATIC_A427": 0.3579885365034059,
         "SCHEMATIC_A549": 0.35411395335639057,
@@ -1261,5 +1267,52 @@
       "3": 78,
       "4": 21
     }
+  },
+  "burgold_correction": {
+    "registration_sha256": "db77d8358ab7b759b33fef519526b4ea978ecf9e80a039e6005029b4d7fa939a",
+    "original_locked_noise": {
+      "units": 31,
+      "covered_units": 9,
+      "covered_ratio_vs_mid": 0.13547561895230403,
+      "by_unit": {
+        "BURGOLD25": 0.05716495446957854,
+        "KLINGBEIL_K562": 0.1355516527839058,
+        "SCHEMATIC_A427": 0.3579885365034059,
+        "SCHEMATIC_A549": 0.35411395335639057,
+        "SCHEMATIC_CAL27": 0.24449003790578885,
+        "SCHEMATIC_CAL33": 0.34508364824465654,
+        "SCHEMATIC_MCF10A": 0.3435945026949596,
+        "SCHEMATIC_MCF7": 0.29853383221392926,
+        "SCHEMATIC_MDAMB231": 0.31930358559062005
+      }
+    },
+    "source_rebuild": {
+      "source_sha256": "824e9504b74d9d4643fafc104f1249988a3b14d68db4bea9a38019ef2b5cd829",
+      "rebuilt_label_sha256": "ec1d1a38c9a26d0e740ccb48a6307559f2da5b3e504a232f5ef40b22b95d28b7",
+      "pairs": 16940,
+      "replicates": 3,
+      "noise_mse": 0.028271016765522794,
+      "scale": 0.9307474979311562,
+      "historical_agreement": {
+        "matched_pairs": 16940,
+        "pair_pearson": 0.9952647855005569,
+        "matched_singles": 444,
+        "single_pearson": 0.9979977805958917
+      },
+      "corrected_test_sha256": "201078e28520ab7613dbe9cc2e22ae58fab777f981c5af301d76f6780b82cdcc",
+      "reproduced_test_max_absolute_delta": 4.440892098500626e-16,
+      "column_ids": [
+        "CPID1020",
+        "CPID1023",
+        "CPID1026"
+      ],
+      "superseded_col_ids": [
+        "CPID2437",
+        "CPID2440",
+        "CPID2443"
+      ],
+      "first_affected_attempt_ist": "2026-11-28T21:13:20+05:30"
+    },
+    "replay_archive": "external-receipts.zip#burgold/replay.json"
   }
 }

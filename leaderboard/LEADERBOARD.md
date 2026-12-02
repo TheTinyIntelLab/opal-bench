@@ -4,16 +4,18 @@
 
 CellGemma was built to predict gene expression. Its preregistered adaptation targets growth and is awaiting GPU precomputation. [Registration and SHA-256](../PREREG_EXTERNAL.sha256.json)
 
+**BURGOLD25 erratum, 2 December 2026 IST.** The registered locked test run on 28 November used three Cas9-negative parental endpoints for HT-29. The corrected Cas9-positive endpoints preserve all 16,940 pair keys and correlate 0.9953 for pair growth and 0.9980 for 444 single-gene growth effects against the historical table. The correction changes BURGOLD25 errors and noise, locked-test scores, and both holdout rankings. The BURGOLD25 noise-to-MID ratio changed from 0.057 to 0.053, and the adapted Overall leader ADD changed from 123.215 to 126.757 points. [Preregistration](../PREREG_EXTERNAL.sha256.json)
+
 <!-- begin generated external comparison -->
 
 ## Registered external comparison
 
-24 registered methods, 17 rebuilt development labs, and k = 0, 5, 10, 20, 50 on every main track.
+25 registered methods, 17 rebuilt development labs, and k = 0, 5, 10, 20, 50 on every main track.
 
 ## Leaderboard views
 
 <details>
-<summary>Overall score</summary>
+<summary>Adapted leaderboard and Overall score</summary>
 
 Each method contributes its k-shot MSE / MID on the locked test and retrospective SHEN26 at k = 5, 10, 20 and 50. The eight ratios receive equal weight. Pass all eight evaluations to receive a rank.
 
@@ -25,35 +27,36 @@ Setting aside the calibrated ADD, MIN and MID rules, the top three by overall sc
 
 The scoring formula was defined after the registered round. No method pair reached Holm significance on either holdout at any individual budget. [Scoring code](../tools/external_report.py) · [Full-precision scores](external-results.json)
 
-- Locked test. Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
+- Locked test. Noise ceiling (replicate MSE / MID, k = 0). 0.132 over 9 of 31 units.
 - SHEN26. Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
 
-| Rank | Method | Opal-Bench score ↑ | Locked test MSE / MID ↓ | SHEN26 MSE / MID ↓ |
-| ---: | --- | ---: | ---: | ---: |
-| 1 | ADD | 123.215 | 0.589 | 1.119 |
-| 2 | MID | 122.780 | 0.598 | 1.110 |
-| 3 | Singles-ridge | 121.073 | 0.607 | 1.125 |
-| 4 | NG-MC | 119.409 | 0.612 | 1.147 |
-| 5 | UCE-33L-ridge | 118.796 | 0.625 | 1.133 |
-| 6 | MIN | 118.277 | 0.642 | 1.113 |
-| 7 | Opal-v1-API-K562 | 117.847 | 0.649 | 1.110 |
-| 8 | scFoundation-ridge | 117.460 | 0.634 | 1.142 |
-| 9 | Geneformer-v2-ridge | 115.998 | 0.655 | 1.134 |
-| 10 | FS_LIN5_lam | 115.143 | 0.667 | 1.131 |
-| 11 | GeneCompass-ridge | 112.605 | 0.688 | 1.145 |
-| 12 | scGPT-pancancer-ridge | 111.919 | 0.690 | 1.157 |
-| 13 | scGPT-human-ridge | 111.699 | 0.687 | 1.167 |
-| 14 | scPRINT-ridge | 106.388 | 0.747 | 1.183 |
-| 15 | scBIG-module-ridge | 105.818 | 0.783 | 1.140 |
-| 16 | Geneformer-104M-ridge | 105.586 | 0.778 | 1.152 |
-| 17 | scGPT-PCA-ridge | 104.551 | 0.769 | 1.190 |
-| 18 | ESM2-ridge | 104.078 | 0.756 | 1.221 |
-| 19 | AE-Linear | 102.954 | 0.751 | 1.256 |
-| 20 | NetProp | 100.061 | 0.999 | 1.000 |
-| 21 | GenePT-ridge | 94.758 | 0.834 | 1.335 |
-| 22 | DeKegel-RF | 89.913 | 1.042 | 1.188 |
-| 23 | GenePert | 78.119 | 1.119 | 1.464 |
-| 24 | GEARS-fitness | 66.982 | 1.596 | 1.396 |
+| Rank | Method | Opal-Bench score ↑ | Locked test MSE / MID ↓ | SHEN26 MSE / MID ↓ | Peak RAM MiB | CPU s |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | ADD | 126.757 | 0.556 | 1.119 | 350.35 | 9.66 |
+| 2 | MID | 126.073 | 0.567 | 1.110 | 350.75 | 10.31 |
+| 3 | Singles-ridge | 124.783 | 0.571 | 1.125 | 387.49 | 10.36 |
+| 4 | NG-MC | 122.732 | 0.579 | 1.147 | 487.06 | 29.69 |
+| 5 | UCE-33L-ridge | 122.326 | 0.590 | 1.133 | 509.94 | 20.56 |
+| 6 | Opal-v1-API-K562 | 121.444 | 0.611 | 1.110 | 836.21 | 31.47 |
+| 7 | MIN | 121.140 | 0.612 | 1.113 | 351.06 | 9.61 |
+| 8 | scFoundation-ridge | 120.811 | 0.600 | 1.142 | 510.18 | 19.52 |
+| 9 | Geneformer-v2-ridge | 119.463 | 0.618 | 1.134 | 510.18 | 20.67 |
+| 10 | FS_LIN5_lam | 118.295 | 0.632 | 1.131 | 350.47 | 9.48 |
+| 11 | GeneCompass-ridge | 115.925 | 0.650 | 1.145 | 509.44 | 20.69 |
+| 12 | scGPT-pancancer-ridge | 115.412 | 0.649 | 1.157 | 508.79 | 19.95 |
+| 13 | scGPT-human-ridge | 115.245 | 0.645 | 1.167 | 510.16 | 19.42 |
+| 14 | scPRINT-ridge | 109.539 | 0.705 | 1.183 | 510.15 | 19.55 |
+| 15 | scBIG-module-ridge | 108.526 | 0.745 | 1.140 | 461.85 | 16.59 |
+| 16 | Geneformer-104M-ridge | 108.010 | 0.744 | 1.152 | 528.39 | 20.80 |
+| 17 | ESM2-ridge | 107.145 | 0.714 | 1.221 | 505.91 | 18.95 |
+| 18 | scGPT-PCA-ridge | 106.464 | 0.742 | 1.190 | 491.12 | 21.38 |
+| 19 | SCimilarity-ridge | 105.828 | 0.751 | 1.189 | 598.80 | 16.75 |
+| 20 | AE-Linear | 105.477 | 0.716 | 1.256 | 635.81 | 23.19 |
+| 21 | NetProp | 100.062 | 0.999 | 1.000 | 364.56 | 114.72 |
+| 22 | GenePT-ridge | 97.000 | 0.796 | 1.335 | 518.05 | 18.69 |
+| 23 | DeKegel-RF | 90.622 | 1.025 | 1.188 | 495.46 | 122.45 |
+| 24 | GenePert | 78.718 | 1.102 | 1.464 | 887.64 | 483.20 |
+| 25 | GEARS-fitness | 66.532 | 1.618 | 1.396 | 925.56 | 61.78 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
@@ -71,6 +74,37 @@ Point ranks use the displayed three-decimal score. Equal displayed scores share 
 
 The 17-lab development comparison uses exact two-sided sign flips as of the 2026-11-29 reporting amendment. This uses the original saved errors and bootstrap intervals.
 
+### Zero-shot leaderboard
+
+This score uses only k = 0 on the locked test and SHEN26, with equal weight for both tracks.
+
+| Rank | Method | Opal-Bench score | Locked test MSE / MID | SHEN26 MSE / MID | Peak RAM MiB | CPU s |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | NetProp | 100.000 | 1.000 | 1.000 | 364.56 | 114.72 |
+| 1 | MID | 100.000 | 1.000 | 1.000 | 350.75 | 10.31 |
+| 3 | Opal-v1-API-K562 | 96.920 | 1.065 | 1.000 | 836.21 | 31.47 |
+| 4 | ADD | 89.351 | 1.135 | 1.104 | 350.35 | 9.66 |
+| 5 | NG-MC | 88.329 | 1.140 | 1.124 | 487.06 | 29.69 |
+| 6 | MIN | 78.415 | 1.255 | 1.296 | 351.06 | 9.61 |
+| 7 | scGPT-PCA-ridge | 78.409 | 1.338 | 1.216 | 491.12 | 21.38 |
+| 8 | AE-Linear | 78.120 | 1.350 | 1.214 | 635.81 | 23.19 |
+| 9 | Geneformer-104M-ridge | 78.058 | 1.417 | 1.158 | 528.39 | 20.80 |
+| 10 | Singles-ridge | 77.409 | 1.586 | 1.052 | 387.49 | 10.36 |
+| 11 | SCimilarity-ridge | 76.695 | 1.424 | 1.193 | 598.80 | 16.75 |
+| 12 | scBIG-module-ridge | 73.942 | 1.711 | 1.069 | 461.85 | 16.59 |
+| 13 | ESM2-ridge | 69.670 | 1.994 | 1.033 | 505.91 | 18.95 |
+| 14 | scPRINT-ridge | 69.536 | 2.033 | 1.017 | 510.15 | 19.55 |
+| 15 | scGPT-pancancer-ridge | 69.073 | 2.037 | 1.029 | 508.79 | 19.95 |
+| 16 | scGPT-human-ridge | 67.883 | 2.064 | 1.051 | 510.16 | 19.42 |
+| 17 | Geneformer-v2-ridge | 67.617 | 2.112 | 1.035 | 510.18 | 20.67 |
+| 18 | GeneCompass-ridge | 66.828 | 2.146 | 1.043 | 509.44 | 20.69 |
+| 19 | GenePT-ridge | 66.415 | 1.992 | 1.138 | 518.05 | 18.69 |
+| 20 | UCE-33L-ridge | 66.371 | 2.159 | 1.052 | 509.94 | 20.56 |
+| 21 | scFoundation-ridge | 66.027 | 2.166 | 1.059 | 510.18 | 19.52 |
+| 22 | GEARS-fitness | 65.530 | 2.061 | 1.130 | 925.56 | 61.78 |
+| 23 | DeKegel-RF | 61.112 | 1.899 | 1.410 | 495.46 | 122.45 |
+| 24 | GenePert | 56.362 | 1.993 | 1.579 | 887.64 | 483.20 |
+
 ## Registered development and holdout evaluation
 
 <details>
@@ -80,275 +114,188 @@ Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 17 labs, 17 units.
 
-| Method | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | ---: | ---: | --- |
-| MID | 1 | 1.000 [1.000, 1.000] |  |
-| NetProp | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | 3 | 1.011 [1.003, 1.022] | indistinguishable |
-| MIN | 4 | 1.206 [0.928, 1.617] | indistinguishable |
-| ADD | 5 | 1.318 [0.968, 1.770] | indistinguishable |
-| NG-MC | 6 | 1.415 [1.023, 1.923] | indistinguishable |
-| Geneformer-104M-ridge | 7 | 1.512 [1.095, 2.072] | indistinguishable |
-| scGPT-PCA-ridge | 8 | 1.570 [1.128, 2.164] | indistinguishable |
-| AE-Linear | 9 | 1.619 [1.168, 2.191] | indistinguishable |
-| Singles-ridge | 10 | 1.658 [1.199, 2.395] | indistinguishable |
-| scBIG-module-ridge | 11 | 1.727 [1.236, 2.506] | indistinguishable |
-| scFoundation-ridge | 12 | 1.821 [1.355, 2.509] | indistinguishable |
-| GeneCompass-ridge | 13 | 1.831 [1.357, 2.553] | indistinguishable |
-| UCE-33L-ridge | 14 | 1.837 [1.371, 2.537] | indistinguishable |
-| GEARS-fitness | 15 | 1.857 [1.272, 2.860] | indistinguishable |
-| scGPT-human-ridge | 16 | 1.881 [1.379, 2.644] | indistinguishable |
-| Geneformer-v2-ridge | 17 | 1.892 [1.402, 2.654] | indistinguishable |
-| scGPT-pancancer-ridge | 18 | 1.895 [1.388, 2.666] | indistinguishable |
-| ESM2-ridge | 19 | 1.914 [1.413, 2.632] | indistinguishable |
-| scPRINT-ridge | 20 | 1.981 [1.413, 2.879] | indistinguishable |
-| GenePert | 21 | 2.007 [1.337, 2.918] | indistinguishable |
-| GenePT-ridge | 22 | 2.139 [1.507, 3.155] |  |
-| DeKegel-RF | 23 | 2.347 [1.423, 3.824] | indistinguishable |
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 558.13 | 27.03 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| Opal-v1-API-K562 | 3 | 1.011 [1.003, 1.022] | Holm p = 1 | 1071.80 | 33.64 |
+| MIN | 4 | 1.206 [0.928, 1.617] | Holm p = 1 | 558.55 | 26.67 |
+| ADD | 5 | 1.318 [0.968, 1.770] | Holm p = 1 | 557.59 | 26.77 |
+| NG-MC | 6 | 1.415 [1.023, 1.923] | Holm p = 1 | 641.63 | 169.44 |
+| Geneformer-104M-ridge | 7 | 1.512 [1.095, 2.072] | Holm p = 1 | 686.70 | 44.47 |
+| SCimilarity-ridge | 8 | 1.526 [1.111, 2.061] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | 9 | 1.570 [1.128, 2.164] | Holm p = 1 | 666.01 | 42.83 |
+| AE-Linear | 10 | 1.619 [1.168, 2.191] | Holm p = 1 | 791.33 | 67.88 |
+| Singles-ridge | 11 | 1.658 [1.199, 2.395] | Holm p = 1 | 559.36 | 25.59 |
+| scBIG-module-ridge | 12 | 1.727 [1.236, 2.506] | Holm p = 1 | 632.45 | 25.75 |
+| scFoundation-ridge | 13 | 1.821 [1.355, 2.509] | Holm p = 0.452271 | 692.50 | 34.69 |
+| GeneCompass-ridge | 14 | 1.831 [1.357, 2.553] | Holm p = 0.448334 | 692.88 | 40.02 |
+| UCE-33L-ridge | 15 | 1.837 [1.371, 2.537] | Holm p = 0.32814 | 690.81 | 41.06 |
+| GEARS-fitness | 16 | 1.857 [1.272, 2.860] | Holm p = 1 | 1211.15 | 255.48 |
+| scGPT-human-ridge | 17 | 1.881 [1.379, 2.644] | Holm p = 0.243134 | 691.59 | 42.08 |
+| Geneformer-v2-ridge | 18 | 1.892 [1.402, 2.654] | Holm p = 0.149612 | 693.59 | 40.23 |
+| scGPT-pancancer-ridge | 19 | 1.895 [1.388, 2.666] | Holm p = 0.241074 | 691.89 | 42.50 |
+| ESM2-ridge | 20 | 1.914 [1.413, 2.632] | Holm p = 0.0581055 | 690.54 | 39.58 |
+| scPRINT-ridge | 21 | 1.981 [1.413, 2.879] | Holm p = 0.0820923 | 691.91 | 33.52 |
+| GenePert | 22 | 2.007 [1.337, 2.918] | Holm p = 1 | 2334.18 | 165.45 |
+| GenePT-ridge | 23 | 2.139 [1.507, 3.155] | Holm p = 0.0461578 | 714.34 | 39.86 |
+| DeKegel-RF | 24 | 2.347 [1.423, 3.824] | Holm p = 1 | 705.08 | 236.80 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Development, k = 5</summary>
+<summary>Development, k = 5 (adapted)</summary>
 
 Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 17 labs, 17 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| MID | k-shot | 1 | 0.810 [0.529, 1.139] |  |
-| ADD | k-shot | 2 | 0.821 [0.511, 1.194] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 3 | 0.831 [0.542, 1.166] | indistinguishable |
-| Singles-ridge | k-shot | 4 | 0.878 [0.596, 1.208] | indistinguishable |
-| MIN | k-shot | 5 | 0.908 [0.637, 1.236] | indistinguishable |
-| UCE-33L-ridge | k-shot | 6 | 0.930 [0.637, 1.274] | indistinguishable |
-| scFoundation-ridge | k-shot | 7 | 0.942 [0.644, 1.284] | indistinguishable |
-| scBIG-module-ridge | k-shot | 8 | 0.972 [0.675, 1.313] | indistinguishable |
-| FS_LIN5_lam | k-shot | 9 | 0.976 [0.670, 1.345] | indistinguishable |
-| GeneCompass-ridge | k-shot | 10 | 0.977 [0.693, 1.311] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 11 | 0.990 [0.684, 1.349] | indistinguishable |
-| NetProp | k-shot | 12 | 0.999 [0.997, 1.000] | indistinguishable |
-| MID | frozen | 13 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 13 | 1.000 [1.000, 1.000] | indistinguishable |
-| NG-MC | k-shot | 15 | 1.003 [0.696, 1.392] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 16 | 1.011 [1.003, 1.022] | indistinguishable |
-| scGPT-human-ridge | k-shot | 17 | 1.023 [0.720, 1.386] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 18 | 1.027 [0.707, 1.406] |  |
-| scGPT-pancancer-ridge | k-shot | 19 | 1.031 [0.727, 1.399] | indistinguishable |
-| scPRINT-ridge | k-shot | 20 | 1.110 [0.792, 1.498] | indistinguishable |
-| AE-Linear | k-shot | 21 | 1.116 [0.826, 1.467] | indistinguishable |
-| ESM2-ridge | k-shot | 22 | 1.123 [0.793, 1.523] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 23 | 1.127 [0.832, 1.498] | indistinguishable |
-| MIN | frozen | 24 | 1.207 [0.928, 1.617] | indistinguishable |
-| GenePT-ridge | k-shot | 25 | 1.220 [0.890, 1.622] | indistinguishable |
-| ADD | frozen | 26 | 1.317 [0.968, 1.769] | indistinguishable |
-| NG-MC | frozen | 27 | 1.415 [1.023, 1.923] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 28 | 1.512 [1.095, 2.071] | indistinguishable |
-| GenePert | k-shot | 29 | 1.530 [1.158, 2.030] |  |
-| scGPT-PCA-ridge | frozen | 30 | 1.570 [1.128, 2.163] | indistinguishable |
-| AE-Linear | frozen | 31 | 1.619 [1.168, 2.192] | indistinguishable |
-| DeKegel-RF | k-shot | 32 | 1.629 [1.128, 2.368] | indistinguishable |
-| Singles-ridge | frozen | 33 | 1.658 [1.199, 2.396] | indistinguishable |
-| scBIG-module-ridge | frozen | 34 | 1.727 [1.236, 2.505] | indistinguishable |
-| GEARS-fitness | k-shot | 35 | 1.782 [1.297, 2.496] | indistinguishable |
-| scFoundation-ridge | frozen | 36 | 1.821 [1.355, 2.508] | indistinguishable |
-| GeneCompass-ridge | frozen | 37 | 1.830 [1.357, 2.552] | indistinguishable |
-| UCE-33L-ridge | frozen | 38 | 1.837 [1.371, 2.537] | indistinguishable |
-| GEARS-fitness | frozen | 39 | 1.857 [1.272, 2.860] | indistinguishable |
-| scGPT-human-ridge | frozen | 40 | 1.881 [1.379, 2.644] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 41 | 1.892 [1.402, 2.654] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 42 | 1.894 [1.388, 2.666] | indistinguishable |
-| ESM2-ridge | frozen | 43 | 1.914 [1.413, 2.631] | indistinguishable |
-| scPRINT-ridge | frozen | 44 | 1.980 [1.413, 2.879] | indistinguishable |
-| GenePert | frozen | 45 | 2.006 [1.337, 2.917] | indistinguishable |
-| GenePT-ridge | frozen | 46 | 2.139 [1.507, 3.155] | indistinguishable |
-| DeKegel-RF | frozen | 47 | 2.346 [1.423, 3.823] | indistinguishable |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.810 [0.529, 1.139] |  | 558.13 | 27.03 |
+| ADD | k-shot | 2 | 0.821 [0.511, 1.194] | Holm p = 1 | 557.59 | 26.77 |
+| Opal-v1-API-K562 | k-shot | 3 | 0.831 [0.542, 1.166] | Holm p = 0.186523 | 1071.80 | 33.64 |
+| Singles-ridge | k-shot | 4 | 0.878 [0.596, 1.208] | Holm p = 1 | 559.36 | 25.59 |
+| MIN | k-shot | 5 | 0.908 [0.637, 1.236] | Holm p = 1 | 558.55 | 26.67 |
+| UCE-33L-ridge | k-shot | 6 | 0.930 [0.637, 1.274] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 7 | 0.942 [0.644, 1.284] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 8 | 0.972 [0.675, 1.313] | Holm p = 0.0343323 | 632.45 | 25.75 |
+| FS_LIN5_lam | k-shot | 9 | 0.976 [0.670, 1.345] | Holm p = 0.122513 | 558.29 | 26.88 |
+| GeneCompass-ridge | k-shot | 10 | 0.977 [0.693, 1.311] | Holm p = 0.393677 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | k-shot | 11 | 0.990 [0.684, 1.349] | Holm p = 0.349121 | 693.59 | 40.23 |
+| NetProp | k-shot | 12 | 0.999 [0.997, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| NG-MC | k-shot | 13 | 1.003 [0.696, 1.392] | Holm p = 0.332336 | 641.63 | 169.44 |
+| scGPT-human-ridge | k-shot | 14 | 1.023 [0.720, 1.386] | Holm p = 0.131226 | 691.59 | 42.08 |
+| Geneformer-104M-ridge | k-shot | 15 | 1.027 [0.707, 1.406] | Holm p = 0.00457764 | 686.70 | 44.47 |
+| scGPT-pancancer-ridge | k-shot | 16 | 1.031 [0.727, 1.399] | Holm p = 0.412445 | 691.89 | 42.50 |
+| SCimilarity-ridge | k-shot | 17 | 1.085 [0.751, 1.483] | Holm p = 0.0088501 | 750.58 | 34.58 |
+| scPRINT-ridge | k-shot | 18 | 1.110 [0.792, 1.498] | Holm p = 0.0612183 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 19 | 1.116 [0.826, 1.467] | Holm p = 0.024353 | 791.33 | 67.88 |
+| ESM2-ridge | k-shot | 20 | 1.123 [0.793, 1.523] | Holm p = 0.0444946 | 690.54 | 39.58 |
+| scGPT-PCA-ridge | k-shot | 21 | 1.127 [0.832, 1.498] | Holm p = 0.0167236 | 666.01 | 42.83 |
+| GenePT-ridge | k-shot | 22 | 1.220 [0.890, 1.622] | Holm p = 0.0414581 | 714.34 | 39.86 |
+| GenePert | k-shot | 23 | 1.530 [1.158, 2.030] | Holm p = 0.0088501 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.629 [1.128, 2.368] | Holm p = 0.0167236 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.782 [1.297, 2.496] | Holm p = 0.0544739 | 1211.15 | 255.48 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Development, k = 10</summary>
+<summary>Development, k = 10 (adapted)</summary>
 
 Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 17 labs, 17 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| ADD | k-shot | 1 | 0.668 [0.420, 0.931] |  |
-| MID | k-shot | 2 | 0.674 [0.434, 0.924] | indistinguishable |
-| Singles-ridge | k-shot | 3 | 0.682 [0.440, 0.936] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 4 | 0.693 [0.444, 0.953] | indistinguishable |
-| MIN | k-shot | 5 | 0.714 [0.485, 0.963] | indistinguishable |
-| FS_LIN5_lam | k-shot | 6 | 0.724 [0.495, 0.969] | indistinguishable |
-| UCE-33L-ridge | k-shot | 7 | 0.725 [0.485, 0.977] | indistinguishable |
-| scFoundation-ridge | k-shot | 8 | 0.738 [0.494, 0.991] | indistinguishable |
-| scBIG-module-ridge | k-shot | 9 | 0.776 [0.535, 1.035] | indistinguishable |
-| GeneCompass-ridge | k-shot | 10 | 0.782 [0.540, 1.037] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 11 | 0.783 [0.529, 1.049] | indistinguishable |
-| scGPT-human-ridge | k-shot | 12 | 0.825 [0.588, 1.088] | indistinguishable |
-| NG-MC | k-shot | 13 | 0.838 [0.601, 1.107] |  |
-| scGPT-pancancer-ridge | k-shot | 13 | 0.838 [0.586, 1.117] |  |
-| Geneformer-104M-ridge | k-shot | 15 | 0.849 [0.600, 1.134] |  |
-| scPRINT-ridge | k-shot | 16 | 0.893 [0.632, 1.188] |  |
-| AE-Linear | k-shot | 17 | 0.908 [0.676, 1.166] |  |
-| ESM2-ridge | k-shot | 18 | 0.922 [0.651, 1.230] |  |
-| scGPT-PCA-ridge | k-shot | 19 | 0.956 [0.727, 1.215] |  |
-| GenePT-ridge | k-shot | 20 | 0.977 [0.700, 1.299] | indistinguishable |
-| NetProp | k-shot | 21 | 0.997 [0.994, 1.000] | indistinguishable |
-| MID | frozen | 22 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 22 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 24 | 1.011 [1.003, 1.022] | indistinguishable |
-| MIN | frozen | 25 | 1.207 [0.929, 1.617] | indistinguishable |
-| GenePert | k-shot | 26 | 1.256 [0.956, 1.660] |  |
-| ADD | frozen | 27 | 1.317 [0.968, 1.770] | indistinguishable |
-| DeKegel-RF | k-shot | 28 | 1.409 [1.002, 2.040] | indistinguishable |
-| NG-MC | frozen | 29 | 1.416 [1.024, 1.924] | indistinguishable |
-| GEARS-fitness | k-shot | 30 | 1.498 [1.106, 2.087] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 31 | 1.512 [1.095, 2.072] | indistinguishable |
-| scGPT-PCA-ridge | frozen | 32 | 1.570 [1.128, 2.165] | indistinguishable |
-| AE-Linear | frozen | 33 | 1.619 [1.168, 2.191] | indistinguishable |
-| Singles-ridge | frozen | 34 | 1.658 [1.199, 2.395] | indistinguishable |
-| scBIG-module-ridge | frozen | 35 | 1.727 [1.236, 2.506] | indistinguishable |
-| scFoundation-ridge | frozen | 36 | 1.821 [1.355, 2.509] | indistinguishable |
-| GeneCompass-ridge | frozen | 37 | 1.831 [1.357, 2.553] | indistinguishable |
-| UCE-33L-ridge | frozen | 38 | 1.837 [1.371, 2.537] | indistinguishable |
-| GEARS-fitness | frozen | 39 | 1.858 [1.273, 2.860] | indistinguishable |
-| scGPT-human-ridge | frozen | 40 | 1.881 [1.379, 2.643] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 41 | 1.892 [1.402, 2.655] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 42 | 1.895 [1.388, 2.667] | indistinguishable |
-| ESM2-ridge | frozen | 43 | 1.914 [1.413, 2.633] | indistinguishable |
-| scPRINT-ridge | frozen | 44 | 1.981 [1.414, 2.878] | indistinguishable |
-| GenePert | frozen | 45 | 2.006 [1.337, 2.917] | indistinguishable |
-| GenePT-ridge | frozen | 46 | 2.139 [1.507, 3.155] | indistinguishable |
-| DeKegel-RF | frozen | 47 | 2.347 [1.423, 3.825] | indistinguishable |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.668 [0.420, 0.931] |  | 557.59 | 26.77 |
+| MID | k-shot | 2 | 0.674 [0.434, 0.924] | Holm p = 1 | 558.13 | 27.03 |
+| Singles-ridge | k-shot | 3 | 0.682 [0.440, 0.936] | Holm p = 1 | 559.36 | 25.59 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.693 [0.444, 0.953] | Holm p = 1 | 1071.80 | 33.64 |
+| MIN | k-shot | 5 | 0.714 [0.485, 0.963] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 6 | 0.724 [0.495, 0.969] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 7 | 0.725 [0.485, 0.977] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 8 | 0.738 [0.494, 0.991] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 9 | 0.776 [0.535, 1.035] | Holm p = 0.149963 | 632.45 | 25.75 |
+| GeneCompass-ridge | k-shot | 10 | 0.782 [0.540, 1.037] | Holm p = 0.812332 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | k-shot | 11 | 0.783 [0.529, 1.049] | Holm p = 0.873657 | 693.59 | 40.23 |
+| scGPT-human-ridge | k-shot | 12 | 0.825 [0.588, 1.088] | Holm p = 0.105835 | 691.59 | 42.08 |
+| NG-MC | k-shot | 13 | 0.838 [0.601, 1.107] | Holm p = 0.0121765 | 641.63 | 169.44 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.838 [0.586, 1.117] | Holm p = 0.00457764 | 691.89 | 42.50 |
+| Geneformer-104M-ridge | k-shot | 15 | 0.849 [0.600, 1.134] | Holm p = 0.0121765 | 686.70 | 44.47 |
+| SCimilarity-ridge | k-shot | 16 | 0.892 [0.628, 1.185] | Holm p = 0.0227966 | 750.58 | 34.58 |
+| scPRINT-ridge | k-shot | 17 | 0.893 [0.632, 1.188] | Holm p = 0.00897217 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 18 | 0.908 [0.676, 1.166] | Holm p = 0.00457764 | 791.33 | 67.88 |
+| ESM2-ridge | k-shot | 19 | 0.922 [0.651, 1.230] | Holm p = 0.00897217 | 690.54 | 39.58 |
+| scGPT-PCA-ridge | k-shot | 20 | 0.956 [0.727, 1.215] | Holm p = 0.00897217 | 666.01 | 42.83 |
+| GenePT-ridge | k-shot | 21 | 0.977 [0.700, 1.299] | Holm p = 0.0263824 | 714.34 | 39.86 |
+| NetProp | k-shot | 22 | 0.997 [0.994, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| GenePert | k-shot | 23 | 1.256 [0.956, 1.660] | Holm p = 0.00897217 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.409 [1.002, 2.040] | Holm p = 0.0460205 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.498 [1.106, 2.087] | Holm p = 0.103027 | 1211.15 | 255.48 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Development, k = 20</summary>
+<summary>Development, k = 20 (adapted)</summary>
 
 Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 17 labs, 17 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| MID | k-shot | 1 | 0.532 [0.338, 0.737] |  |
-| ADD | k-shot | 2 | 0.536 [0.337, 0.748] | indistinguishable |
-| MIN | k-shot | 3 | 0.538 [0.345, 0.744] | indistinguishable |
-| Singles-ridge | k-shot | 4 | 0.541 [0.344, 0.751] | indistinguishable |
-| FS_LIN5_lam | k-shot | 5 | 0.545 [0.353, 0.752] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 6 | 0.549 [0.346, 0.764] | indistinguishable |
-| UCE-33L-ridge | k-shot | 7 | 0.575 [0.376, 0.784] | indistinguishable |
-| scFoundation-ridge | k-shot | 8 | 0.591 [0.386, 0.808] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 9 | 0.621 [0.415, 0.844] | indistinguishable |
-| scBIG-module-ridge | k-shot | 10 | 0.622 [0.424, 0.831] | indistinguishable |
-| GeneCompass-ridge | k-shot | 11 | 0.627 [0.435, 0.839] |  |
-| scGPT-human-ridge | k-shot | 12 | 0.662 [0.465, 0.894] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 13 | 0.664 [0.459, 0.906] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 14 | 0.676 [0.478, 0.901] |  |
-| NG-MC | k-shot | 15 | 0.686 [0.493, 0.921] |  |
-| scPRINT-ridge | k-shot | 16 | 0.723 [0.504, 0.986] |  |
-| AE-Linear | k-shot | 17 | 0.728 [0.546, 0.939] |  |
-| ESM2-ridge | k-shot | 18 | 0.747 [0.519, 1.013] |  |
-| scGPT-PCA-ridge | k-shot | 19 | 0.760 [0.572, 0.978] |  |
-| GenePT-ridge | k-shot | 20 | 0.791 [0.560, 1.070] | indistinguishable |
-| NetProp | k-shot | 21 | 0.995 [0.988, 0.999] | indistinguishable |
-| MID | frozen | 22 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 22 | 1.000 [1.000, 1.000] | indistinguishable |
-| GenePert | k-shot | 24 | 1.010 [0.747, 1.359] |  |
-| Opal-v1-API-K562 | frozen | 25 | 1.011 [1.003, 1.022] |  |
-| DeKegel-RF | k-shot | 26 | 1.140 [0.797, 1.653] | indistinguishable |
-| MIN | frozen | 27 | 1.206 [0.928, 1.616] | indistinguishable |
-| GEARS-fitness | k-shot | 28 | 1.247 [0.871, 1.792] | indistinguishable |
-| ADD | frozen | 29 | 1.317 [0.968, 1.771] | indistinguishable |
-| NG-MC | frozen | 30 | 1.415 [1.022, 1.924] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 31 | 1.512 [1.094, 2.071] | indistinguishable |
-| scGPT-PCA-ridge | frozen | 32 | 1.570 [1.128, 2.166] | indistinguishable |
-| AE-Linear | frozen | 33 | 1.619 [1.167, 2.191] | indistinguishable |
-| Singles-ridge | frozen | 34 | 1.658 [1.199, 2.393] | indistinguishable |
-| scBIG-module-ridge | frozen | 35 | 1.726 [1.236, 2.505] | indistinguishable |
-| scFoundation-ridge | frozen | 36 | 1.820 [1.354, 2.509] |  |
-| GeneCompass-ridge | frozen | 37 | 1.830 [1.355, 2.554] |  |
-| UCE-33L-ridge | frozen | 38 | 1.836 [1.369, 2.536] |  |
-| GEARS-fitness | frozen | 39 | 1.856 [1.273, 2.856] | indistinguishable |
-| scGPT-human-ridge | frozen | 40 | 1.880 [1.378, 2.642] |  |
-| Geneformer-v2-ridge | frozen | 41 | 1.891 [1.401, 2.653] |  |
-| scGPT-pancancer-ridge | frozen | 42 | 1.894 [1.386, 2.666] |  |
-| ESM2-ridge | frozen | 43 | 1.913 [1.413, 2.632] |  |
-| scPRINT-ridge | frozen | 44 | 1.980 [1.412, 2.879] |  |
-| GenePert | frozen | 45 | 2.006 [1.337, 2.916] | indistinguishable |
-| GenePT-ridge | frozen | 46 | 2.138 [1.509, 3.154] |  |
-| DeKegel-RF | frozen | 47 | 2.347 [1.422, 3.822] | indistinguishable |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.532 [0.338, 0.737] |  | 558.13 | 27.03 |
+| ADD | k-shot | 2 | 0.536 [0.337, 0.748] | Holm p = 1 | 557.59 | 26.77 |
+| MIN | k-shot | 3 | 0.538 [0.345, 0.744] | Holm p = 1 | 558.55 | 26.67 |
+| Singles-ridge | k-shot | 4 | 0.541 [0.344, 0.751] | Holm p = 1 | 559.36 | 25.59 |
+| FS_LIN5_lam | k-shot | 5 | 0.545 [0.353, 0.752] | Holm p = 1 | 558.29 | 26.88 |
+| Opal-v1-API-K562 | k-shot | 6 | 0.549 [0.346, 0.764] | Holm p = 0.139648 | 1071.80 | 33.64 |
+| UCE-33L-ridge | k-shot | 7 | 0.575 [0.376, 0.784] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 8 | 0.591 [0.386, 0.808] | Holm p = 0.586182 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.621 [0.415, 0.844] | Holm p = 0.431885 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 10 | 0.622 [0.424, 0.831] | Holm p = 0.0294495 | 632.45 | 25.75 |
+| GeneCompass-ridge | k-shot | 11 | 0.627 [0.435, 0.839] | Holm p = 0.00457764 | 692.88 | 40.02 |
+| scGPT-human-ridge | k-shot | 12 | 0.662 [0.465, 0.894] | Holm p = 0.0267792 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.664 [0.459, 0.906] | Holm p = 0.0192261 | 691.89 | 42.50 |
+| Geneformer-104M-ridge | k-shot | 14 | 0.676 [0.478, 0.901] | Holm p = 0.0110321 | 686.70 | 44.47 |
+| NG-MC | k-shot | 15 | 0.686 [0.493, 0.921] | Holm p = 0.00820923 | 641.63 | 169.44 |
+| SCimilarity-ridge | k-shot | 16 | 0.714 [0.494, 0.962] | Holm p = 0.00820923 | 750.58 | 34.58 |
+| scPRINT-ridge | k-shot | 17 | 0.723 [0.504, 0.986] | Holm p = 0.00820923 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 18 | 0.728 [0.546, 0.939] | Holm p = 0.00457764 | 791.33 | 67.88 |
+| ESM2-ridge | k-shot | 19 | 0.747 [0.519, 1.013] | Holm p = 0.00457764 | 690.54 | 39.58 |
+| scGPT-PCA-ridge | k-shot | 20 | 0.760 [0.572, 0.978] | Holm p = 0.00820923 | 666.01 | 42.83 |
+| GenePT-ridge | k-shot | 21 | 0.791 [0.560, 1.070] | Holm p = 0.0192261 | 714.34 | 39.86 |
+| NetProp | k-shot | 22 | 0.995 [0.988, 0.999] | Holm p = 0.0142212 | 567.59 | 73.19 |
+| GenePert | k-shot | 23 | 1.010 [0.747, 1.359] | Holm p = 0.00457764 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.140 [0.797, 1.653] | Holm p = 0.0142212 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.247 [0.871, 1.792] | Holm p = 0.0370941 | 1211.15 | 255.48 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Development, k = 50</summary>
+<summary>Development, k = 50 (adapted)</summary>
 
 Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 17 labs, 17 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| ADD | k-shot | 1 | 0.456 [0.286, 0.642] |  |
-| Singles-ridge | k-shot | 2 | 0.457 [0.287, 0.643] | indistinguishable |
-| MID | k-shot | 3 | 0.458 [0.288, 0.643] | indistinguishable |
-| MIN | k-shot | 4 | 0.461 [0.292, 0.647] | indistinguishable |
-| FS_LIN5_lam | k-shot | 5 | 0.463 [0.295, 0.648] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 6 | 0.476 [0.299, 0.673] | indistinguishable |
-| UCE-33L-ridge | k-shot | 7 | 0.486 [0.312, 0.671] | indistinguishable |
-| scFoundation-ridge | k-shot | 8 | 0.501 [0.320, 0.692] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 9 | 0.531 [0.350, 0.727] | indistinguishable |
-| scBIG-module-ridge | k-shot | 10 | 0.533 [0.361, 0.717] | indistinguishable |
-| GeneCompass-ridge | k-shot | 10 | 0.533 [0.365, 0.715] | indistinguishable |
-| scGPT-human-ridge | k-shot | 12 | 0.564 [0.387, 0.765] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 13 | 0.572 [0.389, 0.778] |  |
-| Geneformer-104M-ridge | k-shot | 14 | 0.588 [0.412, 0.793] |  |
-| NG-MC | k-shot | 15 | 0.595 [0.421, 0.811] |  |
-| scPRINT-ridge | k-shot | 16 | 0.622 [0.430, 0.858] |  |
-| AE-Linear | k-shot | 17 | 0.626 [0.461, 0.815] |  |
-| ESM2-ridge | k-shot | 18 | 0.631 [0.431, 0.864] |  |
-| scGPT-PCA-ridge | k-shot | 19 | 0.655 [0.488, 0.850] |  |
-| GenePT-ridge | k-shot | 20 | 0.672 [0.470, 0.916] | indistinguishable |
-| GenePert | k-shot | 21 | 0.889 [0.644, 1.213] |  |
-| NetProp | k-shot | 22 | 0.988 [0.973, 0.998] |  |
-| MID | frozen | 23 | 1.000 [1.000, 1.000] |  |
-| NetProp | frozen | 23 | 1.000 [1.000, 1.000] |  |
-| DeKegel-RF | k-shot | 25 | 1.003 [0.684, 1.468] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 26 | 1.011 [1.003, 1.022] |  |
-| GEARS-fitness | k-shot | 27 | 1.091 [0.746, 1.587] | indistinguishable |
-| MIN | frozen | 28 | 1.206 [0.928, 1.616] |  |
-| ADD | frozen | 29 | 1.318 [0.969, 1.769] | indistinguishable |
-| NG-MC | frozen | 30 | 1.413 [1.023, 1.918] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 31 | 1.512 [1.095, 2.071] |  |
-| scGPT-PCA-ridge | frozen | 32 | 1.571 [1.128, 2.163] |  |
-| AE-Linear | frozen | 33 | 1.620 [1.169, 2.191] |  |
-| Singles-ridge | frozen | 34 | 1.659 [1.200, 2.398] | indistinguishable |
-| scBIG-module-ridge | frozen | 35 | 1.729 [1.238, 2.506] |  |
-| scFoundation-ridge | frozen | 36 | 1.822 [1.357, 2.509] |  |
-| GeneCompass-ridge | frozen | 37 | 1.832 [1.358, 2.554] |  |
-| UCE-33L-ridge | frozen | 38 | 1.838 [1.372, 2.537] |  |
-| GEARS-fitness | frozen | 39 | 1.857 [1.274, 2.854] | indistinguishable |
-| scGPT-human-ridge | frozen | 40 | 1.882 [1.380, 2.645] |  |
-| Geneformer-v2-ridge | frozen | 41 | 1.893 [1.403, 2.655] |  |
-| scGPT-pancancer-ridge | frozen | 42 | 1.896 [1.390, 2.667] |  |
-| ESM2-ridge | frozen | 43 | 1.916 [1.415, 2.634] |  |
-| scPRINT-ridge | frozen | 44 | 1.982 [1.415, 2.882] |  |
-| GenePert | frozen | 45 | 2.008 [1.337, 2.918] |  |
-| GenePT-ridge | frozen | 46 | 2.140 [1.509, 3.156] |  |
-| DeKegel-RF | frozen | 47 | 2.348 [1.425, 3.825] |  |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.456 [0.286, 0.642] |  | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 2 | 0.457 [0.287, 0.643] | Holm p = 1 | 559.36 | 25.59 |
+| MID | k-shot | 3 | 0.458 [0.288, 0.643] | Holm p = 1 | 558.13 | 27.03 |
+| MIN | k-shot | 4 | 0.461 [0.292, 0.647] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 5 | 0.463 [0.295, 0.648] | Holm p = 1 | 558.29 | 26.88 |
+| Opal-v1-API-K562 | k-shot | 6 | 0.476 [0.299, 0.673] | Holm p = 0.0704956 | 1071.80 | 33.64 |
+| UCE-33L-ridge | k-shot | 7 | 0.486 [0.312, 0.671] | Holm p = 0.34613 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 8 | 0.501 [0.320, 0.692] | Holm p = 0.0230713 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.531 [0.350, 0.727] | Holm p = 0.161606 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 10 | 0.533 [0.361, 0.717] | Holm p = 0.0165558 | 632.45 | 25.75 |
+| GeneCompass-ridge | k-shot | 10 | 0.533 [0.365, 0.715] | Holm p = 0.0367432 | 692.88 | 40.02 |
+| scGPT-human-ridge | k-shot | 12 | 0.564 [0.387, 0.765] | Holm p = 0.107391 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.572 [0.389, 0.778] | Holm p = 0.013916 | 691.89 | 42.50 |
+| Geneformer-104M-ridge | k-shot | 14 | 0.588 [0.412, 0.793] | Holm p = 0.013916 | 686.70 | 44.47 |
+| NG-MC | k-shot | 15 | 0.595 [0.421, 0.811] | Holm p = 0.00457764 | 641.63 | 169.44 |
+| SCimilarity-ridge | k-shot | 16 | 0.613 [0.423, 0.834] | Holm p = 0.00775146 | 750.58 | 34.58 |
+| scPRINT-ridge | k-shot | 17 | 0.622 [0.430, 0.858] | Holm p = 0.00457764 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 18 | 0.626 [0.461, 0.815] | Holm p = 0.00457764 | 791.33 | 67.88 |
+| ESM2-ridge | k-shot | 19 | 0.631 [0.431, 0.864] | Holm p = 0.00457764 | 690.54 | 39.58 |
+| scGPT-PCA-ridge | k-shot | 20 | 0.655 [0.488, 0.850] | Holm p = 0.00775146 | 666.01 | 42.83 |
+| GenePT-ridge | k-shot | 21 | 0.672 [0.470, 0.916] | Holm p = 0.0165558 | 714.34 | 39.86 |
+| GenePert | k-shot | 22 | 0.889 [0.644, 1.213] | Holm p = 0.00457764 | 2334.18 | 165.45 |
+| NetProp | k-shot | 23 | 0.988 [0.973, 0.998] | Holm p = 0.00457764 | 567.59 | 73.19 |
+| DeKegel-RF | k-shot | 24 | 1.003 [0.684, 1.468] | Holm p = 0.0165558 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.091 [0.746, 1.587] | Holm p = 0.0280762 | 1211.15 | 255.48 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
@@ -357,279 +304,192 @@ Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 <details>
 <summary>Locked test, k = 0 (zero-shot)</summary>
 
-Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
+Noise ceiling (replicate MSE / MID, k = 0). 0.132 over 9 of 31 units.
 
 4 labs, 31 units.
 
-| Method | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | ---: | ---: | --- |
-| MID | 1 | 1.000 [1.000, 1.000] |  |
-| NetProp | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | 3 | 1.064 [1.000, 1.190] | indistinguishable |
-| MIN | 4 | 1.123 [0.604, 2.143] | indistinguishable |
-| ADD | 5 | 1.281 [0.594, 2.282] | indistinguishable |
-| NG-MC | 6 | 1.287 [0.601, 2.280] | indistinguishable |
-| scGPT-PCA-ridge | 7 | 1.512 [1.021, 2.237] | indistinguishable |
-| AE-Linear | 8 | 1.533 [1.020, 2.257] | indistinguishable |
-| Geneformer-104M-ridge | 9 | 1.609 [1.129, 2.311] | indistinguishable |
-| Singles-ridge | 10 | 1.675 [1.082, 2.451] | indistinguishable |
-| scBIG-module-ridge | 11 | 1.813 [1.143, 2.741] | indistinguishable |
-| ESM2-ridge | 12 | 1.973 [1.396, 3.339] | indistinguishable |
-| GenePT-ridge | 13 | 1.998 [1.393, 3.394] | indistinguishable |
-| scPRINT-ridge | 14 | 1.999 [1.430, 3.321] | indistinguishable |
-| scGPT-pancancer-ridge | 15 | 2.003 [1.468, 3.274] | indistinguishable |
-| scGPT-human-ridge | 16 | 2.033 [1.470, 3.384] | indistinguishable |
-| Geneformer-v2-ridge | 17 | 2.064 [1.489, 3.484] | indistinguishable |
-| GeneCompass-ridge | 18 | 2.094 [1.496, 3.608] | indistinguishable |
-| UCE-33L-ridge | 19 | 2.096 [1.503, 3.585] | indistinguishable |
-| scFoundation-ridge | 20 | 2.102 [1.496, 3.632] | indistinguishable |
-| DeKegel-RF | 21 | 2.232 [1.473, 3.073] | indistinguishable |
-| GEARS-fitness | 22 | 2.309 [1.561, 4.307] | indistinguishable |
-| GenePert | 23 | 2.312 [1.376, 3.371] | indistinguishable |
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 350.75 | 8.98 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| Opal-v1-API-K562 | 3 | 1.065 [1.002, 1.191] | Holm p = 1 | 836.21 | 28.92 |
+| ADD | 4 | 1.135 [0.594, 1.675] | Holm p = 1 | 350.35 | 8.28 |
+| NG-MC | 5 | 1.140 [0.601, 1.679] | Holm p = 1 | 487.06 | 22.77 |
+| MIN | 6 | 1.255 [0.779, 2.143] | Holm p = 1 | 351.06 | 8.22 |
+| scGPT-PCA-ridge | 7 | 1.338 [0.997, 1.728] | Holm p = 1 | 491.12 | 18.83 |
+| AE-Linear | 8 | 1.350 [0.990, 1.715] | Holm p = 1 | 635.81 | 19.78 |
+| Geneformer-104M-ridge | 9 | 1.417 [1.110, 1.813] | Holm p = 1 | 528.39 | 18.08 |
+| SCimilarity-ridge | 10 | 1.424 [1.155, 1.731] | Holm p = 1 | 598.80 | 14.34 |
+| Singles-ridge | 11 | 1.586 [1.062, 2.320] | Holm p = 1 | 387.49 | 8.94 |
+| scBIG-module-ridge | 12 | 1.711 [1.131, 2.586] | Holm p = 1 | 461.85 | 13.89 |
+| DeKegel-RF | 13 | 1.899 [1.294, 2.876] | Holm p = 1 | 495.46 | 114.06 |
+| GenePT-ridge | 14 | 1.992 [1.389, 3.394] | Holm p = 1 | 518.05 | 16.77 |
+| GenePert | 15 | 1.993 [1.251, 3.222] | Holm p = 1 | 887.64 | 249.22 |
+| ESM2-ridge | 16 | 1.994 [1.401, 3.339] | Holm p = 1 | 505.91 | 17.05 |
+| scPRINT-ridge | 17 | 2.033 [1.430, 3.321] | Holm p = 1 | 510.15 | 17.31 |
+| scGPT-pancancer-ridge | 18 | 2.037 [1.470, 3.274] | Holm p = 1 | 508.79 | 17.48 |
+| GEARS-fitness | 19 | 2.061 [1.197, 4.307] | Holm p = 1 | 925.56 | 42.97 |
+| scGPT-human-ridge | 20 | 2.064 [1.479, 3.384] | Holm p = 1 | 510.16 | 17.02 |
+| Geneformer-v2-ridge | 21 | 2.112 [1.501, 3.484] | Holm p = 1 | 510.18 | 18.09 |
+| GeneCompass-ridge | 22 | 2.146 [1.510, 3.608] | Holm p = 1 | 509.44 | 18.20 |
+| UCE-33L-ridge | 23 | 2.159 [1.526, 3.585] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | 24 | 2.166 [1.518, 3.632] | Holm p = 1 | 510.18 | 17.17 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Locked test, k = 5</summary>
+<summary>Locked test, k = 5 (adapted)</summary>
 
-Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
+Noise ceiling (replicate MSE / MID, k = 0). 0.132 over 9 of 31 units.
 
 4 labs, 31 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| ADD | k-shot | 1 | 0.861 [0.659, 1.136] |  |
-| NG-MC | k-shot | 2 | 0.888 [0.666, 1.200] | indistinguishable |
-| MID | k-shot | 3 | 0.899 [0.733, 1.153] | indistinguishable |
-| Singles-ridge | k-shot | 4 | 0.953 [0.751, 1.206] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 5 | 0.963 [0.763, 1.210] | indistinguishable |
-| UCE-33L-ridge | k-shot | 6 | 0.985 [0.759, 1.242] | indistinguishable |
-| scFoundation-ridge | k-shot | 7 | 0.996 [0.767, 1.259] | indistinguishable |
-| NetProp | k-shot | 8 | 1.000 [1.000, 1.000] | indistinguishable |
-| MID | frozen | 8 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 8 | 1.000 [1.000, 1.000] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 11 | 1.023 [0.761, 1.296] | indistinguishable |
-| scGPT-human-ridge | k-shot | 12 | 1.056 [0.775, 1.337] | indistinguishable |
-| MIN | k-shot | 13 | 1.062 [0.806, 1.380] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 14 | 1.064 [1.000, 1.190] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 14 | 1.064 [0.777, 1.366] | indistinguishable |
-| GeneCompass-ridge | k-shot | 16 | 1.102 [0.816, 1.405] | indistinguishable |
-| AE-Linear | k-shot | 17 | 1.112 [0.802, 1.478] | indistinguishable |
-| MIN | frozen | 18 | 1.123 [0.604, 2.143] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 19 | 1.147 [0.837, 1.511] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 19 | 1.147 [0.837, 1.493] | indistinguishable |
-| ESM2-ridge | k-shot | 21 | 1.161 [0.820, 1.508] | indistinguishable |
-| scPRINT-ridge | k-shot | 22 | 1.173 [0.835, 1.537] | indistinguishable |
-| FS_LIN5_lam | k-shot | 23 | 1.180 [0.832, 1.567] | indistinguishable |
-| scBIG-module-ridge | k-shot | 24 | 1.186 [0.840, 1.604] | indistinguishable |
-| GenePT-ridge | k-shot | 25 | 1.271 [0.850, 1.737] | indistinguishable |
-| ADD | frozen | 26 | 1.281 [0.594, 2.282] | indistinguishable |
-| NG-MC | frozen | 27 | 1.287 [0.601, 2.280] | indistinguishable |
-| DeKegel-RF | k-shot | 28 | 1.485 [0.871, 2.153] | indistinguishable |
-| scGPT-PCA-ridge | frozen | 29 | 1.512 [1.021, 2.237] | indistinguishable |
-| AE-Linear | frozen | 30 | 1.532 [1.020, 2.257] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 31 | 1.609 [1.129, 2.311] | indistinguishable |
-| GenePert | k-shot | 32 | 1.650 [0.956, 2.763] | indistinguishable |
-| Singles-ridge | frozen | 33 | 1.675 [1.082, 2.451] | indistinguishable |
-| scBIG-module-ridge | frozen | 34 | 1.813 [1.143, 2.741] | indistinguishable |
-| ESM2-ridge | frozen | 35 | 1.973 [1.396, 3.339] | indistinguishable |
-| GenePT-ridge | frozen | 36 | 1.998 [1.393, 3.394] | indistinguishable |
-| scPRINT-ridge | frozen | 37 | 1.999 [1.430, 3.322] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 38 | 2.003 [1.469, 3.274] | indistinguishable |
-| scGPT-human-ridge | frozen | 39 | 2.033 [1.470, 3.384] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 40 | 2.064 [1.489, 3.484] | indistinguishable |
-| GeneCompass-ridge | frozen | 41 | 2.094 [1.496, 3.608] | indistinguishable |
-| UCE-33L-ridge | frozen | 42 | 2.096 [1.503, 3.585] | indistinguishable |
-| scFoundation-ridge | frozen | 43 | 2.102 [1.496, 3.632] | indistinguishable |
-| DeKegel-RF | frozen | 44 | 2.232 [1.473, 3.073] | indistinguishable |
-| GEARS-fitness | k-shot | 45 | 2.307 [1.233, 4.412] | indistinguishable |
-| GEARS-fitness | frozen | 46 | 2.309 [1.561, 4.307] | indistinguishable |
-| GenePert | frozen | 47 | 2.312 [1.376, 3.371] | indistinguishable |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.688 [0.381, 1.131] |  | 350.35 | 8.28 |
+| NG-MC | k-shot | 2 | 0.709 [0.384, 1.193] | Holm p = 1 | 487.06 | 22.77 |
+| MID | k-shot | 3 | 0.726 [0.391, 1.153] | Holm p = 1 | 350.75 | 8.98 |
+| Singles-ridge | k-shot | 4 | 0.754 [0.372, 1.206] | Holm p = 1 | 387.49 | 8.94 |
+| Opal-v1-API-K562 | k-shot | 5 | 0.777 [0.400, 1.210] | Holm p = 1 | 836.21 | 28.92 |
+| UCE-33L-ridge | k-shot | 6 | 0.785 [0.384, 1.242] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 7 | 0.794 [0.388, 1.259] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.812 [0.381, 1.296] | Holm p = 1 | 510.18 | 18.09 |
+| scGPT-human-ridge | k-shot | 9 | 0.841 [0.391, 1.337] | Holm p = 1 | 510.16 | 17.02 |
+| scGPT-pancancer-ridge | k-shot | 10 | 0.846 [0.390, 1.366] | Holm p = 1 | 508.79 | 17.48 |
+| MIN | k-shot | 11 | 0.872 [0.446, 1.380] | Holm p = 1 | 351.06 | 8.22 |
+| GeneCompass-ridge | k-shot | 12 | 0.876 [0.410, 1.405] | Holm p = 1 | 509.44 | 18.20 |
+| AE-Linear | k-shot | 13 | 0.892 [0.413, 1.478] | Holm p = 1 | 635.81 | 19.78 |
+| ESM2-ridge | k-shot | 14 | 0.921 [0.410, 1.508] | Holm p = 1 | 505.91 | 17.05 |
+| Geneformer-104M-ridge | k-shot | 15 | 0.928 [0.443, 1.493] | Holm p = 1 | 528.39 | 18.08 |
+| scGPT-PCA-ridge | k-shot | 16 | 0.936 [0.455, 1.511] | Holm p = 1 | 491.12 | 18.83 |
+| scPRINT-ridge | k-shot | 17 | 0.937 [0.426, 1.537] | Holm p = 1 | 510.15 | 17.31 |
+| scBIG-module-ridge | k-shot | 18 | 0.942 [0.421, 1.604] | Holm p = 1 | 461.85 | 13.89 |
+| SCimilarity-ridge | k-shot | 19 | 0.944 [0.452, 1.569] | Holm p = 1 | 598.80 | 14.34 |
+| FS_LIN5_lam | k-shot | 20 | 0.958 [0.446, 1.567] | Holm p = 1 | 350.47 | 8.17 |
+| NetProp | k-shot | 21 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GenePT-ridge | k-shot | 22 | 1.035 [0.458, 1.737] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 23 | 1.256 [0.526, 2.153] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 24 | 1.376 [0.561, 2.763] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 2.031 [0.841, 4.412] | Holm p = 1 | 925.56 | 42.97 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Locked test, k = 10</summary>
+<summary>Locked test, k = 10 (adapted)</summary>
 
-Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
+Noise ceiling (replicate MSE / MID, k = 0). 0.132 over 9 of 31 units.
 
 4 labs, 31 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| ADD | k-shot | 1 | 0.610 [0.367, 0.959] |  |
-| MID | k-shot | 2 | 0.617 [0.366, 0.962] | indistinguishable |
-| Singles-ridge | k-shot | 3 | 0.623 [0.367, 0.976] | indistinguishable |
-| NG-MC | k-shot | 4 | 0.635 [0.373, 1.029] | indistinguishable |
-| UCE-33L-ridge | k-shot | 5 | 0.644 [0.370, 0.997] | indistinguishable |
-| scFoundation-ridge | k-shot | 6 | 0.653 [0.372, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 7 | 0.668 [0.375, 1.012] | indistinguishable |
-| MIN | k-shot | 8 | 0.670 [0.367, 1.031] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 9 | 0.676 [0.372, 1.040] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 10 | 0.702 [0.374, 1.089] | indistinguishable |
-| GeneCompass-ridge | k-shot | 11 | 0.710 [0.374, 1.085] | indistinguishable |
-| FS_LIN5_lam | k-shot | 12 | 0.714 [0.374, 1.071] | indistinguishable |
-| scGPT-human-ridge | k-shot | 13 | 0.716 [0.376, 1.087] | indistinguishable |
-| scPRINT-ridge | k-shot | 14 | 0.775 [0.385, 1.182] | indistinguishable |
-| ESM2-ridge | k-shot | 15 | 0.777 [0.383, 1.184] | indistinguishable |
-| AE-Linear | k-shot | 16 | 0.778 [0.386, 1.225] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 17 | 0.793 [0.391, 1.236] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 18 | 0.802 [0.401, 1.239] | indistinguishable |
-| scBIG-module-ridge | k-shot | 19 | 0.820 [0.404, 1.310] | indistinguishable |
-| GenePT-ridge | k-shot | 20 | 0.868 [0.411, 1.380] | indistinguishable |
-| NetProp | k-shot | 21 | 1.000 [0.999, 1.000] | indistinguishable |
-| MID | frozen | 21 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 21 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 24 | 1.064 [1.000, 1.190] | indistinguishable |
-| DeKegel-RF | k-shot | 25 | 1.118 [0.452, 1.993] | indistinguishable |
-| MIN | frozen | 26 | 1.123 [0.604, 2.144] | indistinguishable |
-| GenePert | k-shot | 27 | 1.160 [0.466, 2.318] | indistinguishable |
-| ADD | frozen | 28 | 1.281 [0.594, 2.282] | indistinguishable |
-| NG-MC | frozen | 29 | 1.287 [0.601, 2.279] | indistinguishable |
-| scGPT-PCA-ridge | frozen | 30 | 1.512 [1.021, 2.237] | indistinguishable |
-| AE-Linear | frozen | 31 | 1.533 [1.020, 2.257] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 32 | 1.609 [1.129, 2.311] | indistinguishable |
-| Singles-ridge | frozen | 33 | 1.675 [1.082, 2.451] | indistinguishable |
-| GEARS-fitness | k-shot | 34 | 1.694 [0.592, 4.080] | indistinguishable |
-| scBIG-module-ridge | frozen | 35 | 1.813 [1.143, 2.741] | indistinguishable |
-| ESM2-ridge | frozen | 36 | 1.973 [1.396, 3.340] | indistinguishable |
-| GenePT-ridge | frozen | 37 | 1.998 [1.393, 3.394] | indistinguishable |
-| scPRINT-ridge | frozen | 38 | 1.999 [1.430, 3.322] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 39 | 2.003 [1.469, 3.274] | indistinguishable |
-| scGPT-human-ridge | frozen | 40 | 2.033 [1.470, 3.384] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 41 | 2.064 [1.489, 3.484] | indistinguishable |
-| GeneCompass-ridge | frozen | 42 | 2.094 [1.496, 3.608] | indistinguishable |
-| UCE-33L-ridge | frozen | 43 | 2.096 [1.503, 3.586] | indistinguishable |
-| scFoundation-ridge | frozen | 44 | 2.102 [1.496, 3.632] | indistinguishable |
-| DeKegel-RF | frozen | 45 | 2.232 [1.473, 3.073] | indistinguishable |
-| GEARS-fitness | frozen | 46 | 2.309 [1.561, 4.308] | indistinguishable |
-| GenePert | frozen | 47 | 2.312 [1.376, 3.371] | indistinguishable |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.622 [0.390, 0.959] |  | 350.35 | 8.28 |
+| MID | k-shot | 2 | 0.631 [0.392, 0.962] | Holm p = 1 | 350.75 | 8.98 |
+| Singles-ridge | k-shot | 3 | 0.633 [0.385, 0.976] | Holm p = 1 | 387.49 | 8.94 |
+| NG-MC | k-shot | 4 | 0.648 [0.397, 1.029] | Holm p = 1 | 487.06 | 22.77 |
+| UCE-33L-ridge | k-shot | 5 | 0.653 [0.387, 0.997] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 6 | 0.663 [0.389, 1.000] | Holm p = 1 | 510.18 | 17.17 |
+| Opal-v1-API-K562 | k-shot | 7 | 0.679 [0.394, 1.012] | Holm p = 1 | 836.21 | 28.92 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.686 [0.390, 1.040] | Holm p = 1 | 510.18 | 18.09 |
+| MIN | k-shot | 9 | 0.688 [0.397, 1.031] | Holm p = 1 | 351.06 | 8.22 |
+| scGPT-pancancer-ridge | k-shot | 10 | 0.705 [0.379, 1.089] | Holm p = 1 | 508.79 | 17.48 |
+| GeneCompass-ridge | k-shot | 11 | 0.720 [0.391, 1.085] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 11 | 0.720 [0.383, 1.087] | Holm p = 1 | 510.16 | 17.02 |
+| FS_LIN5_lam | k-shot | 13 | 0.725 [0.391, 1.071] | Holm p = 1 | 350.47 | 8.17 |
+| scPRINT-ridge | k-shot | 14 | 0.779 [0.391, 1.182] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | k-shot | 15 | 0.793 [0.407, 1.184] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 16 | 0.798 [0.418, 1.225] | Holm p = 1 | 635.81 | 19.78 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.819 [0.430, 1.236] | Holm p = 1 | 491.12 | 18.83 |
+| Geneformer-104M-ridge | k-shot | 18 | 0.829 [0.442, 1.239] | Holm p = 1 | 528.39 | 18.08 |
+| scBIG-module-ridge | k-shot | 19 | 0.840 [0.434, 1.310] | Holm p = 1 | 461.85 | 13.89 |
+| SCimilarity-ridge | k-shot | 20 | 0.846 [0.431, 1.347] | Holm p = 1 | 598.80 | 14.34 |
+| GenePT-ridge | k-shot | 21 | 0.892 [0.446, 1.380] | Holm p = 1 | 518.05 | 16.77 |
+| NetProp | k-shot | 22 | 1.000 [0.999, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| DeKegel-RF | k-shot | 23 | 1.181 [0.533, 1.993] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 24 | 1.227 [0.552, 2.318] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 1.815 [0.728, 4.080] | Holm p = 1 | 925.56 | 42.97 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Locked test, k = 20</summary>
+<summary>Locked test, k = 20 (adapted)</summary>
 
-Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
+Noise ceiling (replicate MSE / MID, k = 0). 0.132 over 9 of 31 units.
 
 4 labs, 31 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| Singles-ridge | k-shot | 1 | 0.512 [0.265, 0.841] |  |
-| ADD | k-shot | 2 | 0.515 [0.265, 0.840] | indistinguishable |
-| MID | k-shot | 3 | 0.516 [0.265, 0.842] | indistinguishable |
-| FS_LIN5_lam | k-shot | 4 | 0.523 [0.266, 0.853] | indistinguishable |
-| UCE-33L-ridge | k-shot | 5 | 0.527 [0.267, 0.859] | indistinguishable |
-| MIN | k-shot | 6 | 0.532 [0.265, 0.865] | indistinguishable |
-| scFoundation-ridge | k-shot | 7 | 0.534 [0.266, 0.864] | indistinguishable |
-| NG-MC | k-shot | 7 | 0.534 [0.270, 0.894] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 9 | 0.550 [0.267, 0.902] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 10 | 0.558 [0.275, 0.890] | indistinguishable |
-| GeneCompass-ridge | k-shot | 11 | 0.573 [0.268, 0.938] | indistinguishable |
-| scGPT-human-ridge | k-shot | 12 | 0.577 [0.270, 0.947] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 13 | 0.593 [0.269, 0.979] | indistinguishable |
-| scPRINT-ridge | k-shot | 14 | 0.621 [0.274, 1.022] | indistinguishable |
-| ESM2-ridge | k-shot | 15 | 0.644 [0.283, 1.050] | indistinguishable |
-| AE-Linear | k-shot | 16 | 0.652 [0.287, 1.102] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 17 | 0.666 [0.290, 1.127] | indistinguishable |
-| scBIG-module-ridge | k-shot | 18 | 0.667 [0.294, 1.140] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 19 | 0.679 [0.295, 1.167] | indistinguishable |
-| GenePT-ridge | k-shot | 20 | 0.712 [0.301, 1.239] | indistinguishable |
-| DeKegel-RF | k-shot | 21 | 0.895 [0.322, 1.677] | indistinguishable |
-| GenePert | k-shot | 22 | 0.983 [0.340, 2.168] | indistinguishable |
-| NetProp | k-shot | 23 | 0.999 [0.999, 1.000] | indistinguishable |
-| MID | frozen | 24 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 24 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 26 | 1.064 [1.000, 1.190] | indistinguishable |
-| MIN | frozen | 27 | 1.123 [0.604, 2.143] | indistinguishable |
-| ADD | frozen | 28 | 1.281 [0.594, 2.283] | indistinguishable |
-| NG-MC | frozen | 29 | 1.287 [0.601, 2.280] | indistinguishable |
-| GEARS-fitness | k-shot | 30 | 1.383 [0.459, 3.400] | indistinguishable |
-| scGPT-PCA-ridge | frozen | 31 | 1.512 [1.021, 2.237] | indistinguishable |
-| AE-Linear | frozen | 32 | 1.533 [1.020, 2.257] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 33 | 1.609 [1.129, 2.311] | indistinguishable |
-| Singles-ridge | frozen | 34 | 1.675 [1.082, 2.451] | indistinguishable |
-| scBIG-module-ridge | frozen | 35 | 1.814 [1.143, 2.741] | indistinguishable |
-| ESM2-ridge | frozen | 36 | 1.973 [1.396, 3.340] | indistinguishable |
-| GenePT-ridge | frozen | 37 | 1.998 [1.393, 3.394] | indistinguishable |
-| scPRINT-ridge | frozen | 38 | 1.999 [1.430, 3.322] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 39 | 2.003 [1.468, 3.273] | indistinguishable |
-| scGPT-human-ridge | frozen | 40 | 2.033 [1.470, 3.384] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 41 | 2.064 [1.489, 3.485] | indistinguishable |
-| GeneCompass-ridge | frozen | 42 | 2.094 [1.496, 3.608] | indistinguishable |
-| UCE-33L-ridge | frozen | 43 | 2.096 [1.502, 3.585] | indistinguishable |
-| scFoundation-ridge | frozen | 44 | 2.102 [1.496, 3.632] | indistinguishable |
-| DeKegel-RF | frozen | 45 | 2.232 [1.473, 3.073] | indistinguishable |
-| GEARS-fitness | frozen | 46 | 2.310 [1.561, 4.307] | indistinguishable |
-| GenePert | frozen | 47 | 2.312 [1.376, 3.371] | indistinguishable |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| Singles-ridge | k-shot | 1 | 0.512 [0.265, 0.841] |  | 387.49 | 8.94 |
+| ADD | k-shot | 2 | 0.515 [0.265, 0.840] | Holm p = 1 | 350.35 | 8.28 |
+| MID | k-shot | 3 | 0.516 [0.265, 0.842] | Holm p = 1 | 350.75 | 8.98 |
+| FS_LIN5_lam | k-shot | 4 | 0.522 [0.264, 0.853] | Holm p = 1 | 350.47 | 8.17 |
+| UCE-33L-ridge | k-shot | 5 | 0.526 [0.266, 0.859] | Holm p = 1 | 509.94 | 17.98 |
+| MIN | k-shot | 6 | 0.533 [0.265, 0.865] | Holm p = 1 | 351.06 | 8.22 |
+| NG-MC | k-shot | 7 | 0.536 [0.273, 0.894] | Holm p = 1 | 487.06 | 22.77 |
+| scFoundation-ridge | k-shot | 8 | 0.537 [0.271, 0.864] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.550 [0.266, 0.902] | Holm p = 1 | 510.18 | 18.09 |
+| Opal-v1-API-K562 | k-shot | 10 | 0.554 [0.268, 0.890] | Holm p = 1 | 836.21 | 28.92 |
+| scGPT-human-ridge | k-shot | 11 | 0.574 [0.265, 0.947] | Holm p = 1 | 510.16 | 17.02 |
+| GeneCompass-ridge | k-shot | 11 | 0.574 [0.269, 0.938] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.592 [0.268, 0.979] | Holm p = 1 | 508.79 | 17.48 |
+| scPRINT-ridge | k-shot | 14 | 0.621 [0.274, 1.022] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | k-shot | 15 | 0.641 [0.279, 1.050] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 16 | 0.661 [0.299, 1.102] | Holm p = 1 | 635.81 | 19.78 |
+| scBIG-module-ridge | k-shot | 17 | 0.676 [0.306, 1.140] | Holm p = 1 | 461.85 | 13.89 |
+| SCimilarity-ridge | k-shot | 18 | 0.681 [0.298, 1.173] | Holm p = 1 | 598.80 | 14.34 |
+| scGPT-PCA-ridge | k-shot | 19 | 0.683 [0.313, 1.127] | Holm p = 1 | 491.12 | 18.83 |
+| Geneformer-104M-ridge | k-shot | 20 | 0.684 [0.302, 1.167] | Holm p = 1 | 528.39 | 18.08 |
+| GenePT-ridge | k-shot | 21 | 0.716 [0.306, 1.239] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 22 | 0.928 [0.360, 1.677] | Holm p = 1 | 495.46 | 114.06 |
+| NetProp | k-shot | 23 | 0.999 [0.999, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GenePert | k-shot | 24 | 1.030 [0.392, 2.168] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 1.457 [0.538, 3.400] | Holm p = 1 | 925.56 | 42.97 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Locked test, k = 50</summary>
+<summary>Locked test, k = 50 (adapted)</summary>
 
-Noise ceiling (replicate MSE / MID, k = 0). 0.135 over 9 of 31 units.
+Noise ceiling (replicate MSE / MID, k = 0). 0.132 over 9 of 31 units.
 
 4 labs, 31 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| ADD | k-shot | 1 | 0.445 [0.227, 0.740] |  |
-| Singles-ridge | k-shot | 1 | 0.445 [0.227, 0.741] | indistinguishable |
-| MID | k-shot | 3 | 0.446 [0.227, 0.742] | indistinguishable |
-| MIN | k-shot | 4 | 0.449 [0.227, 0.746] | indistinguishable |
-| FS_LIN5_lam | k-shot | 5 | 0.450 [0.227, 0.747] | indistinguishable |
-| UCE-33L-ridge | k-shot | 6 | 0.457 [0.227, 0.758] | indistinguishable |
-| NG-MC | k-shot | 7 | 0.464 [0.230, 0.790] | indistinguishable |
-| scFoundation-ridge | k-shot | 8 | 0.467 [0.227, 0.767] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 9 | 0.484 [0.228, 0.804] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 10 | 0.493 [0.240, 0.793] | indistinguishable |
-| GeneCompass-ridge | k-shot | 11 | 0.501 [0.229, 0.830] | indistinguishable |
-| scGPT-human-ridge | k-shot | 12 | 0.509 [0.230, 0.847] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 13 | 0.511 [0.230, 0.859] | indistinguishable |
-| scPRINT-ridge | k-shot | 14 | 0.551 [0.238, 0.913] | indistinguishable |
-| ESM2-ridge | k-shot | 15 | 0.563 [0.242, 0.928] | indistinguishable |
-| AE-Linear | k-shot | 16 | 0.564 [0.243, 0.961] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 17 | 0.577 [0.246, 0.987] | indistinguishable |
-| scBIG-module-ridge | k-shot | 18 | 0.581 [0.250, 1.006] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 19 | 0.588 [0.251, 1.011] | indistinguishable |
-| GenePT-ridge | k-shot | 20 | 0.616 [0.255, 1.071] | indistinguishable |
-| DeKegel-RF | k-shot | 21 | 0.793 [0.279, 1.523] | indistinguishable |
-| GenePert | k-shot | 22 | 0.834 [0.293, 1.811] | indistinguishable |
-| NetProp | k-shot | 23 | 0.998 [0.996, 0.999] | indistinguishable |
-| MID | frozen | 24 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 24 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 26 | 1.064 [1.000, 1.190] | indistinguishable |
-| MIN | frozen | 27 | 1.123 [0.604, 2.143] | indistinguishable |
-| GEARS-fitness | k-shot | 28 | 1.202 [0.392, 2.896] | indistinguishable |
-| ADD | frozen | 29 | 1.281 [0.594, 2.282] | indistinguishable |
-| NG-MC | frozen | 30 | 1.287 [0.601, 2.280] | indistinguishable |
-| scGPT-PCA-ridge | frozen | 31 | 1.512 [1.021, 2.237] | indistinguishable |
-| AE-Linear | frozen | 32 | 1.532 [1.019, 2.257] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 33 | 1.609 [1.129, 2.311] | indistinguishable |
-| Singles-ridge | frozen | 34 | 1.675 [1.082, 2.450] | indistinguishable |
-| scBIG-module-ridge | frozen | 35 | 1.813 [1.143, 2.741] | indistinguishable |
-| ESM2-ridge | frozen | 36 | 1.973 [1.396, 3.339] | indistinguishable |
-| GenePT-ridge | frozen | 37 | 1.998 [1.394, 3.393] | indistinguishable |
-| scPRINT-ridge | frozen | 38 | 1.999 [1.430, 3.321] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 39 | 2.003 [1.469, 3.273] | indistinguishable |
-| scGPT-human-ridge | frozen | 40 | 2.033 [1.470, 3.383] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 41 | 2.064 [1.489, 3.483] | indistinguishable |
-| GeneCompass-ridge | frozen | 42 | 2.094 [1.496, 3.608] | indistinguishable |
-| UCE-33L-ridge | frozen | 43 | 2.096 [1.503, 3.585] | indistinguishable |
-| scFoundation-ridge | frozen | 44 | 2.102 [1.496, 3.631] | indistinguishable |
-| DeKegel-RF | frozen | 45 | 2.232 [1.473, 3.073] | indistinguishable |
-| GEARS-fitness | frozen | 46 | 2.310 [1.561, 4.307] | indistinguishable |
-| GenePert | frozen | 47 | 2.312 [1.376, 3.370] | indistinguishable |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.435 [0.212, 0.740] |  | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 2 | 0.436 [0.212, 0.741] | Holm p = 1 | 387.49 | 8.94 |
+| MID | k-shot | 3 | 0.437 [0.213, 0.742] | Holm p = 1 | 350.75 | 8.98 |
+| MIN | k-shot | 4 | 0.440 [0.213, 0.746] | Holm p = 1 | 351.06 | 8.22 |
+| FS_LIN5_lam | k-shot | 5 | 0.441 [0.213, 0.747] | Holm p = 1 | 350.47 | 8.17 |
+| UCE-33L-ridge | k-shot | 6 | 0.448 [0.213, 0.758] | Holm p = 1 | 509.94 | 17.98 |
+| NG-MC | k-shot | 7 | 0.456 [0.218, 0.790] | Holm p = 1 | 487.06 | 22.77 |
+| scFoundation-ridge | k-shot | 8 | 0.457 [0.214, 0.767] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.475 [0.215, 0.804] | Holm p = 1 | 510.18 | 18.09 |
+| Opal-v1-API-K562 | k-shot | 10 | 0.477 [0.217, 0.793] | Holm p = 1 | 836.21 | 28.92 |
+| GeneCompass-ridge | k-shot | 11 | 0.491 [0.217, 0.830] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 12 | 0.498 [0.215, 0.847] | Holm p = 1 | 510.16 | 17.02 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.502 [0.217, 0.859] | Holm p = 1 | 508.79 | 17.48 |
+| scPRINT-ridge | k-shot | 14 | 0.543 [0.229, 0.913] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | k-shot | 15 | 0.553 [0.230, 0.928] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 16 | 0.557 [0.235, 0.961] | Holm p = 1 | 635.81 | 19.78 |
+| scBIG-module-ridge | k-shot | 17 | 0.575 [0.243, 1.006] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-PCA-ridge | k-shot | 18 | 0.577 [0.246, 0.987] | Holm p = 1 | 491.12 | 18.83 |
+| Geneformer-104M-ridge | k-shot | 19 | 0.582 [0.244, 1.011] | Holm p = 1 | 528.39 | 18.08 |
+| SCimilarity-ridge | k-shot | 20 | 0.584 [0.241, 1.034] | Holm p = 1 | 598.80 | 14.34 |
+| GenePT-ridge | k-shot | 21 | 0.608 [0.244, 1.071] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 22 | 0.803 [0.290, 1.523] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 23 | 0.848 [0.308, 1.811] | Holm p = 1 | 887.64 | 249.22 |
+| NetProp | k-shot | 24 | 0.998 [0.996, 0.999] | Holm p = 1 | 364.56 | 104.00 |
+| GEARS-fitness | k-shot | 25 | 1.276 [0.470, 2.896] | Holm p = 1 | 925.56 | 42.97 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
@@ -642,279 +502,4126 @@ Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
 
 1 labs, 2 units.
 
-| Method | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | ---: | ---: | --- |
-| MID | 1 | 1.000 [1.000, 1.000] |  |
-| NetProp | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| scPRINT-ridge | 4 | 1.017 [0.990, 1.045] | indistinguishable |
-| scGPT-pancancer-ridge | 5 | 1.029 [0.997, 1.062] | indistinguishable |
-| ESM2-ridge | 6 | 1.033 [0.995, 1.072] | indistinguishable |
-| Geneformer-v2-ridge | 7 | 1.035 [0.998, 1.074] | indistinguishable |
-| GeneCompass-ridge | 8 | 1.043 [1.013, 1.074] | indistinguishable |
-| scGPT-human-ridge | 9 | 1.051 [1.029, 1.074] | indistinguishable |
-| UCE-33L-ridge | 10 | 1.052 [1.012, 1.093] | indistinguishable |
-| Singles-ridge | 10 | 1.052 [1.043, 1.062] | indistinguishable |
-| scFoundation-ridge | 12 | 1.059 [1.024, 1.096] | indistinguishable |
-| scBIG-module-ridge | 13 | 1.069 [1.051, 1.088] | indistinguishable |
-| ADD | 14 | 1.104 [1.041, 1.169] | indistinguishable |
-| NG-MC | 15 | 1.124 [1.059, 1.193] | indistinguishable |
-| GEARS-fitness | 16 | 1.130 [1.116, 1.144] | indistinguishable |
-| GenePT-ridge | 17 | 1.138 [1.123, 1.154] | indistinguishable |
-| Geneformer-104M-ridge | 18 | 1.158 [1.065, 1.260] | indistinguishable |
-| AE-Linear | 19 | 1.214 [1.125, 1.310] | indistinguishable |
-| scGPT-PCA-ridge | 20 | 1.216 [1.110, 1.333] | indistinguishable |
-| MIN | 21 | 1.296 [1.250, 1.344] | indistinguishable |
-| DeKegel-RF | 22 | 1.410 [1.283, 1.549] | indistinguishable |
-| GenePert | 23 | 1.579 [1.426, 1.748] | indistinguishable |
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 260.62 | 1.33 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| Opal-v1-API-K562 | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 719.59 | 2.55 |
+| scPRINT-ridge | 4 | 1.017 [0.990, 1.045] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-pancancer-ridge | 5 | 1.029 [0.997, 1.062] | Holm p = 1 | 413.54 | 2.47 |
+| ESM2-ridge | 6 | 1.033 [0.995, 1.072] | Holm p = 1 | 410.77 | 1.91 |
+| Geneformer-v2-ridge | 7 | 1.035 [0.998, 1.074] | Holm p = 1 | 415.00 | 2.58 |
+| GeneCompass-ridge | 8 | 1.043 [1.013, 1.074] | Holm p = 1 | 413.49 | 2.48 |
+| scGPT-human-ridge | 9 | 1.051 [1.029, 1.074] | Holm p = 1 | 414.30 | 2.41 |
+| UCE-33L-ridge | 10 | 1.052 [1.012, 1.093] | Holm p = 1 | 415.40 | 2.58 |
+| Singles-ridge | 10 | 1.052 [1.043, 1.062] | Holm p = 1 | 295.15 | 1.42 |
+| scFoundation-ridge | 12 | 1.059 [1.024, 1.096] | Holm p = 1 | 415.68 | 2.34 |
+| scBIG-module-ridge | 13 | 1.069 [1.051, 1.088] | Holm p = 1 | 369.09 | 2.70 |
+| ADD | 14 | 1.104 [1.041, 1.169] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | 15 | 1.124 [1.059, 1.193] | Holm p = 1 | 412.61 | 6.92 |
+| GEARS-fitness | 16 | 1.130 [1.116, 1.144] | Holm p = 1 | 835.38 | 18.81 |
+| GenePT-ridge | 17 | 1.138 [1.123, 1.154] | Holm p = 1 | 425.59 | 1.92 |
+| Geneformer-104M-ridge | 18 | 1.158 [1.065, 1.260] | Holm p = 1 | 436.43 | 2.72 |
+| SCimilarity-ridge | 19 | 1.193 [1.118, 1.274] | Holm p = 1 | 505.31 | 2.41 |
+| AE-Linear | 20 | 1.214 [1.125, 1.310] | Holm p = 1 | 542.74 | 3.41 |
+| scGPT-PCA-ridge | 21 | 1.216 [1.110, 1.333] | Holm p = 1 | 398.89 | 2.55 |
+| MIN | 22 | 1.296 [1.250, 1.344] | Holm p = 1 | 258.65 | 1.39 |
+| DeKegel-RF | 23 | 1.410 [1.283, 1.549] | Holm p = 1 | 402.19 | 8.39 |
+| GenePert | 24 | 1.579 [1.426, 1.748] | Holm p = 1 | 795.48 | 233.98 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Retrospective SHEN26, k = 5</summary>
+<summary>Retrospective SHEN26, k = 5 (adapted)</summary>
 
 Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
 
 1 labs, 2 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  |
-| MID | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| scPRINT-ridge | frozen | 5 | 1.017 [0.990, 1.044] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 6 | 1.029 [0.997, 1.062] | indistinguishable |
-| ESM2-ridge | frozen | 7 | 1.033 [0.995, 1.072] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 8 | 1.035 [0.998, 1.074] | indistinguishable |
-| GeneCompass-ridge | frozen | 9 | 1.043 [1.013, 1.074] | indistinguishable |
-| scGPT-human-ridge | frozen | 10 | 1.051 [1.029, 1.074] | indistinguishable |
-| UCE-33L-ridge | frozen | 10 | 1.051 [1.012, 1.093] | indistinguishable |
-| Singles-ridge | frozen | 12 | 1.052 [1.043, 1.062] | indistinguishable |
-| scFoundation-ridge | frozen | 13 | 1.059 [1.023, 1.096] | indistinguishable |
-| scBIG-module-ridge | frozen | 14 | 1.070 [1.051, 1.089] | indistinguishable |
-| ADD | frozen | 15 | 1.104 [1.041, 1.170] | indistinguishable |
-| NG-MC | frozen | 16 | 1.124 [1.059, 1.194] | indistinguishable |
-| GEARS-fitness | frozen | 17 | 1.129 [1.115, 1.144] | indistinguishable |
-| GenePT-ridge | frozen | 18 | 1.139 [1.123, 1.154] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 19 | 1.158 [1.064, 1.260] | indistinguishable |
-| AE-Linear | frozen | 20 | 1.214 [1.125, 1.311] | indistinguishable |
-| scGPT-PCA-ridge | frozen | 21 | 1.216 [1.109, 1.333] | indistinguishable |
-| MID | k-shot | 22 | 1.219 [1.125, 1.321] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 22 | 1.219 [1.125, 1.321] | indistinguishable |
-| MIN | k-shot | 24 | 1.236 [1.136, 1.344] | indistinguishable |
-| ADD | k-shot | 25 | 1.244 [1.149, 1.347] | indistinguishable |
-| Singles-ridge | k-shot | 26 | 1.251 [1.138, 1.375] | indistinguishable |
-| scBIG-module-ridge | k-shot | 27 | 1.256 [1.164, 1.356] | indistinguishable |
-| UCE-33L-ridge | k-shot | 28 | 1.267 [1.141, 1.407] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 28 | 1.267 [1.145, 1.403] | indistinguishable |
-| NG-MC | k-shot | 30 | 1.270 [1.173, 1.375] | indistinguishable |
-| scFoundation-ridge | k-shot | 31 | 1.271 [1.156, 1.397] | indistinguishable |
-| FS_LIN5_lam | k-shot | 32 | 1.281 [1.137, 1.444] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 33 | 1.284 [1.198, 1.376] | indistinguishable |
-| GeneCompass-ridge | k-shot | 34 | 1.285 [1.180, 1.399] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 35 | 1.292 [1.172, 1.423] | indistinguishable |
-| MIN | frozen | 36 | 1.296 [1.251, 1.344] | indistinguishable |
-| scGPT-human-ridge | k-shot | 37 | 1.309 [1.197, 1.431] | indistinguishable |
-| DeKegel-RF | k-shot | 38 | 1.321 [1.252, 1.393] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 39 | 1.328 [1.260, 1.400] | indistinguishable |
-| scPRINT-ridge | k-shot | 40 | 1.329 [1.205, 1.466] | indistinguishable |
-| ESM2-ridge | k-shot | 41 | 1.374 [1.241, 1.521] | indistinguishable |
-| AE-Linear | k-shot | 42 | 1.385 [1.292, 1.485] | indistinguishable |
-| DeKegel-RF | frozen | 43 | 1.410 [1.283, 1.550] | indistinguishable |
-| GenePT-ridge | k-shot | 44 | 1.484 [1.365, 1.614] | indistinguishable |
-| GenePert | frozen | 45 | 1.579 [1.425, 1.749] | indistinguishable |
-| GEARS-fitness | k-shot | 46 | 1.588 [1.533, 1.646] | indistinguishable |
-| GenePert | k-shot | 47 | 1.688 [1.564, 1.822] | indistinguishable |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MID | k-shot | 2 | 1.219 [1.125, 1.321] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 2 | 1.219 [1.125, 1.321] | Holm p = 1 | 719.59 | 2.55 |
+| MIN | k-shot | 4 | 1.236 [1.136, 1.344] | Holm p = 1 | 258.65 | 1.39 |
+| ADD | k-shot | 5 | 1.244 [1.149, 1.347] | Holm p = 1 | 258.21 | 1.38 |
+| Singles-ridge | k-shot | 6 | 1.251 [1.138, 1.375] | Holm p = 1 | 295.15 | 1.42 |
+| scBIG-module-ridge | k-shot | 7 | 1.256 [1.164, 1.356] | Holm p = 1 | 369.09 | 2.70 |
+| UCE-33L-ridge | k-shot | 8 | 1.267 [1.141, 1.407] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 8 | 1.267 [1.145, 1.403] | Holm p = 1 | 415.00 | 2.58 |
+| NG-MC | k-shot | 10 | 1.270 [1.173, 1.375] | Holm p = 1 | 412.61 | 6.92 |
+| scFoundation-ridge | k-shot | 11 | 1.271 [1.156, 1.397] | Holm p = 1 | 415.68 | 2.34 |
+| FS_LIN5_lam | k-shot | 12 | 1.281 [1.137, 1.444] | Holm p = 1 | 258.07 | 1.31 |
+| Geneformer-104M-ridge | k-shot | 13 | 1.284 [1.198, 1.376] | Holm p = 1 | 436.43 | 2.72 |
+| GeneCompass-ridge | k-shot | 14 | 1.285 [1.180, 1.399] | Holm p = 1 | 413.49 | 2.48 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.292 [1.172, 1.423] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 16 | 1.309 [1.197, 1.431] | Holm p = 1 | 414.30 | 2.41 |
+| DeKegel-RF | k-shot | 17 | 1.321 [1.252, 1.393] | Holm p = 1 | 402.19 | 8.39 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.328 [1.260, 1.400] | Holm p = 1 | 398.89 | 2.55 |
+| scPRINT-ridge | k-shot | 19 | 1.329 [1.205, 1.466] | Holm p = 1 | 414.61 | 2.23 |
+| SCimilarity-ridge | k-shot | 20 | 1.330 [1.243, 1.423] | Holm p = 1 | 505.31 | 2.41 |
+| ESM2-ridge | k-shot | 21 | 1.374 [1.241, 1.521] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.385 [1.292, 1.485] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.484 [1.365, 1.614] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.588 [1.533, 1.646] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.688 [1.564, 1.822] | Holm p = 1 | 795.48 | 233.98 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Retrospective SHEN26, k = 10</summary>
+<summary>Retrospective SHEN26, k = 10 (adapted)</summary>
 
 Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
 
 1 labs, 2 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  |
-| MID | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| scPRINT-ridge | frozen | 5 | 1.016 [0.990, 1.044] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 6 | 1.028 [0.997, 1.061] | indistinguishable |
-| ESM2-ridge | frozen | 7 | 1.033 [0.996, 1.072] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 8 | 1.035 [0.998, 1.073] | indistinguishable |
-| GeneCompass-ridge | frozen | 9 | 1.043 [1.013, 1.073] | indistinguishable |
-| scGPT-human-ridge | frozen | 10 | 1.051 [1.029, 1.073] | indistinguishable |
-| UCE-33L-ridge | frozen | 10 | 1.051 [1.012, 1.092] | indistinguishable |
-| Singles-ridge | frozen | 12 | 1.052 [1.043, 1.062] | indistinguishable |
-| scFoundation-ridge | frozen | 13 | 1.058 [1.023, 1.095] | indistinguishable |
-| scBIG-module-ridge | frozen | 14 | 1.069 [1.050, 1.088] | indistinguishable |
-| ADD | frozen | 15 | 1.104 [1.042, 1.169] | indistinguishable |
-| NG-MC | frozen | 16 | 1.125 [1.060, 1.193] | indistinguishable |
-| GEARS-fitness | frozen | 17 | 1.130 [1.115, 1.144] | indistinguishable |
-| GenePT-ridge | frozen | 18 | 1.138 [1.123, 1.153] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 19 | 1.159 [1.065, 1.260] | indistinguishable |
-| MID | k-shot | 20 | 1.167 [1.110, 1.226] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 20 | 1.167 [1.110, 1.226] | indistinguishable |
-| MIN | k-shot | 20 | 1.167 [1.107, 1.230] | indistinguishable |
-| ADD | k-shot | 23 | 1.177 [1.122, 1.235] | indistinguishable |
-| FS_LIN5_lam | k-shot | 24 | 1.190 [1.127, 1.257] | indistinguishable |
-| Singles-ridge | k-shot | 25 | 1.191 [1.132, 1.252] | indistinguishable |
-| UCE-33L-ridge | k-shot | 26 | 1.198 [1.134, 1.265] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 26 | 1.198 [1.138, 1.261] | indistinguishable |
-| NG-MC | k-shot | 28 | 1.203 [1.150, 1.259] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 29 | 1.207 [1.168, 1.246] | indistinguishable |
-| scBIG-module-ridge | k-shot | 29 | 1.207 [1.155, 1.262] | indistinguishable |
-| GeneCompass-ridge | k-shot | 31 | 1.212 [1.161, 1.265] | indistinguishable |
-| scFoundation-ridge | k-shot | 31 | 1.212 [1.148, 1.278] | indistinguishable |
-| AE-Linear | frozen | 33 | 1.214 [1.126, 1.310] | indistinguishable |
-| scGPT-PCA-ridge | frozen | 34 | 1.217 [1.110, 1.333] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 34 | 1.217 [1.162, 1.276] | indistinguishable |
-| scGPT-human-ridge | k-shot | 36 | 1.234 [1.190, 1.278] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 37 | 1.239 [1.186, 1.293] | indistinguishable |
-| DeKegel-RF | k-shot | 38 | 1.241 [1.197, 1.288] | indistinguishable |
-| scPRINT-ridge | k-shot | 39 | 1.247 [1.197, 1.299] | indistinguishable |
-| ESM2-ridge | k-shot | 40 | 1.280 [1.209, 1.356] | indistinguishable |
-| MIN | frozen | 41 | 1.296 [1.249, 1.345] | indistinguishable |
-| AE-Linear | k-shot | 42 | 1.327 [1.280, 1.377] | indistinguishable |
-| DeKegel-RF | frozen | 43 | 1.410 [1.284, 1.549] | indistinguishable |
-| GenePT-ridge | k-shot | 44 | 1.426 [1.357, 1.498] | indistinguishable |
-| GEARS-fitness | k-shot | 45 | 1.471 [1.451, 1.491] | indistinguishable |
-| GenePert | k-shot | 46 | 1.522 [1.465, 1.581] | indistinguishable |
-| GenePert | frozen | 47 | 1.579 [1.426, 1.749] | indistinguishable |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MID | k-shot | 2 | 1.167 [1.110, 1.226] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 2 | 1.167 [1.110, 1.226] | Holm p = 1 | 719.59 | 2.55 |
+| MIN | k-shot | 2 | 1.167 [1.107, 1.230] | Holm p = 1 | 258.65 | 1.39 |
+| ADD | k-shot | 5 | 1.177 [1.122, 1.235] | Holm p = 1 | 258.21 | 1.38 |
+| FS_LIN5_lam | k-shot | 6 | 1.190 [1.127, 1.257] | Holm p = 1 | 258.07 | 1.31 |
+| Singles-ridge | k-shot | 7 | 1.191 [1.132, 1.252] | Holm p = 1 | 295.15 | 1.42 |
+| UCE-33L-ridge | k-shot | 8 | 1.198 [1.134, 1.265] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 8 | 1.198 [1.138, 1.261] | Holm p = 1 | 415.00 | 2.58 |
+| NG-MC | k-shot | 10 | 1.203 [1.150, 1.259] | Holm p = 1 | 412.61 | 6.92 |
+| Geneformer-104M-ridge | k-shot | 11 | 1.207 [1.168, 1.246] | Holm p = 1 | 436.43 | 2.72 |
+| scBIG-module-ridge | k-shot | 11 | 1.207 [1.155, 1.262] | Holm p = 1 | 369.09 | 2.70 |
+| GeneCompass-ridge | k-shot | 13 | 1.212 [1.161, 1.265] | Holm p = 1 | 413.49 | 2.48 |
+| scFoundation-ridge | k-shot | 13 | 1.212 [1.148, 1.278] | Holm p = 1 | 415.68 | 2.34 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.217 [1.162, 1.276] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 16 | 1.234 [1.190, 1.278] | Holm p = 1 | 414.30 | 2.41 |
+| scGPT-PCA-ridge | k-shot | 17 | 1.239 [1.186, 1.293] | Holm p = 1 | 398.89 | 2.55 |
+| DeKegel-RF | k-shot | 18 | 1.241 [1.197, 1.288] | Holm p = 1 | 402.19 | 8.39 |
+| SCimilarity-ridge | k-shot | 19 | 1.242 [1.196, 1.290] | Holm p = 1 | 505.31 | 2.41 |
+| scPRINT-ridge | k-shot | 20 | 1.247 [1.197, 1.299] | Holm p = 1 | 414.61 | 2.23 |
+| ESM2-ridge | k-shot | 21 | 1.280 [1.209, 1.356] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.327 [1.280, 1.377] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.426 [1.357, 1.498] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.471 [1.451, 1.491] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.522 [1.465, 1.581] | Holm p = 1 | 795.48 | 233.98 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Retrospective SHEN26, k = 20</summary>
+<summary>Retrospective SHEN26, k = 20 (adapted)</summary>
 
 Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
 
 1 labs, 2 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  |
-| MID | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 1 | 1.000 [1.000, 1.000] | indistinguishable |
-| scPRINT-ridge | frozen | 5 | 1.017 [0.989, 1.045] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 6 | 1.028 [0.996, 1.062] | indistinguishable |
-| ESM2-ridge | frozen | 7 | 1.033 [0.994, 1.073] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 8 | 1.035 [0.998, 1.074] | indistinguishable |
-| GeneCompass-ridge | frozen | 9 | 1.043 [1.013, 1.075] | indistinguishable |
-| scGPT-human-ridge | frozen | 10 | 1.051 [1.028, 1.075] | indistinguishable |
-| UCE-33L-ridge | frozen | 10 | 1.051 [1.011, 1.093] | indistinguishable |
-| Singles-ridge | frozen | 12 | 1.053 [1.044, 1.061] | indistinguishable |
-| scFoundation-ridge | frozen | 13 | 1.059 [1.023, 1.097] | indistinguishable |
-| scBIG-module-ridge | frozen | 14 | 1.070 [1.052, 1.088] | indistinguishable |
-| MIN | k-shot | 15 | 1.101 [1.042, 1.164] | indistinguishable |
-| MID | k-shot | 16 | 1.102 [1.043, 1.165] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 16 | 1.102 [1.043, 1.165] | indistinguishable |
-| ADD | frozen | 18 | 1.104 [1.042, 1.170] | indistinguishable |
-| ADD | k-shot | 19 | 1.106 [1.047, 1.168] | indistinguishable |
-| FS_LIN5_lam | k-shot | 20 | 1.109 [1.039, 1.184] | indistinguishable |
-| Singles-ridge | k-shot | 21 | 1.110 [1.045, 1.179] | indistinguishable |
-| UCE-33L-ridge | k-shot | 22 | 1.117 [1.052, 1.186] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 23 | 1.118 [1.054, 1.186] | indistinguishable |
-| NG-MC | frozen | 24 | 1.125 [1.060, 1.194] | indistinguishable |
-| GeneCompass-ridge | k-shot | 25 | 1.126 [1.062, 1.193] | indistinguishable |
-| scFoundation-ridge | k-shot | 26 | 1.127 [1.062, 1.196] | indistinguishable |
-| scBIG-module-ridge | k-shot | 27 | 1.130 [1.074, 1.189] | indistinguishable |
-| GEARS-fitness | frozen | 27 | 1.130 [1.114, 1.147] | indistinguishable |
-| GenePT-ridge | frozen | 29 | 1.138 [1.122, 1.155] | indistinguishable |
-| NG-MC | k-shot | 30 | 1.140 [1.076, 1.207] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 31 | 1.142 [1.095, 1.192] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 32 | 1.145 [1.088, 1.204] | indistinguishable |
-| scGPT-human-ridge | k-shot | 33 | 1.147 [1.098, 1.198] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 34 | 1.158 [1.065, 1.260] | indistinguishable |
-| scPRINT-ridge | k-shot | 35 | 1.163 [1.115, 1.212] | indistinguishable |
-| DeKegel-RF | k-shot | 36 | 1.172 [1.120, 1.227] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 37 | 1.180 [1.136, 1.225] | indistinguishable |
-| ESM2-ridge | k-shot | 38 | 1.201 [1.135, 1.271] | indistinguishable |
-| AE-Linear | frozen | 39 | 1.215 [1.126, 1.311] | indistinguishable |
-| scGPT-PCA-ridge | frozen | 40 | 1.216 [1.110, 1.332] | indistinguishable |
-| AE-Linear | k-shot | 41 | 1.242 [1.207, 1.278] | indistinguishable |
-| MIN | frozen | 42 | 1.296 [1.250, 1.344] | indistinguishable |
-| GenePT-ridge | k-shot | 43 | 1.307 [1.262, 1.354] | indistinguishable |
-| GEARS-fitness | k-shot | 44 | 1.343 [1.338, 1.347] | indistinguishable |
-| DeKegel-RF | frozen | 45 | 1.412 [1.285, 1.551] | indistinguishable |
-| GenePert | k-shot | 46 | 1.429 [1.402, 1.457] | indistinguishable |
-| GenePert | frozen | 47 | 1.579 [1.426, 1.750] | indistinguishable |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MIN | k-shot | 2 | 1.101 [1.042, 1.164] | Holm p = 1 | 258.65 | 1.39 |
+| MID | k-shot | 3 | 1.102 [1.043, 1.165] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 1.102 [1.043, 1.165] | Holm p = 1 | 719.59 | 2.55 |
+| ADD | k-shot | 5 | 1.106 [1.047, 1.168] | Holm p = 1 | 258.21 | 1.38 |
+| FS_LIN5_lam | k-shot | 6 | 1.109 [1.039, 1.184] | Holm p = 1 | 258.07 | 1.31 |
+| Singles-ridge | k-shot | 7 | 1.110 [1.045, 1.179] | Holm p = 1 | 295.15 | 1.42 |
+| UCE-33L-ridge | k-shot | 8 | 1.117 [1.052, 1.186] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 9 | 1.118 [1.054, 1.186] | Holm p = 1 | 415.00 | 2.58 |
+| GeneCompass-ridge | k-shot | 10 | 1.126 [1.062, 1.193] | Holm p = 1 | 413.49 | 2.48 |
+| scFoundation-ridge | k-shot | 11 | 1.127 [1.062, 1.196] | Holm p = 1 | 415.68 | 2.34 |
+| scBIG-module-ridge | k-shot | 12 | 1.130 [1.074, 1.189] | Holm p = 1 | 369.09 | 2.70 |
+| NG-MC | k-shot | 13 | 1.140 [1.076, 1.207] | Holm p = 1 | 412.61 | 6.92 |
+| Geneformer-104M-ridge | k-shot | 14 | 1.142 [1.095, 1.192] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.145 [1.088, 1.204] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 16 | 1.147 [1.098, 1.198] | Holm p = 1 | 414.30 | 2.41 |
+| scPRINT-ridge | k-shot | 17 | 1.163 [1.115, 1.212] | Holm p = 1 | 414.61 | 2.23 |
+| SCimilarity-ridge | k-shot | 18 | 1.171 [1.119, 1.225] | Holm p = 1 | 505.31 | 2.41 |
+| DeKegel-RF | k-shot | 19 | 1.172 [1.120, 1.227] | Holm p = 1 | 402.19 | 8.39 |
+| scGPT-PCA-ridge | k-shot | 20 | 1.180 [1.136, 1.225] | Holm p = 1 | 398.89 | 2.55 |
+| ESM2-ridge | k-shot | 21 | 1.201 [1.135, 1.271] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.242 [1.207, 1.278] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.307 [1.262, 1.354] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.343 [1.338, 1.347] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.429 [1.402, 1.457] | Holm p = 1 | 795.48 | 233.98 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
 
 <details>
-<summary>Retrospective SHEN26, k = 50</summary>
+<summary>Retrospective SHEN26, k = 50 (adapted)</summary>
 
 Noise ceiling (replicate MSE / MID, k = 0). 0.258 over 2 of 2 units.
 
 1 labs, 2 units.
 
-| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader |
-| --- | --- | ---: | ---: | --- |
-| MIN | k-shot | 1 | 0.966 [0.934, 0.998] |  |
-| FS_LIN5_lam | k-shot | 1 | 0.966 [0.933, 0.999] | indistinguishable |
-| MID | k-shot | 3 | 0.967 [0.936, 0.998] | indistinguishable |
-| Opal-v1-API-K562 | k-shot | 3 | 0.967 [0.936, 0.998] | indistinguishable |
-| Singles-ridge | k-shot | 5 | 0.968 [0.937, 0.999] | indistinguishable |
-| ADD | k-shot | 5 | 0.968 [0.938, 0.999] | indistinguishable |
-| UCE-33L-ridge | k-shot | 7 | 0.973 [0.939, 1.008] | indistinguishable |
-| Geneformer-v2-ridge | k-shot | 8 | 0.975 [0.939, 1.013] | indistinguishable |
-| scFoundation-ridge | k-shot | 9 | 0.981 [0.952, 1.012] | indistinguishable |
-| GeneCompass-ridge | k-shot | 10 | 0.982 [0.952, 1.013] | indistinguishable |
-| scBIG-module-ridge | k-shot | 11 | 0.986 [0.955, 1.017] | indistinguishable |
-| NG-MC | k-shot | 12 | 0.993 [0.958, 1.029] | indistinguishable |
-| Geneformer-104M-ridge | k-shot | 13 | 0.996 [0.975, 1.019] | indistinguishable |
-| scGPT-pancancer-ridge | k-shot | 14 | 0.997 [0.967, 1.027] | indistinguishable |
-| NetProp | k-shot | 15 | 0.999 [0.999, 1.000] | indistinguishable |
-| MID | frozen | 16 | 1.000 [1.000, 1.000] | indistinguishable |
-| NetProp | frozen | 16 | 1.000 [1.000, 1.000] | indistinguishable |
-| Opal-v1-API-K562 | frozen | 16 | 1.000 [1.000, 1.000] | indistinguishable |
-| scGPT-human-ridge | k-shot | 19 | 1.003 [0.979, 1.027] | indistinguishable |
-| scPRINT-ridge | k-shot | 20 | 1.016 [0.992, 1.041] | indistinguishable |
-| scPRINT-ridge | frozen | 21 | 1.017 [0.990, 1.045] | indistinguishable |
-| scGPT-pancancer-ridge | frozen | 22 | 1.028 [0.997, 1.061] | indistinguishable |
-| scGPT-PCA-ridge | k-shot | 23 | 1.032 [1.011, 1.054] | indistinguishable |
-| ESM2-ridge | frozen | 24 | 1.033 [0.995, 1.072] | indistinguishable |
-| DeKegel-RF | k-shot | 25 | 1.035 [1.015, 1.055] | indistinguishable |
-| Geneformer-v2-ridge | frozen | 26 | 1.036 [0.999, 1.074] | indistinguishable |
-| GeneCompass-ridge | frozen | 27 | 1.044 [1.014, 1.074] | indistinguishable |
-| ESM2-ridge | k-shot | 28 | 1.051 [1.012, 1.092] | indistinguishable |
-| scGPT-human-ridge | frozen | 29 | 1.052 [1.029, 1.074] | indistinguishable |
-| UCE-33L-ridge | frozen | 29 | 1.052 [1.013, 1.092] | indistinguishable |
-| Singles-ridge | frozen | 29 | 1.052 [1.045, 1.060] | indistinguishable |
-| scFoundation-ridge | frozen | 32 | 1.059 [1.025, 1.095] | indistinguishable |
-| scBIG-module-ridge | frozen | 33 | 1.069 [1.051, 1.086] | indistinguishable |
-| AE-Linear | k-shot | 34 | 1.090 [1.076, 1.103] | indistinguishable |
-| ADD | frozen | 35 | 1.103 [1.042, 1.168] | indistinguishable |
-| NG-MC | frozen | 36 | 1.123 [1.060, 1.190] | indistinguishable |
-| GEARS-fitness | frozen | 37 | 1.133 [1.119, 1.147] | indistinguishable |
-| GenePT-ridge | frozen | 38 | 1.137 [1.122, 1.153] | indistinguishable |
-| GenePT-ridge | k-shot | 39 | 1.149 [1.118, 1.181] | indistinguishable |
-| Geneformer-104M-ridge | frozen | 40 | 1.158 [1.066, 1.257] | indistinguishable |
-| GEARS-fitness | k-shot | 41 | 1.212 [1.205, 1.218] | indistinguishable |
-| AE-Linear | frozen | 42 | 1.213 [1.125, 1.308] | indistinguishable |
-| scGPT-PCA-ridge | frozen | 43 | 1.216 [1.112, 1.330] | indistinguishable |
-| GenePert | k-shot | 44 | 1.252 [1.252, 1.253] | indistinguishable |
-| MIN | frozen | 45 | 1.297 [1.251, 1.344] | indistinguishable |
-| DeKegel-RF | frozen | 46 | 1.408 [1.285, 1.542] | indistinguishable |
-| GenePert | frozen | 47 | 1.579 [1.428, 1.746] | indistinguishable |
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MIN | k-shot | 1 | 0.966 [0.934, 0.998] |  | 258.65 | 1.39 |
+| FS_LIN5_lam | k-shot | 1 | 0.966 [0.933, 0.999] | Holm p = 1 | 258.07 | 1.31 |
+| MID | k-shot | 3 | 0.967 [0.936, 0.998] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 0.967 [0.936, 0.998] | Holm p = 1 | 719.59 | 2.55 |
+| Singles-ridge | k-shot | 5 | 0.968 [0.937, 0.999] | Holm p = 1 | 295.15 | 1.42 |
+| ADD | k-shot | 5 | 0.968 [0.938, 0.999] | Holm p = 1 | 258.21 | 1.38 |
+| UCE-33L-ridge | k-shot | 7 | 0.973 [0.939, 1.008] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.975 [0.939, 1.013] | Holm p = 1 | 415.00 | 2.58 |
+| scFoundation-ridge | k-shot | 9 | 0.981 [0.952, 1.012] | Holm p = 1 | 415.68 | 2.34 |
+| GeneCompass-ridge | k-shot | 10 | 0.982 [0.952, 1.013] | Holm p = 1 | 413.49 | 2.48 |
+| scBIG-module-ridge | k-shot | 11 | 0.986 [0.955, 1.017] | Holm p = 1 | 369.09 | 2.70 |
+| NG-MC | k-shot | 12 | 0.993 [0.958, 1.029] | Holm p = 1 | 412.61 | 6.92 |
+| Geneformer-104M-ridge | k-shot | 13 | 0.996 [0.975, 1.019] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-pancancer-ridge | k-shot | 14 | 0.997 [0.967, 1.027] | Holm p = 1 | 413.54 | 2.47 |
+| NetProp | k-shot | 15 | 0.999 [0.999, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| scGPT-human-ridge | k-shot | 16 | 1.003 [0.979, 1.027] | Holm p = 1 | 414.30 | 2.41 |
+| scPRINT-ridge | k-shot | 17 | 1.016 [0.992, 1.041] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.032 [1.011, 1.054] | Holm p = 1 | 398.89 | 2.55 |
+| SCimilarity-ridge | k-shot | 19 | 1.035 [0.998, 1.073] | Holm p = 1 | 505.31 | 2.41 |
+| DeKegel-RF | k-shot | 19 | 1.035 [1.015, 1.055] | Holm p = 1 | 402.19 | 8.39 |
+| ESM2-ridge | k-shot | 21 | 1.051 [1.012, 1.092] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.090 [1.076, 1.103] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.149 [1.118, 1.181] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.212 [1.205, 1.218] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.252 [1.252, 1.253] | Holm p = 1 | 795.48 | 233.98 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
 </details>
+
+## Technology and variance
+
+SHEN26 and all four locked-test labs use Cas9 knockouts, including paired Cas9. Those holdouts cannot establish performance on CRISPRi, Cas12a or CHyMErA.
+
+Pair variance uses independently rebuilt development lines and omits the target lab for development folds. The unknown stratum covers pairs seen in fewer than two reference lines. Resource figures measure the whole replay for each method and track.
+
+| Technology | Labs |
+| --- | --- |
+| CRISPRi | DU17 (restricted), HORLBECK18, SPIDR25 |
+| Cas9 | BURGOLD25, DIEHL21, HARLE25, ITO21, PARRISH21, SHEN17, SHEN26, SLC25, TANG22, THOMPSON21, WONG16, ZHAO18 |
+| paired Cas9 | HAN17 (restricted), KLINGBEIL24 (restricted), NAJM18, SCHEMATIC25 (restricted) |
+| Cas12a | ABBVIE25 (restricted), DEDE20, IN4MER24 |
+| CHyMErA | CHYMERA20 |
+| unverified | PARPI25 (restricted) |
+
+<details>
+<summary>Knockout and CRISPRi by track and budget</summary>
+
+#### Development, k = 0, CRISPRi
+
+3 labs, 3 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MIN | 1 | 0.678 [0.485, 0.898] |  | 558.55 | 26.67 |
+| MID | 2 | 1.000 [1.000, 1.000] | Holm p = 1 | 558.13 | 27.03 |
+| NetProp | 2 | 1.000 [1.000, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| Opal-v1-API-K562 | 4 | 1.009 [0.999, 1.027] | Holm p = 1 | 1071.80 | 33.64 |
+| GEARS-fitness | 5 | 2.385 [1.197, 5.439] | Holm p = 1 | 1211.15 | 255.48 |
+| Singles-ridge | 6 | 2.761 [1.448, 4.341] | Holm p = 1 | 559.36 | 25.59 |
+| scBIG-module-ridge | 7 | 2.928 [1.529, 4.362] | Holm p = 1 | 632.45 | 25.75 |
+| NG-MC | 8 | 3.246 [2.384, 5.824] | Holm p = 1 | 641.63 | 169.44 |
+| ADD | 9 | 3.336 [2.441, 5.930] | Holm p = 1 | 557.59 | 26.77 |
+| AE-Linear | 10 | 3.585 [2.620, 6.049] | Holm p = 1 | 791.33 | 67.88 |
+| SCimilarity-ridge | 11 | 3.679 [2.509, 7.048] | Holm p = 1 | 750.58 | 34.58 |
+| UCE-33L-ridge | 12 | 3.719 [2.117, 6.217] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | 13 | 3.722 [2.102, 6.100] | Holm p = 1 | 692.50 | 34.69 |
+| GeneCompass-ridge | 14 | 3.810 [2.111, 6.534] | Holm p = 1 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | 15 | 3.880 [2.142, 6.631] | Holm p = 1 | 693.59 | 40.23 |
+| Geneformer-104M-ridge | 16 | 3.915 [2.637, 7.708] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-human-ridge | 17 | 3.936 [2.111, 6.619] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-PCA-ridge | 18 | 3.984 [2.725, 8.090] | Holm p = 1 | 666.01 | 42.83 |
+| scGPT-pancancer-ridge | 19 | 3.997 [2.099, 6.640] | Holm p = 1 | 691.89 | 42.50 |
+| GenePert | 20 | 4.555 [2.521, 8.866] | Holm p = 1 | 2334.18 | 165.45 |
+| ESM2-ridge | 21 | 4.571 [2.179, 7.145] | Holm p = 1 | 690.54 | 39.58 |
+| scPRINT-ridge | 22 | 4.789 [2.195, 8.286] | Holm p = 1 | 691.91 | 33.52 |
+| GenePT-ridge | 23 | 5.782 [2.253, 9.672] | Holm p = 1 | 714.34 | 39.86 |
+| DeKegel-RF | 24 | 6.380 [2.706, 11.526] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 0, Knockout
+
+14 labs, 14 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 558.13 | 27.03 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| Opal-v1-API-K562 | 3 | 1.012 [1.003, 1.025] | Holm p = 1 | 1071.80 | 33.64 |
+| ADD | 4 | 1.080 [0.806, 1.377] | Holm p = 1 | 557.59 | 26.77 |
+| NG-MC | 5 | 1.184 [0.851, 1.585] | Holm p = 1 | 641.63 | 169.44 |
+| Geneformer-104M-ridge | 6 | 1.233 [0.908, 1.555] | Holm p = 1 | 686.70 | 44.47 |
+| SCimilarity-ridge | 7 | 1.264 [0.924, 1.605] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | 8 | 1.286 [0.934, 1.662] | Holm p = 1 | 666.01 | 42.83 |
+| MIN | 9 | 1.365 [1.021, 1.868] | Holm p = 1 | 558.55 | 26.67 |
+| AE-Linear | 10 | 1.366 [0.976, 1.828] | Holm p = 1 | 791.33 | 67.88 |
+| Singles-ridge | 11 | 1.487 [1.057, 2.204] | Holm p = 1 | 559.36 | 25.59 |
+| scBIG-module-ridge | 12 | 1.542 [1.090, 2.275] | Holm p = 1 | 632.45 | 25.75 |
+| scFoundation-ridge | 13 | 1.563 [1.154, 2.174] | Holm p = 1 | 692.50 | 34.69 |
+| GeneCompass-ridge | 14 | 1.565 [1.152, 2.191] | Holm p = 1 | 692.88 | 40.02 |
+| UCE-33L-ridge | 15 | 1.579 [1.167, 2.193] | Holm p = 1 | 690.81 | 41.06 |
+| ESM2-ridge | 16 | 1.588 [1.215, 2.113] | Holm p = 0.464844 | 690.54 | 39.58 |
+| scGPT-human-ridge | 17 | 1.606 [1.174, 2.274] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | 18 | 1.615 [1.189, 2.280] | Holm p = 1 | 691.89 | 42.50 |
+| Geneformer-v2-ridge | 19 | 1.622 [1.201, 2.264] | Holm p = 1 | 693.59 | 40.23 |
+| scPRINT-ridge | 20 | 1.639 [1.203, 2.391] | Holm p = 0.654297 | 691.91 | 33.52 |
+| GenePert | 21 | 1.683 [1.121, 2.521] | Holm p = 1 | 2334.18 | 165.45 |
+| GenePT-ridge | 22 | 1.728 [1.263, 2.476] | Holm p = 0.369263 | 714.34 | 39.86 |
+| GEARS-fitness | 23 | 1.760 [1.158, 2.801] | Holm p = 1 | 1211.15 | 255.48 |
+| DeKegel-RF | 24 | 1.894 [1.129, 3.187] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 5, CRISPRi
+
+3 labs, 3 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MIN | k-shot | 1 | 0.666 [0.379, 0.949] |  | 558.55 | 26.67 |
+| MID | k-shot | 2 | 0.687 [0.364, 1.135] | Holm p = 1 | 558.13 | 27.03 |
+| FS_LIN5_lam | k-shot | 3 | 0.721 [0.393, 1.282] | Holm p = 1 | 558.29 | 26.88 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.737 [0.364, 1.159] | Holm p = 1 | 1071.80 | 33.64 |
+| Singles-ridge | k-shot | 5 | 0.834 [0.406, 1.918] | Holm p = 1 | 559.36 | 25.59 |
+| ADD | k-shot | 6 | 0.849 [0.411, 1.935] | Holm p = 1 | 557.59 | 26.77 |
+| NG-MC | k-shot | 7 | 0.928 [0.450, 2.177] | Holm p = 1 | 641.63 | 169.44 |
+| UCE-33L-ridge | k-shot | 8 | 0.938 [0.548, 2.069] | Holm p = 1 | 690.81 | 41.06 |
+| AE-Linear | k-shot | 9 | 0.969 [0.496, 2.242] | Holm p = 1 | 791.33 | 67.88 |
+| GeneCompass-ridge | k-shot | 10 | 0.970 [0.538, 2.342] | Holm p = 1 | 692.88 | 40.02 |
+| scFoundation-ridge | k-shot | 11 | 0.995 [0.623, 2.157] | Holm p = 1 | 692.50 | 34.69 |
+| NetProp | k-shot | 12 | 1.000 [0.999, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| scGPT-human-ridge | k-shot | 12 | 1.000 [0.610, 2.207] | Holm p = 1 | 691.59 | 42.08 |
+| Geneformer-104M-ridge | k-shot | 14 | 1.002 [0.525, 2.364] | Holm p = 1 | 686.70 | 44.47 |
+| Geneformer-v2-ridge | k-shot | 15 | 1.018 [0.598, 2.357] | Holm p = 1 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 16 | 1.030 [0.571, 2.366] | Holm p = 1 | 632.45 | 25.75 |
+| SCimilarity-ridge | k-shot | 17 | 1.058 [0.641, 2.365] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.111 [0.709, 2.334] | Holm p = 1 | 666.01 | 42.83 |
+| scGPT-pancancer-ridge | k-shot | 19 | 1.123 [0.732, 2.589] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 20 | 1.185 [0.744, 2.559] | Holm p = 1 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 21 | 1.225 [0.790, 2.797] | Holm p = 1 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 22 | 1.296 [0.783, 2.883] | Holm p = 1 | 714.34 | 39.86 |
+| GenePert | k-shot | 23 | 1.421 [0.868, 3.504] | Holm p = 1 | 2334.18 | 165.45 |
+| GEARS-fitness | k-shot | 24 | 1.922 [1.125, 4.397] | Holm p = 1 | 1211.15 | 255.48 |
+| DeKegel-RF | k-shot | 25 | 1.923 [0.795, 7.160] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 5, Knockout
+
+14 labs, 14 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.815 [0.450, 1.231] |  | 557.59 | 26.77 |
+| MID | k-shot | 2 | 0.839 [0.499, 1.218] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 3 | 0.852 [0.507, 1.234] | Holm p = 1 | 1071.80 | 33.64 |
+| Singles-ridge | k-shot | 4 | 0.887 [0.560, 1.247] | Holm p = 1 | 559.36 | 25.59 |
+| UCE-33L-ridge | k-shot | 5 | 0.928 [0.582, 1.310] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 6 | 0.931 [0.589, 1.309] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 7 | 0.960 [0.625, 1.334] | Holm p = 0.0693359 | 632.45 | 25.75 |
+| MIN | k-shot | 8 | 0.970 [0.630, 1.358] | Holm p = 1 | 558.55 | 26.67 |
+| GeneCompass-ridge | k-shot | 9 | 0.979 [0.649, 1.347] | Holm p = 1 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | k-shot | 10 | 0.984 [0.631, 1.384] | Holm p = 1 | 693.59 | 40.23 |
+| NetProp | k-shot | 11 | 0.999 [0.997, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| scGPT-pancancer-ridge | k-shot | 12 | 1.012 [0.661, 1.413] | Holm p = 0.128906 | 691.89 | 42.50 |
+| NG-MC | k-shot | 13 | 1.020 [0.663, 1.473] | Holm p = 0.310181 | 641.63 | 169.44 |
+| scGPT-human-ridge | k-shot | 14 | 1.029 [0.677, 1.428] | Holm p = 0.128906 | 691.59 | 42.08 |
+| Geneformer-104M-ridge | k-shot | 15 | 1.032 [0.660, 1.452] | Holm p = 0.0693359 | 686.70 | 44.47 |
+| FS_LIN5_lam | k-shot | 16 | 1.041 [0.665, 1.469] | Holm p = 1 | 558.29 | 26.88 |
+| SCimilarity-ridge | k-shot | 17 | 1.091 [0.704, 1.533] | Holm p = 0.0366211 | 750.58 | 34.58 |
+| scPRINT-ridge | k-shot | 18 | 1.095 [0.736, 1.526] | Holm p = 0.0366211 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 19 | 1.102 [0.734, 1.529] | Holm p = 0.128906 | 690.54 | 39.58 |
+| scGPT-PCA-ridge | k-shot | 20 | 1.131 [0.796, 1.519] | Holm p = 0.153809 | 666.01 | 42.83 |
+| AE-Linear | k-shot | 21 | 1.150 [0.825, 1.528] | Holm p = 0.0992432 | 791.33 | 67.88 |
+| GenePT-ridge | k-shot | 22 | 1.204 [0.837, 1.641] | Holm p = 0.0366211 | 714.34 | 39.86 |
+| GenePert | k-shot | 23 | 1.555 [1.138, 2.110] | Holm p = 0.0693359 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.572 [1.057, 2.306] | Holm p = 0.233398 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.754 [1.222, 2.588] | Holm p = 0.641113 | 1211.15 | 255.48 |
+
+#### Development, k = 10, CRISPRi
+
+3 labs, 3 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| FS_LIN5_lam | k-shot | 1 | 0.559 [0.364, 0.836] |  | 558.29 | 26.88 |
+| MIN | k-shot | 2 | 0.576 [0.370, 0.893] | Holm p = 1 | 558.55 | 26.67 |
+| MID | k-shot | 3 | 0.584 [0.353, 0.982] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.612 [0.353, 1.039] | Holm p = 1 | 1071.80 | 33.64 |
+| Singles-ridge | k-shot | 5 | 0.622 [0.354, 1.188] | Holm p = 1 | 559.36 | 25.59 |
+| ADD | k-shot | 6 | 0.627 [0.349, 1.226] | Holm p = 1 | 557.59 | 26.77 |
+| NG-MC | k-shot | 7 | 0.689 [0.413, 1.354] | Holm p = 1 | 641.63 | 169.44 |
+| AE-Linear | k-shot | 8 | 0.733 [0.444, 1.424] | Holm p = 1 | 791.33 | 67.88 |
+| UCE-33L-ridge | k-shot | 9 | 0.753 [0.505, 1.475] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 10 | 0.775 [0.536, 1.519] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-104M-ridge | k-shot | 11 | 0.778 [0.468, 1.677] | Holm p = 1 | 686.70 | 44.47 |
+| GeneCompass-ridge | k-shot | 12 | 0.788 [0.517, 1.635] | Holm p = 1 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | k-shot | 13 | 0.801 [0.534, 1.654] | Holm p = 1 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 14 | 0.806 [0.548, 1.633] | Holm p = 1 | 632.45 | 25.75 |
+| SCimilarity-ridge | k-shot | 15 | 0.807 [0.565, 1.568] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-human-ridge | k-shot | 16 | 0.823 [0.572, 1.689] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.917 [0.630, 1.824] | Holm p = 1 | 666.01 | 42.83 |
+| scGPT-pancancer-ridge | k-shot | 18 | 0.930 [0.577, 2.057] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 19 | 0.947 [0.586, 1.943] | Holm p = 1 | 691.91 | 33.52 |
+| NetProp | k-shot | 20 | 0.999 [0.998, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| GenePT-ridge | k-shot | 21 | 1.042 [0.586, 2.348] | Holm p = 1 | 714.34 | 39.86 |
+| ESM2-ridge | k-shot | 22 | 1.046 [0.600, 2.327] | Holm p = 1 | 690.54 | 39.58 |
+| GenePert | k-shot | 23 | 1.108 [0.658, 2.479] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.678 [0.747, 6.436] | Holm p = 1 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.801 [0.941, 4.446] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 10, Knockout
+
+14 labs, 14 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.677 [0.379, 0.984] |  | 557.59 | 26.77 |
+| MID | k-shot | 2 | 0.695 [0.404, 0.994] | Holm p = 1 | 558.13 | 27.03 |
+| Singles-ridge | k-shot | 2 | 0.695 [0.403, 0.989] | Holm p = 1 | 559.36 | 25.59 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.712 [0.414, 1.016] | Holm p = 1 | 1071.80 | 33.64 |
+| UCE-33L-ridge | k-shot | 5 | 0.719 [0.427, 1.007] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 6 | 0.730 [0.436, 1.019] | Holm p = 1 | 692.50 | 34.69 |
+| MIN | k-shot | 7 | 0.748 [0.464, 1.040] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 8 | 0.765 [0.476, 1.055] | Holm p = 1 | 558.29 | 26.88 |
+| scBIG-module-ridge | k-shot | 9 | 0.769 [0.480, 1.057] | Holm p = 0.759521 | 632.45 | 25.75 |
+| Geneformer-v2-ridge | k-shot | 10 | 0.779 [0.481, 1.080] | Holm p = 1 | 693.59 | 40.23 |
+| GeneCompass-ridge | k-shot | 11 | 0.781 [0.494, 1.069] | Holm p = 1 | 692.88 | 40.02 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.820 [0.526, 1.118] | Holm p = 0.0366211 | 691.89 | 42.50 |
+| scGPT-human-ridge | k-shot | 13 | 0.825 [0.538, 1.128] | Holm p = 0.48938 | 691.59 | 42.08 |
+| Geneformer-104M-ridge | k-shot | 14 | 0.865 [0.571, 1.183] | Holm p = 0.0963135 | 686.70 | 44.47 |
+| NG-MC | k-shot | 15 | 0.874 [0.600, 1.201] | Holm p = 0.0963135 | 641.63 | 169.44 |
+| scPRINT-ridge | k-shot | 16 | 0.881 [0.575, 1.221] | Holm p = 0.0712891 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 17 | 0.897 [0.584, 1.235] | Holm p = 0.0712891 | 690.54 | 39.58 |
+| SCimilarity-ridge | k-shot | 18 | 0.911 [0.593, 1.254] | Holm p = 0.178711 | 750.58 | 34.58 |
+| AE-Linear | k-shot | 19 | 0.950 [0.672, 1.250] | Holm p = 0.0366211 | 791.33 | 67.88 |
+| GenePT-ridge | k-shot | 20 | 0.964 [0.644, 1.320] | Holm p = 0.205078 | 714.34 | 39.86 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.965 [0.697, 1.255] | Holm p = 0.0712891 | 666.01 | 42.83 |
+| NetProp | k-shot | 22 | 0.997 [0.993, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| GenePert | k-shot | 23 | 1.290 [0.952, 1.757] | Holm p = 0.0712891 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.357 [0.945, 1.964] | Holm p = 0.358643 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.440 [1.020, 2.124] | Holm p = 0.738281 | 1211.15 | 255.48 |
+
+#### Development, k = 20, CRISPRi
+
+3 labs, 3 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MIN | k-shot | 1 | 0.508 [0.316, 0.758] |  | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 1 | 0.508 [0.322, 0.756] | Holm p = 1 | 558.29 | 26.88 |
+| MID | k-shot | 3 | 0.509 [0.307, 0.785] | Holm p = 1 | 558.13 | 27.03 |
+| ADD | k-shot | 4 | 0.526 [0.302, 0.881] | Holm p = 1 | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 5 | 0.527 [0.308, 0.876] | Holm p = 1 | 559.36 | 25.59 |
+| Opal-v1-API-K562 | k-shot | 6 | 0.543 [0.307, 0.829] | Holm p = 1 | 1071.80 | 33.64 |
+| NG-MC | k-shot | 7 | 0.570 [0.341, 0.995] | Holm p = 1 | 641.63 | 169.44 |
+| AE-Linear | k-shot | 8 | 0.617 [0.398, 1.040] | Holm p = 1 | 791.33 | 67.88 |
+| Geneformer-104M-ridge | k-shot | 9 | 0.619 [0.395, 1.080] | Holm p = 1 | 686.70 | 44.47 |
+| UCE-33L-ridge | k-shot | 10 | 0.639 [0.436, 1.101] | Holm p = 1 | 690.81 | 41.06 |
+| GeneCompass-ridge | k-shot | 11 | 0.681 [0.453, 1.277] | Holm p = 1 | 692.88 | 40.02 |
+| SCimilarity-ridge | k-shot | 12 | 0.687 [0.484, 1.195] | Holm p = 1 | 750.58 | 34.58 |
+| scFoundation-ridge | k-shot | 12 | 0.687 [0.490, 1.223] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 14 | 0.701 [0.502, 1.196] | Holm p = 1 | 632.45 | 25.75 |
+| Geneformer-v2-ridge | k-shot | 15 | 0.704 [0.517, 1.236] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-human-ridge | k-shot | 16 | 0.710 [0.490, 1.323] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.739 [0.572, 1.210] | Holm p = 1 | 666.01 | 42.83 |
+| scGPT-pancancer-ridge | k-shot | 18 | 0.782 [0.545, 1.491] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 19 | 0.836 [0.555, 1.654] | Holm p = 1 | 691.91 | 33.52 |
+| GenePT-ridge | k-shot | 20 | 0.907 [0.556, 1.795] | Holm p = 1 | 714.34 | 39.86 |
+| ESM2-ridge | k-shot | 21 | 0.923 [0.566, 1.845] | Holm p = 1 | 690.54 | 39.58 |
+| GenePert | k-shot | 22 | 0.958 [0.594, 1.944] | Holm p = 1 | 2334.18 | 165.45 |
+| NetProp | k-shot | 23 | 0.998 [0.996, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| DeKegel-RF | k-shot | 24 | 1.430 [0.624, 5.029] | Holm p = 1 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.602 [0.932, 3.551] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 20, Knockout
+
+14 labs, 14 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.537 [0.302, 0.787] |  | 558.13 | 27.03 |
+| ADD | k-shot | 2 | 0.538 [0.299, 0.789] | Holm p = 1 | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 3 | 0.544 [0.306, 0.798] | Holm p = 1 | 559.36 | 25.59 |
+| MIN | k-shot | 4 | 0.545 [0.311, 0.791] | Holm p = 1 | 558.55 | 26.67 |
+| Opal-v1-API-K562 | k-shot | 5 | 0.551 [0.309, 0.805] | Holm p = 0.511719 | 1071.80 | 33.64 |
+| FS_LIN5_lam | k-shot | 6 | 0.554 [0.318, 0.799] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 7 | 0.562 [0.326, 0.814] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 8 | 0.572 [0.332, 0.827] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.604 [0.359, 0.867] | Holm p = 1 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 10 | 0.606 [0.374, 0.853] | Holm p = 0.20874 | 632.45 | 25.75 |
+| GeneCompass-ridge | k-shot | 11 | 0.615 [0.382, 0.862] | Holm p = 0.0366211 | 692.88 | 40.02 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.641 [0.404, 0.914] | Holm p = 0.0644531 | 691.89 | 42.50 |
+| scGPT-human-ridge | k-shot | 13 | 0.652 [0.420, 0.916] | Holm p = 0.153809 | 691.59 | 42.08 |
+| Geneformer-104M-ridge | k-shot | 14 | 0.689 [0.450, 0.965] | Holm p = 0.0827637 | 686.70 | 44.47 |
+| scPRINT-ridge | k-shot | 15 | 0.701 [0.450, 1.005] | Holm p = 0.0644531 | 691.91 | 33.52 |
+| NG-MC | k-shot | 16 | 0.714 [0.481, 1.009] | Holm p = 0.0644531 | 641.63 | 169.44 |
+| ESM2-ridge | k-shot | 16 | 0.714 [0.459, 1.013] | Holm p = 0.0366211 | 690.54 | 39.58 |
+| SCimilarity-ridge | k-shot | 18 | 0.720 [0.463, 1.030] | Holm p = 0.0644531 | 750.58 | 34.58 |
+| AE-Linear | k-shot | 19 | 0.754 [0.536, 1.010] | Holm p = 0.0366211 | 791.33 | 67.88 |
+| scGPT-PCA-ridge | k-shot | 20 | 0.765 [0.545, 1.042] | Holm p = 0.0644531 | 666.01 | 42.83 |
+| GenePT-ridge | k-shot | 21 | 0.768 [0.514, 1.088] | Holm p = 0.138428 | 714.34 | 39.86 |
+| NetProp | k-shot | 22 | 0.994 [0.986, 0.999] | Holm p = 0.104492 | 567.59 | 73.19 |
+| GenePert | k-shot | 23 | 1.022 [0.722, 1.446] | Holm p = 0.0366211 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.086 [0.726, 1.601] | Holm p = 0.104492 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.182 [0.790, 1.812] | Holm p = 0.255493 | 1211.15 | 255.48 |
+
+#### Development, k = 50, CRISPRi
+
+3 labs, 3 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.438 [0.282, 0.617] |  | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 2 | 0.439 [0.284, 0.618] | Holm p = 1 | 559.36 | 25.59 |
+| MID | k-shot | 3 | 0.443 [0.285, 0.630] | Holm p = 1 | 558.13 | 27.03 |
+| MIN | k-shot | 4 | 0.449 [0.289, 0.647] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 5 | 0.450 [0.292, 0.647] | Holm p = 1 | 558.29 | 26.88 |
+| Opal-v1-API-K562 | k-shot | 6 | 0.474 [0.285, 0.703] | Holm p = 1 | 1071.80 | 33.64 |
+| NG-MC | k-shot | 7 | 0.492 [0.323, 0.757] | Holm p = 1 | 641.63 | 169.44 |
+| AE-Linear | k-shot | 8 | 0.518 [0.369, 0.749] | Holm p = 1 | 791.33 | 67.88 |
+| Geneformer-104M-ridge | k-shot | 9 | 0.544 [0.379, 0.852] | Holm p = 1 | 686.70 | 44.47 |
+| UCE-33L-ridge | k-shot | 10 | 0.546 [0.403, 0.832] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 11 | 0.576 [0.439, 0.894] | Holm p = 1 | 692.50 | 34.69 |
+| GeneCompass-ridge | k-shot | 12 | 0.579 [0.428, 0.934] | Holm p = 1 | 692.88 | 40.02 |
+| SCimilarity-ridge | k-shot | 13 | 0.583 [0.450, 0.898] | Holm p = 1 | 750.58 | 34.58 |
+| scBIG-module-ridge | k-shot | 14 | 0.601 [0.448, 0.978] | Holm p = 1 | 632.45 | 25.75 |
+| Geneformer-v2-ridge | k-shot | 15 | 0.602 [0.463, 0.966] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-human-ridge | k-shot | 16 | 0.610 [0.452, 1.029] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.647 [0.504, 0.970] | Holm p = 1 | 666.01 | 42.83 |
+| scGPT-pancancer-ridge | k-shot | 18 | 0.691 [0.488, 1.203] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 19 | 0.712 [0.491, 1.241] | Holm p = 1 | 691.91 | 33.52 |
+| GenePT-ridge | k-shot | 20 | 0.780 [0.501, 1.441] | Holm p = 1 | 714.34 | 39.86 |
+| ESM2-ridge | k-shot | 21 | 0.781 [0.506, 1.359] | Holm p = 1 | 690.54 | 39.58 |
+| GenePert | k-shot | 22 | 0.858 [0.530, 1.635] | Holm p = 1 | 2334.18 | 165.45 |
+| NetProp | k-shot | 23 | 0.997 [0.990, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| DeKegel-RF | k-shot | 24 | 1.283 [0.595, 4.475] | Holm p = 1 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.423 [0.799, 3.228] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 50, Knockout
+
+14 labs, 14 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.460 [0.256, 0.688] |  | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 2 | 0.461 [0.257, 0.688] | Holm p = 1 | 559.36 | 25.59 |
+| MID | k-shot | 2 | 0.461 [0.257, 0.688] | Holm p = 1 | 558.13 | 27.03 |
+| MIN | k-shot | 4 | 0.464 [0.260, 0.690] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 5 | 0.465 [0.263, 0.691] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 6 | 0.474 [0.274, 0.698] | Holm p = 1 | 690.81 | 41.06 |
+| Opal-v1-API-K562 | k-shot | 7 | 0.476 [0.265, 0.713] | Holm p = 0.472412 | 1071.80 | 33.64 |
+| scFoundation-ridge | k-shot | 8 | 0.487 [0.283, 0.715] | Holm p = 0.168945 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.517 [0.310, 0.756] | Holm p = 0.822876 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 10 | 0.520 [0.324, 0.743] | Holm p = 0.123901 | 632.45 | 25.75 |
+| GeneCompass-ridge | k-shot | 11 | 0.524 [0.331, 0.749] | Holm p = 0.258057 | 692.88 | 40.02 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.549 [0.349, 0.786] | Holm p = 0.105957 | 691.89 | 42.50 |
+| scGPT-human-ridge | k-shot | 13 | 0.554 [0.353, 0.794] | Holm p = 0.480591 | 691.59 | 42.08 |
+| Geneformer-104M-ridge | k-shot | 14 | 0.598 [0.388, 0.853] | Holm p = 0.105957 | 686.70 | 44.47 |
+| ESM2-ridge | k-shot | 15 | 0.603 [0.388, 0.863] | Holm p = 0.0366211 | 690.54 | 39.58 |
+| scPRINT-ridge | k-shot | 16 | 0.605 [0.389, 0.872] | Holm p = 0.0366211 | 691.91 | 33.52 |
+| NG-MC | k-shot | 17 | 0.619 [0.414, 0.894] | Holm p = 0.0366211 | 641.63 | 169.44 |
+| SCimilarity-ridge | k-shot | 18 | 0.620 [0.400, 0.900] | Holm p = 0.0612793 | 750.58 | 34.58 |
+| GenePT-ridge | k-shot | 19 | 0.651 [0.430, 0.937] | Holm p = 0.123901 | 714.34 | 39.86 |
+| AE-Linear | k-shot | 20 | 0.652 [0.458, 0.892] | Holm p = 0.0366211 | 791.33 | 67.88 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.657 [0.465, 0.904] | Holm p = 0.0612793 | 666.01 | 42.83 |
+| GenePert | k-shot | 22 | 0.896 [0.615, 1.291] | Holm p = 0.0366211 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 23 | 0.952 [0.624, 1.425] | Holm p = 0.123901 | 705.08 | 236.80 |
+| NetProp | k-shot | 24 | 0.986 [0.968, 0.998] | Holm p = 0.0366211 | 567.59 | 73.19 |
+| GEARS-fitness | k-shot | 25 | 1.031 [0.687, 1.593] | Holm p = 0.203857 | 1211.15 | 255.48 |
+
+#### Retrospective SHEN26, k = 0, Knockout
+
+1 labs, 2 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 260.62 | 1.33 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| Opal-v1-API-K562 | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 719.59 | 2.55 |
+| scPRINT-ridge | 4 | 1.017 [0.990, 1.045] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-pancancer-ridge | 5 | 1.029 [0.997, 1.062] | Holm p = 1 | 413.54 | 2.47 |
+| ESM2-ridge | 6 | 1.033 [0.995, 1.072] | Holm p = 1 | 410.77 | 1.91 |
+| Geneformer-v2-ridge | 7 | 1.035 [0.998, 1.074] | Holm p = 1 | 415.00 | 2.58 |
+| GeneCompass-ridge | 8 | 1.043 [1.013, 1.074] | Holm p = 1 | 413.49 | 2.48 |
+| scGPT-human-ridge | 9 | 1.051 [1.029, 1.074] | Holm p = 1 | 414.30 | 2.41 |
+| UCE-33L-ridge | 10 | 1.052 [1.012, 1.093] | Holm p = 1 | 415.40 | 2.58 |
+| Singles-ridge | 10 | 1.052 [1.043, 1.062] | Holm p = 1 | 295.15 | 1.42 |
+| scFoundation-ridge | 12 | 1.059 [1.024, 1.096] | Holm p = 1 | 415.68 | 2.34 |
+| scBIG-module-ridge | 13 | 1.069 [1.051, 1.088] | Holm p = 1 | 369.09 | 2.70 |
+| ADD | 14 | 1.104 [1.041, 1.169] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | 15 | 1.124 [1.059, 1.193] | Holm p = 1 | 412.61 | 6.92 |
+| GEARS-fitness | 16 | 1.130 [1.116, 1.144] | Holm p = 1 | 835.38 | 18.81 |
+| GenePT-ridge | 17 | 1.138 [1.123, 1.154] | Holm p = 1 | 425.59 | 1.92 |
+| Geneformer-104M-ridge | 18 | 1.158 [1.065, 1.260] | Holm p = 1 | 436.43 | 2.72 |
+| SCimilarity-ridge | 19 | 1.193 [1.118, 1.274] | Holm p = 1 | 505.31 | 2.41 |
+| AE-Linear | 20 | 1.214 [1.125, 1.310] | Holm p = 1 | 542.74 | 3.41 |
+| scGPT-PCA-ridge | 21 | 1.216 [1.110, 1.333] | Holm p = 1 | 398.89 | 2.55 |
+| MIN | 22 | 1.296 [1.250, 1.344] | Holm p = 1 | 258.65 | 1.39 |
+| DeKegel-RF | 23 | 1.410 [1.283, 1.549] | Holm p = 1 | 402.19 | 8.39 |
+| GenePert | 24 | 1.579 [1.426, 1.748] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 5, Knockout
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MID | k-shot | 2 | 1.219 [1.125, 1.321] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 2 | 1.219 [1.125, 1.321] | Holm p = 1 | 719.59 | 2.55 |
+| MIN | k-shot | 4 | 1.236 [1.136, 1.344] | Holm p = 1 | 258.65 | 1.39 |
+| ADD | k-shot | 5 | 1.244 [1.149, 1.347] | Holm p = 1 | 258.21 | 1.38 |
+| Singles-ridge | k-shot | 6 | 1.251 [1.138, 1.375] | Holm p = 1 | 295.15 | 1.42 |
+| scBIG-module-ridge | k-shot | 7 | 1.256 [1.164, 1.356] | Holm p = 1 | 369.09 | 2.70 |
+| UCE-33L-ridge | k-shot | 8 | 1.267 [1.141, 1.407] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 8 | 1.267 [1.145, 1.403] | Holm p = 1 | 415.00 | 2.58 |
+| NG-MC | k-shot | 10 | 1.270 [1.173, 1.375] | Holm p = 1 | 412.61 | 6.92 |
+| scFoundation-ridge | k-shot | 11 | 1.271 [1.156, 1.397] | Holm p = 1 | 415.68 | 2.34 |
+| FS_LIN5_lam | k-shot | 12 | 1.281 [1.137, 1.444] | Holm p = 1 | 258.07 | 1.31 |
+| Geneformer-104M-ridge | k-shot | 13 | 1.284 [1.198, 1.376] | Holm p = 1 | 436.43 | 2.72 |
+| GeneCompass-ridge | k-shot | 14 | 1.285 [1.180, 1.399] | Holm p = 1 | 413.49 | 2.48 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.292 [1.172, 1.423] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 16 | 1.309 [1.197, 1.431] | Holm p = 1 | 414.30 | 2.41 |
+| DeKegel-RF | k-shot | 17 | 1.321 [1.252, 1.393] | Holm p = 1 | 402.19 | 8.39 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.328 [1.260, 1.400] | Holm p = 1 | 398.89 | 2.55 |
+| scPRINT-ridge | k-shot | 19 | 1.329 [1.205, 1.466] | Holm p = 1 | 414.61 | 2.23 |
+| SCimilarity-ridge | k-shot | 20 | 1.330 [1.243, 1.423] | Holm p = 1 | 505.31 | 2.41 |
+| ESM2-ridge | k-shot | 21 | 1.374 [1.241, 1.521] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.385 [1.292, 1.485] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.484 [1.365, 1.614] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.588 [1.533, 1.646] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.688 [1.564, 1.822] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 10, Knockout
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MID | k-shot | 2 | 1.167 [1.110, 1.226] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 2 | 1.167 [1.110, 1.226] | Holm p = 1 | 719.59 | 2.55 |
+| MIN | k-shot | 2 | 1.167 [1.107, 1.230] | Holm p = 1 | 258.65 | 1.39 |
+| ADD | k-shot | 5 | 1.177 [1.122, 1.235] | Holm p = 1 | 258.21 | 1.38 |
+| FS_LIN5_lam | k-shot | 6 | 1.190 [1.127, 1.257] | Holm p = 1 | 258.07 | 1.31 |
+| Singles-ridge | k-shot | 7 | 1.191 [1.132, 1.252] | Holm p = 1 | 295.15 | 1.42 |
+| UCE-33L-ridge | k-shot | 8 | 1.198 [1.134, 1.265] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 8 | 1.198 [1.138, 1.261] | Holm p = 1 | 415.00 | 2.58 |
+| NG-MC | k-shot | 10 | 1.203 [1.150, 1.259] | Holm p = 1 | 412.61 | 6.92 |
+| Geneformer-104M-ridge | k-shot | 11 | 1.207 [1.168, 1.246] | Holm p = 1 | 436.43 | 2.72 |
+| scBIG-module-ridge | k-shot | 11 | 1.207 [1.155, 1.262] | Holm p = 1 | 369.09 | 2.70 |
+| GeneCompass-ridge | k-shot | 13 | 1.212 [1.161, 1.265] | Holm p = 1 | 413.49 | 2.48 |
+| scFoundation-ridge | k-shot | 13 | 1.212 [1.148, 1.278] | Holm p = 1 | 415.68 | 2.34 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.217 [1.162, 1.276] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 16 | 1.234 [1.190, 1.278] | Holm p = 1 | 414.30 | 2.41 |
+| scGPT-PCA-ridge | k-shot | 17 | 1.239 [1.186, 1.293] | Holm p = 1 | 398.89 | 2.55 |
+| DeKegel-RF | k-shot | 18 | 1.241 [1.197, 1.288] | Holm p = 1 | 402.19 | 8.39 |
+| SCimilarity-ridge | k-shot | 19 | 1.242 [1.196, 1.290] | Holm p = 1 | 505.31 | 2.41 |
+| scPRINT-ridge | k-shot | 20 | 1.247 [1.197, 1.299] | Holm p = 1 | 414.61 | 2.23 |
+| ESM2-ridge | k-shot | 21 | 1.280 [1.209, 1.356] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.327 [1.280, 1.377] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.426 [1.357, 1.498] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.471 [1.451, 1.491] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.522 [1.465, 1.581] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 20, Knockout
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MIN | k-shot | 2 | 1.101 [1.042, 1.164] | Holm p = 1 | 258.65 | 1.39 |
+| MID | k-shot | 3 | 1.102 [1.043, 1.165] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 1.102 [1.043, 1.165] | Holm p = 1 | 719.59 | 2.55 |
+| ADD | k-shot | 5 | 1.106 [1.047, 1.168] | Holm p = 1 | 258.21 | 1.38 |
+| FS_LIN5_lam | k-shot | 6 | 1.109 [1.039, 1.184] | Holm p = 1 | 258.07 | 1.31 |
+| Singles-ridge | k-shot | 7 | 1.110 [1.045, 1.179] | Holm p = 1 | 295.15 | 1.42 |
+| UCE-33L-ridge | k-shot | 8 | 1.117 [1.052, 1.186] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 9 | 1.118 [1.054, 1.186] | Holm p = 1 | 415.00 | 2.58 |
+| GeneCompass-ridge | k-shot | 10 | 1.126 [1.062, 1.193] | Holm p = 1 | 413.49 | 2.48 |
+| scFoundation-ridge | k-shot | 11 | 1.127 [1.062, 1.196] | Holm p = 1 | 415.68 | 2.34 |
+| scBIG-module-ridge | k-shot | 12 | 1.130 [1.074, 1.189] | Holm p = 1 | 369.09 | 2.70 |
+| NG-MC | k-shot | 13 | 1.140 [1.076, 1.207] | Holm p = 1 | 412.61 | 6.92 |
+| Geneformer-104M-ridge | k-shot | 14 | 1.142 [1.095, 1.192] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.145 [1.088, 1.204] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 16 | 1.147 [1.098, 1.198] | Holm p = 1 | 414.30 | 2.41 |
+| scPRINT-ridge | k-shot | 17 | 1.163 [1.115, 1.212] | Holm p = 1 | 414.61 | 2.23 |
+| SCimilarity-ridge | k-shot | 18 | 1.171 [1.119, 1.225] | Holm p = 1 | 505.31 | 2.41 |
+| DeKegel-RF | k-shot | 19 | 1.172 [1.120, 1.227] | Holm p = 1 | 402.19 | 8.39 |
+| scGPT-PCA-ridge | k-shot | 20 | 1.180 [1.136, 1.225] | Holm p = 1 | 398.89 | 2.55 |
+| ESM2-ridge | k-shot | 21 | 1.201 [1.135, 1.271] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.242 [1.207, 1.278] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.307 [1.262, 1.354] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.343 [1.338, 1.347] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.429 [1.402, 1.457] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 50, Knockout
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MIN | k-shot | 1 | 0.966 [0.934, 0.998] |  | 258.65 | 1.39 |
+| FS_LIN5_lam | k-shot | 1 | 0.966 [0.933, 0.999] | Holm p = 1 | 258.07 | 1.31 |
+| MID | k-shot | 3 | 0.967 [0.936, 0.998] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 0.967 [0.936, 0.998] | Holm p = 1 | 719.59 | 2.55 |
+| Singles-ridge | k-shot | 5 | 0.968 [0.937, 0.999] | Holm p = 1 | 295.15 | 1.42 |
+| ADD | k-shot | 5 | 0.968 [0.938, 0.999] | Holm p = 1 | 258.21 | 1.38 |
+| UCE-33L-ridge | k-shot | 7 | 0.973 [0.939, 1.008] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.975 [0.939, 1.013] | Holm p = 1 | 415.00 | 2.58 |
+| scFoundation-ridge | k-shot | 9 | 0.981 [0.952, 1.012] | Holm p = 1 | 415.68 | 2.34 |
+| GeneCompass-ridge | k-shot | 10 | 0.982 [0.952, 1.013] | Holm p = 1 | 413.49 | 2.48 |
+| scBIG-module-ridge | k-shot | 11 | 0.986 [0.955, 1.017] | Holm p = 1 | 369.09 | 2.70 |
+| NG-MC | k-shot | 12 | 0.993 [0.958, 1.029] | Holm p = 1 | 412.61 | 6.92 |
+| Geneformer-104M-ridge | k-shot | 13 | 0.996 [0.975, 1.019] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-pancancer-ridge | k-shot | 14 | 0.997 [0.967, 1.027] | Holm p = 1 | 413.54 | 2.47 |
+| NetProp | k-shot | 15 | 0.999 [0.999, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| scGPT-human-ridge | k-shot | 16 | 1.003 [0.979, 1.027] | Holm p = 1 | 414.30 | 2.41 |
+| scPRINT-ridge | k-shot | 17 | 1.016 [0.992, 1.041] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.032 [1.011, 1.054] | Holm p = 1 | 398.89 | 2.55 |
+| SCimilarity-ridge | k-shot | 19 | 1.035 [0.998, 1.073] | Holm p = 1 | 505.31 | 2.41 |
+| DeKegel-RF | k-shot | 19 | 1.035 [1.015, 1.055] | Holm p = 1 | 402.19 | 8.39 |
+| ESM2-ridge | k-shot | 21 | 1.051 [1.012, 1.092] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.090 [1.076, 1.103] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.149 [1.118, 1.181] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.212 [1.205, 1.218] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.252 [1.252, 1.253] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Locked test, k = 0, Knockout
+
+4 labs, 31 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 350.75 | 8.98 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| Opal-v1-API-K562 | 3 | 1.065 [1.002, 1.191] | Holm p = 1 | 836.21 | 28.92 |
+| ADD | 4 | 1.135 [0.594, 1.675] | Holm p = 1 | 350.35 | 8.28 |
+| NG-MC | 5 | 1.140 [0.601, 1.679] | Holm p = 1 | 487.06 | 22.77 |
+| MIN | 6 | 1.255 [0.779, 2.143] | Holm p = 1 | 351.06 | 8.22 |
+| scGPT-PCA-ridge | 7 | 1.338 [0.997, 1.728] | Holm p = 1 | 491.12 | 18.83 |
+| AE-Linear | 8 | 1.350 [0.990, 1.715] | Holm p = 1 | 635.81 | 19.78 |
+| Geneformer-104M-ridge | 9 | 1.417 [1.110, 1.813] | Holm p = 1 | 528.39 | 18.08 |
+| SCimilarity-ridge | 10 | 1.424 [1.155, 1.731] | Holm p = 1 | 598.80 | 14.34 |
+| Singles-ridge | 11 | 1.586 [1.062, 2.320] | Holm p = 1 | 387.49 | 8.94 |
+| scBIG-module-ridge | 12 | 1.711 [1.131, 2.586] | Holm p = 1 | 461.85 | 13.89 |
+| DeKegel-RF | 13 | 1.899 [1.294, 2.876] | Holm p = 1 | 495.46 | 114.06 |
+| GenePT-ridge | 14 | 1.992 [1.389, 3.394] | Holm p = 1 | 518.05 | 16.77 |
+| GenePert | 15 | 1.993 [1.251, 3.222] | Holm p = 1 | 887.64 | 249.22 |
+| ESM2-ridge | 16 | 1.994 [1.401, 3.339] | Holm p = 1 | 505.91 | 17.05 |
+| scPRINT-ridge | 17 | 2.033 [1.430, 3.321] | Holm p = 1 | 510.15 | 17.31 |
+| scGPT-pancancer-ridge | 18 | 2.037 [1.470, 3.274] | Holm p = 1 | 508.79 | 17.48 |
+| GEARS-fitness | 19 | 2.061 [1.197, 4.307] | Holm p = 1 | 925.56 | 42.97 |
+| scGPT-human-ridge | 20 | 2.064 [1.479, 3.384] | Holm p = 1 | 510.16 | 17.02 |
+| Geneformer-v2-ridge | 21 | 2.112 [1.501, 3.484] | Holm p = 1 | 510.18 | 18.09 |
+| GeneCompass-ridge | 22 | 2.146 [1.510, 3.608] | Holm p = 1 | 509.44 | 18.20 |
+| UCE-33L-ridge | 23 | 2.159 [1.526, 3.585] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | 24 | 2.166 [1.518, 3.632] | Holm p = 1 | 510.18 | 17.17 |
+
+#### Locked test, k = 5, Knockout
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.688 [0.381, 1.131] |  | 350.35 | 8.28 |
+| NG-MC | k-shot | 2 | 0.709 [0.384, 1.193] | Holm p = 1 | 487.06 | 22.77 |
+| MID | k-shot | 3 | 0.726 [0.391, 1.153] | Holm p = 1 | 350.75 | 8.98 |
+| Singles-ridge | k-shot | 4 | 0.754 [0.372, 1.206] | Holm p = 1 | 387.49 | 8.94 |
+| Opal-v1-API-K562 | k-shot | 5 | 0.777 [0.400, 1.210] | Holm p = 1 | 836.21 | 28.92 |
+| UCE-33L-ridge | k-shot | 6 | 0.785 [0.384, 1.242] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 7 | 0.794 [0.388, 1.259] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.812 [0.381, 1.296] | Holm p = 1 | 510.18 | 18.09 |
+| scGPT-human-ridge | k-shot | 9 | 0.841 [0.391, 1.337] | Holm p = 1 | 510.16 | 17.02 |
+| scGPT-pancancer-ridge | k-shot | 10 | 0.846 [0.390, 1.366] | Holm p = 1 | 508.79 | 17.48 |
+| MIN | k-shot | 11 | 0.872 [0.446, 1.380] | Holm p = 1 | 351.06 | 8.22 |
+| GeneCompass-ridge | k-shot | 12 | 0.876 [0.410, 1.405] | Holm p = 1 | 509.44 | 18.20 |
+| AE-Linear | k-shot | 13 | 0.892 [0.413, 1.478] | Holm p = 1 | 635.81 | 19.78 |
+| ESM2-ridge | k-shot | 14 | 0.921 [0.410, 1.508] | Holm p = 1 | 505.91 | 17.05 |
+| Geneformer-104M-ridge | k-shot | 15 | 0.928 [0.443, 1.493] | Holm p = 1 | 528.39 | 18.08 |
+| scGPT-PCA-ridge | k-shot | 16 | 0.936 [0.455, 1.511] | Holm p = 1 | 491.12 | 18.83 |
+| scPRINT-ridge | k-shot | 17 | 0.937 [0.426, 1.537] | Holm p = 1 | 510.15 | 17.31 |
+| scBIG-module-ridge | k-shot | 18 | 0.942 [0.421, 1.604] | Holm p = 1 | 461.85 | 13.89 |
+| SCimilarity-ridge | k-shot | 19 | 0.944 [0.452, 1.569] | Holm p = 1 | 598.80 | 14.34 |
+| FS_LIN5_lam | k-shot | 20 | 0.958 [0.446, 1.567] | Holm p = 1 | 350.47 | 8.17 |
+| NetProp | k-shot | 21 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GenePT-ridge | k-shot | 22 | 1.035 [0.458, 1.737] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 23 | 1.256 [0.526, 2.153] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 24 | 1.376 [0.561, 2.763] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 2.031 [0.841, 4.412] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 10, Knockout
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.622 [0.390, 0.959] |  | 350.35 | 8.28 |
+| MID | k-shot | 2 | 0.631 [0.392, 0.962] | Holm p = 1 | 350.75 | 8.98 |
+| Singles-ridge | k-shot | 3 | 0.633 [0.385, 0.976] | Holm p = 1 | 387.49 | 8.94 |
+| NG-MC | k-shot | 4 | 0.648 [0.397, 1.029] | Holm p = 1 | 487.06 | 22.77 |
+| UCE-33L-ridge | k-shot | 5 | 0.653 [0.387, 0.997] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 6 | 0.663 [0.389, 1.000] | Holm p = 1 | 510.18 | 17.17 |
+| Opal-v1-API-K562 | k-shot | 7 | 0.679 [0.394, 1.012] | Holm p = 1 | 836.21 | 28.92 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.686 [0.390, 1.040] | Holm p = 1 | 510.18 | 18.09 |
+| MIN | k-shot | 9 | 0.688 [0.397, 1.031] | Holm p = 1 | 351.06 | 8.22 |
+| scGPT-pancancer-ridge | k-shot | 10 | 0.705 [0.379, 1.089] | Holm p = 1 | 508.79 | 17.48 |
+| GeneCompass-ridge | k-shot | 11 | 0.720 [0.391, 1.085] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 11 | 0.720 [0.383, 1.087] | Holm p = 1 | 510.16 | 17.02 |
+| FS_LIN5_lam | k-shot | 13 | 0.725 [0.391, 1.071] | Holm p = 1 | 350.47 | 8.17 |
+| scPRINT-ridge | k-shot | 14 | 0.779 [0.391, 1.182] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | k-shot | 15 | 0.793 [0.407, 1.184] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 16 | 0.798 [0.418, 1.225] | Holm p = 1 | 635.81 | 19.78 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.819 [0.430, 1.236] | Holm p = 1 | 491.12 | 18.83 |
+| Geneformer-104M-ridge | k-shot | 18 | 0.829 [0.442, 1.239] | Holm p = 1 | 528.39 | 18.08 |
+| scBIG-module-ridge | k-shot | 19 | 0.840 [0.434, 1.310] | Holm p = 1 | 461.85 | 13.89 |
+| SCimilarity-ridge | k-shot | 20 | 0.846 [0.431, 1.347] | Holm p = 1 | 598.80 | 14.34 |
+| GenePT-ridge | k-shot | 21 | 0.892 [0.446, 1.380] | Holm p = 1 | 518.05 | 16.77 |
+| NetProp | k-shot | 22 | 1.000 [0.999, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| DeKegel-RF | k-shot | 23 | 1.181 [0.533, 1.993] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 24 | 1.227 [0.552, 2.318] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 1.815 [0.728, 4.080] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 20, Knockout
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| Singles-ridge | k-shot | 1 | 0.512 [0.265, 0.841] |  | 387.49 | 8.94 |
+| ADD | k-shot | 2 | 0.515 [0.265, 0.840] | Holm p = 1 | 350.35 | 8.28 |
+| MID | k-shot | 3 | 0.516 [0.265, 0.842] | Holm p = 1 | 350.75 | 8.98 |
+| FS_LIN5_lam | k-shot | 4 | 0.522 [0.264, 0.853] | Holm p = 1 | 350.47 | 8.17 |
+| UCE-33L-ridge | k-shot | 5 | 0.526 [0.266, 0.859] | Holm p = 1 | 509.94 | 17.98 |
+| MIN | k-shot | 6 | 0.533 [0.265, 0.865] | Holm p = 1 | 351.06 | 8.22 |
+| NG-MC | k-shot | 7 | 0.536 [0.273, 0.894] | Holm p = 1 | 487.06 | 22.77 |
+| scFoundation-ridge | k-shot | 8 | 0.537 [0.271, 0.864] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.550 [0.266, 0.902] | Holm p = 1 | 510.18 | 18.09 |
+| Opal-v1-API-K562 | k-shot | 10 | 0.554 [0.268, 0.890] | Holm p = 1 | 836.21 | 28.92 |
+| scGPT-human-ridge | k-shot | 11 | 0.574 [0.265, 0.947] | Holm p = 1 | 510.16 | 17.02 |
+| GeneCompass-ridge | k-shot | 11 | 0.574 [0.269, 0.938] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.592 [0.268, 0.979] | Holm p = 1 | 508.79 | 17.48 |
+| scPRINT-ridge | k-shot | 14 | 0.621 [0.274, 1.022] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | k-shot | 15 | 0.641 [0.279, 1.050] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 16 | 0.661 [0.299, 1.102] | Holm p = 1 | 635.81 | 19.78 |
+| scBIG-module-ridge | k-shot | 17 | 0.676 [0.306, 1.140] | Holm p = 1 | 461.85 | 13.89 |
+| SCimilarity-ridge | k-shot | 18 | 0.681 [0.298, 1.173] | Holm p = 1 | 598.80 | 14.34 |
+| scGPT-PCA-ridge | k-shot | 19 | 0.683 [0.313, 1.127] | Holm p = 1 | 491.12 | 18.83 |
+| Geneformer-104M-ridge | k-shot | 20 | 0.684 [0.302, 1.167] | Holm p = 1 | 528.39 | 18.08 |
+| GenePT-ridge | k-shot | 21 | 0.716 [0.306, 1.239] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 22 | 0.928 [0.360, 1.677] | Holm p = 1 | 495.46 | 114.06 |
+| NetProp | k-shot | 23 | 0.999 [0.999, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GenePert | k-shot | 24 | 1.030 [0.392, 2.168] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 1.457 [0.538, 3.400] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 50, Knockout
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.435 [0.212, 0.740] |  | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 2 | 0.436 [0.212, 0.741] | Holm p = 1 | 387.49 | 8.94 |
+| MID | k-shot | 3 | 0.437 [0.213, 0.742] | Holm p = 1 | 350.75 | 8.98 |
+| MIN | k-shot | 4 | 0.440 [0.213, 0.746] | Holm p = 1 | 351.06 | 8.22 |
+| FS_LIN5_lam | k-shot | 5 | 0.441 [0.213, 0.747] | Holm p = 1 | 350.47 | 8.17 |
+| UCE-33L-ridge | k-shot | 6 | 0.448 [0.213, 0.758] | Holm p = 1 | 509.94 | 17.98 |
+| NG-MC | k-shot | 7 | 0.456 [0.218, 0.790] | Holm p = 1 | 487.06 | 22.77 |
+| scFoundation-ridge | k-shot | 8 | 0.457 [0.214, 0.767] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.475 [0.215, 0.804] | Holm p = 1 | 510.18 | 18.09 |
+| Opal-v1-API-K562 | k-shot | 10 | 0.477 [0.217, 0.793] | Holm p = 1 | 836.21 | 28.92 |
+| GeneCompass-ridge | k-shot | 11 | 0.491 [0.217, 0.830] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 12 | 0.498 [0.215, 0.847] | Holm p = 1 | 510.16 | 17.02 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.502 [0.217, 0.859] | Holm p = 1 | 508.79 | 17.48 |
+| scPRINT-ridge | k-shot | 14 | 0.543 [0.229, 0.913] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | k-shot | 15 | 0.553 [0.230, 0.928] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 16 | 0.557 [0.235, 0.961] | Holm p = 1 | 635.81 | 19.78 |
+| scBIG-module-ridge | k-shot | 17 | 0.575 [0.243, 1.006] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-PCA-ridge | k-shot | 18 | 0.577 [0.246, 0.987] | Holm p = 1 | 491.12 | 18.83 |
+| Geneformer-104M-ridge | k-shot | 19 | 0.582 [0.244, 1.011] | Holm p = 1 | 528.39 | 18.08 |
+| SCimilarity-ridge | k-shot | 20 | 0.584 [0.241, 1.034] | Holm p = 1 | 598.80 | 14.34 |
+| GenePT-ridge | k-shot | 21 | 0.608 [0.244, 1.071] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 22 | 0.803 [0.290, 1.523] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 23 | 0.848 [0.308, 1.811] | Holm p = 1 | 887.64 | 249.22 |
+| NetProp | k-shot | 24 | 0.998 [0.996, 0.999] | Holm p = 1 | 364.56 | 104.00 |
+| GEARS-fitness | k-shot | 25 | 1.276 [0.470, 2.896] | Holm p = 1 | 925.56 | 42.97 |
+
+</details>
+
+<details>
+<summary>Technology by track and budget</summary>
+
+#### Development, k = 0, CHyMErA
+
+1 labs, 1 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| GEARS-fitness | 1 | 0.908 [unavailable] |  | 1211.15 | 255.48 |
+| MID | 2 | 1.000 [unavailable] | Holm p = 1 | 558.13 | 27.03 |
+| NetProp | 2 | 1.000 [unavailable] | Holm p = 1 | 567.59 | 73.19 |
+| Opal-v1-API-K562 | 2 | 1.000 [unavailable] | Holm p = 1 | 1071.80 | 33.64 |
+| Singles-ridge | 5 | 1.006 [unavailable] | Holm p = 1 | 559.36 | 25.59 |
+| scBIG-module-ridge | 6 | 1.031 [unavailable] | Holm p = 1 | 632.45 | 25.75 |
+| MIN | 7 | 1.061 [unavailable] | Holm p = 1 | 558.55 | 26.67 |
+| ESM2-ridge | 8 | 1.116 [unavailable] | Holm p = 1 | 690.54 | 39.58 |
+| scPRINT-ridge | 9 | 1.131 [unavailable] | Holm p = 1 | 691.91 | 33.52 |
+| scGPT-human-ridge | 10 | 1.136 [unavailable] | Holm p = 1 | 691.59 | 42.08 |
+| Geneformer-v2-ridge | 11 | 1.142 [unavailable] | Holm p = 1 | 693.59 | 40.23 |
+| GeneCompass-ridge | 12 | 1.147 [unavailable] | Holm p = 1 | 692.88 | 40.02 |
+| scGPT-pancancer-ridge | 13 | 1.154 [unavailable] | Holm p = 1 | 691.89 | 42.50 |
+| UCE-33L-ridge | 14 | 1.156 [unavailable] | Holm p = 1 | 690.81 | 41.06 |
+| GenePT-ridge | 15 | 1.158 [unavailable] | Holm p = 1 | 714.34 | 39.86 |
+| scFoundation-ridge | 16 | 1.163 [unavailable] | Holm p = 1 | 692.50 | 34.69 |
+| ADD | 17 | 1.250 [unavailable] | Holm p = 1 | 557.59 | 26.77 |
+| SCimilarity-ridge | 18 | 1.280 [unavailable] | Holm p = 1 | 750.58 | 34.58 |
+| Geneformer-104M-ridge | 19 | 1.284 [unavailable] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-PCA-ridge | 20 | 1.290 [unavailable] | Holm p = 1 | 666.01 | 42.83 |
+| AE-Linear | 21 | 1.333 [unavailable] | Holm p = 1 | 791.33 | 67.88 |
+| NG-MC | 22 | 1.385 [unavailable] | Holm p = 1 | 641.63 | 169.44 |
+| DeKegel-RF | 23 | 1.388 [unavailable] | Holm p = 1 | 705.08 | 236.80 |
+| GenePert | 24 | 1.594 [unavailable] | Holm p = 1 | 2334.18 | 165.45 |
+
+#### Development, k = 0, CRISPRi
+
+3 labs, 3 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MIN | 1 | 0.678 [0.485, 0.898] |  | 558.55 | 26.67 |
+| MID | 2 | 1.000 [1.000, 1.000] | Holm p = 1 | 558.13 | 27.03 |
+| NetProp | 2 | 1.000 [1.000, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| Opal-v1-API-K562 | 4 | 1.009 [0.999, 1.027] | Holm p = 1 | 1071.80 | 33.64 |
+| GEARS-fitness | 5 | 2.385 [1.197, 5.439] | Holm p = 1 | 1211.15 | 255.48 |
+| Singles-ridge | 6 | 2.761 [1.448, 4.341] | Holm p = 1 | 559.36 | 25.59 |
+| scBIG-module-ridge | 7 | 2.928 [1.529, 4.362] | Holm p = 1 | 632.45 | 25.75 |
+| NG-MC | 8 | 3.246 [2.384, 5.824] | Holm p = 1 | 641.63 | 169.44 |
+| ADD | 9 | 3.336 [2.441, 5.930] | Holm p = 1 | 557.59 | 26.77 |
+| AE-Linear | 10 | 3.585 [2.620, 6.049] | Holm p = 1 | 791.33 | 67.88 |
+| SCimilarity-ridge | 11 | 3.679 [2.509, 7.048] | Holm p = 1 | 750.58 | 34.58 |
+| UCE-33L-ridge | 12 | 3.719 [2.117, 6.217] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | 13 | 3.722 [2.102, 6.100] | Holm p = 1 | 692.50 | 34.69 |
+| GeneCompass-ridge | 14 | 3.810 [2.111, 6.534] | Holm p = 1 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | 15 | 3.880 [2.142, 6.631] | Holm p = 1 | 693.59 | 40.23 |
+| Geneformer-104M-ridge | 16 | 3.915 [2.637, 7.708] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-human-ridge | 17 | 3.936 [2.111, 6.619] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-PCA-ridge | 18 | 3.984 [2.725, 8.090] | Holm p = 1 | 666.01 | 42.83 |
+| scGPT-pancancer-ridge | 19 | 3.997 [2.099, 6.640] | Holm p = 1 | 691.89 | 42.50 |
+| GenePert | 20 | 4.555 [2.521, 8.866] | Holm p = 1 | 2334.18 | 165.45 |
+| ESM2-ridge | 21 | 4.571 [2.179, 7.145] | Holm p = 1 | 690.54 | 39.58 |
+| scPRINT-ridge | 22 | 4.789 [2.195, 8.286] | Holm p = 1 | 691.91 | 33.52 |
+| GenePT-ridge | 23 | 5.782 [2.253, 9.672] | Holm p = 1 | 714.34 | 39.86 |
+| DeKegel-RF | 24 | 6.380 [2.706, 11.526] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 0, Cas12a
+
+2 labs, 2 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MIN | 1 | 0.869 [0.776, 0.973] |  | 558.55 | 26.67 |
+| UCE-33L-ridge | 2 | 0.974 [0.918, 1.033] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | 3 | 0.975 [0.932, 1.021] | Holm p = 1 | 692.50 | 34.69 |
+| GeneCompass-ridge | 4 | 0.976 [0.938, 1.016] | Holm p = 1 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | 5 | 0.978 [0.945, 1.012] | Holm p = 1 | 693.59 | 40.23 |
+| Opal-v1-API-K562 | 6 | 0.996 [0.993, 1.000] | Holm p = 1 | 1071.80 | 33.64 |
+| MID | 7 | 1.000 [1.000, 1.000] | Holm p = 1 | 558.13 | 27.03 |
+| NetProp | 7 | 1.000 [1.000, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| scGPT-human-ridge | 9 | 1.005 [0.974, 1.037] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | 9 | 1.005 [0.986, 1.026] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | 11 | 1.033 [1.031, 1.035] | Holm p = 1 | 691.91 | 33.52 |
+| ESM2-ridge | 12 | 1.220 [1.022, 1.456] | Holm p = 1 | 690.54 | 39.58 |
+| Singles-ridge | 13 | 1.258 [0.867, 1.825] | Holm p = 1 | 559.36 | 25.59 |
+| GEARS-fitness | 14 | 1.259 [0.664, 2.387] | Holm p = 1 | 1211.15 | 255.48 |
+| scBIG-module-ridge | 15 | 1.270 [0.891, 1.811] | Holm p = 1 | 632.45 | 25.75 |
+| GenePT-ridge | 16 | 1.341 [1.055, 1.703] | Holm p = 1 | 714.34 | 39.86 |
+| ADD | 17 | 1.427 [1.148, 1.775] | Holm p = 1 | 557.59 | 26.77 |
+| NG-MC | 18 | 1.443 [1.151, 1.809] | Holm p = 1 | 641.63 | 169.44 |
+| Geneformer-104M-ridge | 19 | 1.448 [1.047, 2.002] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-PCA-ridge | 20 | 1.455 [1.009, 2.099] | Holm p = 1 | 666.01 | 42.83 |
+| SCimilarity-ridge | 21 | 1.457 [1.085, 1.955] | Holm p = 1 | 750.58 | 34.58 |
+| AE-Linear | 22 | 1.533 [1.199, 1.961] | Holm p = 1 | 791.33 | 67.88 |
+| GenePert | 23 | 1.700 [1.118, 2.585] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | 24 | 2.593 [0.875, 7.682] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 0, Cas9
+
+10 labs, 10 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| ADD | 1 | 0.925 [0.644, 1.194] |  | 557.59 | 26.77 |
+| MID | 2 | 1.000 [1.000, 1.000] | Holm p = 1 | 558.13 | 27.03 |
+| NetProp | 2 | 1.000 [1.000, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| Opal-v1-API-K562 | 4 | 1.018 [1.006, 1.033] | Holm p = 1 | 1071.80 | 33.64 |
+| NG-MC | 5 | 1.030 [0.667, 1.463] | Holm p = 1 | 641.63 | 169.44 |
+| Geneformer-104M-ridge | 6 | 1.094 [0.756, 1.372] | Holm p = 1 | 686.70 | 44.47 |
+| SCimilarity-ridge | 7 | 1.129 [0.757, 1.485] | Holm p = 0.539062 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | 8 | 1.150 [0.777, 1.500] | Holm p = 0.539062 | 666.01 | 42.83 |
+| AE-Linear | 9 | 1.189 [0.784, 1.602] | Holm p = 1 | 791.33 | 67.88 |
+| GenePert | 10 | 1.487 [0.865, 2.371] | Holm p = 1 | 2334.18 | 165.45 |
+| Singles-ridge | 11 | 1.502 [0.954, 2.623] | Holm p = 1 | 559.36 | 25.59 |
+| scBIG-module-ridge | 12 | 1.566 [0.984, 2.724] | Holm p = 1 | 632.45 | 25.75 |
+| DeKegel-RF | 13 | 1.635 [0.871, 3.048] | Holm p = 1 | 705.08 | 236.80 |
+| MIN | 14 | 1.652 [1.159, 2.432] | Holm p = 1 | 558.55 | 26.67 |
+| GEARS-fitness | 15 | 1.750 [1.090, 3.152] | Holm p = 1 | 1211.15 | 255.48 |
+| ESM2-ridge | 16 | 1.758 [1.244, 2.636] | Holm p = 1 | 690.54 | 39.58 |
+| GenePT-ridge | 17 | 1.894 [1.239, 3.164] | Holm p = 1 | 714.34 | 39.86 |
+| scFoundation-ridge | 18 | 1.907 [1.311, 2.911] | Holm p = 1 | 692.50 | 34.69 |
+| GeneCompass-ridge | 19 | 1.908 [1.305, 2.936] | Holm p = 1 | 692.88 | 40.02 |
+| scPRINT-ridge | 20 | 1.917 [1.259, 3.227] | Holm p = 1 | 691.91 | 33.52 |
+| UCE-33L-ridge | 21 | 1.922 [1.320, 2.946] | Holm p = 1 | 690.81 | 41.06 |
+| Geneformer-v2-ridge | 22 | 1.943 [1.312, 3.042] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-human-ridge | 23 | 1.946 [1.318, 3.069] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | 24 | 1.952 [1.321, 3.081] | Holm p = 1 | 691.89 | 42.50 |
+
+#### Development, k = 0, paired Cas9
+
+1 labs, 1 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MIN | 1 | 0.641 [unavailable] |  | 558.55 | 26.67 |
+| scFoundation-ridge | 2 | 0.735 [unavailable] | Holm p = 1 | 692.50 | 34.69 |
+| GeneCompass-ridge | 3 | 0.754 [unavailable] | Holm p = 1 | 692.88 | 40.02 |
+| UCE-33L-ridge | 4 | 0.796 [unavailable] | Holm p = 1 | 690.81 | 41.06 |
+| scGPT-human-ridge | 5 | 0.849 [unavailable] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | 6 | 0.877 [unavailable] | Holm p = 1 | 691.89 | 42.50 |
+| MID | 7 | 1.000 [unavailable] | Holm p = 1 | 558.13 | 27.03 |
+| NetProp | 7 | 1.000 [unavailable] | Holm p = 1 | 567.59 | 73.19 |
+| Opal-v1-API-K562 | 7 | 1.000 [unavailable] | Holm p = 1 | 1071.80 | 33.64 |
+| Geneformer-v2-ridge | 10 | 1.045 [unavailable] | Holm p = 1 | 693.59 | 40.23 |
+| scPRINT-ridge | 11 | 1.248 [unavailable] | Holm p = 1 | 691.91 | 33.52 |
+| ESM2-ridge | 12 | 1.388 [unavailable] | Holm p = 1 | 690.54 | 39.58 |
+| GenePT-ridge | 13 | 1.711 [unavailable] | Holm p = 1 | 714.34 | 39.86 |
+| ADD | 14 | 2.501 [unavailable] | Holm p = 1 | 557.59 | 26.77 |
+| NG-MC | 15 | 2.755 [unavailable] | Holm p = 1 | 641.63 | 169.44 |
+| Singles-ridge | 16 | 2.770 [unavailable] | Holm p = 1 | 559.36 | 25.59 |
+| Geneformer-104M-ridge | 17 | 2.846 [unavailable] | Holm p = 1 | 686.70 | 44.47 |
+| SCimilarity-ridge | 18 | 2.916 [unavailable] | Holm p = 1 | 750.58 | 34.58 |
+| scBIG-module-ridge | 19 | 2.927 [unavailable] | Holm p = 1 | 632.45 | 25.75 |
+| scGPT-PCA-ridge | 20 | 3.061 [unavailable] | Holm p = 1 | 666.01 | 42.83 |
+| AE-Linear | 21 | 4.427 [unavailable] | Holm p = 1 | 791.33 | 67.88 |
+| DeKegel-RF | 22 | 5.996 [unavailable] | Holm p = 1 | 705.08 | 236.80 |
+| GenePert | 23 | 6.005 [unavailable] | Holm p = 1 | 2334.18 | 165.45 |
+| GEARS-fitness | 24 | 7.051 [unavailable] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 5, CHyMErA
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [unavailable] |  | 567.59 | 73.19 |
+| GEARS-fitness | k-shot | 2 | 1.240 [unavailable] | Holm p = 1 | 1211.15 | 255.48 |
+| MIN | k-shot | 3 | 1.386 [unavailable] | Holm p = 1 | 558.55 | 26.67 |
+| MID | k-shot | 4 | 1.404 [unavailable] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 4 | 1.404 [unavailable] | Holm p = 1 | 1071.80 | 33.64 |
+| DeKegel-RF | k-shot | 6 | 1.445 [unavailable] | Holm p = 1 | 705.08 | 236.80 |
+| ADD | k-shot | 7 | 1.468 [unavailable] | Holm p = 1 | 557.59 | 26.77 |
+| scGPT-PCA-ridge | k-shot | 8 | 1.473 [unavailable] | Holm p = 1 | 666.01 | 42.83 |
+| FS_LIN5_lam | k-shot | 9 | 1.494 [unavailable] | Holm p = 1 | 558.29 | 26.88 |
+| Geneformer-104M-ridge | k-shot | 10 | 1.511 [unavailable] | Holm p = 1 | 686.70 | 44.47 |
+| Singles-ridge | k-shot | 11 | 1.533 [unavailable] | Holm p = 1 | 559.36 | 25.59 |
+| GeneCompass-ridge | k-shot | 12 | 1.541 [unavailable] | Holm p = 1 | 692.88 | 40.02 |
+| scBIG-module-ridge | k-shot | 13 | 1.542 [unavailable] | Holm p = 1 | 632.45 | 25.75 |
+| SCimilarity-ridge | k-shot | 14 | 1.543 [unavailable] | Holm p = 1 | 750.58 | 34.58 |
+| Geneformer-v2-ridge | k-shot | 15 | 1.548 [unavailable] | Holm p = 1 | 693.59 | 40.23 |
+| UCE-33L-ridge | k-shot | 16 | 1.579 [unavailable] | Holm p = 1 | 690.81 | 41.06 |
+| scGPT-human-ridge | k-shot | 16 | 1.579 [unavailable] | Holm p = 1 | 691.59 | 42.08 |
+| AE-Linear | k-shot | 18 | 1.590 [unavailable] | Holm p = 1 | 791.33 | 67.88 |
+| NG-MC | k-shot | 19 | 1.593 [unavailable] | Holm p = 1 | 641.63 | 169.44 |
+| scFoundation-ridge | k-shot | 20 | 1.598 [unavailable] | Holm p = 1 | 692.50 | 34.69 |
+| scGPT-pancancer-ridge | k-shot | 21 | 1.647 [unavailable] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 22 | 1.674 [unavailable] | Holm p = 1 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 23 | 1.738 [unavailable] | Holm p = 1 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 24 | 1.775 [unavailable] | Holm p = 1 | 714.34 | 39.86 |
+| GenePert | k-shot | 25 | 1.898 [unavailable] | Holm p = 1 | 2334.18 | 165.45 |
+
+#### Development, k = 5, CRISPRi
+
+3 labs, 3 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MIN | k-shot | 1 | 0.666 [0.379, 0.949] |  | 558.55 | 26.67 |
+| MID | k-shot | 2 | 0.687 [0.364, 1.135] | Holm p = 1 | 558.13 | 27.03 |
+| FS_LIN5_lam | k-shot | 3 | 0.721 [0.393, 1.282] | Holm p = 1 | 558.29 | 26.88 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.737 [0.364, 1.159] | Holm p = 1 | 1071.80 | 33.64 |
+| Singles-ridge | k-shot | 5 | 0.834 [0.406, 1.918] | Holm p = 1 | 559.36 | 25.59 |
+| ADD | k-shot | 6 | 0.849 [0.411, 1.935] | Holm p = 1 | 557.59 | 26.77 |
+| NG-MC | k-shot | 7 | 0.928 [0.450, 2.177] | Holm p = 1 | 641.63 | 169.44 |
+| UCE-33L-ridge | k-shot | 8 | 0.938 [0.548, 2.069] | Holm p = 1 | 690.81 | 41.06 |
+| AE-Linear | k-shot | 9 | 0.969 [0.496, 2.242] | Holm p = 1 | 791.33 | 67.88 |
+| GeneCompass-ridge | k-shot | 10 | 0.970 [0.538, 2.342] | Holm p = 1 | 692.88 | 40.02 |
+| scFoundation-ridge | k-shot | 11 | 0.995 [0.623, 2.157] | Holm p = 1 | 692.50 | 34.69 |
+| NetProp | k-shot | 12 | 1.000 [0.999, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| scGPT-human-ridge | k-shot | 12 | 1.000 [0.610, 2.207] | Holm p = 1 | 691.59 | 42.08 |
+| Geneformer-104M-ridge | k-shot | 14 | 1.002 [0.525, 2.364] | Holm p = 1 | 686.70 | 44.47 |
+| Geneformer-v2-ridge | k-shot | 15 | 1.018 [0.598, 2.357] | Holm p = 1 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 16 | 1.030 [0.571, 2.366] | Holm p = 1 | 632.45 | 25.75 |
+| SCimilarity-ridge | k-shot | 17 | 1.058 [0.641, 2.365] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.111 [0.709, 2.334] | Holm p = 1 | 666.01 | 42.83 |
+| scGPT-pancancer-ridge | k-shot | 19 | 1.123 [0.732, 2.589] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 20 | 1.185 [0.744, 2.559] | Holm p = 1 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 21 | 1.225 [0.790, 2.797] | Holm p = 1 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 22 | 1.296 [0.783, 2.883] | Holm p = 1 | 714.34 | 39.86 |
+| GenePert | k-shot | 23 | 1.421 [0.868, 3.504] | Holm p = 1 | 2334.18 | 165.45 |
+| GEARS-fitness | k-shot | 24 | 1.922 [1.125, 4.397] | Holm p = 1 | 1211.15 | 255.48 |
+| DeKegel-RF | k-shot | 25 | 1.923 [0.795, 7.160] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 5, Cas12a
+
+2 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 567.59 | 73.19 |
+| MID | k-shot | 2 | 1.012 [0.996, 1.029] | Holm p = 1 | 558.13 | 27.03 |
+| MIN | k-shot | 3 | 1.014 [0.982, 1.047] | Holm p = 1 | 558.55 | 26.67 |
+| Opal-v1-API-K562 | k-shot | 4 | 1.017 [1.004, 1.029] | Holm p = 1 | 1071.80 | 33.64 |
+| FS_LIN5_lam | k-shot | 5 | 1.076 [1.032, 1.121] | Holm p = 1 | 558.29 | 26.88 |
+| ADD | k-shot | 6 | 1.081 [1.040, 1.124] | Holm p = 1 | 557.59 | 26.77 |
+| Geneformer-v2-ridge | k-shot | 7 | 1.082 [1.026, 1.140] | Holm p = 1 | 693.59 | 40.23 |
+| Singles-ridge | k-shot | 8 | 1.085 [1.045, 1.127] | Holm p = 1 | 559.36 | 25.59 |
+| GeneCompass-ridge | k-shot | 9 | 1.092 [1.058, 1.126] | Holm p = 1 | 692.88 | 40.02 |
+| scFoundation-ridge | k-shot | 10 | 1.106 [1.047, 1.170] | Holm p = 1 | 692.50 | 34.69 |
+| UCE-33L-ridge | k-shot | 11 | 1.107 [1.059, 1.157] | Holm p = 1 | 690.81 | 41.06 |
+| scBIG-module-ridge | k-shot | 12 | 1.137 [1.081, 1.195] | Holm p = 1 | 632.45 | 25.75 |
+| scGPT-human-ridge | k-shot | 13 | 1.140 [1.081, 1.203] | Holm p = 1 | 691.59 | 42.08 |
+| Geneformer-104M-ridge | k-shot | 14 | 1.147 [1.037, 1.269] | Holm p = 1 | 686.70 | 44.47 |
+| SCimilarity-ridge | k-shot | 15 | 1.149 [1.066, 1.238] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.149 [1.079, 1.224] | Holm p = 1 | 691.89 | 42.50 |
+| NG-MC | k-shot | 17 | 1.155 [1.117, 1.194] | Holm p = 1 | 641.63 | 169.44 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.163 [1.076, 1.258] | Holm p = 1 | 666.01 | 42.83 |
+| scPRINT-ridge | k-shot | 19 | 1.173 [1.082, 1.272] | Holm p = 1 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 20 | 1.190 [1.084, 1.306] | Holm p = 1 | 791.33 | 67.88 |
+| GEARS-fitness | k-shot | 21 | 1.234 [0.840, 1.812] | Holm p = 1 | 1211.15 | 255.48 |
+| ESM2-ridge | k-shot | 22 | 1.275 [1.185, 1.372] | Holm p = 1 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 23 | 1.393 [1.259, 1.542] | Holm p = 1 | 714.34 | 39.86 |
+| GenePert | k-shot | 24 | 1.587 [1.345, 1.873] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 25 | 2.160 [0.978, 4.769] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 5, Cas9
+
+10 labs, 10 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.990 [0.726, 1.366] |  | 557.59 | 26.77 |
+| NetProp | k-shot | 2 | 0.999 [0.999, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| MID | k-shot | 3 | 1.003 [0.728, 1.374] | Holm p = 1 | 558.13 | 27.03 |
+| Singles-ridge | k-shot | 4 | 1.018 [0.752, 1.389] | Holm p = 1 | 559.36 | 25.59 |
+| Opal-v1-API-K562 | k-shot | 5 | 1.024 [0.751, 1.391] | Holm p = 1 | 1071.80 | 33.64 |
+| UCE-33L-ridge | k-shot | 6 | 1.070 [0.784, 1.461] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 7 | 1.073 [0.789, 1.460] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 8 | 1.097 [0.806, 1.496] | Holm p = 1 | 632.45 | 25.75 |
+| GeneCompass-ridge | k-shot | 9 | 1.115 [0.819, 1.516] | Holm p = 1 | 692.88 | 40.02 |
+| MIN | k-shot | 10 | 1.138 [0.810, 1.560] | Holm p = 1 | 558.55 | 26.67 |
+| Geneformer-v2-ridge | k-shot | 11 | 1.147 [0.831, 1.580] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-pancancer-ridge | k-shot | 12 | 1.153 [0.828, 1.598] | Holm p = 1 | 691.89 | 42.50 |
+| NG-MC | k-shot | 13 | 1.154 [0.790, 1.679] | Holm p = 1 | 641.63 | 169.44 |
+| scGPT-human-ridge | k-shot | 14 | 1.176 [0.839, 1.629] | Holm p = 1 | 691.59 | 42.08 |
+| Geneformer-104M-ridge | k-shot | 15 | 1.212 [0.860, 1.631] | Holm p = 0.585938 | 686.70 | 44.47 |
+| ESM2-ridge | k-shot | 16 | 1.237 [0.870, 1.715] | Holm p = 1 | 690.54 | 39.58 |
+| FS_LIN5_lam | k-shot | 17 | 1.240 [0.894, 1.712] | Holm p = 1 | 558.29 | 26.88 |
+| scPRINT-ridge | k-shot | 18 | 1.246 [0.877, 1.753] | Holm p = 0.585938 | 691.91 | 33.52 |
+| scGPT-PCA-ridge | k-shot | 19 | 1.276 [0.903, 1.743] | Holm p = 1 | 666.01 | 42.83 |
+| AE-Linear | k-shot | 20 | 1.288 [0.962, 1.746] | Holm p = 1 | 791.33 | 67.88 |
+| SCimilarity-ridge | k-shot | 21 | 1.289 [0.926, 1.767] | Holm p = 0.585938 | 750.58 | 34.58 |
+| GenePT-ridge | k-shot | 22 | 1.309 [0.904, 1.840] | Holm p = 0.585938 | 714.34 | 39.86 |
+| DeKegel-RF | k-shot | 23 | 1.607 [1.002, 2.519] | Holm p = 0.585938 | 705.08 | 236.80 |
+| GenePert | k-shot | 24 | 1.666 [1.137, 2.470] | Holm p = 1 | 2334.18 | 165.45 |
+| GEARS-fitness | k-shot | 25 | 1.951 [1.231, 3.404] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 5, paired Cas9
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.037 [unavailable] |  | 557.59 | 26.77 |
+| MID | k-shot | 2 | 0.058 [unavailable] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 2 | 0.058 [unavailable] | Holm p = 1 | 1071.80 | 33.64 |
+| Singles-ridge | k-shot | 4 | 0.087 [unavailable] | Holm p = 1 | 559.36 | 25.59 |
+| UCE-33L-ridge | k-shot | 5 | 0.093 [unavailable] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 5 | 0.093 [unavailable] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 7 | 0.112 [unavailable] | Holm p = 1 | 632.45 | 25.75 |
+| Geneformer-v2-ridge | k-shot | 7 | 0.112 [unavailable] | Holm p = 1 | 693.59 | 40.23 |
+| Geneformer-104M-ridge | k-shot | 9 | 0.115 [unavailable] | Holm p = 1 | 686.70 | 44.47 |
+| FS_LIN5_lam | k-shot | 10 | 0.118 [unavailable] | Holm p = 1 | 558.29 | 26.88 |
+| MIN | k-shot | 11 | 0.126 [unavailable] | Holm p = 1 | 558.55 | 26.67 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.130 [unavailable] | Holm p = 1 | 691.89 | 42.50 |
+| SCimilarity-ridge | k-shot | 13 | 0.132 [unavailable] | Holm p = 1 | 750.58 | 34.58 |
+| GeneCompass-ridge | k-shot | 14 | 0.136 [unavailable] | Holm p = 1 | 692.88 | 40.02 |
+| scGPT-human-ridge | k-shot | 15 | 0.143 [unavailable] | Holm p = 1 | 691.59 | 42.08 |
+| NG-MC | k-shot | 16 | 0.148 [unavailable] | Holm p = 1 | 641.63 | 169.44 |
+| ESM2-ridge | k-shot | 17 | 0.164 [unavailable] | Holm p = 1 | 690.54 | 39.58 |
+| scPRINT-ridge | k-shot | 18 | 0.172 [unavailable] | Holm p = 1 | 691.91 | 33.52 |
+| scGPT-PCA-ridge | k-shot | 19 | 0.245 [unavailable] | Holm p = 1 | 666.01 | 42.83 |
+| AE-Linear | k-shot | 20 | 0.251 [unavailable] | Holm p = 1 | 791.33 | 67.88 |
+| GenePT-ridge | k-shot | 21 | 0.263 [unavailable] | Holm p = 1 | 714.34 | 39.86 |
+| GenePert | k-shot | 22 | 0.612 [unavailable] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 23 | 0.724 [unavailable] | Holm p = 1 | 705.08 | 236.80 |
+| NetProp | k-shot | 24 | 0.988 [unavailable] | Holm p = 1 | 567.59 | 73.19 |
+| GEARS-fitness | k-shot | 25 | 1.729 [unavailable] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 10, CHyMErA
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [unavailable] |  | 567.59 | 73.19 |
+| GEARS-fitness | k-shot | 2 | 1.154 [unavailable] | Holm p = 1 | 1211.15 | 255.48 |
+| GeneCompass-ridge | k-shot | 3 | 1.215 [unavailable] | Holm p = 1 | 692.88 | 40.02 |
+| Singles-ridge | k-shot | 4 | 1.223 [unavailable] | Holm p = 1 | 559.36 | 25.59 |
+| scFoundation-ridge | k-shot | 5 | 1.227 [unavailable] | Holm p = 1 | 692.50 | 34.69 |
+| UCE-33L-ridge | k-shot | 6 | 1.230 [unavailable] | Holm p = 1 | 690.81 | 41.06 |
+| scBIG-module-ridge | k-shot | 7 | 1.231 [unavailable] | Holm p = 1 | 632.45 | 25.75 |
+| Geneformer-v2-ridge | k-shot | 8 | 1.232 [unavailable] | Holm p = 1 | 693.59 | 40.23 |
+| ADD | k-shot | 9 | 1.238 [unavailable] | Holm p = 1 | 557.59 | 26.77 |
+| FS_LIN5_lam | k-shot | 10 | 1.240 [unavailable] | Holm p = 1 | 558.29 | 26.88 |
+| MID | k-shot | 11 | 1.259 [unavailable] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 11 | 1.259 [unavailable] | Holm p = 1 | 1071.80 | 33.64 |
+| scGPT-pancancer-ridge | k-shot | 13 | 1.262 [unavailable] | Holm p = 1 | 691.89 | 42.50 |
+| scGPT-human-ridge | k-shot | 14 | 1.278 [unavailable] | Holm p = 1 | 691.59 | 42.08 |
+| MIN | k-shot | 15 | 1.289 [unavailable] | Holm p = 1 | 558.55 | 26.67 |
+| DeKegel-RF | k-shot | 16 | 1.292 [unavailable] | Holm p = 1 | 705.08 | 236.80 |
+| SCimilarity-ridge | k-shot | 17 | 1.295 [unavailable] | Holm p = 1 | 750.58 | 34.58 |
+| Geneformer-104M-ridge | k-shot | 18 | 1.298 [unavailable] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-PCA-ridge | k-shot | 19 | 1.300 [unavailable] | Holm p = 1 | 666.01 | 42.83 |
+| scPRINT-ridge | k-shot | 20 | 1.311 [unavailable] | Holm p = 1 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 21 | 1.331 [unavailable] | Holm p = 1 | 791.33 | 67.88 |
+| ESM2-ridge | k-shot | 22 | 1.366 [unavailable] | Holm p = 1 | 690.54 | 39.58 |
+| NG-MC | k-shot | 23 | 1.384 [unavailable] | Holm p = 1 | 641.63 | 169.44 |
+| GenePT-ridge | k-shot | 24 | 1.413 [unavailable] | Holm p = 1 | 714.34 | 39.86 |
+| GenePert | k-shot | 25 | 1.528 [unavailable] | Holm p = 1 | 2334.18 | 165.45 |
+
+#### Development, k = 10, CRISPRi
+
+3 labs, 3 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| FS_LIN5_lam | k-shot | 1 | 0.559 [0.364, 0.836] |  | 558.29 | 26.88 |
+| MIN | k-shot | 2 | 0.576 [0.370, 0.893] | Holm p = 1 | 558.55 | 26.67 |
+| MID | k-shot | 3 | 0.584 [0.353, 0.982] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.612 [0.353, 1.039] | Holm p = 1 | 1071.80 | 33.64 |
+| Singles-ridge | k-shot | 5 | 0.622 [0.354, 1.188] | Holm p = 1 | 559.36 | 25.59 |
+| ADD | k-shot | 6 | 0.627 [0.349, 1.226] | Holm p = 1 | 557.59 | 26.77 |
+| NG-MC | k-shot | 7 | 0.689 [0.413, 1.354] | Holm p = 1 | 641.63 | 169.44 |
+| AE-Linear | k-shot | 8 | 0.733 [0.444, 1.424] | Holm p = 1 | 791.33 | 67.88 |
+| UCE-33L-ridge | k-shot | 9 | 0.753 [0.505, 1.475] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 10 | 0.775 [0.536, 1.519] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-104M-ridge | k-shot | 11 | 0.778 [0.468, 1.677] | Holm p = 1 | 686.70 | 44.47 |
+| GeneCompass-ridge | k-shot | 12 | 0.788 [0.517, 1.635] | Holm p = 1 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | k-shot | 13 | 0.801 [0.534, 1.654] | Holm p = 1 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 14 | 0.806 [0.548, 1.633] | Holm p = 1 | 632.45 | 25.75 |
+| SCimilarity-ridge | k-shot | 15 | 0.807 [0.565, 1.568] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-human-ridge | k-shot | 16 | 0.823 [0.572, 1.689] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.917 [0.630, 1.824] | Holm p = 1 | 666.01 | 42.83 |
+| scGPT-pancancer-ridge | k-shot | 18 | 0.930 [0.577, 2.057] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 19 | 0.947 [0.586, 1.943] | Holm p = 1 | 691.91 | 33.52 |
+| NetProp | k-shot | 20 | 0.999 [0.998, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| GenePT-ridge | k-shot | 21 | 1.042 [0.586, 2.348] | Holm p = 1 | 714.34 | 39.86 |
+| ESM2-ridge | k-shot | 22 | 1.046 [0.600, 2.327] | Holm p = 1 | 690.54 | 39.58 |
+| GenePert | k-shot | 23 | 1.108 [0.658, 2.479] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.678 [0.747, 6.436] | Holm p = 1 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.801 [0.941, 4.446] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 10, Cas12a
+
+2 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 567.59 | 73.19 |
+| MIN | k-shot | 2 | 1.013 [0.809, 1.268] | Holm p = 1 | 558.55 | 26.67 |
+| MID | k-shot | 3 | 1.029 [0.832, 1.274] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 4 | 1.034 [0.839, 1.274] | Holm p = 1 | 1071.80 | 33.64 |
+| FS_LIN5_lam | k-shot | 5 | 1.036 [0.842, 1.275] | Holm p = 1 | 558.29 | 26.88 |
+| GeneCompass-ridge | k-shot | 6 | 1.052 [0.863, 1.283] | Holm p = 1 | 692.88 | 40.02 |
+| Singles-ridge | k-shot | 7 | 1.054 [0.864, 1.287] | Holm p = 1 | 559.36 | 25.59 |
+| ADD | k-shot | 8 | 1.061 [0.875, 1.288] | Holm p = 1 | 557.59 | 26.77 |
+| Geneformer-v2-ridge | k-shot | 9 | 1.065 [0.882, 1.285] | Holm p = 1 | 693.59 | 40.23 |
+| UCE-33L-ridge | k-shot | 10 | 1.067 [0.885, 1.285] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 11 | 1.075 [0.889, 1.300] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-104M-ridge | k-shot | 12 | 1.082 [0.920, 1.273] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-human-ridge | k-shot | 13 | 1.084 [0.885, 1.328] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | k-shot | 14 | 1.110 [0.922, 1.337] | Holm p = 1 | 691.89 | 42.50 |
+| NG-MC | k-shot | 15 | 1.124 [0.967, 1.307] | Holm p = 1 | 641.63 | 169.44 |
+| SCimilarity-ridge | k-shot | 16 | 1.134 [0.991, 1.299] | Holm p = 1 | 750.58 | 34.58 |
+| scBIG-module-ridge | k-shot | 17 | 1.135 [0.953, 1.353] | Holm p = 1 | 632.45 | 25.75 |
+| scPRINT-ridge | k-shot | 18 | 1.144 [0.951, 1.376] | Holm p = 1 | 691.91 | 33.52 |
+| scGPT-PCA-ridge | k-shot | 19 | 1.157 [1.046, 1.279] | Holm p = 1 | 666.01 | 42.83 |
+| AE-Linear | k-shot | 20 | 1.180 [1.038, 1.342] | Holm p = 1 | 791.33 | 67.88 |
+| GEARS-fitness | k-shot | 21 | 1.236 [0.949, 1.611] | Holm p = 1 | 1211.15 | 255.48 |
+| ESM2-ridge | k-shot | 22 | 1.286 [1.140, 1.451] | Holm p = 1 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 23 | 1.367 [1.251, 1.493] | Holm p = 1 | 714.34 | 39.86 |
+| GenePert | k-shot | 24 | 1.540 [1.479, 1.604] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 25 | 2.356 [1.177, 4.715] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 10, Cas9
+
+10 labs, 10 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.801 [0.636, 0.966] |  | 557.59 | 26.77 |
+| MID | k-shot | 2 | 0.813 [0.640, 0.982] | Holm p = 1 | 558.13 | 27.03 |
+| Singles-ridge | k-shot | 3 | 0.815 [0.651, 0.969] | Holm p = 1 | 559.36 | 25.59 |
+| UCE-33L-ridge | k-shot | 4 | 0.834 [0.672, 0.990] | Holm p = 1 | 690.81 | 41.06 |
+| Opal-v1-API-K562 | k-shot | 5 | 0.841 [0.664, 1.010] | Holm p = 1 | 1071.80 | 33.64 |
+| scFoundation-ridge | k-shot | 6 | 0.847 [0.679, 1.004] | Holm p = 1 | 692.50 | 34.69 |
+| MIN | k-shot | 7 | 0.862 [0.669, 1.047] | Holm p = 1 | 558.55 | 26.67 |
+| scBIG-module-ridge | k-shot | 8 | 0.874 [0.691, 1.054] | Holm p = 1 | 632.45 | 25.75 |
+| FS_LIN5_lam | k-shot | 9 | 0.885 [0.701, 1.072] | Holm p = 1 | 558.29 | 26.88 |
+| GeneCompass-ridge | k-shot | 10 | 0.900 [0.706, 1.091] | Holm p = 1 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | k-shot | 11 | 0.905 [0.705, 1.116] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.930 [0.718, 1.155] | Holm p = 0.585938 | 691.89 | 42.50 |
+| scGPT-human-ridge | k-shot | 13 | 0.933 [0.716, 1.182] | Holm p = 1 | 691.59 | 42.08 |
+| NG-MC | k-shot | 14 | 0.948 [0.695, 1.283] | Holm p = 1 | 641.63 | 169.44 |
+| Geneformer-104M-ridge | k-shot | 15 | 0.983 [0.736, 1.246] | Holm p = 0.585938 | 686.70 | 44.47 |
+| ESM2-ridge | k-shot | 16 | 0.994 [0.748, 1.270] | Holm p = 1 | 690.54 | 39.58 |
+| scPRINT-ridge | k-shot | 17 | 0.998 [0.752, 1.304] | Holm p = 1 | 691.91 | 33.52 |
+| NetProp | k-shot | 17 | 0.998 [0.996, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| AE-Linear | k-shot | 19 | 1.041 [0.798, 1.324] | Holm p = 0.585938 | 791.33 | 67.88 |
+| GenePT-ridge | k-shot | 20 | 1.042 [0.760, 1.381] | Holm p = 1 | 714.34 | 39.86 |
+| scGPT-PCA-ridge | k-shot | 21 | 1.043 [0.779, 1.368] | Holm p = 0.585938 | 666.01 | 42.83 |
+| SCimilarity-ridge | k-shot | 22 | 1.047 [0.779, 1.375] | Holm p = 1 | 750.58 | 34.58 |
+| DeKegel-RF | k-shot | 23 | 1.320 [0.875, 2.118] | Holm p = 1 | 705.08 | 236.80 |
+| GenePert | k-shot | 24 | 1.353 [0.947, 2.000] | Holm p = 1 | 2334.18 | 165.45 |
+| GEARS-fitness | k-shot | 25 | 1.522 [0.968, 2.619] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 10, paired Cas9
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.028 [unavailable] |  | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 2 | 0.035 [unavailable] | Holm p = 1 | 559.36 | 25.59 |
+| MID | k-shot | 3 | 0.037 [unavailable] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 3 | 0.037 [unavailable] | Holm p = 1 | 1071.80 | 33.64 |
+| UCE-33L-ridge | k-shot | 5 | 0.043 [unavailable] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 6 | 0.046 [unavailable] | Holm p = 1 | 692.50 | 34.69 |
+| MIN | k-shot | 7 | 0.058 [unavailable] | Holm p = 1 | 558.55 | 26.67 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.059 [unavailable] | Holm p = 1 | 693.59 | 40.23 |
+| FS_LIN5_lam | k-shot | 9 | 0.060 [unavailable] | Holm p = 1 | 558.29 | 26.88 |
+| scBIG-module-ridge | k-shot | 10 | 0.062 [unavailable] | Holm p = 1 | 632.45 | 25.75 |
+| GeneCompass-ridge | k-shot | 11 | 0.067 [unavailable] | Holm p = 1 | 692.88 | 40.02 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.083 [unavailable] | Holm p = 1 | 691.89 | 42.50 |
+| scGPT-human-ridge | k-shot | 13 | 0.091 [unavailable] | Holm p = 1 | 691.59 | 42.08 |
+| scPRINT-ridge | k-shot | 14 | 0.102 [unavailable] | Holm p = 1 | 691.91 | 33.52 |
+| Geneformer-104M-ridge | k-shot | 14 | 0.102 [unavailable] | Holm p = 1 | 686.70 | 44.47 |
+| ESM2-ridge | k-shot | 14 | 0.102 [unavailable] | Holm p = 1 | 690.54 | 39.58 |
+| SCimilarity-ridge | k-shot | 17 | 0.103 [unavailable] | Holm p = 1 | 750.58 | 34.58 |
+| NG-MC | k-shot | 18 | 0.148 [unavailable] | Holm p = 1 | 641.63 | 169.44 |
+| GenePT-ridge | k-shot | 19 | 0.151 [unavailable] | Holm p = 1 | 714.34 | 39.86 |
+| AE-Linear | k-shot | 20 | 0.177 [unavailable] | Holm p = 1 | 791.33 | 67.88 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.229 [unavailable] | Holm p = 1 | 666.01 | 42.83 |
+| GenePert | k-shot | 22 | 0.472 [unavailable] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 23 | 0.621 [unavailable] | Holm p = 1 | 705.08 | 236.80 |
+| NetProp | k-shot | 24 | 0.975 [unavailable] | Holm p = 1 | 567.59 | 73.19 |
+| GEARS-fitness | k-shot | 25 | 1.398 [unavailable] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 20, CHyMErA
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [unavailable] |  | 567.59 | 73.19 |
+| GEARS-fitness | k-shot | 2 | 1.091 [unavailable] | Holm p = 1 | 1211.15 | 255.48 |
+| MID | k-shot | 3 | 1.118 [unavailable] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 3 | 1.118 [unavailable] | Holm p = 1 | 1071.80 | 33.64 |
+| Geneformer-v2-ridge | k-shot | 3 | 1.118 [unavailable] | Holm p = 1 | 693.59 | 40.23 |
+| MIN | k-shot | 3 | 1.118 [unavailable] | Holm p = 1 | 558.55 | 26.67 |
+| ADD | k-shot | 7 | 1.119 [unavailable] | Holm p = 1 | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 8 | 1.120 [unavailable] | Holm p = 1 | 559.36 | 25.59 |
+| FS_LIN5_lam | k-shot | 8 | 1.120 [unavailable] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 10 | 1.123 [unavailable] | Holm p = 1 | 690.81 | 41.06 |
+| GeneCompass-ridge | k-shot | 11 | 1.125 [unavailable] | Holm p = 1 | 692.88 | 40.02 |
+| scFoundation-ridge | k-shot | 12 | 1.136 [unavailable] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 13 | 1.141 [unavailable] | Holm p = 1 | 632.45 | 25.75 |
+| scGPT-human-ridge | k-shot | 14 | 1.149 [unavailable] | Holm p = 1 | 691.59 | 42.08 |
+| SCimilarity-ridge | k-shot | 15 | 1.164 [unavailable] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 16 | 1.165 [unavailable] | Holm p = 1 | 666.01 | 42.83 |
+| scGPT-pancancer-ridge | k-shot | 17 | 1.166 [unavailable] | Holm p = 1 | 691.89 | 42.50 |
+| DeKegel-RF | k-shot | 18 | 1.168 [unavailable] | Holm p = 1 | 705.08 | 236.80 |
+| Geneformer-104M-ridge | k-shot | 19 | 1.176 [unavailable] | Holm p = 1 | 686.70 | 44.47 |
+| scPRINT-ridge | k-shot | 20 | 1.198 [unavailable] | Holm p = 1 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 21 | 1.232 [unavailable] | Holm p = 1 | 690.54 | 39.58 |
+| AE-Linear | k-shot | 22 | 1.235 [unavailable] | Holm p = 1 | 791.33 | 67.88 |
+| GenePT-ridge | k-shot | 23 | 1.263 [unavailable] | Holm p = 1 | 714.34 | 39.86 |
+| NG-MC | k-shot | 24 | 1.284 [unavailable] | Holm p = 1 | 641.63 | 169.44 |
+| GenePert | k-shot | 25 | 1.440 [unavailable] | Holm p = 1 | 2334.18 | 165.45 |
+
+#### Development, k = 20, CRISPRi
+
+3 labs, 3 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MIN | k-shot | 1 | 0.508 [0.316, 0.758] |  | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 1 | 0.508 [0.322, 0.756] | Holm p = 1 | 558.29 | 26.88 |
+| MID | k-shot | 3 | 0.509 [0.307, 0.785] | Holm p = 1 | 558.13 | 27.03 |
+| ADD | k-shot | 4 | 0.526 [0.302, 0.881] | Holm p = 1 | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 5 | 0.527 [0.308, 0.876] | Holm p = 1 | 559.36 | 25.59 |
+| Opal-v1-API-K562 | k-shot | 6 | 0.543 [0.307, 0.829] | Holm p = 1 | 1071.80 | 33.64 |
+| NG-MC | k-shot | 7 | 0.570 [0.341, 0.995] | Holm p = 1 | 641.63 | 169.44 |
+| AE-Linear | k-shot | 8 | 0.617 [0.398, 1.040] | Holm p = 1 | 791.33 | 67.88 |
+| Geneformer-104M-ridge | k-shot | 9 | 0.619 [0.395, 1.080] | Holm p = 1 | 686.70 | 44.47 |
+| UCE-33L-ridge | k-shot | 10 | 0.639 [0.436, 1.101] | Holm p = 1 | 690.81 | 41.06 |
+| GeneCompass-ridge | k-shot | 11 | 0.681 [0.453, 1.277] | Holm p = 1 | 692.88 | 40.02 |
+| SCimilarity-ridge | k-shot | 12 | 0.687 [0.484, 1.195] | Holm p = 1 | 750.58 | 34.58 |
+| scFoundation-ridge | k-shot | 12 | 0.687 [0.490, 1.223] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 14 | 0.701 [0.502, 1.196] | Holm p = 1 | 632.45 | 25.75 |
+| Geneformer-v2-ridge | k-shot | 15 | 0.704 [0.517, 1.236] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-human-ridge | k-shot | 16 | 0.710 [0.490, 1.323] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.739 [0.572, 1.210] | Holm p = 1 | 666.01 | 42.83 |
+| scGPT-pancancer-ridge | k-shot | 18 | 0.782 [0.545, 1.491] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 19 | 0.836 [0.555, 1.654] | Holm p = 1 | 691.91 | 33.52 |
+| GenePT-ridge | k-shot | 20 | 0.907 [0.556, 1.795] | Holm p = 1 | 714.34 | 39.86 |
+| ESM2-ridge | k-shot | 21 | 0.923 [0.566, 1.845] | Holm p = 1 | 690.54 | 39.58 |
+| GenePert | k-shot | 22 | 0.958 [0.594, 1.944] | Holm p = 1 | 2334.18 | 165.45 |
+| NetProp | k-shot | 23 | 0.998 [0.996, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| DeKegel-RF | k-shot | 24 | 1.430 [0.624, 5.029] | Holm p = 1 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.602 [0.932, 3.551] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 20, Cas12a
+
+2 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MIN | k-shot | 1 | 0.871 [0.808, 0.939] |  | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 2 | 0.876 [0.821, 0.934] | Holm p = 1 | 558.29 | 26.88 |
+| MID | k-shot | 2 | 0.876 [0.820, 0.936] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.884 [0.835, 0.936] | Holm p = 1 | 1071.80 | 33.64 |
+| ADD | k-shot | 5 | 0.885 [0.837, 0.935] | Holm p = 1 | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 6 | 0.887 [0.842, 0.934] | Holm p = 1 | 559.36 | 25.59 |
+| UCE-33L-ridge | k-shot | 7 | 0.891 [0.849, 0.936] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 7 | 0.891 [0.851, 0.934] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.902 [0.870, 0.934] | Holm p = 1 | 693.59 | 40.23 |
+| GeneCompass-ridge | k-shot | 10 | 0.903 [0.869, 0.938] | Holm p = 1 | 692.88 | 40.02 |
+| Geneformer-104M-ridge | k-shot | 11 | 0.908 [0.879, 0.938] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-human-ridge | k-shot | 12 | 0.929 [0.888, 0.972] | Holm p = 1 | 691.59 | 42.08 |
+| SCimilarity-ridge | k-shot | 13 | 0.942 [0.933, 0.952] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-pancancer-ridge | k-shot | 14 | 0.943 [0.919, 0.967] | Holm p = 1 | 691.89 | 42.50 |
+| scBIG-module-ridge | k-shot | 15 | 0.947 [0.917, 0.978] | Holm p = 1 | 632.45 | 25.75 |
+| NG-MC | k-shot | 16 | 0.966 [0.943, 0.990] | Holm p = 1 | 641.63 | 169.44 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.982 [0.959, 1.005] | Holm p = 1 | 666.01 | 42.83 |
+| scPRINT-ridge | k-shot | 18 | 0.983 [0.971, 0.995] | Holm p = 1 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 19 | 0.996 [0.989, 1.004] | Holm p = 1 | 791.33 | 67.88 |
+| NetProp | k-shot | 20 | 1.000 [0.999, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| GEARS-fitness | k-shot | 21 | 1.021 [0.720, 1.446] | Holm p = 1 | 1211.15 | 255.48 |
+| ESM2-ridge | k-shot | 22 | 1.093 [1.085, 1.100] | Holm p = 1 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 23 | 1.105 [1.095, 1.115] | Holm p = 1 | 714.34 | 39.86 |
+| GenePert | k-shot | 24 | 1.247 [1.180, 1.319] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 25 | 1.749 [0.888, 3.446] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 20, Cas9
+
+10 labs, 10 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.613 [0.467, 0.761] |  | 558.13 | 27.03 |
+| ADD | k-shot | 2 | 0.616 [0.468, 0.764] | Holm p = 1 | 557.59 | 26.77 |
+| MIN | k-shot | 3 | 0.619 [0.468, 0.771] | Holm p = 1 | 558.55 | 26.67 |
+| Singles-ridge | k-shot | 4 | 0.621 [0.470, 0.772] | Holm p = 1 | 559.36 | 25.59 |
+| FS_LIN5_lam | k-shot | 5 | 0.628 [0.474, 0.784] | Holm p = 1 | 558.29 | 26.88 |
+| Opal-v1-API-K562 | k-shot | 6 | 0.634 [0.474, 0.790] | Holm p = 1 | 1071.80 | 33.64 |
+| UCE-33L-ridge | k-shot | 6 | 0.634 [0.475, 0.795] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 8 | 0.648 [0.485, 0.817] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 9 | 0.664 [0.493, 0.842] | Holm p = 1 | 632.45 | 25.75 |
+| GeneCompass-ridge | k-shot | 10 | 0.679 [0.500, 0.878] | Holm p = 0.585938 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | k-shot | 11 | 0.682 [0.500, 0.893] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.702 [0.509, 0.951] | Holm p = 0.941406 | 691.89 | 42.50 |
+| scGPT-human-ridge | k-shot | 13 | 0.711 [0.507, 0.966] | Holm p = 1 | 691.59 | 42.08 |
+| NG-MC | k-shot | 14 | 0.749 [0.520, 1.084] | Holm p = 0.941406 | 641.63 | 169.44 |
+| Geneformer-104M-ridge | k-shot | 15 | 0.757 [0.538, 1.021] | Holm p = 0.941406 | 686.70 | 44.47 |
+| ESM2-ridge | k-shot | 16 | 0.766 [0.541, 1.060] | Holm p = 0.585938 | 690.54 | 39.58 |
+| scPRINT-ridge | k-shot | 17 | 0.767 [0.537, 1.077] | Holm p = 0.941406 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 18 | 0.790 [0.579, 1.063] | Holm p = 0.585938 | 791.33 | 67.88 |
+| scGPT-PCA-ridge | k-shot | 19 | 0.798 [0.561, 1.119] | Holm p = 0.941406 | 666.01 | 42.83 |
+| SCimilarity-ridge | k-shot | 20 | 0.799 [0.562, 1.121] | Holm p = 0.941406 | 750.58 | 34.58 |
+| GenePT-ridge | k-shot | 21 | 0.813 [0.555, 1.169] | Holm p = 1 | 714.34 | 39.86 |
+| NetProp | k-shot | 22 | 0.997 [0.993, 0.999] | Holm p = 0.585938 | 567.59 | 73.19 |
+| GenePert | k-shot | 23 | 1.036 [0.673, 1.640] | Holm p = 0.585938 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.041 [0.653, 1.747] | Holm p = 0.585938 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.212 [0.712, 2.253] | Holm p = 0.941406 | 1211.15 | 255.48 |
+
+#### Development, k = 20, paired Cas9
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.025 [unavailable] |  | 557.59 | 26.77 |
+| MID | k-shot | 2 | 0.026 [unavailable] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 2 | 0.026 [unavailable] | Holm p = 1 | 1071.80 | 33.64 |
+| Singles-ridge | k-shot | 4 | 0.027 [unavailable] | Holm p = 1 | 559.36 | 25.59 |
+| MIN | k-shot | 5 | 0.029 [unavailable] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 6 | 0.031 [unavailable] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 7 | 0.034 [unavailable] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 7 | 0.034 [unavailable] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.044 [unavailable] | Holm p = 1 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 10 | 0.053 [unavailable] | Holm p = 1 | 632.45 | 25.75 |
+| GeneCompass-ridge | k-shot | 11 | 0.059 [unavailable] | Holm p = 1 | 692.88 | 40.02 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.066 [unavailable] | Holm p = 1 | 691.89 | 42.50 |
+| scGPT-human-ridge | k-shot | 13 | 0.078 [unavailable] | Holm p = 1 | 691.59 | 42.08 |
+| scPRINT-ridge | k-shot | 14 | 0.085 [unavailable] | Holm p = 1 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 15 | 0.088 [unavailable] | Holm p = 1 | 690.54 | 39.58 |
+| Geneformer-104M-ridge | k-shot | 16 | 0.090 [unavailable] | Holm p = 1 | 686.70 | 44.47 |
+| SCimilarity-ridge | k-shot | 17 | 0.091 [unavailable] | Holm p = 1 | 750.58 | 34.58 |
+| GenePT-ridge | k-shot | 18 | 0.127 [unavailable] | Holm p = 1 | 714.34 | 39.86 |
+| NG-MC | k-shot | 19 | 0.135 [unavailable] | Holm p = 1 | 641.63 | 169.44 |
+| AE-Linear | k-shot | 20 | 0.166 [unavailable] | Holm p = 1 | 791.33 | 67.88 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.199 [unavailable] | Holm p = 1 | 666.01 | 42.83 |
+| GenePert | k-shot | 22 | 0.421 [unavailable] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 23 | 0.592 [unavailable] | Holm p = 1 | 705.08 | 236.80 |
+| NetProp | k-shot | 24 | 0.951 [unavailable] | Holm p = 1 | 567.59 | 73.19 |
+| GEARS-fitness | k-shot | 25 | 1.339 [unavailable] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 50, CHyMErA
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| GEARS-fitness | k-shot | 1 | 0.917 [unavailable] |  | 1211.15 | 255.48 |
+| FS_LIN5_lam | k-shot | 2 | 0.960 [unavailable] | Holm p = 1 | 558.29 | 26.88 |
+| GeneCompass-ridge | k-shot | 2 | 0.960 [unavailable] | Holm p = 1 | 692.88 | 40.02 |
+| Singles-ridge | k-shot | 2 | 0.960 [unavailable] | Holm p = 1 | 559.36 | 25.59 |
+| MID | k-shot | 5 | 0.961 [unavailable] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 5 | 0.961 [unavailable] | Holm p = 1 | 1071.80 | 33.64 |
+| MIN | k-shot | 5 | 0.961 [unavailable] | Holm p = 1 | 558.55 | 26.67 |
+| ADD | k-shot | 5 | 0.961 [unavailable] | Holm p = 1 | 557.59 | 26.77 |
+| UCE-33L-ridge | k-shot | 5 | 0.961 [unavailable] | Holm p = 1 | 690.81 | 41.06 |
+| Geneformer-v2-ridge | k-shot | 10 | 0.963 [unavailable] | Holm p = 1 | 693.59 | 40.23 |
+| scFoundation-ridge | k-shot | 11 | 0.971 [unavailable] | Holm p = 1 | 692.50 | 34.69 |
+| scGPT-human-ridge | k-shot | 12 | 0.980 [unavailable] | Holm p = 1 | 691.59 | 42.08 |
+| scBIG-module-ridge | k-shot | 13 | 0.992 [unavailable] | Holm p = 1 | 632.45 | 25.75 |
+| NetProp | k-shot | 14 | 0.999 [unavailable] | Holm p = 1 | 567.59 | 73.19 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.003 [unavailable] | Holm p = 1 | 691.89 | 42.50 |
+| DeKegel-RF | k-shot | 16 | 1.004 [unavailable] | Holm p = 1 | 705.08 | 236.80 |
+| SCimilarity-ridge | k-shot | 17 | 1.005 [unavailable] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.010 [unavailable] | Holm p = 1 | 666.01 | 42.83 |
+| Geneformer-104M-ridge | k-shot | 19 | 1.014 [unavailable] | Holm p = 1 | 686.70 | 44.47 |
+| scPRINT-ridge | k-shot | 20 | 1.030 [unavailable] | Holm p = 1 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 21 | 1.063 [unavailable] | Holm p = 1 | 791.33 | 67.88 |
+| ESM2-ridge | k-shot | 22 | 1.075 [unavailable] | Holm p = 1 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 23 | 1.101 [unavailable] | Holm p = 1 | 714.34 | 39.86 |
+| NG-MC | k-shot | 24 | 1.102 [unavailable] | Holm p = 1 | 641.63 | 169.44 |
+| GenePert | k-shot | 25 | 1.246 [unavailable] | Holm p = 1 | 2334.18 | 165.45 |
+
+#### Development, k = 50, CRISPRi
+
+3 labs, 3 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.438 [0.282, 0.617] |  | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 2 | 0.439 [0.284, 0.618] | Holm p = 1 | 559.36 | 25.59 |
+| MID | k-shot | 3 | 0.443 [0.285, 0.630] | Holm p = 1 | 558.13 | 27.03 |
+| MIN | k-shot | 4 | 0.449 [0.289, 0.647] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 5 | 0.450 [0.292, 0.647] | Holm p = 1 | 558.29 | 26.88 |
+| Opal-v1-API-K562 | k-shot | 6 | 0.474 [0.285, 0.703] | Holm p = 1 | 1071.80 | 33.64 |
+| NG-MC | k-shot | 7 | 0.492 [0.323, 0.757] | Holm p = 1 | 641.63 | 169.44 |
+| AE-Linear | k-shot | 8 | 0.518 [0.369, 0.749] | Holm p = 1 | 791.33 | 67.88 |
+| Geneformer-104M-ridge | k-shot | 9 | 0.544 [0.379, 0.852] | Holm p = 1 | 686.70 | 44.47 |
+| UCE-33L-ridge | k-shot | 10 | 0.546 [0.403, 0.832] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 11 | 0.576 [0.439, 0.894] | Holm p = 1 | 692.50 | 34.69 |
+| GeneCompass-ridge | k-shot | 12 | 0.579 [0.428, 0.934] | Holm p = 1 | 692.88 | 40.02 |
+| SCimilarity-ridge | k-shot | 13 | 0.583 [0.450, 0.898] | Holm p = 1 | 750.58 | 34.58 |
+| scBIG-module-ridge | k-shot | 14 | 0.601 [0.448, 0.978] | Holm p = 1 | 632.45 | 25.75 |
+| Geneformer-v2-ridge | k-shot | 15 | 0.602 [0.463, 0.966] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-human-ridge | k-shot | 16 | 0.610 [0.452, 1.029] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.647 [0.504, 0.970] | Holm p = 1 | 666.01 | 42.83 |
+| scGPT-pancancer-ridge | k-shot | 18 | 0.691 [0.488, 1.203] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 19 | 0.712 [0.491, 1.241] | Holm p = 1 | 691.91 | 33.52 |
+| GenePT-ridge | k-shot | 20 | 0.780 [0.501, 1.441] | Holm p = 1 | 714.34 | 39.86 |
+| ESM2-ridge | k-shot | 21 | 0.781 [0.506, 1.359] | Holm p = 1 | 690.54 | 39.58 |
+| GenePert | k-shot | 22 | 0.858 [0.530, 1.635] | Holm p = 1 | 2334.18 | 165.45 |
+| NetProp | k-shot | 23 | 0.997 [0.990, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| DeKegel-RF | k-shot | 24 | 1.283 [0.595, 4.475] | Holm p = 1 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.423 [0.799, 3.228] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Development, k = 50, Cas12a
+
+2 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MIN | k-shot | 1 | 0.769 [0.646, 0.915] |  | 558.55 | 26.67 |
+| MID | k-shot | 2 | 0.770 [0.647, 0.916] | Holm p = 1 | 558.13 | 27.03 |
+| ADD | k-shot | 3 | 0.771 [0.648, 0.917] | Holm p = 1 | 557.59 | 26.77 |
+| FS_LIN5_lam | k-shot | 3 | 0.771 [0.649, 0.916] | Holm p = 1 | 558.29 | 26.88 |
+| Singles-ridge | k-shot | 5 | 0.772 [0.650, 0.917] | Holm p = 1 | 559.36 | 25.59 |
+| Opal-v1-API-K562 | k-shot | 6 | 0.778 [0.661, 0.916] | Holm p = 1 | 1071.80 | 33.64 |
+| UCE-33L-ridge | k-shot | 7 | 0.780 [0.663, 0.918] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 8 | 0.784 [0.671, 0.916] | Holm p = 1 | 692.50 | 34.69 |
+| GeneCompass-ridge | k-shot | 9 | 0.785 [0.674, 0.915] | Holm p = 1 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | k-shot | 10 | 0.786 [0.679, 0.909] | Holm p = 1 | 693.59 | 40.23 |
+| Geneformer-104M-ridge | k-shot | 11 | 0.802 [0.706, 0.910] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-human-ridge | k-shot | 12 | 0.819 [0.706, 0.951] | Holm p = 1 | 691.59 | 42.08 |
+| SCimilarity-ridge | k-shot | 13 | 0.821 [0.719, 0.937] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-pancancer-ridge | k-shot | 14 | 0.823 [0.716, 0.947] | Holm p = 1 | 691.89 | 42.50 |
+| scBIG-module-ridge | k-shot | 15 | 0.825 [0.718, 0.947] | Holm p = 1 | 632.45 | 25.75 |
+| scGPT-PCA-ridge | k-shot | 16 | 0.839 [0.752, 0.937] | Holm p = 1 | 666.01 | 42.83 |
+| NG-MC | k-shot | 17 | 0.857 [0.745, 0.986] | Holm p = 1 | 641.63 | 169.44 |
+| scPRINT-ridge | k-shot | 18 | 0.861 [0.765, 0.969] | Holm p = 1 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 19 | 0.899 [0.822, 0.984] | Holm p = 1 | 791.33 | 67.88 |
+| GEARS-fitness | k-shot | 20 | 0.919 [0.726, 1.164] | Holm p = 1 | 1211.15 | 255.48 |
+| ESM2-ridge | k-shot | 21 | 0.936 [0.823, 1.065] | Holm p = 1 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 22 | 0.980 [0.880, 1.090] | Holm p = 1 | 714.34 | 39.86 |
+| NetProp | k-shot | 23 | 0.999 [0.999, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| GenePert | k-shot | 24 | 1.166 [1.145, 1.189] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 25 | 1.637 [0.885, 3.031] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 50, Cas9
+
+10 labs, 10 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.525 [0.388, 0.670] |  | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 2 | 0.526 [0.388, 0.671] | Holm p = 1 | 559.36 | 25.59 |
+| MID | k-shot | 2 | 0.526 [0.388, 0.672] | Holm p = 1 | 558.13 | 27.03 |
+| MIN | k-shot | 4 | 0.528 [0.389, 0.676] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 4 | 0.528 [0.389, 0.677] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 6 | 0.533 [0.391, 0.686] | Holm p = 1 | 690.81 | 41.06 |
+| Opal-v1-API-K562 | k-shot | 7 | 0.549 [0.400, 0.707] | Holm p = 1 | 1071.80 | 33.64 |
+| scFoundation-ridge | k-shot | 7 | 0.549 [0.404, 0.706] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 9 | 0.566 [0.413, 0.737] | Holm p = 1 | 632.45 | 25.75 |
+| GeneCompass-ridge | k-shot | 10 | 0.573 [0.411, 0.761] | Holm p = 0.894531 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | k-shot | 11 | 0.579 [0.418, 0.779] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.597 [0.422, 0.817] | Holm p = 1 | 691.89 | 42.50 |
+| scGPT-human-ridge | k-shot | 13 | 0.601 [0.422, 0.836] | Holm p = 1 | 691.59 | 42.08 |
+| ESM2-ridge | k-shot | 14 | 0.640 [0.444, 0.905] | Holm p = 0.585938 | 690.54 | 39.58 |
+| NG-MC | k-shot | 15 | 0.647 [0.433, 0.966] | Holm p = 0.585938 | 641.63 | 169.44 |
+| Geneformer-104M-ridge | k-shot | 16 | 0.653 [0.455, 0.907] | Holm p = 0.894531 | 686.70 | 44.47 |
+| scPRINT-ridge | k-shot | 17 | 0.655 [0.445, 0.947] | Holm p = 0.585938 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 18 | 0.677 [0.477, 0.943] | Holm p = 0.585938 | 791.33 | 67.88 |
+| GenePT-ridge | k-shot | 19 | 0.681 [0.457, 0.988] | Holm p = 1 | 714.34 | 39.86 |
+| SCimilarity-ridge | k-shot | 20 | 0.682 [0.464, 0.989] | Holm p = 0.894531 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.684 [0.470, 0.984] | Holm p = 0.894531 | 666.01 | 42.83 |
+| GenePert | k-shot | 22 | 0.894 [0.556, 1.457] | Holm p = 0.585938 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 23 | 0.901 [0.540, 1.524] | Holm p = 0.894531 | 705.08 | 236.80 |
+| NetProp | k-shot | 24 | 0.993 [0.985, 0.998] | Holm p = 0.585938 | 567.59 | 73.19 |
+| GEARS-fitness | k-shot | 25 | 1.049 [0.606, 1.978] | Holm p = 0.585938 | 1211.15 | 255.48 |
+
+#### Development, k = 50, paired Cas9
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.021 [unavailable] |  | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 1 | 0.021 [unavailable] | Holm p = 1 | 559.36 | 25.59 |
+| MID | k-shot | 1 | 0.021 [unavailable] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 1 | 0.021 [unavailable] | Holm p = 1 | 1071.80 | 33.64 |
+| MIN | k-shot | 5 | 0.022 [unavailable] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 6 | 0.023 [unavailable] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 7 | 0.027 [unavailable] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 8 | 0.028 [unavailable] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.039 [unavailable] | Holm p = 1 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 10 | 0.046 [unavailable] | Holm p = 1 | 632.45 | 25.75 |
+| GeneCompass-ridge | k-shot | 11 | 0.052 [unavailable] | Holm p = 1 | 692.88 | 40.02 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.059 [unavailable] | Holm p = 1 | 691.89 | 42.50 |
+| scGPT-human-ridge | k-shot | 13 | 0.064 [unavailable] | Holm p = 1 | 691.59 | 42.08 |
+| ESM2-ridge | k-shot | 14 | 0.077 [unavailable] | Holm p = 1 | 690.54 | 39.58 |
+| scPRINT-ridge | k-shot | 15 | 0.078 [unavailable] | Holm p = 1 | 691.91 | 33.52 |
+| Geneformer-104M-ridge | k-shot | 16 | 0.081 [unavailable] | Holm p = 1 | 686.70 | 44.47 |
+| SCimilarity-ridge | k-shot | 17 | 0.084 [unavailable] | Holm p = 1 | 750.58 | 34.58 |
+| GenePT-ridge | k-shot | 18 | 0.109 [unavailable] | Holm p = 1 | 714.34 | 39.86 |
+| NG-MC | k-shot | 19 | 0.118 [unavailable] | Holm p = 1 | 641.63 | 169.44 |
+| AE-Linear | k-shot | 20 | 0.145 [unavailable] | Holm p = 1 | 791.33 | 67.88 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.175 [unavailable] | Holm p = 1 | 666.01 | 42.83 |
+| GenePert | k-shot | 22 | 0.391 [unavailable] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 23 | 0.528 [unavailable] | Holm p = 1 | 705.08 | 236.80 |
+| NetProp | k-shot | 24 | 0.889 [unavailable] | Holm p = 1 | 567.59 | 73.19 |
+| GEARS-fitness | k-shot | 25 | 1.226 [unavailable] | Holm p = 1 | 1211.15 | 255.48 |
+
+#### Retrospective SHEN26, k = 0, Cas9
+
+1 labs, 2 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 260.62 | 1.33 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| Opal-v1-API-K562 | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 719.59 | 2.55 |
+| scPRINT-ridge | 4 | 1.017 [0.990, 1.045] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-pancancer-ridge | 5 | 1.029 [0.997, 1.062] | Holm p = 1 | 413.54 | 2.47 |
+| ESM2-ridge | 6 | 1.033 [0.995, 1.072] | Holm p = 1 | 410.77 | 1.91 |
+| Geneformer-v2-ridge | 7 | 1.035 [0.998, 1.074] | Holm p = 1 | 415.00 | 2.58 |
+| GeneCompass-ridge | 8 | 1.043 [1.013, 1.074] | Holm p = 1 | 413.49 | 2.48 |
+| scGPT-human-ridge | 9 | 1.051 [1.029, 1.074] | Holm p = 1 | 414.30 | 2.41 |
+| UCE-33L-ridge | 10 | 1.052 [1.012, 1.093] | Holm p = 1 | 415.40 | 2.58 |
+| Singles-ridge | 10 | 1.052 [1.043, 1.062] | Holm p = 1 | 295.15 | 1.42 |
+| scFoundation-ridge | 12 | 1.059 [1.024, 1.096] | Holm p = 1 | 415.68 | 2.34 |
+| scBIG-module-ridge | 13 | 1.069 [1.051, 1.088] | Holm p = 1 | 369.09 | 2.70 |
+| ADD | 14 | 1.104 [1.041, 1.169] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | 15 | 1.124 [1.059, 1.193] | Holm p = 1 | 412.61 | 6.92 |
+| GEARS-fitness | 16 | 1.130 [1.116, 1.144] | Holm p = 1 | 835.38 | 18.81 |
+| GenePT-ridge | 17 | 1.138 [1.123, 1.154] | Holm p = 1 | 425.59 | 1.92 |
+| Geneformer-104M-ridge | 18 | 1.158 [1.065, 1.260] | Holm p = 1 | 436.43 | 2.72 |
+| SCimilarity-ridge | 19 | 1.193 [1.118, 1.274] | Holm p = 1 | 505.31 | 2.41 |
+| AE-Linear | 20 | 1.214 [1.125, 1.310] | Holm p = 1 | 542.74 | 3.41 |
+| scGPT-PCA-ridge | 21 | 1.216 [1.110, 1.333] | Holm p = 1 | 398.89 | 2.55 |
+| MIN | 22 | 1.296 [1.250, 1.344] | Holm p = 1 | 258.65 | 1.39 |
+| DeKegel-RF | 23 | 1.410 [1.283, 1.549] | Holm p = 1 | 402.19 | 8.39 |
+| GenePert | 24 | 1.579 [1.426, 1.748] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 5, Cas9
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MID | k-shot | 2 | 1.219 [1.125, 1.321] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 2 | 1.219 [1.125, 1.321] | Holm p = 1 | 719.59 | 2.55 |
+| MIN | k-shot | 4 | 1.236 [1.136, 1.344] | Holm p = 1 | 258.65 | 1.39 |
+| ADD | k-shot | 5 | 1.244 [1.149, 1.347] | Holm p = 1 | 258.21 | 1.38 |
+| Singles-ridge | k-shot | 6 | 1.251 [1.138, 1.375] | Holm p = 1 | 295.15 | 1.42 |
+| scBIG-module-ridge | k-shot | 7 | 1.256 [1.164, 1.356] | Holm p = 1 | 369.09 | 2.70 |
+| UCE-33L-ridge | k-shot | 8 | 1.267 [1.141, 1.407] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 8 | 1.267 [1.145, 1.403] | Holm p = 1 | 415.00 | 2.58 |
+| NG-MC | k-shot | 10 | 1.270 [1.173, 1.375] | Holm p = 1 | 412.61 | 6.92 |
+| scFoundation-ridge | k-shot | 11 | 1.271 [1.156, 1.397] | Holm p = 1 | 415.68 | 2.34 |
+| FS_LIN5_lam | k-shot | 12 | 1.281 [1.137, 1.444] | Holm p = 1 | 258.07 | 1.31 |
+| Geneformer-104M-ridge | k-shot | 13 | 1.284 [1.198, 1.376] | Holm p = 1 | 436.43 | 2.72 |
+| GeneCompass-ridge | k-shot | 14 | 1.285 [1.180, 1.399] | Holm p = 1 | 413.49 | 2.48 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.292 [1.172, 1.423] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 16 | 1.309 [1.197, 1.431] | Holm p = 1 | 414.30 | 2.41 |
+| DeKegel-RF | k-shot | 17 | 1.321 [1.252, 1.393] | Holm p = 1 | 402.19 | 8.39 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.328 [1.260, 1.400] | Holm p = 1 | 398.89 | 2.55 |
+| scPRINT-ridge | k-shot | 19 | 1.329 [1.205, 1.466] | Holm p = 1 | 414.61 | 2.23 |
+| SCimilarity-ridge | k-shot | 20 | 1.330 [1.243, 1.423] | Holm p = 1 | 505.31 | 2.41 |
+| ESM2-ridge | k-shot | 21 | 1.374 [1.241, 1.521] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.385 [1.292, 1.485] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.484 [1.365, 1.614] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.588 [1.533, 1.646] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.688 [1.564, 1.822] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 10, Cas9
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MID | k-shot | 2 | 1.167 [1.110, 1.226] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 2 | 1.167 [1.110, 1.226] | Holm p = 1 | 719.59 | 2.55 |
+| MIN | k-shot | 2 | 1.167 [1.107, 1.230] | Holm p = 1 | 258.65 | 1.39 |
+| ADD | k-shot | 5 | 1.177 [1.122, 1.235] | Holm p = 1 | 258.21 | 1.38 |
+| FS_LIN5_lam | k-shot | 6 | 1.190 [1.127, 1.257] | Holm p = 1 | 258.07 | 1.31 |
+| Singles-ridge | k-shot | 7 | 1.191 [1.132, 1.252] | Holm p = 1 | 295.15 | 1.42 |
+| UCE-33L-ridge | k-shot | 8 | 1.198 [1.134, 1.265] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 8 | 1.198 [1.138, 1.261] | Holm p = 1 | 415.00 | 2.58 |
+| NG-MC | k-shot | 10 | 1.203 [1.150, 1.259] | Holm p = 1 | 412.61 | 6.92 |
+| Geneformer-104M-ridge | k-shot | 11 | 1.207 [1.168, 1.246] | Holm p = 1 | 436.43 | 2.72 |
+| scBIG-module-ridge | k-shot | 11 | 1.207 [1.155, 1.262] | Holm p = 1 | 369.09 | 2.70 |
+| GeneCompass-ridge | k-shot | 13 | 1.212 [1.161, 1.265] | Holm p = 1 | 413.49 | 2.48 |
+| scFoundation-ridge | k-shot | 13 | 1.212 [1.148, 1.278] | Holm p = 1 | 415.68 | 2.34 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.217 [1.162, 1.276] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 16 | 1.234 [1.190, 1.278] | Holm p = 1 | 414.30 | 2.41 |
+| scGPT-PCA-ridge | k-shot | 17 | 1.239 [1.186, 1.293] | Holm p = 1 | 398.89 | 2.55 |
+| DeKegel-RF | k-shot | 18 | 1.241 [1.197, 1.288] | Holm p = 1 | 402.19 | 8.39 |
+| SCimilarity-ridge | k-shot | 19 | 1.242 [1.196, 1.290] | Holm p = 1 | 505.31 | 2.41 |
+| scPRINT-ridge | k-shot | 20 | 1.247 [1.197, 1.299] | Holm p = 1 | 414.61 | 2.23 |
+| ESM2-ridge | k-shot | 21 | 1.280 [1.209, 1.356] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.327 [1.280, 1.377] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.426 [1.357, 1.498] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.471 [1.451, 1.491] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.522 [1.465, 1.581] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 20, Cas9
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MIN | k-shot | 2 | 1.101 [1.042, 1.164] | Holm p = 1 | 258.65 | 1.39 |
+| MID | k-shot | 3 | 1.102 [1.043, 1.165] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 1.102 [1.043, 1.165] | Holm p = 1 | 719.59 | 2.55 |
+| ADD | k-shot | 5 | 1.106 [1.047, 1.168] | Holm p = 1 | 258.21 | 1.38 |
+| FS_LIN5_lam | k-shot | 6 | 1.109 [1.039, 1.184] | Holm p = 1 | 258.07 | 1.31 |
+| Singles-ridge | k-shot | 7 | 1.110 [1.045, 1.179] | Holm p = 1 | 295.15 | 1.42 |
+| UCE-33L-ridge | k-shot | 8 | 1.117 [1.052, 1.186] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 9 | 1.118 [1.054, 1.186] | Holm p = 1 | 415.00 | 2.58 |
+| GeneCompass-ridge | k-shot | 10 | 1.126 [1.062, 1.193] | Holm p = 1 | 413.49 | 2.48 |
+| scFoundation-ridge | k-shot | 11 | 1.127 [1.062, 1.196] | Holm p = 1 | 415.68 | 2.34 |
+| scBIG-module-ridge | k-shot | 12 | 1.130 [1.074, 1.189] | Holm p = 1 | 369.09 | 2.70 |
+| NG-MC | k-shot | 13 | 1.140 [1.076, 1.207] | Holm p = 1 | 412.61 | 6.92 |
+| Geneformer-104M-ridge | k-shot | 14 | 1.142 [1.095, 1.192] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.145 [1.088, 1.204] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 16 | 1.147 [1.098, 1.198] | Holm p = 1 | 414.30 | 2.41 |
+| scPRINT-ridge | k-shot | 17 | 1.163 [1.115, 1.212] | Holm p = 1 | 414.61 | 2.23 |
+| SCimilarity-ridge | k-shot | 18 | 1.171 [1.119, 1.225] | Holm p = 1 | 505.31 | 2.41 |
+| DeKegel-RF | k-shot | 19 | 1.172 [1.120, 1.227] | Holm p = 1 | 402.19 | 8.39 |
+| scGPT-PCA-ridge | k-shot | 20 | 1.180 [1.136, 1.225] | Holm p = 1 | 398.89 | 2.55 |
+| ESM2-ridge | k-shot | 21 | 1.201 [1.135, 1.271] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.242 [1.207, 1.278] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.307 [1.262, 1.354] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.343 [1.338, 1.347] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.429 [1.402, 1.457] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 50, Cas9
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MIN | k-shot | 1 | 0.966 [0.934, 0.998] |  | 258.65 | 1.39 |
+| FS_LIN5_lam | k-shot | 1 | 0.966 [0.933, 0.999] | Holm p = 1 | 258.07 | 1.31 |
+| MID | k-shot | 3 | 0.967 [0.936, 0.998] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 0.967 [0.936, 0.998] | Holm p = 1 | 719.59 | 2.55 |
+| Singles-ridge | k-shot | 5 | 0.968 [0.937, 0.999] | Holm p = 1 | 295.15 | 1.42 |
+| ADD | k-shot | 5 | 0.968 [0.938, 0.999] | Holm p = 1 | 258.21 | 1.38 |
+| UCE-33L-ridge | k-shot | 7 | 0.973 [0.939, 1.008] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.975 [0.939, 1.013] | Holm p = 1 | 415.00 | 2.58 |
+| scFoundation-ridge | k-shot | 9 | 0.981 [0.952, 1.012] | Holm p = 1 | 415.68 | 2.34 |
+| GeneCompass-ridge | k-shot | 10 | 0.982 [0.952, 1.013] | Holm p = 1 | 413.49 | 2.48 |
+| scBIG-module-ridge | k-shot | 11 | 0.986 [0.955, 1.017] | Holm p = 1 | 369.09 | 2.70 |
+| NG-MC | k-shot | 12 | 0.993 [0.958, 1.029] | Holm p = 1 | 412.61 | 6.92 |
+| Geneformer-104M-ridge | k-shot | 13 | 0.996 [0.975, 1.019] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-pancancer-ridge | k-shot | 14 | 0.997 [0.967, 1.027] | Holm p = 1 | 413.54 | 2.47 |
+| NetProp | k-shot | 15 | 0.999 [0.999, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| scGPT-human-ridge | k-shot | 16 | 1.003 [0.979, 1.027] | Holm p = 1 | 414.30 | 2.41 |
+| scPRINT-ridge | k-shot | 17 | 1.016 [0.992, 1.041] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.032 [1.011, 1.054] | Holm p = 1 | 398.89 | 2.55 |
+| SCimilarity-ridge | k-shot | 19 | 1.035 [0.998, 1.073] | Holm p = 1 | 505.31 | 2.41 |
+| DeKegel-RF | k-shot | 19 | 1.035 [1.015, 1.055] | Holm p = 1 | 402.19 | 8.39 |
+| ESM2-ridge | k-shot | 21 | 1.051 [1.012, 1.092] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 22 | 1.090 [1.076, 1.103] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.149 [1.118, 1.181] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.212 [1.205, 1.218] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.252 [1.252, 1.253] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Locked test, k = 0, Cas9
+
+1 labs, 1 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MIN | 1 | 0.674 [unavailable] |  | 351.06 | 8.22 |
+| MID | 2 | 1.000 [unavailable] | Holm p = 1 | 350.75 | 8.98 |
+| NetProp | 2 | 1.000 [unavailable] | Holm p = 1 | 364.56 | 104.00 |
+| Opal-v1-API-K562 | 4 | 1.004 [unavailable] | Holm p = 1 | 836.21 | 28.92 |
+| GEARS-fitness | 5 | 1.005 [unavailable] | Holm p = 1 | 925.56 | 42.97 |
+| DeKegel-RF | 6 | 1.367 [unavailable] | Holm p = 1 | 495.46 | 114.06 |
+| scBIG-module-ridge | 7 | 1.406 [unavailable] | Holm p = 1 | 461.85 | 13.89 |
+| Singles-ridge | 8 | 1.431 [unavailable] | Holm p = 1 | 387.49 | 8.94 |
+| GenePert | 9 | 1.452 [unavailable] | Holm p = 1 | 887.64 | 249.22 |
+| Geneformer-104M-ridge | 10 | 1.600 [unavailable] | Holm p = 1 | 528.39 | 18.08 |
+| AE-Linear | 11 | 1.601 [unavailable] | Holm p = 1 | 635.81 | 19.78 |
+| SCimilarity-ridge | 12 | 1.614 [unavailable] | Holm p = 1 | 598.80 | 14.34 |
+| scGPT-PCA-ridge | 13 | 1.635 [unavailable] | Holm p = 1 | 491.12 | 18.83 |
+| NG-MC | 14 | 1.647 [unavailable] | Holm p = 1 | 487.06 | 22.77 |
+| ADD | 15 | 1.651 [unavailable] | Holm p = 1 | 350.35 | 8.28 |
+| GenePT-ridge | 16 | 1.739 [unavailable] | Holm p = 1 | 518.05 | 16.77 |
+| ESM2-ridge | 17 | 1.814 [unavailable] | Holm p = 1 | 505.91 | 17.05 |
+| scGPT-human-ridge | 18 | 1.868 [unavailable] | Holm p = 1 | 510.16 | 17.02 |
+| scGPT-pancancer-ridge | 19 | 1.871 [unavailable] | Holm p = 1 | 508.79 | 17.48 |
+| scPRINT-ridge | 20 | 1.887 [unavailable] | Holm p = 1 | 510.15 | 17.31 |
+| Geneformer-v2-ridge | 21 | 1.921 [unavailable] | Holm p = 1 | 510.18 | 18.09 |
+| GeneCompass-ridge | 22 | 1.937 [unavailable] | Holm p = 1 | 509.44 | 18.20 |
+| UCE-33L-ridge | 23 | 1.971 [unavailable] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | 24 | 1.976 [unavailable] | Holm p = 1 | 510.18 | 17.17 |
+
+#### Locked test, k = 0, paired Cas9
+
+3 labs, 30 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 350.75 | 8.98 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| ADD | 3 | 1.002 [0.424, 1.662] | Holm p = 1 | 350.35 | 8.28 |
+| NG-MC | 4 | 1.008 [0.430, 1.669] | Holm p = 1 | 487.06 | 22.77 |
+| Opal-v1-API-K562 | 5 | 1.086 [1.000, 1.261] | Holm p = 1 | 836.21 | 28.92 |
+| scGPT-PCA-ridge | 6 | 1.251 [0.845, 1.743] | Holm p = 1 | 491.12 | 18.83 |
+| AE-Linear | 7 | 1.275 [0.843, 1.753] | Holm p = 1 | 635.81 | 19.78 |
+| Geneformer-104M-ridge | 8 | 1.361 [0.983, 1.891] | Holm p = 1 | 528.39 | 18.08 |
+| SCimilarity-ridge | 9 | 1.366 [1.033, 1.762] | Holm p = 1 | 598.80 | 14.34 |
+| MIN | 10 | 1.543 [0.901, 2.830] | Holm p = 1 | 351.06 | 8.22 |
+| Singles-ridge | 11 | 1.641 [0.922, 2.725] | Holm p = 1 | 387.49 | 8.94 |
+| scBIG-module-ridge | 12 | 1.826 [0.971, 3.168] | Holm p = 1 | 461.85 | 13.89 |
+| ESM2-ridge | 13 | 2.058 [1.327, 4.314] | Holm p = 1 | 505.91 | 17.05 |
+| GenePT-ridge | 14 | 2.084 [1.305, 4.325] | Holm p = 1 | 518.05 | 16.77 |
+| scPRINT-ridge | 15 | 2.085 [1.384, 4.319] | Holm p = 1 | 510.15 | 17.31 |
+| scGPT-pancancer-ridge | 16 | 2.096 [1.408, 4.213] | Holm p = 1 | 508.79 | 17.48 |
+| DeKegel-RF | 17 | 2.119 [1.236, 3.261] | Holm p = 1 | 495.46 | 114.06 |
+| scGPT-human-ridge | 18 | 2.134 [1.409, 4.386] | Holm p = 1 | 510.16 | 17.02 |
+| Geneformer-v2-ridge | 19 | 2.180 [1.426, 4.514] | Holm p = 1 | 510.18 | 18.09 |
+| GenePert | 20 | 2.216 [1.112, 3.662] | Holm p = 1 | 887.64 | 249.22 |
+| GeneCompass-ridge | 21 | 2.221 [1.431, 4.715] | Holm p = 1 | 509.44 | 18.20 |
+| UCE-33L-ridge | 22 | 2.225 [1.437, 4.651] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | 23 | 2.233 [1.430, 4.736] | Holm p = 1 | 510.18 | 17.17 |
+| GEARS-fitness | 24 | 2.618 [1.553, 6.000] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 5, Cas9
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| Singles-ridge | k-shot | 1 | 0.264 [unavailable] |  | 387.49 | 8.94 |
+| ESM2-ridge | k-shot | 2 | 0.267 [unavailable] | Holm p = 1 | 505.91 | 17.05 |
+| Geneformer-v2-ridge | k-shot | 3 | 0.269 [unavailable] | Holm p = 1 | 510.18 | 18.09 |
+| scBIG-module-ridge | k-shot | 4 | 0.270 [unavailable] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-pancancer-ridge | k-shot | 5 | 0.271 [unavailable] | Holm p = 1 | 508.79 | 17.48 |
+| scGPT-human-ridge | k-shot | 5 | 0.271 [unavailable] | Holm p = 1 | 510.16 | 17.02 |
+| UCE-33L-ridge | k-shot | 7 | 0.273 [unavailable] | Holm p = 1 | 509.94 | 17.98 |
+| GeneCompass-ridge | k-shot | 7 | 0.273 [unavailable] | Holm p = 1 | 509.44 | 18.20 |
+| scFoundation-ridge | k-shot | 9 | 0.275 [unavailable] | Holm p = 1 | 510.18 | 17.17 |
+| scPRINT-ridge | k-shot | 10 | 0.277 [unavailable] | Holm p = 1 | 510.15 | 17.31 |
+| ADD | k-shot | 11 | 0.278 [unavailable] | Holm p = 1 | 350.35 | 8.28 |
+| NG-MC | k-shot | 11 | 0.278 [unavailable] | Holm p = 1 | 487.06 | 22.77 |
+| AE-Linear | k-shot | 13 | 0.283 [unavailable] | Holm p = 1 | 635.81 | 19.78 |
+| MID | k-shot | 14 | 0.291 [unavailable] | Holm p = 1 | 350.75 | 8.98 |
+| GenePT-ridge | k-shot | 15 | 0.293 [unavailable] | Holm p = 1 | 518.05 | 16.77 |
+| Opal-v1-API-K562 | k-shot | 16 | 0.294 [unavailable] | Holm p = 1 | 836.21 | 28.92 |
+| Geneformer-104M-ridge | k-shot | 17 | 0.295 [unavailable] | Holm p = 1 | 528.39 | 18.08 |
+| FS_LIN5_lam | k-shot | 18 | 0.297 [unavailable] | Holm p = 1 | 350.47 | 8.17 |
+| SCimilarity-ridge | k-shot | 19 | 0.300 [unavailable] | Holm p = 1 | 598.80 | 14.34 |
+| scGPT-PCA-ridge | k-shot | 20 | 0.308 [unavailable] | Holm p = 1 | 491.12 | 18.83 |
+| MIN | k-shot | 21 | 0.311 [unavailable] | Holm p = 1 | 351.06 | 8.22 |
+| GenePert | k-shot | 22 | 0.329 [unavailable] | Holm p = 1 | 887.64 | 249.22 |
+| DeKegel-RF | k-shot | 23 | 0.341 [unavailable] | Holm p = 1 | 495.46 | 114.06 |
+| GEARS-fitness | k-shot | 24 | 0.565 [unavailable] | Holm p = 1 | 925.56 | 42.97 |
+| NetProp | k-shot | 25 | 1.000 [unavailable] | Holm p = 1 | 364.56 | 104.00 |
+
+#### Locked test, k = 5, paired Cas9
+
+3 labs, 30 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.930 [0.635, 1.280] |  | 350.35 | 8.28 |
+| NG-MC | k-shot | 2 | 0.968 [0.646, 1.364] | Holm p = 1 | 487.06 | 22.77 |
+| MID | k-shot | 3 | 0.986 [0.787, 1.268] | Holm p = 1 | 350.75 | 8.98 |
+| NetProp | k-shot | 4 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| Singles-ridge | k-shot | 5 | 1.070 [0.898, 1.302] | Holm p = 1 | 387.49 | 8.94 |
+| Opal-v1-API-K562 | k-shot | 6 | 1.074 [0.919, 1.279] | Holm p = 1 | 836.21 | 28.92 |
+| UCE-33L-ridge | k-shot | 7 | 1.118 [0.981, 1.324] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 8 | 1.130 [0.992, 1.346] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 9 | 1.174 [1.038, 1.366] | Holm p = 1 | 510.18 | 18.09 |
+| scGPT-human-ridge | k-shot | 10 | 1.227 [1.085, 1.397] | Holm p = 1 | 510.16 | 17.02 |
+| MIN | k-shot | 11 | 1.230 [1.002, 1.436] | Holm p = 1 | 351.06 | 8.22 |
+| scGPT-pancancer-ridge | k-shot | 12 | 1.236 [1.083, 1.433] | Holm p = 1 | 508.79 | 17.48 |
+| GeneCompass-ridge | k-shot | 13 | 1.293 [1.113, 1.435] | Holm p = 1 | 509.44 | 18.20 |
+| AE-Linear | k-shot | 14 | 1.307 [1.088, 1.568] | Holm p = 1 | 635.81 | 19.78 |
+| scGPT-PCA-ridge | k-shot | 15 | 1.357 [1.119, 1.544] | Holm p = 1 | 491.12 | 18.83 |
+| Geneformer-104M-ridge | k-shot | 16 | 1.360 [1.149, 1.515] | Holm p = 1 | 528.39 | 18.08 |
+| SCimilarity-ridge | k-shot | 17 | 1.384 [1.108, 1.648] | Holm p = 1 | 598.80 | 14.34 |
+| ESM2-ridge | k-shot | 18 | 1.392 [1.204, 1.545] | Holm p = 1 | 505.91 | 17.05 |
+| scPRINT-ridge | k-shot | 19 | 1.406 [1.200, 1.561] | Holm p = 1 | 510.15 | 17.31 |
+| FS_LIN5_lam | k-shot | 20 | 1.416 [1.187, 1.667] | Holm p = 1 | 350.47 | 8.17 |
+| scBIG-module-ridge | k-shot | 21 | 1.428 [1.159, 1.633] | Holm p = 1 | 461.85 | 13.89 |
+| GenePT-ridge | k-shot | 22 | 1.575 [1.323, 1.773] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 23 | 1.940 [1.659, 2.258] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 24 | 2.218 [1.497, 2.950] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 3.109 [2.173, 5.534] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 10, Cas9
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| scGPT-pancancer-ridge | k-shot | 1 | 0.279 [unavailable] |  | 508.79 | 17.48 |
+| scPRINT-ridge | k-shot | 2 | 0.280 [unavailable] | Holm p = 1 | 510.15 | 17.31 |
+| scGPT-human-ridge | k-shot | 3 | 0.283 [unavailable] | Holm p = 1 | 510.16 | 17.02 |
+| Singles-ridge | k-shot | 4 | 0.291 [unavailable] | Holm p = 1 | 387.49 | 8.94 |
+| GeneCompass-ridge | k-shot | 5 | 0.292 [unavailable] | Holm p = 1 | 509.44 | 18.20 |
+| UCE-33L-ridge | k-shot | 5 | 0.292 [unavailable] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 5 | 0.292 [unavailable] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.293 [unavailable] | Holm p = 1 | 510.18 | 18.09 |
+| FS_LIN5_lam | k-shot | 9 | 0.295 [unavailable] | Holm p = 1 | 350.47 | 8.17 |
+| ESM2-ridge | k-shot | 10 | 0.296 [unavailable] | Holm p = 1 | 505.91 | 17.05 |
+| ADD | k-shot | 11 | 0.299 [unavailable] | Holm p = 1 | 350.35 | 8.28 |
+| NG-MC | k-shot | 12 | 0.300 [unavailable] | Holm p = 1 | 487.06 | 22.77 |
+| SCimilarity-ridge | k-shot | 13 | 0.301 [unavailable] | Holm p = 1 | 598.80 | 14.34 |
+| MID | k-shot | 14 | 0.302 [unavailable] | Holm p = 1 | 350.75 | 8.98 |
+| scBIG-module-ridge | k-shot | 15 | 0.303 [unavailable] | Holm p = 1 | 461.85 | 13.89 |
+| Opal-v1-API-K562 | k-shot | 16 | 0.305 [unavailable] | Holm p = 1 | 836.21 | 28.92 |
+| AE-Linear | k-shot | 16 | 0.305 [unavailable] | Holm p = 1 | 635.81 | 19.78 |
+| GenePT-ridge | k-shot | 18 | 0.306 [unavailable] | Holm p = 1 | 518.05 | 16.77 |
+| MIN | k-shot | 18 | 0.306 [unavailable] | Holm p = 1 | 351.06 | 8.22 |
+| scGPT-PCA-ridge | k-shot | 20 | 0.312 [unavailable] | Holm p = 1 | 491.12 | 18.83 |
+| Geneformer-104M-ridge | k-shot | 21 | 0.315 [unavailable] | Holm p = 1 | 528.39 | 18.08 |
+| DeKegel-RF | k-shot | 22 | 0.343 [unavailable] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 23 | 0.344 [unavailable] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 24 | 0.481 [unavailable] | Holm p = 1 | 925.56 | 42.97 |
+| NetProp | k-shot | 25 | 0.999 [unavailable] | Holm p = 1 | 364.56 | 104.00 |
+
+#### Locked test, k = 10, paired Cas9
+
+3 labs, 30 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.794 [0.543, 1.070] |  | 350.35 | 8.28 |
+| MID | k-shot | 2 | 0.806 [0.569, 1.085] | Holm p = 1 | 350.75 | 8.98 |
+| Singles-ridge | k-shot | 3 | 0.820 [0.577, 1.081] | Holm p = 1 | 387.49 | 8.94 |
+| NG-MC | k-shot | 4 | 0.838 [0.554, 1.147] | Holm p = 1 | 487.06 | 22.77 |
+| UCE-33L-ridge | k-shot | 5 | 0.854 [0.629, 1.103] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 6 | 0.871 [0.663, 1.100] | Holm p = 1 | 510.18 | 17.17 |
+| Opal-v1-API-K562 | k-shot | 7 | 0.888 [0.748, 1.099] | Holm p = 1 | 836.21 | 28.92 |
+| MIN | k-shot | 8 | 0.901 [0.755, 1.122] | Holm p = 1 | 351.06 | 8.22 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.912 [0.723, 1.143] | Holm p = 1 | 510.18 | 18.09 |
+| scGPT-pancancer-ridge | k-shot | 10 | 0.960 [0.788, 1.187] | Holm p = 1 | 508.79 | 17.48 |
+| GeneCompass-ridge | k-shot | 11 | 0.973 [0.855, 1.149] | Holm p = 1 | 509.44 | 18.20 |
+| FS_LIN5_lam | k-shot | 12 | 0.978 [0.867, 1.123] | Holm p = 1 | 350.47 | 8.17 |
+| scGPT-human-ridge | k-shot | 13 | 0.984 [0.870, 1.155] | Holm p = 1 | 510.16 | 17.02 |
+| NetProp | k-shot | 14 | 1.000 [0.999, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| scPRINT-ridge | k-shot | 15 | 1.095 [0.978, 1.224] | Holm p = 1 | 510.15 | 17.31 |
+| AE-Linear | k-shot | 16 | 1.100 [0.941, 1.290] | Holm p = 1 | 635.81 | 19.78 |
+| ESM2-ridge | k-shot | 17 | 1.101 [0.996, 1.226] | Holm p = 1 | 505.91 | 17.05 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.130 [0.977, 1.288] | Holm p = 1 | 491.12 | 18.83 |
+| Geneformer-104M-ridge | k-shot | 19 | 1.145 [0.991, 1.261] | Holm p = 1 | 528.39 | 18.08 |
+| scBIG-module-ridge | k-shot | 20 | 1.181 [0.980, 1.341] | Holm p = 1 | 461.85 | 13.89 |
+| SCimilarity-ridge | k-shot | 21 | 1.193 [0.957, 1.462] | Holm p = 1 | 598.80 | 14.34 |
+| GenePT-ridge | k-shot | 22 | 1.273 [1.099, 1.404] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 23 | 1.782 [1.472, 2.069] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 24 | 1.873 [1.279, 2.623] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 2.825 [1.936, 5.192] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 20, Cas9
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| scGPT-human-ridge | k-shot | 1 | 0.183 [unavailable] |  | 510.16 | 17.02 |
+| ESM2-ridge | k-shot | 1 | 0.183 [unavailable] | Holm p = 1 | 505.91 | 17.05 |
+| Geneformer-v2-ridge | k-shot | 3 | 0.186 [unavailable] | Holm p = 1 | 510.18 | 18.09 |
+| FS_LIN5_lam | k-shot | 3 | 0.186 [unavailable] | Holm p = 1 | 350.47 | 8.17 |
+| scGPT-pancancer-ridge | k-shot | 3 | 0.186 [unavailable] | Holm p = 1 | 508.79 | 17.48 |
+| Singles-ridge | k-shot | 3 | 0.186 [unavailable] | Holm p = 1 | 387.49 | 8.94 |
+| scPRINT-ridge | k-shot | 3 | 0.186 [unavailable] | Holm p = 1 | 510.15 | 17.31 |
+| UCE-33L-ridge | k-shot | 3 | 0.186 [unavailable] | Holm p = 1 | 509.94 | 17.98 |
+| ADD | k-shot | 9 | 0.187 [unavailable] | Holm p = 1 | 350.35 | 8.28 |
+| MID | k-shot | 9 | 0.187 [unavailable] | Holm p = 1 | 350.75 | 8.98 |
+| MIN | k-shot | 11 | 0.188 [unavailable] | Holm p = 1 | 351.06 | 8.22 |
+| GeneCompass-ridge | k-shot | 11 | 0.188 [unavailable] | Holm p = 1 | 509.44 | 18.20 |
+| Opal-v1-API-K562 | k-shot | 13 | 0.191 [unavailable] | Holm p = 1 | 836.21 | 28.92 |
+| NG-MC | k-shot | 13 | 0.191 [unavailable] | Holm p = 1 | 487.06 | 22.77 |
+| GenePT-ridge | k-shot | 13 | 0.191 [unavailable] | Holm p = 1 | 518.05 | 16.77 |
+| scFoundation-ridge | k-shot | 16 | 0.192 [unavailable] | Holm p = 1 | 510.18 | 17.17 |
+| SCimilarity-ridge | k-shot | 17 | 0.193 [unavailable] | Holm p = 1 | 598.80 | 14.34 |
+| Geneformer-104M-ridge | k-shot | 17 | 0.193 [unavailable] | Holm p = 1 | 528.39 | 18.08 |
+| AE-Linear | k-shot | 19 | 0.197 [unavailable] | Holm p = 1 | 635.81 | 19.78 |
+| scBIG-module-ridge | k-shot | 20 | 0.198 [unavailable] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.207 [unavailable] | Holm p = 1 | 491.12 | 18.83 |
+| DeKegel-RF | k-shot | 22 | 0.217 [unavailable] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 23 | 0.227 [unavailable] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 24 | 0.342 [unavailable] | Holm p = 1 | 925.56 | 42.97 |
+| NetProp | k-shot | 25 | 0.999 [unavailable] | Holm p = 1 | 364.56 | 104.00 |
+
+#### Locked test, k = 20, paired Cas9
+
+3 labs, 30 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| Singles-ridge | k-shot | 1 | 0.717 [0.518, 0.946] |  | 387.49 | 8.94 |
+| ADD | k-shot | 2 | 0.721 [0.532, 0.943] | Holm p = 1 | 350.35 | 8.28 |
+| MID | k-shot | 3 | 0.724 [0.537, 0.950] | Holm p = 1 | 350.75 | 8.98 |
+| FS_LIN5_lam | k-shot | 4 | 0.735 [0.550, 0.965] | Holm p = 1 | 350.47 | 8.17 |
+| UCE-33L-ridge | k-shot | 5 | 0.744 [0.562, 0.962] | Holm p = 1 | 509.94 | 17.98 |
+| MIN | k-shot | 6 | 0.754 [0.598, 0.961] | Holm p = 1 | 351.06 | 8.22 |
+| NG-MC | k-shot | 7 | 0.757 [0.536, 1.005] | Holm p = 1 | 487.06 | 22.77 |
+| scFoundation-ridge | k-shot | 7 | 0.757 [0.598, 0.955] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.789 [0.641, 0.988] | Holm p = 1 | 510.18 | 18.09 |
+| Opal-v1-API-K562 | k-shot | 10 | 0.791 [0.689, 0.962] | Holm p = 1 | 836.21 | 28.92 |
+| GeneCompass-ridge | k-shot | 11 | 0.833 [0.725, 1.009] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 12 | 0.841 [0.724, 1.019] | Holm p = 1 | 510.16 | 17.02 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.871 [0.758, 1.039] | Holm p = 1 | 508.79 | 17.48 |
+| scPRINT-ridge | k-shot | 14 | 0.928 [0.819, 1.073] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | k-shot | 15 | 0.973 [0.854, 1.083] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 16 | 0.989 [0.823, 1.142] | Holm p = 1 | 635.81 | 19.78 |
+| NetProp | k-shot | 17 | 0.999 [0.998, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.017 [0.850, 1.167] | Holm p = 1 | 491.12 | 18.83 |
+| scBIG-module-ridge | k-shot | 19 | 1.019 [0.831, 1.163] | Holm p = 1 | 461.85 | 13.89 |
+| SCimilarity-ridge | k-shot | 20 | 1.037 [0.833, 1.258] | Holm p = 1 | 598.80 | 14.34 |
+| Geneformer-104M-ridge | k-shot | 21 | 1.042 [0.858, 1.219] | Holm p = 1 | 528.39 | 18.08 |
+| GenePT-ridge | k-shot | 22 | 1.113 [0.922, 1.258] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 23 | 1.507 [1.246, 1.758] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 24 | 1.707 [1.104, 2.602] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 2.363 [1.626, 4.309] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 50, Cas9
+
+1 labs, 1 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| scGPT-human-ridge | k-shot | 1 | 0.145 [unavailable] |  | 510.16 | 17.02 |
+| Singles-ridge | k-shot | 1 | 0.145 [unavailable] | Holm p = 1 | 387.49 | 8.94 |
+| ADD | k-shot | 1 | 0.145 [unavailable] | Holm p = 1 | 350.35 | 8.28 |
+| FS_LIN5_lam | k-shot | 4 | 0.146 [unavailable] | Holm p = 1 | 350.47 | 8.17 |
+| MID | k-shot | 4 | 0.146 [unavailable] | Holm p = 1 | 350.75 | 8.98 |
+| UCE-33L-ridge | k-shot | 4 | 0.146 [unavailable] | Holm p = 1 | 509.94 | 17.98 |
+| MIN | k-shot | 4 | 0.146 [unavailable] | Holm p = 1 | 351.06 | 8.22 |
+| scFoundation-ridge | k-shot | 4 | 0.146 [unavailable] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.147 [unavailable] | Holm p = 1 | 510.18 | 18.09 |
+| NG-MC | k-shot | 9 | 0.147 [unavailable] | Holm p = 1 | 487.06 | 22.77 |
+| scGPT-pancancer-ridge | k-shot | 9 | 0.147 [unavailable] | Holm p = 1 | 508.79 | 17.48 |
+| ESM2-ridge | k-shot | 9 | 0.147 [unavailable] | Holm p = 1 | 505.91 | 17.05 |
+| GeneCompass-ridge | k-shot | 13 | 0.148 [unavailable] | Holm p = 1 | 509.44 | 18.20 |
+| Opal-v1-API-K562 | k-shot | 14 | 0.149 [unavailable] | Holm p = 1 | 836.21 | 28.92 |
+| scPRINT-ridge | k-shot | 15 | 0.150 [unavailable] | Holm p = 1 | 510.15 | 17.31 |
+| GenePT-ridge | k-shot | 15 | 0.150 [unavailable] | Holm p = 1 | 518.05 | 16.77 |
+| AE-Linear | k-shot | 17 | 0.151 [unavailable] | Holm p = 1 | 635.81 | 19.78 |
+| SCimilarity-ridge | k-shot | 17 | 0.151 [unavailable] | Holm p = 1 | 598.80 | 14.34 |
+| Geneformer-104M-ridge | k-shot | 19 | 0.153 [unavailable] | Holm p = 1 | 528.39 | 18.08 |
+| scBIG-module-ridge | k-shot | 19 | 0.153 [unavailable] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.158 [unavailable] | Holm p = 1 | 491.12 | 18.83 |
+| DeKegel-RF | k-shot | 22 | 0.168 [unavailable] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 23 | 0.170 [unavailable] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 24 | 0.295 [unavailable] | Holm p = 1 | 925.56 | 42.97 |
+| NetProp | k-shot | 25 | 0.997 [unavailable] | Holm p = 1 | 364.56 | 104.00 |
+
+#### Locked test, k = 50, paired Cas9
+
+3 labs, 30 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.627 [0.450, 0.834] |  | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 2 | 0.628 [0.452, 0.835] | Holm p = 1 | 387.49 | 8.94 |
+| MID | k-shot | 3 | 0.630 [0.454, 0.836] | Holm p = 1 | 350.75 | 8.98 |
+| MIN | k-shot | 4 | 0.636 [0.465, 0.839] | Holm p = 1 | 351.06 | 8.22 |
+| FS_LIN5_lam | k-shot | 5 | 0.638 [0.468, 0.841] | Holm p = 1 | 350.47 | 8.17 |
+| UCE-33L-ridge | k-shot | 6 | 0.651 [0.486, 0.852] | Holm p = 1 | 509.94 | 17.98 |
+| NG-MC | k-shot | 7 | 0.664 [0.465, 0.890] | Holm p = 1 | 487.06 | 22.77 |
+| scFoundation-ridge | k-shot | 8 | 0.669 [0.527, 0.848] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.702 [0.585, 0.878] | Holm p = 1 | 510.18 | 18.09 |
+| Opal-v1-API-K562 | k-shot | 10 | 0.703 [0.612, 0.852] | Holm p = 1 | 836.21 | 28.92 |
+| GeneCompass-ridge | k-shot | 11 | 0.734 [0.637, 0.895] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 12 | 0.751 [0.656, 0.905] | Holm p = 1 | 510.16 | 17.02 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.754 [0.654, 0.922] | Holm p = 1 | 508.79 | 17.48 |
+| scPRINT-ridge | k-shot | 14 | 0.834 [0.731, 0.949] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | k-shot | 15 | 0.860 [0.754, 0.958] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 16 | 0.861 [0.719, 1.006] | Holm p = 1 | 635.81 | 19.78 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.889 [0.745, 1.027] | Holm p = 1 | 491.12 | 18.83 |
+| scBIG-module-ridge | k-shot | 18 | 0.894 [0.723, 1.038] | Holm p = 1 | 461.85 | 13.89 |
+| Geneformer-104M-ridge | k-shot | 19 | 0.909 [0.757, 1.033] | Holm p = 1 | 528.39 | 18.08 |
+| SCimilarity-ridge | k-shot | 20 | 0.916 [0.736, 1.101] | Holm p = 1 | 598.80 | 14.34 |
+| GenePT-ridge | k-shot | 21 | 0.969 [0.810, 1.097] | Holm p = 1 | 518.05 | 16.77 |
+| NetProp | k-shot | 22 | 0.998 [0.996, 0.999] | Holm p = 1 | 364.56 | 104.00 |
+| DeKegel-RF | k-shot | 23 | 1.354 [1.097, 1.589] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 24 | 1.449 [0.972, 2.009] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 2.079 [1.468, 3.598] | Holm p = 1 | 925.56 | 42.97 |
+
+</details>
+
+<details>
+<summary>Single-effect variance by track and budget</summary>
+
+#### Development, k = 0, high
+
+17 labs, 17 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 558.13 | 27.03 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| MIN | 3 | 1.057 [0.717, 1.539] | Holm p = 1 | 558.55 | 26.67 |
+| Opal-v1-API-K562 | 4 | 1.082 [0.923, 1.302] | Holm p = 1 | 1071.80 | 33.64 |
+| Singles-ridge | 5 | 1.336 [1.076, 1.705] | Holm p = 1 | 559.36 | 25.59 |
+| scBIG-module-ridge | 6 | 1.351 [1.084, 1.733] | Holm p = 1 | 632.45 | 25.75 |
+| ADD | 7 | 1.462 [1.105, 1.946] | Holm p = 1 | 557.59 | 26.77 |
+| GEARS-fitness | 8 | 1.482 [1.107, 2.037] | Holm p = 1 | 1211.15 | 255.48 |
+| Geneformer-104M-ridge | 9 | 1.532 [1.123, 2.112] | Holm p = 1 | 686.70 | 44.47 |
+| SCimilarity-ridge | 10 | 1.600 [1.200, 2.173] | Holm p = 1 | 750.58 | 34.58 |
+| UCE-33L-ridge | 11 | 1.625 [1.258, 2.132] | Holm p = 0.759644 | 690.81 | 41.06 |
+| NG-MC | 12 | 1.629 [1.324, 2.041] | Holm p = 0.107117 | 641.63 | 169.44 |
+| GeneCompass-ridge | 13 | 1.640 [1.260, 2.167] | Holm p = 0.759644 | 692.88 | 40.02 |
+| scFoundation-ridge | 14 | 1.644 [1.248, 2.203] | Holm p = 1 | 692.50 | 34.69 |
+| ESM2-ridge | 15 | 1.657 [1.313, 2.143] | Holm p = 0.0167236 | 690.54 | 39.58 |
+| scGPT-human-ridge | 16 | 1.661 [1.293, 2.175] | Holm p = 0.260849 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | 16 | 1.661 [1.288, 2.181] | Holm p = 0.318604 | 691.89 | 42.50 |
+| Geneformer-v2-ridge | 18 | 1.668 [1.292, 2.221] | Holm p = 0.359634 | 693.59 | 40.23 |
+| scGPT-PCA-ridge | 19 | 1.690 [1.272, 2.295] | Holm p = 0.658813 | 666.01 | 42.83 |
+| scPRINT-ridge | 20 | 1.751 [1.367, 2.302] | Holm p = 0.0415039 | 691.91 | 33.52 |
+| AE-Linear | 21 | 1.771 [1.355, 2.349] | Holm p = 0.16983 | 791.33 | 67.88 |
+| GenePT-ridge | 22 | 1.798 [1.367, 2.439] | Holm p = 0.00842285 | 714.34 | 39.86 |
+| GenePert | 23 | 2.006 [1.488, 2.758] | Holm p = 0.118591 | 2334.18 | 165.45 |
+| DeKegel-RF | 24 | 2.030 [1.361, 3.056] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 0, low
+
+17 labs, 17 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MIN | 1 | 0.999 [0.689, 1.414] |  | 558.55 | 26.67 |
+| MID | 2 | 1.000 [1.000, 1.000] | Holm p = 1 | 558.13 | 27.03 |
+| NetProp | 2 | 1.000 [1.000, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| GeneCompass-ridge | 4 | 1.438 [1.031, 2.013] | Holm p = 1 | 692.88 | 40.02 |
+| ADD | 5 | 1.442 [1.046, 2.027] | Holm p = 1 | 557.59 | 26.77 |
+| NG-MC | 6 | 1.462 [1.103, 1.976] | Holm p = 1 | 641.63 | 169.44 |
+| Opal-v1-API-K562 | 6 | 1.462 [1.050, 2.154] | Holm p = 1 | 1071.80 | 33.64 |
+| scGPT-human-ridge | 8 | 1.524 [1.073, 2.193] | Holm p = 1 | 691.59 | 42.08 |
+| scFoundation-ridge | 9 | 1.595 [1.162, 2.234] | Holm p = 1 | 692.50 | 34.69 |
+| UCE-33L-ridge | 10 | 1.598 [1.184, 2.210] | Holm p = 1 | 690.81 | 41.06 |
+| scPRINT-ridge | 11 | 1.599 [1.104, 2.383] | Holm p = 1 | 691.91 | 33.52 |
+| scGPT-pancancer-ridge | 12 | 1.615 [1.169, 2.253] | Holm p = 1 | 691.89 | 42.50 |
+| Geneformer-v2-ridge | 13 | 1.621 [1.183, 2.288] | Holm p = 1 | 693.59 | 40.23 |
+| SCimilarity-ridge | 14 | 1.667 [1.212, 2.285] | Holm p = 1 | 750.58 | 34.58 |
+| Singles-ridge | 15 | 1.674 [1.215, 2.325] | Holm p = 1 | 559.36 | 25.59 |
+| scGPT-PCA-ridge | 16 | 1.699 [1.230, 2.354] | Holm p = 1 | 666.01 | 42.83 |
+| Geneformer-104M-ridge | 17 | 1.725 [1.271, 2.374] | Holm p = 1 | 686.70 | 44.47 |
+| scBIG-module-ridge | 18 | 1.761 [1.274, 2.462] | Holm p = 1 | 632.45 | 25.75 |
+| GEARS-fitness | 19 | 1.828 [1.269, 2.631] | Holm p = 0.574188 | 1211.15 | 255.48 |
+| ESM2-ridge | 20 | 1.843 [1.325, 2.659] | Holm p = 1 | 690.54 | 39.58 |
+| GenePT-ridge | 21 | 1.899 [1.309, 2.823] | Holm p = 1 | 714.34 | 39.86 |
+| AE-Linear | 22 | 1.996 [1.483, 2.717] | Holm p = 1 | 791.33 | 67.88 |
+| GenePert | 23 | 2.395 [1.683, 3.432] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | 24 | 2.483 [1.650, 3.739] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 0, mid
+
+17 labs, 17 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 558.13 | 27.03 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| MIN | 3 | 1.035 [0.777, 1.393] | Holm p = 1 | 558.55 | 26.67 |
+| Opal-v1-API-K562 | 4 | 1.161 [1.025, 1.376] | Holm p = 1 | 1071.80 | 33.64 |
+| Singles-ridge | 5 | 1.231 [0.957, 1.593] | Holm p = 1 | 559.36 | 25.59 |
+| scBIG-module-ridge | 6 | 1.253 [0.969, 1.635] | Holm p = 1 | 632.45 | 25.75 |
+| ADD | 7 | 1.280 [0.956, 1.715] | Holm p = 1 | 557.59 | 26.77 |
+| Geneformer-104M-ridge | 8 | 1.283 [0.919, 1.788] | Holm p = 1 | 686.70 | 44.47 |
+| NG-MC | 9 | 1.307 [1.001, 1.725] | Holm p = 1 | 641.63 | 169.44 |
+| SCimilarity-ridge | 10 | 1.320 [0.976, 1.796] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | 11 | 1.366 [1.020, 1.876] | Holm p = 1 | 666.01 | 42.83 |
+| UCE-33L-ridge | 12 | 1.402 [1.111, 1.768] | Holm p = 1 | 690.81 | 41.06 |
+| scGPT-pancancer-ridge | 13 | 1.405 [1.106, 1.761] | Holm p = 1 | 691.89 | 42.50 |
+| scFoundation-ridge | 14 | 1.406 [1.125, 1.753] | Holm p = 1 | 692.50 | 34.69 |
+| GeneCompass-ridge | 15 | 1.418 [1.102, 1.848] | Holm p = 1 | 692.88 | 40.02 |
+| Geneformer-v2-ridge | 16 | 1.438 [1.158, 1.810] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-human-ridge | 17 | 1.456 [1.154, 1.858] | Holm p = 1 | 691.59 | 42.08 |
+| ESM2-ridge | 18 | 1.476 [1.164, 1.900] | Holm p = 1 | 690.54 | 39.58 |
+| scPRINT-ridge | 19 | 1.504 [1.188, 1.932] | Holm p = 0.293732 | 691.91 | 33.52 |
+| AE-Linear | 20 | 1.506 [1.133, 2.024] | Holm p = 1 | 791.33 | 67.88 |
+| GEARS-fitness | 21 | 1.557 [1.115, 2.232] | Holm p = 1 | 1211.15 | 255.48 |
+| GenePT-ridge | 22 | 1.589 [1.202, 2.151] | Holm p = 1 | 714.34 | 39.86 |
+| GenePert | 23 | 1.638 [1.164, 2.266] | Holm p = 1 | 2334.18 | 165.45 |
+| DeKegel-RF | 24 | 1.664 [1.154, 2.487] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 0, unknown
+
+17 labs, 17 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 558.13 | 27.03 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| Opal-v1-API-K562 | 3 | 1.001 [1.000, 1.001] | Holm p = 1 | 1071.80 | 33.64 |
+| MIN | 4 | 1.294 [0.937, 1.836] | Holm p = 1 | 558.55 | 26.67 |
+| ADD | 5 | 1.499 [1.058, 2.058] | Holm p = 1 | 557.59 | 26.77 |
+| NG-MC | 6 | 1.564 [1.104, 2.136] | Holm p = 1 | 641.63 | 169.44 |
+| SCimilarity-ridge | 7 | 1.844 [1.290, 2.528] | Holm p = 0.782806 | 750.58 | 34.58 |
+| Geneformer-104M-ridge | 8 | 1.846 [1.250, 2.618] | Holm p = 1 | 686.70 | 44.47 |
+| AE-Linear | 9 | 1.862 [1.302, 2.531] | Holm p = 0.796387 | 791.33 | 67.88 |
+| scGPT-PCA-ridge | 10 | 1.875 [1.303, 2.648] | Holm p = 0.838257 | 666.01 | 42.83 |
+| Singles-ridge | 11 | 1.901 [1.339, 2.707] | Holm p = 0.796387 | 559.36 | 25.59 |
+| scFoundation-ridge | 12 | 1.917 [1.366, 2.702] | Holm p = 0.575562 | 692.50 | 34.69 |
+| UCE-33L-ridge | 13 | 1.940 [1.390, 2.747] | Holm p = 0.424927 | 690.81 | 41.06 |
+| GeneCompass-ridge | 14 | 1.943 [1.378, 2.773] | Holm p = 0.551071 | 692.88 | 40.02 |
+| scGPT-human-ridge | 15 | 2.003 [1.417, 2.888] | Holm p = 0.336792 | 691.59 | 42.08 |
+| Geneformer-v2-ridge | 16 | 2.013 [1.446, 2.871] | Holm p = 0.213409 | 693.59 | 40.23 |
+| scGPT-pancancer-ridge | 17 | 2.018 [1.424, 2.912] | Holm p = 0.307617 | 691.89 | 42.50 |
+| scBIG-module-ridge | 18 | 2.023 [1.416, 2.894] | Holm p = 0.423035 | 632.45 | 25.75 |
+| scPRINT-ridge | 19 | 2.084 [1.446, 3.118] | Holm p = 0.208679 | 691.91 | 33.52 |
+| ESM2-ridge | 20 | 2.139 [1.548, 2.973] | Holm p = 0.0411987 | 690.54 | 39.58 |
+| GEARS-fitness | 21 | 2.191 [1.492, 3.260] | Holm p = 0.252914 | 1211.15 | 255.48 |
+| GenePT-ridge | 22 | 2.388 [1.633, 3.555] | Holm p = 0.0374908 | 714.34 | 39.86 |
+| GenePert | 23 | 2.450 [1.552, 3.620] | Holm p = 0.36557 | 2334.18 | 165.45 |
+| DeKegel-RF | 24 | 3.081 [1.798, 5.137] | Holm p = 0.358887 | 705.08 | 236.80 |
+
+#### Development, k = 5, high
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.894 [0.627, 1.272] |  | 558.13 | 27.03 |
+| MIN | k-shot | 2 | 0.937 [0.669, 1.328] | Holm p = 1 | 558.55 | 26.67 |
+| ADD | k-shot | 3 | 0.955 [0.637, 1.391] | Holm p = 1 | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 4 | 0.974 [0.684, 1.367] | Holm p = 1 | 559.36 | 25.59 |
+| UCE-33L-ridge | k-shot | 5 | 0.978 [0.696, 1.378] | Holm p = 1 | 690.81 | 41.06 |
+| NetProp | k-shot | 6 | 0.999 [0.998, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| scFoundation-ridge | k-shot | 7 | 1.002 [0.727, 1.381] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 8 | 1.014 [0.733, 1.413] | Holm p = 1 | 632.45 | 25.75 |
+| scGPT-human-ridge | k-shot | 8 | 1.014 [0.734, 1.401] | Holm p = 1 | 691.59 | 42.08 |
+| FS_LIN5_lam | k-shot | 10 | 1.032 [0.709, 1.503] | Holm p = 1 | 558.29 | 26.88 |
+| Geneformer-v2-ridge | k-shot | 11 | 1.034 [0.752, 1.427] | Holm p = 1 | 693.59 | 40.23 |
+| Geneformer-104M-ridge | k-shot | 12 | 1.035 [0.723, 1.463] | Holm p = 1 | 686.70 | 44.47 |
+| Opal-v1-API-K562 | k-shot | 12 | 1.035 [0.687, 1.545] | Holm p = 1 | 1071.80 | 33.64 |
+| GeneCompass-ridge | k-shot | 14 | 1.043 [0.769, 1.428] | Holm p = 1 | 692.88 | 40.02 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.076 [0.785, 1.472] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 16 | 1.101 [0.805, 1.516] | Holm p = 1 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 17 | 1.109 [0.827, 1.499] | Holm p = 0.986938 | 690.54 | 39.58 |
+| SCimilarity-ridge | k-shot | 18 | 1.129 [0.806, 1.563] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 19 | 1.199 [0.905, 1.571] | Holm p = 0.0131836 | 666.01 | 42.83 |
+| AE-Linear | k-shot | 20 | 1.211 [0.892, 1.638] | Holm p = 0.017395 | 791.33 | 67.88 |
+| NG-MC | k-shot | 20 | 1.211 [0.899, 1.655] | Holm p = 0.0215912 | 641.63 | 169.44 |
+| GenePT-ridge | k-shot | 22 | 1.255 [0.951, 1.647] | Holm p = 0.0343018 | 714.34 | 39.86 |
+| GenePert | k-shot | 23 | 1.577 [1.226, 2.070] | Holm p = 0.0090332 | 2334.18 | 165.45 |
+| GEARS-fitness | k-shot | 24 | 1.711 [1.317, 2.277] | Holm p = 0.085556 | 1211.15 | 255.48 |
+| DeKegel-RF | k-shot | 25 | 1.794 [1.271, 2.516] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 5, low
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.844 [0.518, 1.270] |  | 558.13 | 27.03 |
+| ADD | k-shot | 2 | 0.858 [0.483, 1.374] | Holm p = 1 | 557.59 | 26.77 |
+| MIN | k-shot | 3 | 0.884 [0.581, 1.327] | Holm p = 1 | 558.55 | 26.67 |
+| GeneCompass-ridge | k-shot | 4 | 0.934 [0.556, 1.498] | Holm p = 1 | 692.88 | 40.02 |
+| Singles-ridge | k-shot | 5 | 0.937 [0.574, 1.441] | Holm p = 1 | 559.36 | 25.59 |
+| FS_LIN5_lam | k-shot | 6 | 0.974 [0.612, 1.477] | Holm p = 1 | 558.29 | 26.88 |
+| NetProp | k-shot | 7 | 0.999 [0.998, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| NG-MC | k-shot | 8 | 1.002 [0.667, 1.428] | Holm p = 0.278076 | 641.63 | 169.44 |
+| SCimilarity-ridge | k-shot | 9 | 1.023 [0.612, 1.614] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 10 | 1.029 [0.653, 1.565] | Holm p = 1 | 666.01 | 42.83 |
+| scBIG-module-ridge | k-shot | 11 | 1.038 [0.648, 1.638] | Holm p = 1 | 632.45 | 25.75 |
+| UCE-33L-ridge | k-shot | 12 | 1.045 [0.638, 1.578] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 13 | 1.095 [0.712, 1.604] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-104M-ridge | k-shot | 13 | 1.095 [0.737, 1.604] | Holm p = 1 | 686.70 | 44.47 |
+| Geneformer-v2-ridge | k-shot | 15 | 1.098 [0.699, 1.647] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-human-ridge | k-shot | 16 | 1.117 [0.780, 1.594] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | k-shot | 17 | 1.129 [0.705, 1.734] | Holm p = 1 | 691.89 | 42.50 |
+| AE-Linear | k-shot | 18 | 1.150 [0.759, 1.731] | Holm p = 1 | 791.33 | 67.88 |
+| Opal-v1-API-K562 | k-shot | 19 | 1.204 [0.637, 2.295] | Holm p = 1 | 1071.80 | 33.64 |
+| scPRINT-ridge | k-shot | 20 | 1.237 [0.884, 1.738] | Holm p = 0.0178223 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 21 | 1.341 [0.906, 1.936] | Holm p = 0.0350342 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 22 | 1.392 [0.902, 2.053] | Holm p = 0.0090332 | 714.34 | 39.86 |
+| GenePert | k-shot | 23 | 1.630 [1.069, 2.416] | Holm p = 0.0559387 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 2.001 [1.402, 2.822] | Holm p = 0.0307617 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 2.207 [1.509, 3.305] | Holm p = 0.00457764 | 1211.15 | 255.48 |
+
+#### Development, k = 5, mid
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.732 [0.421, 1.078] |  | 557.59 | 26.77 |
+| MID | k-shot | 2 | 0.756 [0.493, 1.033] | Holm p = 1 | 558.13 | 27.03 |
+| Singles-ridge | k-shot | 3 | 0.778 [0.519, 1.071] | Holm p = 1 | 559.36 | 25.59 |
+| UCE-33L-ridge | k-shot | 4 | 0.791 [0.517, 1.096] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 5 | 0.813 [0.568, 1.102] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 6 | 0.821 [0.550, 1.124] | Holm p = 1 | 632.45 | 25.75 |
+| MIN | k-shot | 7 | 0.823 [0.591, 1.084] | Holm p = 1 | 558.55 | 26.67 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.840 [0.580, 1.119] | Holm p = 0.757507 | 693.59 | 40.23 |
+| FS_LIN5_lam | k-shot | 9 | 0.848 [0.600, 1.132] | Holm p = 1 | 558.29 | 26.88 |
+| SCimilarity-ridge | k-shot | 10 | 0.858 [0.556, 1.156] | Holm p = 0.208008 | 750.58 | 34.58 |
+| scGPT-pancancer-ridge | k-shot | 11 | 0.865 [0.612, 1.163] | Holm p = 1 | 691.89 | 42.50 |
+| Geneformer-104M-ridge | k-shot | 12 | 0.872 [0.622, 1.153] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-human-ridge | k-shot | 13 | 0.912 [0.668, 1.161] | Holm p = 1 | 691.59 | 42.08 |
+| GeneCompass-ridge | k-shot | 13 | 0.912 [0.671, 1.153] | Holm p = 1 | 692.88 | 40.02 |
+| scPRINT-ridge | k-shot | 15 | 0.929 [0.698, 1.190] | Holm p = 0.350189 | 691.91 | 33.52 |
+| NG-MC | k-shot | 15 | 0.929 [0.697, 1.187] | Holm p = 1 | 641.63 | 169.44 |
+| Opal-v1-API-K562 | k-shot | 17 | 0.933 [0.571, 1.356] | Holm p = 1 | 1071.80 | 33.64 |
+| AE-Linear | k-shot | 18 | 0.972 [0.742, 1.213] | Holm p = 0.112915 | 791.33 | 67.88 |
+| ESM2-ridge | k-shot | 19 | 0.981 [0.751, 1.216] | Holm p = 0.303223 | 690.54 | 39.58 |
+| NetProp | k-shot | 20 | 0.999 [0.998, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| scGPT-PCA-ridge | k-shot | 21 | 1.041 [0.841, 1.243] | Holm p = 0.134125 | 666.01 | 42.83 |
+| GenePT-ridge | k-shot | 22 | 1.042 [0.812, 1.278] | Holm p = 0.513748 | 714.34 | 39.86 |
+| GenePert | k-shot | 23 | 1.281 [1.099, 1.502] | Holm p = 0.0549316 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.471 [1.093, 2.044] | Holm p = 0.56514 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.549 [1.220, 2.019] | Holm p = 0.640625 | 1211.15 | 255.48 |
+
+#### Development, k = 5, unknown
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.856 [0.500, 1.309] |  | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 2 | 0.863 [0.501, 1.318] | Holm p = 1 | 1071.80 | 33.64 |
+| ADD | k-shot | 3 | 0.872 [0.477, 1.436] | Holm p = 1 | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 4 | 0.943 [0.589, 1.437] | Holm p = 1 | 559.36 | 25.59 |
+| MIN | k-shot | 5 | 0.975 [0.620, 1.428] | Holm p = 1 | 558.55 | 26.67 |
+| NetProp | k-shot | 6 | 0.999 [0.997, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| UCE-33L-ridge | k-shot | 7 | 1.001 [0.629, 1.519] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 8 | 1.012 [0.643, 1.522] | Holm p = 1 | 692.50 | 34.69 |
+| FS_LIN5_lam | k-shot | 9 | 1.039 [0.657, 1.532] | Holm p = 1 | 558.29 | 26.88 |
+| GeneCompass-ridge | k-shot | 10 | 1.055 [0.685, 1.571] | Holm p = 0.442932 | 692.88 | 40.02 |
+| NG-MC | k-shot | 11 | 1.058 [0.651, 1.601] | Holm p = 0.764236 | 641.63 | 169.44 |
+| Geneformer-v2-ridge | k-shot | 12 | 1.073 [0.690, 1.611] | Holm p = 0.328125 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 13 | 1.090 [0.690, 1.677] | Holm p = 0.00457764 | 632.45 | 25.75 |
+| scGPT-human-ridge | k-shot | 14 | 1.118 [0.725, 1.662] | Holm p = 0.122696 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | k-shot | 15 | 1.133 [0.735, 1.717] | Holm p = 0.225708 | 691.89 | 42.50 |
+| Geneformer-104M-ridge | k-shot | 16 | 1.197 [0.758, 1.856] | Holm p = 0.0457153 | 686.70 | 44.47 |
+| scPRINT-ridge | k-shot | 17 | 1.215 [0.794, 1.797] | Holm p = 0.0568542 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 18 | 1.254 [0.868, 1.808] | Holm p = 0.0432434 | 791.33 | 67.88 |
+| ESM2-ridge | k-shot | 19 | 1.261 [0.810, 1.905] | Holm p = 0.0432434 | 690.54 | 39.58 |
+| SCimilarity-ridge | k-shot | 20 | 1.273 [0.803, 1.918] | Holm p = 0.00845337 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 21 | 1.294 [0.876, 1.909] | Holm p = 0.0157471 | 666.01 | 42.83 |
+| GenePT-ridge | k-shot | 22 | 1.377 [0.921, 2.016] | Holm p = 0.0432434 | 714.34 | 39.86 |
+| GenePert | k-shot | 23 | 1.776 [1.210, 2.590] | Holm p = 0.00845337 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.908 [1.154, 3.102] | Holm p = 0.00457764 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 2.114 [1.429, 3.056] | Holm p = 0.0157471 | 1211.15 | 255.48 |
+
+#### Development, k = 10, high
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.744 [0.517, 1.021] |  | 558.13 | 27.03 |
+| MIN | k-shot | 2 | 0.751 [0.527, 1.022] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 3 | 0.765 [0.531, 1.057] | Holm p = 1 | 558.29 | 26.88 |
+| ADD | k-shot | 4 | 0.772 [0.524, 1.073] | Holm p = 1 | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 4 | 0.772 [0.530, 1.068] | Holm p = 1 | 559.36 | 25.59 |
+| UCE-33L-ridge | k-shot | 6 | 0.782 [0.548, 1.070] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 7 | 0.818 [0.575, 1.089] | Holm p = 1 | 692.50 | 34.69 |
+| scBIG-module-ridge | k-shot | 8 | 0.819 [0.583, 1.109] | Holm p = 1 | 632.45 | 25.75 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.827 [0.582, 1.109] | Holm p = 1 | 693.59 | 40.23 |
+| GeneCompass-ridge | k-shot | 10 | 0.834 [0.604, 1.108] | Holm p = 1 | 692.88 | 40.02 |
+| scGPT-human-ridge | k-shot | 11 | 0.835 [0.610, 1.112] | Holm p = 1 | 691.59 | 42.08 |
+| Geneformer-104M-ridge | k-shot | 12 | 0.853 [0.598, 1.159] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.880 [0.633, 1.154] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 14 | 0.888 [0.643, 1.197] | Holm p = 0.365906 | 691.91 | 33.52 |
+| Opal-v1-API-K562 | k-shot | 15 | 0.906 [0.592, 1.308] | Holm p = 1 | 1071.80 | 33.64 |
+| SCimilarity-ridge | k-shot | 16 | 0.907 [0.658, 1.205] | Holm p = 0.893372 | 750.58 | 34.58 |
+| ESM2-ridge | k-shot | 17 | 0.936 [0.691, 1.222] | Holm p = 0.110184 | 690.54 | 39.58 |
+| AE-Linear | k-shot | 18 | 0.974 [0.718, 1.290] | Holm p = 0.0171509 | 791.33 | 67.88 |
+| NetProp | k-shot | 19 | 0.998 [0.996, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| GenePT-ridge | k-shot | 20 | 1.000 [0.739, 1.290] | Holm p = 0.0690002 | 714.34 | 39.86 |
+| scGPT-PCA-ridge | k-shot | 21 | 1.017 [0.788, 1.301] | Holm p = 0.0891418 | 666.01 | 42.83 |
+| NG-MC | k-shot | 22 | 1.033 [0.792, 1.327] | Holm p = 0.00888062 | 641.63 | 169.44 |
+| GenePert | k-shot | 23 | 1.266 [0.990, 1.622] | Holm p = 0.00457764 | 2334.18 | 165.45 |
+| GEARS-fitness | k-shot | 24 | 1.495 [1.184, 1.897] | Holm p = 0.0753784 | 1211.15 | 255.48 |
+| DeKegel-RF | k-shot | 25 | 1.552 [1.094, 2.176] | Holm p = 1 | 705.08 | 236.80 |
+
+#### Development, k = 10, low
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.691 [0.392, 1.072] |  | 557.59 | 26.77 |
+| MID | k-shot | 1 | 0.691 [0.419, 1.044] | Holm p = 1 | 558.13 | 27.03 |
+| MIN | k-shot | 3 | 0.708 [0.450, 1.048] | Holm p = 1 | 558.55 | 26.67 |
+| Singles-ridge | k-shot | 4 | 0.717 [0.420, 1.095] | Holm p = 1 | 559.36 | 25.59 |
+| GeneCompass-ridge | k-shot | 5 | 0.736 [0.443, 1.129] | Holm p = 1 | 692.88 | 40.02 |
+| FS_LIN5_lam | k-shot | 6 | 0.741 [0.467, 1.097] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 7 | 0.800 [0.464, 1.197] | Holm p = 0.557007 | 690.81 | 41.06 |
+| SCimilarity-ridge | k-shot | 8 | 0.819 [0.482, 1.263] | Holm p = 1 | 750.58 | 34.58 |
+| scBIG-module-ridge | k-shot | 9 | 0.829 [0.514, 1.261] | Holm p = 1 | 632.45 | 25.75 |
+| NG-MC | k-shot | 10 | 0.831 [0.552, 1.173] | Holm p = 1 | 641.63 | 169.44 |
+| scGPT-PCA-ridge | k-shot | 11 | 0.847 [0.540, 1.242] | Holm p = 1 | 666.01 | 42.83 |
+| Geneformer-v2-ridge | k-shot | 12 | 0.866 [0.549, 1.252] | Holm p = 1 | 693.59 | 40.23 |
+| scFoundation-ridge | k-shot | 13 | 0.870 [0.572, 1.232] | Holm p = 0.841919 | 692.50 | 34.69 |
+| Geneformer-104M-ridge | k-shot | 14 | 0.878 [0.620, 1.243] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-human-ridge | k-shot | 15 | 0.879 [0.625, 1.208] | Holm p = 1 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | k-shot | 16 | 0.902 [0.564, 1.336] | Holm p = 1 | 691.89 | 42.50 |
+| AE-Linear | k-shot | 17 | 0.905 [0.606, 1.343] | Holm p = 0.772232 | 791.33 | 67.88 |
+| scPRINT-ridge | k-shot | 18 | 0.987 [0.711, 1.338] | Holm p = 0.0370789 | 691.91 | 33.52 |
+| NetProp | k-shot | 19 | 0.998 [0.995, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| Opal-v1-API-K562 | k-shot | 20 | 1.079 [0.551, 1.991] | Holm p = 1 | 1071.80 | 33.64 |
+| ESM2-ridge | k-shot | 21 | 1.088 [0.748, 1.511] | Holm p = 0.00888062 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 22 | 1.097 [0.696, 1.603] | Holm p = 0.119019 | 714.34 | 39.86 |
+| GenePert | k-shot | 23 | 1.284 [0.855, 1.915] | Holm p = 0.506287 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.734 [1.242, 2.473] | Holm p = 0.0290527 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.912 [1.318, 2.827] | Holm p = 0.00457764 | 1211.15 | 255.48 |
+
+#### Development, k = 10, mid
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.630 [0.354, 0.925] |  | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 2 | 0.641 [0.378, 0.924] | Holm p = 1 | 559.36 | 25.59 |
+| MID | k-shot | 3 | 0.644 [0.386, 0.907] | Holm p = 1 | 558.13 | 27.03 |
+| UCE-33L-ridge | k-shot | 4 | 0.661 [0.398, 0.934] | Holm p = 1 | 690.81 | 41.06 |
+| MIN | k-shot | 5 | 0.677 [0.445, 0.918] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 6 | 0.682 [0.449, 0.934] | Holm p = 1 | 558.29 | 26.88 |
+| scFoundation-ridge | k-shot | 7 | 0.693 [0.439, 0.957] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.703 [0.453, 0.953] | Holm p = 1 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 9 | 0.716 [0.471, 0.960] | Holm p = 1 | 632.45 | 25.75 |
+| SCimilarity-ridge | k-shot | 10 | 0.759 [0.497, 1.004] | Holm p = 0.0361328 | 750.58 | 34.58 |
+| Geneformer-104M-ridge | k-shot | 11 | 0.760 [0.551, 0.997] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.765 [0.531, 1.026] | Holm p = 1 | 691.89 | 42.50 |
+| GeneCompass-ridge | k-shot | 13 | 0.780 [0.548, 0.991] | Holm p = 1 | 692.88 | 40.02 |
+| scPRINT-ridge | k-shot | 14 | 0.789 [0.553, 1.043] | Holm p = 0.124344 | 691.91 | 33.52 |
+| scGPT-human-ridge | k-shot | 14 | 0.789 [0.570, 1.001] | Holm p = 0.40274 | 691.59 | 42.08 |
+| NG-MC | k-shot | 16 | 0.832 [0.622, 1.069] | Holm p = 1 | 641.63 | 169.44 |
+| AE-Linear | k-shot | 16 | 0.832 [0.619, 1.045] | Holm p = 0.0579224 | 791.33 | 67.88 |
+| Opal-v1-API-K562 | k-shot | 18 | 0.839 [0.467, 1.257] | Holm p = 1 | 1071.80 | 33.64 |
+| ESM2-ridge | k-shot | 19 | 0.862 [0.638, 1.070] | Holm p = 0.0926056 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 20 | 0.882 [0.647, 1.112] | Holm p = 0.566406 | 714.34 | 39.86 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.952 [0.793, 1.109] | Holm p = 0.100723 | 666.01 | 42.83 |
+| NetProp | k-shot | 22 | 0.997 [0.992, 1.000] | Holm p = 1 | 567.59 | 73.19 |
+| GenePert | k-shot | 23 | 1.121 [0.953, 1.328] | Holm p = 0.0228882 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.340 [1.016, 1.870] | Holm p = 0.468964 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.420 [1.140, 1.804] | Holm p = 0.298691 | 1211.15 | 255.48 |
+
+#### Development, k = 10, unknown
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.706 [0.379, 1.137] |  | 557.59 | 26.77 |
+| MID | k-shot | 2 | 0.718 [0.409, 1.127] | Holm p = 1 | 558.13 | 27.03 |
+| Opal-v1-API-K562 | k-shot | 3 | 0.724 [0.411, 1.138] | Holm p = 1 | 1071.80 | 33.64 |
+| Singles-ridge | k-shot | 4 | 0.730 [0.417, 1.144] | Holm p = 1 | 559.36 | 25.59 |
+| MIN | k-shot | 5 | 0.772 [0.467, 1.179] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 6 | 0.780 [0.475, 1.181] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 7 | 0.781 [0.461, 1.204] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 8 | 0.794 [0.471, 1.209] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.857 [0.524, 1.289] | Holm p = 0.747833 | 693.59 | 40.23 |
+| GeneCompass-ridge | k-shot | 9 | 0.857 [0.527, 1.290] | Holm p = 0.416595 | 692.88 | 40.02 |
+| scBIG-module-ridge | k-shot | 11 | 0.878 [0.534, 1.364] | Holm p = 0.0317383 | 632.45 | 25.75 |
+| NG-MC | k-shot | 12 | 0.893 [0.581, 1.313] | Holm p = 0.0565338 | 641.63 | 169.44 |
+| scGPT-human-ridge | k-shot | 13 | 0.907 [0.586, 1.350] | Holm p = 0.155441 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | k-shot | 14 | 0.930 [0.594, 1.387] | Holm p = 0.00457764 | 691.89 | 42.50 |
+| Geneformer-104M-ridge | k-shot | 15 | 0.989 [0.637, 1.525] | Holm p = 0.0230713 | 686.70 | 44.47 |
+| scPRINT-ridge | k-shot | 16 | 0.996 [0.638, 1.501] | Holm p = 0.00878906 | 691.91 | 33.52 |
+| NetProp | k-shot | 17 | 0.997 [0.993, 0.999] | Holm p = 1 | 567.59 | 73.19 |
+| AE-Linear | k-shot | 18 | 1.032 [0.703, 1.482] | Holm p = 0.00457764 | 791.33 | 67.88 |
+| ESM2-ridge | k-shot | 19 | 1.038 [0.652, 1.579] | Holm p = 0.00878906 | 690.54 | 39.58 |
+| SCimilarity-ridge | k-shot | 20 | 1.047 [0.677, 1.585] | Holm p = 0.0145264 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 21 | 1.103 [0.760, 1.594] | Holm p = 0.00457764 | 666.01 | 42.83 |
+| GenePT-ridge | k-shot | 22 | 1.123 [0.727, 1.692] | Holm p = 0.0230713 | 714.34 | 39.86 |
+| GenePert | k-shot | 23 | 1.480 [0.993, 2.218] | Holm p = 0.00878906 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.684 [1.021, 2.801] | Holm p = 0.00878906 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.785 [1.187, 2.621] | Holm p = 0.0145264 | 1211.15 | 255.48 |
+
+#### Development, k = 20, high
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MIN | k-shot | 1 | 0.618 [0.429, 0.855] |  | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 2 | 0.620 [0.433, 0.855] | Holm p = 1 | 558.29 | 26.88 |
+| MID | k-shot | 3 | 0.630 [0.435, 0.877] | Holm p = 1 | 558.13 | 27.03 |
+| ADD | k-shot | 4 | 0.651 [0.446, 0.911] | Holm p = 1 | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 5 | 0.652 [0.450, 0.908] | Holm p = 1 | 559.36 | 25.59 |
+| UCE-33L-ridge | k-shot | 6 | 0.657 [0.460, 0.906] | Holm p = 1 | 690.81 | 41.06 |
+| scBIG-module-ridge | k-shot | 7 | 0.680 [0.488, 0.928] | Holm p = 1 | 632.45 | 25.75 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.684 [0.487, 0.924] | Holm p = 1 | 693.59 | 40.23 |
+| scFoundation-ridge | k-shot | 9 | 0.690 [0.494, 0.926] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-104M-ridge | k-shot | 10 | 0.697 [0.500, 0.940] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-human-ridge | k-shot | 11 | 0.707 [0.505, 0.969] | Holm p = 1 | 691.59 | 42.08 |
+| GeneCompass-ridge | k-shot | 12 | 0.716 [0.524, 0.951] | Holm p = 0.877914 | 692.88 | 40.02 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.744 [0.543, 1.007] | Holm p = 1 | 691.89 | 42.50 |
+| SCimilarity-ridge | k-shot | 14 | 0.758 [0.558, 1.015] | Holm p = 0.90686 | 750.58 | 34.58 |
+| scPRINT-ridge | k-shot | 15 | 0.767 [0.555, 1.048] | Holm p = 0.00869751 | 691.91 | 33.52 |
+| Opal-v1-API-K562 | k-shot | 16 | 0.774 [0.502, 1.153] | Holm p = 1 | 1071.80 | 33.64 |
+| ESM2-ridge | k-shot | 17 | 0.788 [0.581, 1.058] | Holm p = 0.0347443 | 690.54 | 39.58 |
+| AE-Linear | k-shot | 18 | 0.815 [0.615, 1.062] | Holm p = 0.0278778 | 791.33 | 67.88 |
+| scGPT-PCA-ridge | k-shot | 19 | 0.840 [0.650, 1.079] | Holm p = 0.024353 | 666.01 | 42.83 |
+| GenePT-ridge | k-shot | 20 | 0.856 [0.630, 1.130] | Holm p = 0.0314941 | 714.34 | 39.86 |
+| NG-MC | k-shot | 21 | 0.899 [0.697, 1.175] | Holm p = 0.00869751 | 641.63 | 169.44 |
+| NetProp | k-shot | 22 | 0.997 [0.993, 0.999] | Holm p = 1 | 567.59 | 73.19 |
+| GenePert | k-shot | 23 | 1.065 [0.842, 1.376] | Holm p = 0.00457764 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.281 [0.899, 1.804] | Holm p = 1 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.286 [1.003, 1.662] | Holm p = 0.0474091 | 1211.15 | 255.48 |
+
+#### Development, k = 20, low
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.584 [0.328, 0.952] |  | 558.13 | 27.03 |
+| MIN | k-shot | 2 | 0.588 [0.340, 0.942] | Holm p = 1 | 558.55 | 26.67 |
+| ADD | k-shot | 3 | 0.593 [0.327, 0.966] | Holm p = 1 | 557.59 | 26.77 |
+| FS_LIN5_lam | k-shot | 4 | 0.601 [0.347, 0.962] | Holm p = 1 | 558.29 | 26.88 |
+| Singles-ridge | k-shot | 5 | 0.602 [0.335, 0.981] | Holm p = 1 | 559.36 | 25.59 |
+| GeneCompass-ridge | k-shot | 6 | 0.638 [0.376, 1.025] | Holm p = 1 | 692.88 | 40.02 |
+| UCE-33L-ridge | k-shot | 7 | 0.678 [0.366, 1.089] | Holm p = 1 | 690.81 | 41.06 |
+| SCimilarity-ridge | k-shot | 8 | 0.687 [0.384, 1.123] | Holm p = 1 | 750.58 | 34.58 |
+| scBIG-module-ridge | k-shot | 9 | 0.705 [0.415, 1.128] | Holm p = 1 | 632.45 | 25.75 |
+| scGPT-PCA-ridge | k-shot | 10 | 0.712 [0.431, 1.107] | Holm p = 1 | 666.01 | 42.83 |
+| NG-MC | k-shot | 11 | 0.720 [0.474, 1.045] | Holm p = 0.433548 | 641.63 | 169.44 |
+| Geneformer-v2-ridge | k-shot | 12 | 0.738 [0.454, 1.132] | Holm p = 1 | 693.59 | 40.23 |
+| scFoundation-ridge | k-shot | 13 | 0.748 [0.470, 1.118] | Holm p = 0.608002 | 692.50 | 34.69 |
+| scGPT-pancancer-ridge | k-shot | 14 | 0.749 [0.435, 1.184] | Holm p = 1 | 691.89 | 42.50 |
+| scGPT-human-ridge | k-shot | 15 | 0.761 [0.538, 1.088] | Holm p = 1 | 691.59 | 42.08 |
+| Geneformer-104M-ridge | k-shot | 16 | 0.762 [0.517, 1.141] | Holm p = 1 | 686.70 | 44.47 |
+| AE-Linear | k-shot | 17 | 0.792 [0.518, 1.217] | Holm p = 0.363159 | 791.33 | 67.88 |
+| scPRINT-ridge | k-shot | 18 | 0.878 [0.614, 1.231] | Holm p = 0.0464935 | 691.91 | 33.52 |
+| Opal-v1-API-K562 | k-shot | 19 | 0.911 [0.432, 1.752] | Holm p = 1 | 1071.80 | 33.64 |
+| GenePT-ridge | k-shot | 20 | 0.945 [0.567, 1.459] | Holm p = 0.175476 | 714.34 | 39.86 |
+| ESM2-ridge | k-shot | 21 | 0.953 [0.634, 1.387] | Holm p = 0.0090332 | 690.54 | 39.58 |
+| NetProp | k-shot | 22 | 0.997 [0.993, 0.999] | Holm p = 1 | 567.59 | 73.19 |
+| GenePert | k-shot | 23 | 1.151 [0.757, 1.781] | Holm p = 0.0606537 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.540 [1.062, 2.268] | Holm p = 0.0090332 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.682 [1.088, 2.652] | Holm p = 0.0090332 | 1211.15 | 255.48 |
+
+#### Development, k = 20, mid
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.512 [0.268, 0.784] |  | 558.13 | 27.03 |
+| ADD | k-shot | 2 | 0.518 [0.275, 0.792] | Holm p = 1 | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 3 | 0.521 [0.279, 0.790] | Holm p = 1 | 559.36 | 25.59 |
+| MIN | k-shot | 4 | 0.525 [0.288, 0.783] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 5 | 0.526 [0.287, 0.787] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 6 | 0.545 [0.313, 0.796] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 7 | 0.572 [0.345, 0.820] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.582 [0.359, 0.811] | Holm p = 1 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 9 | 0.598 [0.385, 0.815] | Holm p = 1 | 632.45 | 25.75 |
+| SCimilarity-ridge | k-shot | 10 | 0.625 [0.407, 0.848] | Holm p = 0.255188 | 750.58 | 34.58 |
+| Geneformer-104M-ridge | k-shot | 11 | 0.633 [0.452, 0.836] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.641 [0.454, 0.856] | Holm p = 1 | 691.89 | 42.50 |
+| GeneCompass-ridge | k-shot | 13 | 0.666 [0.463, 0.862] | Holm p = 0.0587158 | 692.88 | 40.02 |
+| scGPT-human-ridge | k-shot | 14 | 0.674 [0.476, 0.875] | Holm p = 0.128189 | 691.59 | 42.08 |
+| scPRINT-ridge | k-shot | 15 | 0.677 [0.461, 0.912] | Holm p = 0.0457764 | 691.91 | 33.52 |
+| Opal-v1-API-K562 | k-shot | 16 | 0.690 [0.334, 1.128] | Holm p = 1 | 1071.80 | 33.64 |
+| AE-Linear | k-shot | 17 | 0.702 [0.513, 0.897] | Holm p = 0.11792 | 791.33 | 67.88 |
+| NG-MC | k-shot | 18 | 0.711 [0.527, 0.933] | Holm p = 1 | 641.63 | 169.44 |
+| ESM2-ridge | k-shot | 19 | 0.735 [0.538, 0.937] | Holm p = 0.138519 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 20 | 0.751 [0.540, 0.976] | Holm p = 0.335358 | 714.34 | 39.86 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.793 [0.646, 0.946] | Holm p = 0.0993195 | 666.01 | 42.83 |
+| GenePert | k-shot | 22 | 0.954 [0.812, 1.137] | Holm p = 0.0881958 | 2334.18 | 165.45 |
+| NetProp | k-shot | 23 | 0.996 [0.990, 1.000] | Holm p = 0.0628052 | 567.59 | 73.19 |
+| DeKegel-RF | k-shot | 24 | 1.164 [0.864, 1.645] | Holm p = 0.171875 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.244 [0.974, 1.621] | Holm p = 0.190659 | 1211.15 | 255.48 |
+
+#### Development, k = 20, unknown
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.534 [0.290, 0.846] |  | 558.13 | 27.03 |
+| ADD | k-shot | 2 | 0.536 [0.287, 0.848] | Holm p = 1 | 557.59 | 26.77 |
+| Opal-v1-API-K562 | k-shot | 3 | 0.542 [0.294, 0.860] | Holm p = 0.890625 | 1071.80 | 33.64 |
+| Singles-ridge | k-shot | 4 | 0.545 [0.299, 0.856] | Holm p = 1 | 559.36 | 25.59 |
+| MIN | k-shot | 5 | 0.548 [0.309, 0.851] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 6 | 0.556 [0.314, 0.861] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 7 | 0.587 [0.333, 0.900] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 8 | 0.602 [0.342, 0.919] | Holm p = 0.466507 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.653 [0.399, 0.968] | Holm p = 0.617477 | 693.59 | 40.23 |
+| GeneCompass-ridge | k-shot | 10 | 0.661 [0.414, 0.976] | Holm p = 0.0212555 | 692.88 | 40.02 |
+| scBIG-module-ridge | k-shot | 11 | 0.684 [0.417, 1.038] | Holm p = 0.010437 | 632.45 | 25.75 |
+| NG-MC | k-shot | 12 | 0.694 [0.457, 1.011] | Holm p = 0.102539 | 641.63 | 169.44 |
+| scGPT-human-ridge | k-shot | 13 | 0.703 [0.448, 1.032] | Holm p = 0.120621 | 691.59 | 42.08 |
+| scGPT-pancancer-ridge | k-shot | 14 | 0.704 [0.449, 1.036] | Holm p = 0.0375977 | 691.89 | 42.50 |
+| Geneformer-104M-ridge | k-shot | 15 | 0.765 [0.497, 1.136] | Holm p = 0.144196 | 686.70 | 44.47 |
+| scPRINT-ridge | k-shot | 16 | 0.785 [0.497, 1.177] | Holm p = 0.00799561 | 691.91 | 33.52 |
+| AE-Linear | k-shot | 17 | 0.802 [0.563, 1.133] | Holm p = 0.0258179 | 791.33 | 67.88 |
+| ESM2-ridge | k-shot | 18 | 0.818 [0.514, 1.233] | Holm p = 0.00457764 | 690.54 | 39.58 |
+| SCimilarity-ridge | k-shot | 18 | 0.818 [0.533, 1.214] | Holm p = 0.00799561 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 20 | 0.860 [0.592, 1.240] | Holm p = 0.00799561 | 666.01 | 42.83 |
+| GenePT-ridge | k-shot | 21 | 0.881 [0.578, 1.315] | Holm p = 0.0212555 | 714.34 | 39.86 |
+| NetProp | k-shot | 22 | 0.994 [0.986, 0.999] | Holm p = 1 | 567.59 | 73.19 |
+| GenePert | k-shot | 23 | 1.154 [0.775, 1.720] | Holm p = 0.00457764 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.366 [0.822, 2.274] | Holm p = 0.00457764 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.488 [0.968, 2.221] | Holm p = 0.00799561 | 1211.15 | 255.48 |
+
+#### Development, k = 50, high
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| FS_LIN5_lam | k-shot | 1 | 0.561 [0.392, 0.784] |  | 558.29 | 26.88 |
+| MIN | k-shot | 2 | 0.562 [0.392, 0.789] | Holm p = 1 | 558.55 | 26.67 |
+| MID | k-shot | 3 | 0.563 [0.392, 0.792] | Holm p = 1 | 558.13 | 27.03 |
+| Singles-ridge | k-shot | 4 | 0.564 [0.391, 0.798] | Holm p = 1 | 559.36 | 25.59 |
+| ADD | k-shot | 4 | 0.564 [0.391, 0.800] | Holm p = 1 | 557.59 | 26.77 |
+| UCE-33L-ridge | k-shot | 6 | 0.574 [0.403, 0.793] | Holm p = 1 | 690.81 | 41.06 |
+| scBIG-module-ridge | k-shot | 7 | 0.599 [0.430, 0.824] | Holm p = 1 | 632.45 | 25.75 |
+| scFoundation-ridge | k-shot | 8 | 0.602 [0.427, 0.819] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.605 [0.433, 0.831] | Holm p = 1 | 693.59 | 40.23 |
+| Geneformer-104M-ridge | k-shot | 10 | 0.610 [0.438, 0.844] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-human-ridge | k-shot | 11 | 0.611 [0.443, 0.834] | Holm p = 1 | 691.59 | 42.08 |
+| GeneCompass-ridge | k-shot | 12 | 0.617 [0.458, 0.821] | Holm p = 1 | 692.88 | 40.02 |
+| SCimilarity-ridge | k-shot | 13 | 0.649 [0.477, 0.872] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-pancancer-ridge | k-shot | 14 | 0.652 [0.480, 0.879] | Holm p = 1 | 691.89 | 42.50 |
+| scPRINT-ridge | k-shot | 15 | 0.668 [0.493, 0.918] | Holm p = 0.191406 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 16 | 0.678 [0.509, 0.901] | Holm p = 0.106659 | 690.54 | 39.58 |
+| AE-Linear | k-shot | 17 | 0.703 [0.515, 0.938] | Holm p = 0.0443115 | 791.33 | 67.88 |
+| Opal-v1-API-K562 | k-shot | 18 | 0.725 [0.466, 1.082] | Holm p = 1 | 1071.80 | 33.64 |
+| GenePT-ridge | k-shot | 19 | 0.732 [0.540, 0.969] | Holm p = 0.0716095 | 714.34 | 39.86 |
+| scGPT-PCA-ridge | k-shot | 20 | 0.735 [0.565, 0.965] | Holm p = 0.00888062 | 666.01 | 42.83 |
+| NG-MC | k-shot | 21 | 0.846 [0.654, 1.090] | Holm p = 0.00457764 | 641.63 | 169.44 |
+| GenePert | k-shot | 22 | 0.953 [0.749, 1.233] | Holm p = 0.00457764 | 2334.18 | 165.45 |
+| NetProp | k-shot | 23 | 0.991 [0.979, 0.998] | Holm p = 0.638123 | 567.59 | 73.19 |
+| DeKegel-RF | k-shot | 24 | 1.154 [0.799, 1.645] | Holm p = 1 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.160 [0.902, 1.500] | Holm p = 0.0572205 | 1211.15 | 255.48 |
+
+#### Development, k = 50, low
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.486 [0.258, 0.802] |  | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 2 | 0.490 [0.261, 0.808] | Holm p = 1 | 559.36 | 25.59 |
+| MID | k-shot | 2 | 0.490 [0.265, 0.801] | Holm p = 1 | 558.13 | 27.03 |
+| MIN | k-shot | 4 | 0.497 [0.275, 0.800] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 5 | 0.501 [0.277, 0.807] | Holm p = 1 | 558.29 | 26.88 |
+| GeneCompass-ridge | k-shot | 6 | 0.528 [0.320, 0.831] | Holm p = 1 | 692.88 | 40.02 |
+| UCE-33L-ridge | k-shot | 7 | 0.556 [0.293, 0.915] | Holm p = 0.153809 | 690.81 | 41.06 |
+| SCimilarity-ridge | k-shot | 8 | 0.574 [0.324, 0.932] | Holm p = 1 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 9 | 0.581 [0.361, 0.905] | Holm p = 1 | 666.01 | 42.83 |
+| scBIG-module-ridge | k-shot | 10 | 0.594 [0.358, 0.932] | Holm p = 1 | 632.45 | 25.75 |
+| Geneformer-v2-ridge | k-shot | 11 | 0.621 [0.383, 0.961] | Holm p = 1 | 693.59 | 40.23 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.622 [0.359, 1.012] | Holm p = 1 | 691.89 | 42.50 |
+| Geneformer-104M-ridge | k-shot | 13 | 0.623 [0.413, 0.942] | Holm p = 1 | 686.70 | 44.47 |
+| scFoundation-ridge | k-shot | 14 | 0.624 [0.391, 0.948] | Holm p = 0.233078 | 692.50 | 34.69 |
+| scGPT-human-ridge | k-shot | 15 | 0.634 [0.440, 0.905] | Holm p = 1 | 691.59 | 42.08 |
+| AE-Linear | k-shot | 16 | 0.646 [0.409, 1.021] | Holm p = 1 | 791.33 | 67.88 |
+| NG-MC | k-shot | 17 | 0.654 [0.436, 0.928] | Holm p = 1 | 641.63 | 169.44 |
+| scPRINT-ridge | k-shot | 18 | 0.711 [0.475, 1.021] | Holm p = 0.0126801 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 19 | 0.790 [0.521, 1.160] | Holm p = 0.00457764 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 20 | 0.795 [0.467, 1.285] | Holm p = 0.0700378 | 714.34 | 39.86 |
+| Opal-v1-API-K562 | k-shot | 21 | 0.874 [0.393, 1.803] | Holm p = 1 | 1071.80 | 33.64 |
+| GenePert | k-shot | 22 | 0.972 [0.628, 1.562] | Holm p = 0.113525 | 2334.18 | 165.45 |
+| NetProp | k-shot | 23 | 0.991 [0.981, 0.997] | Holm p = 1 | 567.59 | 73.19 |
+| DeKegel-RF | k-shot | 24 | 1.337 [0.898, 2.014] | Holm p = 0.0126801 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.427 [0.924, 2.297] | Holm p = 0.00457764 | 1211.15 | 255.48 |
+
+#### Development, k = 50, mid
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| Singles-ridge | k-shot | 1 | 0.452 [0.238, 0.687] |  | 559.36 | 25.59 |
+| ADD | k-shot | 2 | 0.453 [0.238, 0.687] | Holm p = 1 | 557.59 | 26.77 |
+| MID | k-shot | 2 | 0.453 [0.237, 0.689] | Holm p = 1 | 558.13 | 27.03 |
+| MIN | k-shot | 4 | 0.457 [0.239, 0.694] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 5 | 0.458 [0.240, 0.694] | Holm p = 1 | 558.29 | 26.88 |
+| UCE-33L-ridge | k-shot | 6 | 0.476 [0.271, 0.694] | Holm p = 1 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 7 | 0.502 [0.307, 0.706] | Holm p = 1 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.503 [0.304, 0.705] | Holm p = 1 | 693.59 | 40.23 |
+| scBIG-module-ridge | k-shot | 9 | 0.531 [0.349, 0.718] | Holm p = 1 | 632.45 | 25.75 |
+| SCimilarity-ridge | k-shot | 10 | 0.540 [0.339, 0.745] | Holm p = 0.196106 | 750.58 | 34.58 |
+| Geneformer-104M-ridge | k-shot | 11 | 0.550 [0.379, 0.735] | Holm p = 1 | 686.70 | 44.47 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.569 [0.405, 0.764] | Holm p = 1 | 691.89 | 42.50 |
+| GeneCompass-ridge | k-shot | 13 | 0.573 [0.399, 0.752] | Holm p = 1 | 692.88 | 40.02 |
+| scPRINT-ridge | k-shot | 14 | 0.588 [0.405, 0.794] | Holm p = 0.130371 | 691.91 | 33.52 |
+| scGPT-human-ridge | k-shot | 14 | 0.588 [0.420, 0.764] | Holm p = 0.650482 | 691.59 | 42.08 |
+| AE-Linear | k-shot | 16 | 0.612 [0.441, 0.794] | Holm p = 0.105667 | 791.33 | 67.88 |
+| ESM2-ridge | k-shot | 17 | 0.628 [0.458, 0.804] | Holm p = 0.449829 | 690.54 | 39.58 |
+| GenePT-ridge | k-shot | 18 | 0.644 [0.457, 0.848] | Holm p = 0.826172 | 714.34 | 39.86 |
+| Opal-v1-API-K562 | k-shot | 19 | 0.645 [0.313, 1.056] | Holm p = 1 | 1071.80 | 33.64 |
+| NG-MC | k-shot | 20 | 0.660 [0.485, 0.874] | Holm p = 1 | 641.63 | 169.44 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.696 [0.556, 0.851] | Holm p = 0.0986176 | 666.01 | 42.83 |
+| GenePert | k-shot | 22 | 0.842 [0.694, 1.031] | Holm p = 0.0788269 | 2334.18 | 165.45 |
+| NetProp | k-shot | 23 | 0.990 [0.977, 0.999] | Holm p = 0.00912476 | 567.59 | 73.19 |
+| DeKegel-RF | k-shot | 24 | 1.030 [0.767, 1.475] | Holm p = 0.183182 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.115 [0.886, 1.438] | Holm p = 0.142273 | 1211.15 | 255.48 |
+
+#### Development, k = 50, unknown
+
+17 labs, 17 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.456 [0.244, 0.726] |  | 557.59 | 26.77 |
+| Singles-ridge | k-shot | 2 | 0.458 [0.247, 0.729] | Holm p = 1 | 559.36 | 25.59 |
+| MID | k-shot | 3 | 0.459 [0.247, 0.731] | Holm p = 1 | 558.13 | 27.03 |
+| MIN | k-shot | 4 | 0.465 [0.253, 0.735] | Holm p = 1 | 558.55 | 26.67 |
+| FS_LIN5_lam | k-shot | 5 | 0.467 [0.256, 0.736] | Holm p = 1 | 558.29 | 26.88 |
+| Opal-v1-API-K562 | k-shot | 6 | 0.469 [0.252, 0.760] | Holm p = 1 | 1071.80 | 33.64 |
+| UCE-33L-ridge | k-shot | 7 | 0.494 [0.276, 0.766] | Holm p = 0.118881 | 690.81 | 41.06 |
+| scFoundation-ridge | k-shot | 8 | 0.510 [0.286, 0.788] | Holm p = 0.0283813 | 692.50 | 34.69 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.553 [0.331, 0.818] | Holm p = 0.310059 | 693.59 | 40.23 |
+| GeneCompass-ridge | k-shot | 10 | 0.560 [0.348, 0.831] | Holm p = 0.00817871 | 692.88 | 40.02 |
+| scBIG-module-ridge | k-shot | 11 | 0.579 [0.351, 0.886] | Holm p = 0.00984192 | 632.45 | 25.75 |
+| scGPT-human-ridge | k-shot | 12 | 0.596 [0.373, 0.874] | Holm p = 0.251495 | 691.59 | 42.08 |
+| NG-MC | k-shot | 13 | 0.597 [0.391, 0.881] | Holm p = 0.190659 | 641.63 | 169.44 |
+| scGPT-pancancer-ridge | k-shot | 14 | 0.605 [0.380, 0.892] | Holm p = 0.0495758 | 691.89 | 42.50 |
+| Geneformer-104M-ridge | k-shot | 15 | 0.664 [0.424, 1.005] | Holm p = 0.182022 | 686.70 | 44.47 |
+| scPRINT-ridge | k-shot | 16 | 0.674 [0.424, 1.013] | Holm p = 0.00457764 | 691.91 | 33.52 |
+| ESM2-ridge | k-shot | 17 | 0.683 [0.423, 1.028] | Holm p = 0.00457764 | 690.54 | 39.58 |
+| AE-Linear | k-shot | 18 | 0.686 [0.480, 0.968] | Holm p = 0.0461731 | 791.33 | 67.88 |
+| SCimilarity-ridge | k-shot | 19 | 0.702 [0.450, 1.048] | Holm p = 0.00817871 | 750.58 | 34.58 |
+| scGPT-PCA-ridge | k-shot | 20 | 0.733 [0.504, 1.046] | Holm p = 0.00817871 | 666.01 | 42.83 |
+| GenePT-ridge | k-shot | 21 | 0.742 [0.485, 1.103] | Holm p = 0.018219 | 714.34 | 39.86 |
+| NetProp | k-shot | 22 | 0.987 [0.971, 0.998] | Holm p = 0.193359 | 567.59 | 73.19 |
+| GenePert | k-shot | 23 | 1.015 [0.674, 1.538] | Holm p = 0.00457764 | 2334.18 | 165.45 |
+| DeKegel-RF | k-shot | 24 | 1.206 [0.705, 2.058] | Holm p = 0.00817871 | 705.08 | 236.80 |
+| GEARS-fitness | k-shot | 25 | 1.285 [0.827, 1.946] | Holm p = 0.00817871 | 1211.15 | 255.48 |
+
+#### Retrospective SHEN26, k = 0, high
+
+1 labs, 2 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Singles-ridge | 1 | 0.955 [0.868, 1.051] |  | 295.15 | 1.42 |
+| scBIG-module-ridge | 2 | 0.973 [0.876, 1.082] | Holm p = 1 | 369.09 | 2.70 |
+| ESM2-ridge | 3 | 0.997 [0.943, 1.054] | Holm p = 1 | 410.77 | 1.91 |
+| MID | 4 | 1.000 [1.000, 1.000] | Holm p = 1 | 260.62 | 1.33 |
+| NetProp | 4 | 1.000 [1.000, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| Opal-v1-API-K562 | 4 | 1.000 [1.000, 1.000] | Holm p = 1 | 719.59 | 2.55 |
+| scPRINT-ridge | 7 | 1.022 [0.994, 1.050] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-human-ridge | 8 | 1.024 [1.011, 1.037] | Holm p = 1 | 414.30 | 2.41 |
+| scGPT-pancancer-ridge | 9 | 1.027 [1.021, 1.033] | Holm p = 1 | 413.54 | 2.47 |
+| ADD | 10 | 1.028 [0.922, 1.145] | Holm p = 1 | 258.21 | 1.38 |
+| GEARS-fitness | 11 | 1.043 [1.010, 1.076] | Holm p = 1 | 835.38 | 18.81 |
+| SCimilarity-ridge | 12 | 1.048 [0.907, 1.212] | Holm p = 1 | 505.31 | 2.41 |
+| Geneformer-v2-ridge | 13 | 1.067 [1.063, 1.071] | Holm p = 1 | 415.00 | 2.58 |
+| Geneformer-104M-ridge | 14 | 1.074 [0.901, 1.281] | Holm p = 1 | 436.43 | 2.72 |
+| GeneCompass-ridge | 15 | 1.075 [1.071, 1.079] | Holm p = 1 | 413.49 | 2.48 |
+| AE-Linear | 16 | 1.100 [0.938, 1.290] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | 17 | 1.103 [1.053, 1.156] | Holm p = 1 | 425.59 | 1.92 |
+| NG-MC | 18 | 1.104 [0.976, 1.248] | Holm p = 1 | 412.61 | 6.92 |
+| scFoundation-ridge | 19 | 1.109 [1.106, 1.112] | Holm p = 1 | 415.68 | 2.34 |
+| UCE-33L-ridge | 20 | 1.111 [1.094, 1.128] | Holm p = 1 | 415.40 | 2.58 |
+| scGPT-PCA-ridge | 21 | 1.136 [0.951, 1.357] | Holm p = 1 | 398.89 | 2.55 |
+| DeKegel-RF | 22 | 1.270 [1.024, 1.575] | Holm p = 1 | 402.19 | 8.39 |
+| MIN | 23 | 1.381 [1.334, 1.429] | Holm p = 1 | 258.65 | 1.39 |
+| GenePert | 24 | 1.446 [1.176, 1.779] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 0, low
+
+1 labs, 2 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| GeneCompass-ridge | 1 | 0.972 [0.945, 0.999] |  | 413.49 | 2.48 |
+| scPRINT-ridge | 2 | 0.973 [0.948, 0.998] | Holm p = 1 | 414.61 | 2.23 |
+| Geneformer-v2-ridge | 3 | 0.985 [0.969, 1.002] | Holm p = 1 | 415.00 | 2.58 |
+| MID | 4 | 1.000 [1.000, 1.000] | Holm p = 1 | 260.62 | 1.33 |
+| NetProp | 4 | 1.000 [1.000, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| Opal-v1-API-K562 | 4 | 1.000 [1.000, 1.000] | Holm p = 1 | 719.59 | 2.55 |
+| UCE-33L-ridge | 7 | 1.002 [0.997, 1.007] | Holm p = 1 | 415.40 | 2.58 |
+| scFoundation-ridge | 8 | 1.009 [1.005, 1.013] | Holm p = 1 | 415.68 | 2.34 |
+| scGPT-human-ridge | 9 | 1.014 [0.992, 1.037] | Holm p = 1 | 414.30 | 2.41 |
+| ESM2-ridge | 10 | 1.023 [0.946, 1.106] | Holm p = 1 | 410.77 | 1.91 |
+| scGPT-pancancer-ridge | 11 | 1.077 [1.040, 1.116] | Holm p = 1 | 413.54 | 2.47 |
+| GenePT-ridge | 12 | 1.171 [1.099, 1.247] | Holm p = 1 | 425.59 | 1.92 |
+| scBIG-module-ridge | 13 | 1.191 [1.087, 1.305] | Holm p = 1 | 369.09 | 2.70 |
+| Singles-ridge | 14 | 1.198 [1.072, 1.340] | Holm p = 1 | 295.15 | 1.42 |
+| ADD | 15 | 1.205 [1.140, 1.274] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | 15 | 1.205 [1.137, 1.277] | Holm p = 1 | 412.61 | 6.92 |
+| GEARS-fitness | 17 | 1.228 [1.182, 1.276] | Holm p = 1 | 835.38 | 18.81 |
+| MIN | 18 | 1.278 [1.127, 1.450] | Holm p = 1 | 258.65 | 1.39 |
+| Geneformer-104M-ridge | 19 | 1.293 [1.236, 1.353] | Holm p = 1 | 436.43 | 2.72 |
+| AE-Linear | 20 | 1.336 [1.276, 1.399] | Holm p = 1 | 542.74 | 3.41 |
+| scGPT-PCA-ridge | 21 | 1.350 [1.266, 1.439] | Holm p = 1 | 398.89 | 2.55 |
+| SCimilarity-ridge | 22 | 1.404 [1.337, 1.473] | Holm p = 1 | 505.31 | 2.41 |
+| DeKegel-RF | 23 | 1.579 [1.497, 1.665] | Holm p = 1 | 402.19 | 8.39 |
+| GenePert | 24 | 1.884 [1.817, 1.954] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 0, mid
+
+1 labs, 2 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| GEARS-fitness | 1 | 0.935 [0.893, 0.979] |  | 835.38 | 18.81 |
+| Singles-ridge | 2 | 0.945 [0.917, 0.974] | Holm p = 1 | 295.15 | 1.42 |
+| scBIG-module-ridge | 3 | 0.949 [0.912, 0.986] | Holm p = 1 | 369.09 | 2.70 |
+| scPRINT-ridge | 4 | 0.973 [0.949, 0.998] | Holm p = 1 | 414.61 | 2.23 |
+| Geneformer-v2-ridge | 5 | 0.984 [0.950, 1.020] | Holm p = 1 | 415.00 | 2.58 |
+| scGPT-pancancer-ridge | 6 | 0.991 [0.961, 1.023] | Holm p = 1 | 413.54 | 2.47 |
+| GeneCompass-ridge | 7 | 0.992 [0.956, 1.030] | Holm p = 1 | 413.49 | 2.48 |
+| MID | 8 | 1.000 [1.000, 1.000] | Holm p = 1 | 260.62 | 1.33 |
+| NetProp | 8 | 1.000 [1.000, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| Opal-v1-API-K562 | 8 | 1.000 [1.000, 1.000] | Holm p = 1 | 719.59 | 2.55 |
+| UCE-33L-ridge | 11 | 1.001 [0.958, 1.046] | Holm p = 1 | 415.40 | 2.58 |
+| ADD | 12 | 1.011 [0.932, 1.096] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | 12 | 1.011 [0.934, 1.095] | Holm p = 1 | 412.61 | 6.92 |
+| scFoundation-ridge | 14 | 1.015 [0.981, 1.049] | Holm p = 1 | 415.68 | 2.34 |
+| ESM2-ridge | 15 | 1.020 [0.989, 1.051] | Holm p = 1 | 410.77 | 1.91 |
+| scGPT-human-ridge | 16 | 1.025 [1.003, 1.046] | Holm p = 1 | 414.30 | 2.41 |
+| GenePT-ridge | 17 | 1.032 [1.009, 1.055] | Holm p = 1 | 425.59 | 1.92 |
+| Geneformer-104M-ridge | 18 | 1.037 [0.914, 1.176] | Holm p = 1 | 436.43 | 2.72 |
+| DeKegel-RF | 19 | 1.081 [0.909, 1.286] | Holm p = 1 | 402.19 | 8.39 |
+| SCimilarity-ridge | 20 | 1.087 [0.988, 1.195] | Holm p = 1 | 505.31 | 2.41 |
+| scGPT-PCA-ridge | 21 | 1.093 [0.970, 1.231] | Holm p = 1 | 398.89 | 2.55 |
+| AE-Linear | 22 | 1.114 [1.038, 1.196] | Holm p = 1 | 542.74 | 3.41 |
+| MIN | 23 | 1.254 [1.251, 1.257] | Holm p = 1 | 258.65 | 1.39 |
+| GenePert | 24 | 1.326 [1.191, 1.476] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 0, unknown
+
+1 labs, 2 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 260.62 | 1.33 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| Opal-v1-API-K562 | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 719.59 | 2.55 |
+| scGPT-pancancer-ridge | 4 | 1.069 [0.992, 1.150] | Holm p = 1 | 413.54 | 2.47 |
+| UCE-33L-ridge | 5 | 1.091 [1.016, 1.171] | Holm p = 1 | 415.40 | 2.58 |
+| scFoundation-ridge | 6 | 1.102 [1.012, 1.200] | Holm p = 1 | 415.68 | 2.34 |
+| scPRINT-ridge | 7 | 1.107 [1.010, 1.212] | Holm p = 1 | 414.61 | 2.23 |
+| Geneformer-v2-ridge | 7 | 1.107 [1.016, 1.206] | Holm p = 1 | 415.00 | 2.58 |
+| ESM2-ridge | 7 | 1.107 [0.976, 1.257] | Holm p = 1 | 410.77 | 1.91 |
+| GeneCompass-ridge | 10 | 1.123 [1.067, 1.181] | Holm p = 1 | 413.49 | 2.48 |
+| scGPT-human-ridge | 11 | 1.144 [1.070, 1.223] | Holm p = 1 | 414.30 | 2.41 |
+| Singles-ridge | 12 | 1.246 [1.175, 1.321] | Holm p = 1 | 295.15 | 1.42 |
+| MIN | 13 | 1.269 [1.206, 1.335] | Holm p = 1 | 258.65 | 1.39 |
+| ADD | 14 | 1.273 [1.253, 1.293] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | 15 | 1.276 [1.258, 1.294] | Holm p = 1 | 412.61 | 6.92 |
+| scBIG-module-ridge | 16 | 1.293 [1.220, 1.371] | Holm p = 1 | 369.09 | 2.70 |
+| GenePT-ridge | 17 | 1.320 [1.247, 1.398] | Holm p = 1 | 425.59 | 1.92 |
+| Geneformer-104M-ridge | 18 | 1.365 [1.357, 1.372] | Holm p = 1 | 436.43 | 2.72 |
+| SCimilarity-ridge | 19 | 1.407 [1.397, 1.417] | Holm p = 1 | 505.31 | 2.41 |
+| scGPT-PCA-ridge | 20 | 1.418 [1.370, 1.468] | Holm p = 1 | 398.89 | 2.55 |
+| AE-Linear | 21 | 1.425 [1.368, 1.484] | Holm p = 1 | 542.74 | 3.41 |
+| GEARS-fitness | 22 | 1.460 [1.390, 1.533] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | 23 | 1.943 [1.857, 2.032] | Holm p = 1 | 795.48 | 233.98 |
+| DeKegel-RF | 24 | 1.952 [1.876, 2.031] | Holm p = 1 | 402.19 | 8.39 |
+
+#### Retrospective SHEN26, k = 5, high
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MID | k-shot | 2 | 1.219 [1.142, 1.302] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 2 | 1.219 [1.142, 1.302] | Holm p = 1 | 719.59 | 2.55 |
+| ADD | k-shot | 4 | 1.236 [1.175, 1.301] | Holm p = 1 | 258.21 | 1.38 |
+| MIN | k-shot | 5 | 1.244 [1.144, 1.354] | Holm p = 1 | 258.65 | 1.39 |
+| Geneformer-104M-ridge | k-shot | 6 | 1.246 [1.236, 1.257] | Holm p = 1 | 436.43 | 2.72 |
+| SCimilarity-ridge | k-shot | 7 | 1.252 [1.220, 1.285] | Holm p = 1 | 505.31 | 2.41 |
+| Singles-ridge | k-shot | 8 | 1.272 [1.195, 1.353] | Holm p = 1 | 295.15 | 1.42 |
+| scBIG-module-ridge | k-shot | 9 | 1.274 [1.224, 1.326] | Holm p = 1 | 369.09 | 2.70 |
+| scGPT-pancancer-ridge | k-shot | 10 | 1.278 [1.202, 1.359] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 11 | 1.280 [1.216, 1.348] | Holm p = 1 | 414.30 | 2.41 |
+| Geneformer-v2-ridge | k-shot | 12 | 1.281 [1.203, 1.364] | Holm p = 1 | 415.00 | 2.58 |
+| scFoundation-ridge | k-shot | 13 | 1.288 [1.213, 1.368] | Holm p = 1 | 415.68 | 2.34 |
+| UCE-33L-ridge | k-shot | 14 | 1.294 [1.198, 1.397] | Holm p = 1 | 415.40 | 2.58 |
+| GeneCompass-ridge | k-shot | 15 | 1.296 [1.224, 1.373] | Holm p = 1 | 413.49 | 2.48 |
+| scGPT-PCA-ridge | k-shot | 16 | 1.303 [1.294, 1.311] | Holm p = 1 | 398.89 | 2.55 |
+| NG-MC | k-shot | 17 | 1.330 [1.291, 1.370] | Holm p = 1 | 412.61 | 6.92 |
+| DeKegel-RF | k-shot | 18 | 1.331 [1.329, 1.332] | Holm p = 1 | 402.19 | 8.39 |
+| scPRINT-ridge | k-shot | 19 | 1.335 [1.263, 1.412] | Holm p = 1 | 414.61 | 2.23 |
+| AE-Linear | k-shot | 20 | 1.338 [1.319, 1.357] | Holm p = 1 | 542.74 | 3.41 |
+| FS_LIN5_lam | k-shot | 21 | 1.347 [1.216, 1.492] | Holm p = 1 | 258.07 | 1.31 |
+| ESM2-ridge | k-shot | 22 | 1.361 [1.312, 1.413] | Holm p = 1 | 410.77 | 1.91 |
+| GenePT-ridge | k-shot | 23 | 1.476 [1.410, 1.545] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.480 [1.448, 1.513] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.625 [1.587, 1.664] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 5, low
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| scBIG-module-ridge | k-shot | 2 | 1.231 [1.156, 1.312] | Holm p = 1 | 369.09 | 2.70 |
+| MID | k-shot | 3 | 1.243 [1.153, 1.340] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 1.243 [1.153, 1.340] | Holm p = 1 | 719.59 | 2.55 |
+| GeneCompass-ridge | k-shot | 5 | 1.255 [1.150, 1.370] | Holm p = 1 | 413.49 | 2.48 |
+| MIN | k-shot | 6 | 1.256 [1.175, 1.344] | Holm p = 1 | 258.65 | 1.39 |
+| Singles-ridge | k-shot | 7 | 1.258 [1.159, 1.366] | Holm p = 1 | 295.15 | 1.42 |
+| FS_LIN5_lam | k-shot | 8 | 1.264 [1.166, 1.370] | Holm p = 1 | 258.07 | 1.31 |
+| UCE-33L-ridge | k-shot | 9 | 1.268 [1.158, 1.389] | Holm p = 1 | 415.40 | 2.58 |
+| scFoundation-ridge | k-shot | 10 | 1.271 [1.175, 1.376] | Holm p = 1 | 415.68 | 2.34 |
+| Geneformer-v2-ridge | k-shot | 11 | 1.273 [1.165, 1.391] | Holm p = 1 | 415.00 | 2.58 |
+| ADD | k-shot | 12 | 1.274 [1.170, 1.387] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | k-shot | 13 | 1.275 [1.164, 1.397] | Holm p = 1 | 412.61 | 6.92 |
+| scPRINT-ridge | k-shot | 14 | 1.285 [1.185, 1.392] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-human-ridge | k-shot | 15 | 1.316 [1.203, 1.440] | Holm p = 1 | 414.30 | 2.41 |
+| scGPT-PCA-ridge | k-shot | 16 | 1.329 [1.233, 1.434] | Holm p = 1 | 398.89 | 2.55 |
+| Geneformer-104M-ridge | k-shot | 17 | 1.330 [1.221, 1.448] | Holm p = 1 | 436.43 | 2.72 |
+| ESM2-ridge | k-shot | 18 | 1.331 [1.222, 1.450] | Holm p = 1 | 410.77 | 1.91 |
+| DeKegel-RF | k-shot | 19 | 1.338 [1.266, 1.415] | Holm p = 1 | 402.19 | 8.39 |
+| scGPT-pancancer-ridge | k-shot | 20 | 1.371 [1.251, 1.503] | Holm p = 1 | 413.54 | 2.47 |
+| SCimilarity-ridge | k-shot | 21 | 1.437 [1.354, 1.525] | Holm p = 1 | 505.31 | 2.41 |
+| AE-Linear | k-shot | 22 | 1.457 [1.329, 1.598] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.478 [1.376, 1.588] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.747 [1.646, 1.855] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.899 [1.755, 2.055] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 5, mid
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| DeKegel-RF | k-shot | 2 | 1.065 [1.060, 1.070] | Holm p = 1 | 402.19 | 8.39 |
+| MID | k-shot | 3 | 1.079 [1.037, 1.122] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 1.079 [1.037, 1.122] | Holm p = 1 | 719.59 | 2.55 |
+| Singles-ridge | k-shot | 5 | 1.083 [1.025, 1.144] | Holm p = 1 | 295.15 | 1.42 |
+| scBIG-module-ridge | k-shot | 6 | 1.085 [1.042, 1.130] | Holm p = 1 | 369.09 | 2.70 |
+| MIN | k-shot | 7 | 1.087 [1.047, 1.130] | Holm p = 1 | 258.65 | 1.39 |
+| ADD | k-shot | 8 | 1.092 [1.050, 1.135] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | k-shot | 9 | 1.094 [1.046, 1.143] | Holm p = 1 | 412.61 | 6.92 |
+| FS_LIN5_lam | k-shot | 10 | 1.097 [1.019, 1.181] | Holm p = 1 | 258.07 | 1.31 |
+| UCE-33L-ridge | k-shot | 11 | 1.098 [1.033, 1.168] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 12 | 1.101 [1.038, 1.167] | Holm p = 1 | 415.00 | 2.58 |
+| GeneCompass-ridge | k-shot | 13 | 1.111 [1.061, 1.165] | Holm p = 1 | 413.49 | 2.48 |
+| scFoundation-ridge | k-shot | 14 | 1.116 [1.060, 1.175] | Holm p = 1 | 415.68 | 2.34 |
+| Geneformer-104M-ridge | k-shot | 15 | 1.117 [1.092, 1.142] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-pancancer-ridge | k-shot | 16 | 1.129 [1.068, 1.193] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 17 | 1.153 [1.099, 1.208] | Holm p = 1 | 414.30 | 2.41 |
+| scPRINT-ridge | k-shot | 18 | 1.156 [1.094, 1.221] | Holm p = 1 | 414.61 | 2.23 |
+| SCimilarity-ridge | k-shot | 19 | 1.172 [1.134, 1.211] | Holm p = 1 | 505.31 | 2.41 |
+| scGPT-PCA-ridge | k-shot | 20 | 1.181 [1.158, 1.205] | Holm p = 1 | 398.89 | 2.55 |
+| AE-Linear | k-shot | 21 | 1.224 [1.166, 1.284] | Holm p = 1 | 542.74 | 3.41 |
+| GEARS-fitness | k-shot | 22 | 1.229 [1.200, 1.259] | Holm p = 1 | 835.38 | 18.81 |
+| ESM2-ridge | k-shot | 23 | 1.236 [1.166, 1.310] | Holm p = 1 | 410.77 | 1.91 |
+| GenePT-ridge | k-shot | 24 | 1.243 [1.180, 1.308] | Holm p = 1 | 425.59 | 1.92 |
+| GenePert | k-shot | 25 | 1.414 [1.332, 1.501] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 5, unknown
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MID | k-shot | 2 | 1.382 [1.201, 1.589] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 2 | 1.382 [1.201, 1.589] | Holm p = 1 | 719.59 | 2.55 |
+| MIN | k-shot | 4 | 1.400 [1.215, 1.614] | Holm p = 1 | 258.65 | 1.39 |
+| ADD | k-shot | 5 | 1.428 [1.231, 1.657] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | k-shot | 6 | 1.434 [1.228, 1.674] | Holm p = 1 | 412.61 | 6.92 |
+| Singles-ridge | k-shot | 7 | 1.440 [1.211, 1.712] | Holm p = 1 | 295.15 | 1.42 |
+| scFoundation-ridge | k-shot | 8 | 1.451 [1.210, 1.739] | Holm p = 1 | 415.68 | 2.34 |
+| UCE-33L-ridge | k-shot | 9 | 1.455 [1.213, 1.744] | Holm p = 1 | 415.40 | 2.58 |
+| FS_LIN5_lam | k-shot | 10 | 1.459 [1.193, 1.784] | Holm p = 1 | 258.07 | 1.31 |
+| Geneformer-v2-ridge | k-shot | 11 | 1.466 [1.213, 1.772] | Holm p = 1 | 415.00 | 2.58 |
+| scBIG-module-ridge | k-shot | 12 | 1.473 [1.258, 1.725] | Holm p = 1 | 369.09 | 2.70 |
+| scGPT-pancancer-ridge | k-shot | 12 | 1.473 [1.230, 1.764] | Holm p = 1 | 413.54 | 2.47 |
+| GeneCompass-ridge | k-shot | 14 | 1.507 [1.297, 1.752] | Holm p = 1 | 413.49 | 2.48 |
+| Geneformer-104M-ridge | k-shot | 15 | 1.526 [1.280, 1.818] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-human-ridge | k-shot | 16 | 1.536 [1.293, 1.825] | Holm p = 1 | 414.30 | 2.41 |
+| scGPT-PCA-ridge | k-shot | 17 | 1.541 [1.362, 1.744] | Holm p = 1 | 398.89 | 2.55 |
+| SCimilarity-ridge | k-shot | 18 | 1.566 [1.343, 1.825] | Holm p = 1 | 505.31 | 2.41 |
+| scPRINT-ridge | k-shot | 19 | 1.571 [1.293, 1.908] | Holm p = 1 | 414.61 | 2.23 |
+| ESM2-ridge | k-shot | 20 | 1.584 [1.276, 1.966] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 21 | 1.608 [1.402, 1.846] | Holm p = 1 | 542.74 | 3.41 |
+| DeKegel-RF | k-shot | 22 | 1.653 [1.411, 1.937] | Holm p = 1 | 402.19 | 8.39 |
+| GenePT-ridge | k-shot | 23 | 1.815 [1.542, 2.136] | Holm p = 1 | 425.59 | 1.92 |
+| GenePert | k-shot | 24 | 2.021 [1.743, 2.343] | Holm p = 1 | 795.48 | 233.98 |
+| GEARS-fitness | k-shot | 25 | 2.112 [1.876, 2.378] | Holm p = 1 | 835.38 | 18.81 |
+
+#### Retrospective SHEN26, k = 10, high
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MID | k-shot | 2 | 1.198 [1.197, 1.199] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 2 | 1.198 [1.197, 1.199] | Holm p = 1 | 719.59 | 2.55 |
+| Geneformer-104M-ridge | k-shot | 2 | 1.198 [1.144, 1.255] | Holm p = 1 | 436.43 | 2.72 |
+| MIN | k-shot | 5 | 1.201 [1.189, 1.214] | Holm p = 1 | 258.65 | 1.39 |
+| SCimilarity-ridge | k-shot | 6 | 1.202 [1.174, 1.232] | Holm p = 1 | 505.31 | 2.41 |
+| ADD | k-shot | 7 | 1.205 [1.192, 1.218] | Holm p = 1 | 258.21 | 1.38 |
+| scGPT-human-ridge | k-shot | 8 | 1.223 [1.190, 1.255] | Holm p = 1 | 414.30 | 2.41 |
+| scGPT-pancancer-ridge | k-shot | 9 | 1.224 [1.206, 1.242] | Holm p = 1 | 413.54 | 2.47 |
+| Singles-ridge | k-shot | 10 | 1.230 [1.215, 1.245] | Holm p = 1 | 295.15 | 1.42 |
+| Geneformer-v2-ridge | k-shot | 11 | 1.232 [1.217, 1.247] | Holm p = 1 | 415.00 | 2.58 |
+| scGPT-PCA-ridge | k-shot | 12 | 1.243 [1.218, 1.270] | Holm p = 1 | 398.89 | 2.55 |
+| UCE-33L-ridge | k-shot | 13 | 1.244 [1.240, 1.247] | Holm p = 1 | 415.40 | 2.58 |
+| FS_LIN5_lam | k-shot | 14 | 1.247 [1.243, 1.250] | Holm p = 1 | 258.07 | 1.31 |
+| GeneCompass-ridge | k-shot | 15 | 1.249 [1.223, 1.275] | Holm p = 1 | 413.49 | 2.48 |
+| scFoundation-ridge | k-shot | 16 | 1.251 [1.241, 1.261] | Holm p = 1 | 415.68 | 2.34 |
+| scBIG-module-ridge | k-shot | 17 | 1.253 [1.230, 1.275] | Holm p = 1 | 369.09 | 2.70 |
+| scPRINT-ridge | k-shot | 18 | 1.260 [1.228, 1.293] | Holm p = 1 | 414.61 | 2.23 |
+| ESM2-ridge | k-shot | 19 | 1.291 [1.254, 1.329] | Holm p = 1 | 410.77 | 1.91 |
+| DeKegel-RF | k-shot | 20 | 1.301 [1.250, 1.354] | Holm p = 1 | 402.19 | 8.39 |
+| NG-MC | k-shot | 21 | 1.303 [1.269, 1.337] | Holm p = 1 | 412.61 | 6.92 |
+| AE-Linear | k-shot | 22 | 1.318 [1.271, 1.366] | Holm p = 1 | 542.74 | 3.41 |
+| GEARS-fitness | k-shot | 23 | 1.383 [1.379, 1.387] | Holm p = 1 | 835.38 | 18.81 |
+| GenePT-ridge | k-shot | 24 | 1.443 [1.422, 1.464] | Holm p = 1 | 425.59 | 1.92 |
+| GenePert | k-shot | 25 | 1.511 [1.472, 1.551] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 10, low
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 0.999 [0.999, 1.000] |  | 271.36 | 10.72 |
+| scBIG-module-ridge | k-shot | 2 | 1.191 [1.121, 1.266] | Holm p = 1 | 369.09 | 2.70 |
+| MIN | k-shot | 3 | 1.197 [1.116, 1.283] | Holm p = 1 | 258.65 | 1.39 |
+| MID | k-shot | 4 | 1.198 [1.113, 1.289] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 4 | 1.198 [1.113, 1.289] | Holm p = 1 | 719.59 | 2.55 |
+| GeneCompass-ridge | k-shot | 6 | 1.199 [1.102, 1.304] | Holm p = 1 | 413.49 | 2.48 |
+| FS_LIN5_lam | k-shot | 7 | 1.204 [1.125, 1.288] | Holm p = 1 | 258.07 | 1.31 |
+| NG-MC | k-shot | 8 | 1.208 [1.117, 1.306] | Holm p = 1 | 412.61 | 6.92 |
+| ADD | k-shot | 9 | 1.210 [1.119, 1.307] | Holm p = 1 | 258.21 | 1.38 |
+| Singles-ridge | k-shot | 10 | 1.214 [1.126, 1.310] | Holm p = 1 | 295.15 | 1.42 |
+| UCE-33L-ridge | k-shot | 11 | 1.217 [1.125, 1.317] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 12 | 1.220 [1.128, 1.319] | Holm p = 1 | 415.00 | 2.58 |
+| scPRINT-ridge | k-shot | 13 | 1.222 [1.155, 1.292] | Holm p = 1 | 414.61 | 2.23 |
+| scFoundation-ridge | k-shot | 14 | 1.225 [1.140, 1.317] | Holm p = 1 | 415.68 | 2.34 |
+| scGPT-PCA-ridge | k-shot | 15 | 1.243 [1.134, 1.364] | Holm p = 1 | 398.89 | 2.55 |
+| ESM2-ridge | k-shot | 16 | 1.251 [1.143, 1.369] | Holm p = 1 | 410.77 | 1.91 |
+| DeKegel-RF | k-shot | 17 | 1.256 [1.199, 1.316] | Holm p = 1 | 402.19 | 8.39 |
+| Geneformer-104M-ridge | k-shot | 18 | 1.257 [1.173, 1.347] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-human-ridge | k-shot | 19 | 1.261 [1.167, 1.362] | Holm p = 1 | 414.30 | 2.41 |
+| scGPT-pancancer-ridge | k-shot | 20 | 1.314 [1.217, 1.420] | Holm p = 1 | 413.54 | 2.47 |
+| SCimilarity-ridge | k-shot | 21 | 1.350 [1.271, 1.435] | Holm p = 1 | 505.31 | 2.41 |
+| AE-Linear | k-shot | 22 | 1.398 [1.298, 1.505] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.442 [1.337, 1.555] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.628 [1.569, 1.690] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.715 [1.619, 1.817] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 10, mid
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| DeKegel-RF | k-shot | 1 | 0.986 [0.983, 0.989] |  | 402.19 | 8.39 |
+| NetProp | k-shot | 2 | 1.000 [0.999, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| MIN | k-shot | 3 | 1.016 [1.003, 1.028] | Holm p = 1 | 258.65 | 1.39 |
+| MID | k-shot | 3 | 1.016 [1.002, 1.030] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 1.016 [1.002, 1.030] | Holm p = 1 | 719.59 | 2.55 |
+| ADD | k-shot | 6 | 1.021 [1.007, 1.036] | Holm p = 1 | 258.21 | 1.38 |
+| FS_LIN5_lam | k-shot | 7 | 1.022 [1.002, 1.043] | Holm p = 1 | 258.07 | 1.31 |
+| NG-MC | k-shot | 8 | 1.023 [1.007, 1.040] | Holm p = 1 | 412.61 | 6.92 |
+| Singles-ridge | k-shot | 8 | 1.023 [1.006, 1.041] | Holm p = 1 | 295.15 | 1.42 |
+| scBIG-module-ridge | k-shot | 10 | 1.030 [1.019, 1.041] | Holm p = 1 | 369.09 | 2.70 |
+| Geneformer-v2-ridge | k-shot | 10 | 1.030 [1.016, 1.045] | Holm p = 1 | 415.00 | 2.58 |
+| UCE-33L-ridge | k-shot | 12 | 1.035 [1.011, 1.058] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-104M-ridge | k-shot | 13 | 1.039 [1.033, 1.046] | Holm p = 1 | 436.43 | 2.72 |
+| GeneCompass-ridge | k-shot | 14 | 1.044 [1.026, 1.062] | Holm p = 1 | 413.49 | 2.48 |
+| scFoundation-ridge | k-shot | 15 | 1.054 [1.037, 1.071] | Holm p = 1 | 415.68 | 2.34 |
+| scGPT-pancancer-ridge | k-shot | 16 | 1.059 [1.041, 1.077] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 17 | 1.082 [1.079, 1.086] | Holm p = 1 | 414.30 | 2.41 |
+| SCimilarity-ridge | k-shot | 18 | 1.086 [1.076, 1.095] | Holm p = 1 | 505.31 | 2.41 |
+| scPRINT-ridge | k-shot | 18 | 1.086 [1.080, 1.093] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-PCA-ridge | k-shot | 20 | 1.096 [1.083, 1.108] | Holm p = 1 | 398.89 | 2.55 |
+| GEARS-fitness | k-shot | 21 | 1.143 [1.095, 1.192] | Holm p = 1 | 835.38 | 18.81 |
+| ESM2-ridge | k-shot | 22 | 1.155 [1.121, 1.190] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 23 | 1.156 [1.135, 1.178] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 24 | 1.193 [1.159, 1.228] | Holm p = 1 | 425.59 | 1.92 |
+| GenePert | k-shot | 25 | 1.284 [1.233, 1.337] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 10, unknown
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MIN | k-shot | 2 | 1.312 [1.152, 1.493] | Holm p = 1 | 258.65 | 1.39 |
+| MID | k-shot | 3 | 1.314 [1.156, 1.493] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 1.314 [1.156, 1.493] | Holm p = 1 | 719.59 | 2.55 |
+| ADD | k-shot | 5 | 1.333 [1.171, 1.517] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | k-shot | 6 | 1.336 [1.172, 1.522] | Holm p = 1 | 412.61 | 6.92 |
+| FS_LIN5_lam | k-shot | 7 | 1.344 [1.171, 1.543] | Holm p = 1 | 258.07 | 1.31 |
+| UCE-33L-ridge | k-shot | 8 | 1.352 [1.182, 1.547] | Holm p = 1 | 415.40 | 2.58 |
+| Singles-ridge | k-shot | 9 | 1.356 [1.183, 1.554] | Holm p = 1 | 295.15 | 1.42 |
+| scFoundation-ridge | k-shot | 10 | 1.368 [1.182, 1.583] | Holm p = 1 | 415.68 | 2.34 |
+| scGPT-pancancer-ridge | k-shot | 11 | 1.370 [1.205, 1.557] | Holm p = 1 | 413.54 | 2.47 |
+| Geneformer-v2-ridge | k-shot | 12 | 1.373 [1.189, 1.585] | Holm p = 1 | 415.00 | 2.58 |
+| GeneCompass-ridge | k-shot | 13 | 1.397 [1.244, 1.569] | Holm p = 1 | 413.49 | 2.48 |
+| scBIG-module-ridge | k-shot | 14 | 1.401 [1.223, 1.605] | Holm p = 1 | 369.09 | 2.70 |
+| Geneformer-104M-ridge | k-shot | 15 | 1.419 [1.235, 1.629] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-PCA-ridge | k-shot | 15 | 1.419 [1.258, 1.600] | Holm p = 1 | 398.89 | 2.55 |
+| scGPT-human-ridge | k-shot | 17 | 1.428 [1.270, 1.605] | Holm p = 1 | 414.30 | 2.41 |
+| SCimilarity-ridge | k-shot | 18 | 1.437 [1.269, 1.628] | Holm p = 1 | 505.31 | 2.41 |
+| ESM2-ridge | k-shot | 19 | 1.444 [1.233, 1.692] | Holm p = 1 | 410.77 | 1.91 |
+| scPRINT-ridge | k-shot | 20 | 1.455 [1.265, 1.674] | Holm p = 1 | 414.61 | 2.23 |
+| AE-Linear | k-shot | 21 | 1.525 [1.365, 1.703] | Holm p = 1 | 542.74 | 3.41 |
+| DeKegel-RF | k-shot | 22 | 1.527 [1.311, 1.779] | Holm p = 1 | 402.19 | 8.39 |
+| GenePT-ridge | k-shot | 23 | 1.717 [1.509, 1.952] | Holm p = 1 | 425.59 | 1.92 |
+| GenePert | k-shot | 24 | 1.760 [1.603, 1.931] | Holm p = 1 | 795.48 | 233.98 |
+| GEARS-fitness | k-shot | 25 | 1.942 [1.764, 2.137] | Holm p = 1 | 835.38 | 18.81 |
+
+#### Retrospective SHEN26, k = 20, high
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| scGPT-human-ridge | k-shot | 2 | 1.123 [1.107, 1.139] | Holm p = 1 | 414.30 | 2.41 |
+| MID | k-shot | 3 | 1.126 [1.092, 1.161] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 1.126 [1.092, 1.161] | Holm p = 1 | 719.59 | 2.55 |
+| MIN | k-shot | 3 | 1.126 [1.085, 1.169] | Holm p = 1 | 258.65 | 1.39 |
+| ADD | k-shot | 6 | 1.128 [1.101, 1.155] | Holm p = 1 | 258.21 | 1.38 |
+| Geneformer-104M-ridge | k-shot | 7 | 1.132 [1.119, 1.145] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-pancancer-ridge | k-shot | 8 | 1.136 [1.116, 1.155] | Holm p = 1 | 413.54 | 2.47 |
+| Singles-ridge | k-shot | 8 | 1.136 [1.104, 1.169] | Holm p = 1 | 295.15 | 1.42 |
+| SCimilarity-ridge | k-shot | 10 | 1.137 [1.125, 1.150] | Holm p = 1 | 505.31 | 2.41 |
+| Geneformer-v2-ridge | k-shot | 11 | 1.140 [1.112, 1.169] | Holm p = 1 | 415.00 | 2.58 |
+| FS_LIN5_lam | k-shot | 12 | 1.142 [1.093, 1.193] | Holm p = 1 | 258.07 | 1.31 |
+| GeneCompass-ridge | k-shot | 13 | 1.144 [1.111, 1.178] | Holm p = 1 | 413.49 | 2.48 |
+| UCE-33L-ridge | k-shot | 14 | 1.150 [1.111, 1.190] | Holm p = 1 | 415.40 | 2.58 |
+| scFoundation-ridge | k-shot | 15 | 1.151 [1.119, 1.185] | Holm p = 1 | 415.68 | 2.34 |
+| scBIG-module-ridge | k-shot | 16 | 1.160 [1.141, 1.180] | Holm p = 1 | 369.09 | 2.70 |
+| scPRINT-ridge | k-shot | 17 | 1.163 [1.163, 1.164] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.183 [1.181, 1.184] | Holm p = 1 | 398.89 | 2.55 |
+| ESM2-ridge | k-shot | 19 | 1.210 [1.201, 1.218] | Holm p = 1 | 410.77 | 1.91 |
+| DeKegel-RF | k-shot | 20 | 1.224 [1.223, 1.224] | Holm p = 1 | 402.19 | 8.39 |
+| AE-Linear | k-shot | 21 | 1.226 [1.203, 1.250] | Holm p = 1 | 542.74 | 3.41 |
+| NG-MC | k-shot | 22 | 1.233 [1.222, 1.245] | Holm p = 1 | 412.61 | 6.92 |
+| GEARS-fitness | k-shot | 23 | 1.253 [1.246, 1.260] | Holm p = 1 | 835.38 | 18.81 |
+| GenePT-ridge | k-shot | 24 | 1.313 [1.311, 1.314] | Holm p = 1 | 425.59 | 1.92 |
+| GenePert | k-shot | 25 | 1.396 [1.352, 1.440] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 20, low
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 0.999 [0.999, 1.000] |  | 271.36 | 10.72 |
+| GeneCompass-ridge | k-shot | 2 | 1.099 [1.003, 1.204] | Holm p = 1 | 413.49 | 2.48 |
+| scBIG-module-ridge | k-shot | 3 | 1.102 [1.035, 1.172] | Holm p = 1 | 369.09 | 2.70 |
+| MIN | k-shot | 4 | 1.110 [1.039, 1.185] | Holm p = 1 | 258.65 | 1.39 |
+| FS_LIN5_lam | k-shot | 5 | 1.111 [1.034, 1.195] | Holm p = 1 | 258.07 | 1.31 |
+| MID | k-shot | 6 | 1.112 [1.039, 1.190] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 6 | 1.112 [1.039, 1.190] | Holm p = 1 | 719.59 | 2.55 |
+| ADD | k-shot | 8 | 1.117 [1.040, 1.199] | Holm p = 1 | 258.21 | 1.38 |
+| Singles-ridge | k-shot | 9 | 1.118 [1.038, 1.204] | Holm p = 1 | 295.15 | 1.42 |
+| UCE-33L-ridge | k-shot | 10 | 1.121 [1.042, 1.206] | Holm p = 1 | 415.40 | 2.58 |
+| scPRINT-ridge | k-shot | 11 | 1.122 [1.067, 1.181] | Holm p = 1 | 414.61 | 2.23 |
+| NG-MC | k-shot | 12 | 1.125 [1.040, 1.216] | Holm p = 1 | 412.61 | 6.92 |
+| scFoundation-ridge | k-shot | 13 | 1.129 [1.055, 1.207] | Holm p = 1 | 415.68 | 2.34 |
+| Geneformer-v2-ridge | k-shot | 13 | 1.129 [1.044, 1.221] | Holm p = 1 | 415.00 | 2.58 |
+| scGPT-PCA-ridge | k-shot | 15 | 1.155 [1.074, 1.242] | Holm p = 1 | 398.89 | 2.55 |
+| scGPT-human-ridge | k-shot | 16 | 1.158 [1.069, 1.255] | Holm p = 1 | 414.30 | 2.41 |
+| ESM2-ridge | k-shot | 17 | 1.161 [1.082, 1.246] | Holm p = 1 | 410.77 | 1.91 |
+| DeKegel-RF | k-shot | 18 | 1.162 [1.104, 1.224] | Holm p = 1 | 402.19 | 8.39 |
+| Geneformer-104M-ridge | k-shot | 19 | 1.164 [1.086, 1.248] | Holm p = 1 | 436.43 | 2.72 |
+| scGPT-pancancer-ridge | k-shot | 20 | 1.225 [1.136, 1.321] | Holm p = 1 | 413.54 | 2.47 |
+| SCimilarity-ridge | k-shot | 21 | 1.241 [1.187, 1.297] | Holm p = 1 | 505.31 | 2.41 |
+| AE-Linear | k-shot | 22 | 1.292 [1.216, 1.373] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.302 [1.230, 1.378] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.464 [1.427, 1.502] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.615 [1.543, 1.691] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 20, mid
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| DeKegel-RF | k-shot | 1 | 0.946 [0.941, 0.951] |  | 402.19 | 8.39 |
+| MID | k-shot | 2 | 0.980 [0.968, 0.992] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 2 | 0.980 [0.968, 0.992] | Holm p = 1 | 719.59 | 2.55 |
+| FS_LIN5_lam | k-shot | 2 | 0.980 [0.961, 0.999] | Holm p = 1 | 258.07 | 1.31 |
+| Singles-ridge | k-shot | 2 | 0.980 [0.964, 0.998] | Holm p = 1 | 295.15 | 1.42 |
+| MIN | k-shot | 6 | 0.981 [0.969, 0.992] | Holm p = 1 | 258.65 | 1.39 |
+| ADD | k-shot | 6 | 0.981 [0.968, 0.994] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | k-shot | 8 | 0.986 [0.967, 1.005] | Holm p = 1 | 412.61 | 6.92 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.989 [0.975, 1.003] | Holm p = 1 | 415.00 | 2.58 |
+| UCE-33L-ridge | k-shot | 10 | 0.991 [0.970, 1.012] | Holm p = 1 | 415.40 | 2.58 |
+| scBIG-module-ridge | k-shot | 10 | 0.991 [0.981, 1.002] | Holm p = 1 | 369.09 | 2.70 |
+| GeneCompass-ridge | k-shot | 12 | 0.999 [0.979, 1.019] | Holm p = 1 | 413.49 | 2.48 |
+| NetProp | k-shot | 13 | 1.000 [1.000, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| Geneformer-104M-ridge | k-shot | 14 | 1.004 [0.999, 1.010] | Holm p = 1 | 436.43 | 2.72 |
+| scFoundation-ridge | k-shot | 15 | 1.009 [0.995, 1.022] | Holm p = 1 | 415.68 | 2.34 |
+| scGPT-pancancer-ridge | k-shot | 16 | 1.023 [1.013, 1.033] | Holm p = 1 | 413.54 | 2.47 |
+| scGPT-human-ridge | k-shot | 17 | 1.037 [1.037, 1.038] | Holm p = 1 | 414.30 | 2.41 |
+| scPRINT-ridge | k-shot | 18 | 1.041 [1.039, 1.043] | Holm p = 1 | 414.61 | 2.23 |
+| SCimilarity-ridge | k-shot | 19 | 1.048 [1.033, 1.063] | Holm p = 1 | 505.31 | 2.41 |
+| GEARS-fitness | k-shot | 20 | 1.064 [1.013, 1.118] | Holm p = 1 | 835.38 | 18.81 |
+| scGPT-PCA-ridge | k-shot | 21 | 1.069 [1.062, 1.076] | Holm p = 1 | 398.89 | 2.55 |
+| ESM2-ridge | k-shot | 22 | 1.108 [1.081, 1.134] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 23 | 1.112 [1.101, 1.122] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 24 | 1.131 [1.113, 1.148] | Holm p = 1 | 425.59 | 1.92 |
+| GenePert | k-shot | 25 | 1.236 [1.208, 1.264] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 20, unknown
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| MIN | k-shot | 2 | 1.230 [1.086, 1.393] | Holm p = 1 | 258.65 | 1.39 |
+| MID | k-shot | 3 | 1.235 [1.089, 1.401] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 3 | 1.235 [1.089, 1.401] | Holm p = 1 | 719.59 | 2.55 |
+| FS_LIN5_lam | k-shot | 5 | 1.244 [1.082, 1.430] | Holm p = 1 | 258.07 | 1.31 |
+| ADD | k-shot | 5 | 1.244 [1.094, 1.415] | Holm p = 1 | 258.21 | 1.38 |
+| UCE-33L-ridge | k-shot | 7 | 1.248 [1.098, 1.417] | Holm p = 1 | 415.40 | 2.58 |
+| Singles-ridge | k-shot | 8 | 1.252 [1.092, 1.436] | Holm p = 1 | 295.15 | 1.42 |
+| scFoundation-ridge | k-shot | 9 | 1.258 [1.090, 1.452] | Holm p = 1 | 415.68 | 2.34 |
+| NG-MC | k-shot | 10 | 1.259 [1.097, 1.446] | Holm p = 1 | 412.61 | 6.92 |
+| Geneformer-v2-ridge | k-shot | 11 | 1.265 [1.099, 1.455] | Holm p = 1 | 415.00 | 2.58 |
+| scGPT-pancancer-ridge | k-shot | 12 | 1.278 [1.127, 1.449] | Holm p = 1 | 413.54 | 2.47 |
+| GeneCompass-ridge | k-shot | 13 | 1.288 [1.141, 1.453] | Holm p = 1 | 413.49 | 2.48 |
+| scBIG-module-ridge | k-shot | 14 | 1.301 [1.141, 1.482] | Holm p = 1 | 369.09 | 2.70 |
+| scGPT-human-ridge | k-shot | 15 | 1.314 [1.170, 1.475] | Holm p = 1 | 414.30 | 2.41 |
+| Geneformer-104M-ridge | k-shot | 16 | 1.334 [1.154, 1.541] | Holm p = 1 | 436.43 | 2.72 |
+| SCimilarity-ridge | k-shot | 17 | 1.338 [1.181, 1.515] | Holm p = 1 | 505.31 | 2.41 |
+| scGPT-PCA-ridge | k-shot | 17 | 1.338 [1.207, 1.484] | Holm p = 1 | 398.89 | 2.55 |
+| ESM2-ridge | k-shot | 19 | 1.340 [1.149, 1.562] | Holm p = 1 | 410.77 | 1.91 |
+| scPRINT-ridge | k-shot | 20 | 1.346 [1.178, 1.537] | Holm p = 1 | 414.61 | 2.23 |
+| AE-Linear | k-shot | 21 | 1.411 [1.289, 1.545] | Holm p = 1 | 542.74 | 3.41 |
+| DeKegel-RF | k-shot | 22 | 1.441 [1.241, 1.674] | Holm p = 1 | 402.19 | 8.39 |
+| GenePT-ridge | k-shot | 23 | 1.545 [1.408, 1.694] | Holm p = 1 | 425.59 | 1.92 |
+| GenePert | k-shot | 24 | 1.641 [1.539, 1.750] | Holm p = 1 | 795.48 | 233.98 |
+| GEARS-fitness | k-shot | 25 | 1.768 [1.630, 1.919] | Holm p = 1 | 835.38 | 18.81 |
+
+#### Retrospective SHEN26, k = 50, high
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| scGPT-human-ridge | k-shot | 1 | 0.977 [0.969, 0.984] |  | 414.30 | 2.41 |
+| Geneformer-104M-ridge | k-shot | 2 | 0.987 [0.951, 1.023] | Holm p = 1 | 436.43 | 2.72 |
+| MIN | k-shot | 3 | 0.989 [0.985, 0.994] | Holm p = 1 | 258.65 | 1.39 |
+| MID | k-shot | 4 | 0.990 [0.989, 0.990] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.990 [0.989, 0.990] | Holm p = 1 | 719.59 | 2.55 |
+| ADD | k-shot | 4 | 0.990 [0.985, 0.995] | Holm p = 1 | 258.21 | 1.38 |
+| scGPT-pancancer-ridge | k-shot | 7 | 0.991 [0.986, 0.995] | Holm p = 1 | 413.54 | 2.47 |
+| Singles-ridge | k-shot | 7 | 0.991 [0.987, 0.995] | Holm p = 1 | 295.15 | 1.42 |
+| FS_LIN5_lam | k-shot | 9 | 0.992 [0.987, 0.996] | Holm p = 1 | 258.07 | 1.31 |
+| Geneformer-v2-ridge | k-shot | 10 | 0.997 [0.994, 0.999] | Holm p = 1 | 415.00 | 2.58 |
+| SCimilarity-ridge | k-shot | 10 | 0.997 [0.993, 1.001] | Holm p = 1 | 505.31 | 2.41 |
+| GeneCompass-ridge | k-shot | 12 | 0.998 [0.996, 1.000] | Holm p = 1 | 413.49 | 2.48 |
+| NetProp | k-shot | 13 | 1.000 [1.000, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| scFoundation-ridge | k-shot | 14 | 1.003 [0.997, 1.008] | Holm p = 1 | 415.68 | 2.34 |
+| UCE-33L-ridge | k-shot | 14 | 1.003 [0.999, 1.008] | Holm p = 1 | 415.40 | 2.58 |
+| scBIG-module-ridge | k-shot | 16 | 1.015 [1.010, 1.021] | Holm p = 1 | 369.09 | 2.70 |
+| scPRINT-ridge | k-shot | 17 | 1.020 [0.997, 1.043] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.035 [1.008, 1.062] | Holm p = 1 | 398.89 | 2.55 |
+| ESM2-ridge | k-shot | 19 | 1.055 [1.025, 1.087] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 20 | 1.073 [1.029, 1.119] | Holm p = 1 | 542.74 | 3.41 |
+| DeKegel-RF | k-shot | 21 | 1.086 [1.050, 1.123] | Holm p = 1 | 402.19 | 8.39 |
+| NG-MC | k-shot | 22 | 1.087 [1.076, 1.099] | Holm p = 1 | 412.61 | 6.92 |
+| GEARS-fitness | k-shot | 23 | 1.125 [1.110, 1.139] | Holm p = 1 | 835.38 | 18.81 |
+| GenePT-ridge | k-shot | 24 | 1.150 [1.140, 1.159] | Holm p = 1 | 425.59 | 1.92 |
+| GenePert | k-shot | 25 | 1.217 [1.157, 1.280] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 50, low
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| GeneCompass-ridge | k-shot | 1 | 0.972 [0.891, 1.060] |  | 413.49 | 2.48 |
+| scBIG-module-ridge | k-shot | 2 | 0.973 [0.912, 1.038] | Holm p = 1 | 369.09 | 2.70 |
+| FS_LIN5_lam | k-shot | 3 | 0.986 [0.924, 1.052] | Holm p = 1 | 258.07 | 1.31 |
+| MIN | k-shot | 4 | 0.987 [0.926, 1.052] | Holm p = 1 | 258.65 | 1.39 |
+| NG-MC | k-shot | 5 | 0.988 [0.922, 1.058] | Holm p = 1 | 412.61 | 6.92 |
+| scPRINT-ridge | k-shot | 6 | 0.989 [0.945, 1.034] | Holm p = 1 | 414.61 | 2.23 |
+| MID | k-shot | 6 | 0.989 [0.927, 1.055] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 6 | 0.989 [0.927, 1.055] | Holm p = 1 | 719.59 | 2.55 |
+| Singles-ridge | k-shot | 9 | 0.990 [0.927, 1.058] | Holm p = 1 | 295.15 | 1.42 |
+| ADD | k-shot | 10 | 0.991 [0.928, 1.059] | Holm p = 1 | 258.21 | 1.38 |
+| UCE-33L-ridge | k-shot | 11 | 0.993 [0.927, 1.063] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 12 | 0.996 [0.927, 1.070] | Holm p = 1 | 415.00 | 2.58 |
+| NetProp | k-shot | 13 | 0.998 [0.998, 0.998] | Holm p = 1 | 271.36 | 10.72 |
+| scFoundation-ridge | k-shot | 14 | 0.999 [0.942, 1.058] | Holm p = 1 | 415.68 | 2.34 |
+| scGPT-PCA-ridge | k-shot | 15 | 1.025 [0.948, 1.108] | Holm p = 1 | 398.89 | 2.55 |
+| scGPT-human-ridge | k-shot | 15 | 1.025 [0.947, 1.110] | Holm p = 1 | 414.30 | 2.41 |
+| Geneformer-104M-ridge | k-shot | 17 | 1.030 [0.963, 1.101] | Holm p = 1 | 436.43 | 2.72 |
+| ESM2-ridge | k-shot | 18 | 1.034 [0.959, 1.114] | Holm p = 1 | 410.77 | 1.91 |
+| DeKegel-RF | k-shot | 19 | 1.036 [1.000, 1.075] | Holm p = 1 | 402.19 | 8.39 |
+| scGPT-pancancer-ridge | k-shot | 20 | 1.083 [1.011, 1.161] | Holm p = 1 | 413.54 | 2.47 |
+| SCimilarity-ridge | k-shot | 21 | 1.117 [1.058, 1.180] | Holm p = 1 | 505.31 | 2.41 |
+| AE-Linear | k-shot | 22 | 1.149 [1.084, 1.218] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 23 | 1.158 [1.084, 1.237] | Holm p = 1 | 425.59 | 1.92 |
+| GEARS-fitness | k-shot | 24 | 1.338 [1.303, 1.374] | Holm p = 1 | 835.38 | 18.81 |
+| GenePert | k-shot | 25 | 1.444 [1.392, 1.497] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 50, mid
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| DeKegel-RF | k-shot | 1 | 0.872 [0.867, 0.878] |  | 402.19 | 8.39 |
+| FS_LIN5_lam | k-shot | 2 | 0.903 [0.889, 0.918] | Holm p = 1 | 258.07 | 1.31 |
+| Singles-ridge | k-shot | 3 | 0.904 [0.889, 0.920] | Holm p = 1 | 295.15 | 1.42 |
+| MIN | k-shot | 3 | 0.904 [0.891, 0.918] | Holm p = 1 | 258.65 | 1.39 |
+| MID | k-shot | 5 | 0.905 [0.891, 0.919] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 5 | 0.905 [0.891, 0.919] | Holm p = 1 | 719.59 | 2.55 |
+| ADD | k-shot | 5 | 0.905 [0.890, 0.920] | Holm p = 1 | 258.21 | 1.38 |
+| NG-MC | k-shot | 8 | 0.907 [0.887, 0.927] | Holm p = 1 | 412.61 | 6.92 |
+| scBIG-module-ridge | k-shot | 9 | 0.912 [0.901, 0.922] | Holm p = 1 | 369.09 | 2.70 |
+| UCE-33L-ridge | k-shot | 10 | 0.913 [0.893, 0.934] | Holm p = 1 | 415.40 | 2.58 |
+| Geneformer-v2-ridge | k-shot | 10 | 0.913 [0.897, 0.930] | Holm p = 1 | 415.00 | 2.58 |
+| GeneCompass-ridge | k-shot | 12 | 0.923 [0.907, 0.940] | Holm p = 1 | 413.49 | 2.48 |
+| Geneformer-104M-ridge | k-shot | 13 | 0.927 [0.926, 0.927] | Holm p = 1 | 436.43 | 2.72 |
+| scFoundation-ridge | k-shot | 14 | 0.931 [0.920, 0.943] | Holm p = 1 | 415.68 | 2.34 |
+| scGPT-pancancer-ridge | k-shot | 15 | 0.943 [0.929, 0.956] | Holm p = 1 | 413.54 | 2.47 |
+| scPRINT-ridge | k-shot | 16 | 0.959 [0.954, 0.965] | Holm p = 1 | 414.61 | 2.23 |
+| scGPT-human-ridge | k-shot | 17 | 0.960 [0.957, 0.964] | Holm p = 1 | 414.30 | 2.41 |
+| SCimilarity-ridge | k-shot | 18 | 0.972 [0.951, 0.992] | Holm p = 1 | 505.31 | 2.41 |
+| scGPT-PCA-ridge | k-shot | 19 | 0.984 [0.973, 0.995] | Holm p = 1 | 398.89 | 2.55 |
+| GEARS-fitness | k-shot | 20 | 0.994 [0.959, 1.031] | Holm p = 1 | 835.38 | 18.81 |
+| NetProp | k-shot | 21 | 0.999 [0.998, 1.000] | Holm p = 1 | 271.36 | 10.72 |
+| ESM2-ridge | k-shot | 22 | 1.025 [0.997, 1.054] | Holm p = 1 | 410.77 | 1.91 |
+| AE-Linear | k-shot | 23 | 1.030 [1.011, 1.050] | Holm p = 1 | 542.74 | 3.41 |
+| GenePT-ridge | k-shot | 24 | 1.048 [1.019, 1.077] | Holm p = 1 | 425.59 | 1.92 |
+| GenePert | k-shot | 25 | 1.142 [1.109, 1.177] | Holm p = 1 | 795.48 | 233.98 |
+
+#### Retrospective SHEN26, k = 50, unknown
+
+1 labs, 2 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NetProp | k-shot | 1 | 1.000 [1.000, 1.000] |  | 271.36 | 10.72 |
+| UCE-33L-ridge | k-shot | 2 | 1.015 [0.949, 1.086] | Holm p = 1 | 415.40 | 2.58 |
+| MIN | k-shot | 3 | 1.017 [0.945, 1.094] | Holm p = 1 | 258.65 | 1.39 |
+| FS_LIN5_lam | k-shot | 3 | 1.017 [0.944, 1.095] | Holm p = 1 | 258.07 | 1.31 |
+| MID | k-shot | 5 | 1.019 [0.947, 1.097] | Holm p = 1 | 260.62 | 1.33 |
+| Opal-v1-API-K562 | k-shot | 5 | 1.019 [0.947, 1.097] | Holm p = 1 | 719.59 | 2.55 |
+| NG-MC | k-shot | 7 | 1.021 [0.942, 1.107] | Holm p = 1 | 412.61 | 6.92 |
+| ADD | k-shot | 8 | 1.022 [0.949, 1.100] | Holm p = 1 | 258.21 | 1.38 |
+| Singles-ridge | k-shot | 8 | 1.022 [0.948, 1.101] | Holm p = 1 | 295.15 | 1.42 |
+| scFoundation-ridge | k-shot | 8 | 1.022 [0.944, 1.106] | Holm p = 1 | 415.68 | 2.34 |
+| Geneformer-v2-ridge | k-shot | 11 | 1.032 [0.948, 1.123] | Holm p = 1 | 415.00 | 2.58 |
+| scGPT-pancancer-ridge | k-shot | 12 | 1.038 [0.969, 1.113] | Holm p = 1 | 413.54 | 2.47 |
+| GeneCompass-ridge | k-shot | 13 | 1.053 [0.992, 1.117] | Holm p = 1 | 413.49 | 2.48 |
+| scBIG-module-ridge | k-shot | 14 | 1.066 [0.981, 1.158] | Holm p = 1 | 369.09 | 2.70 |
+| scGPT-human-ridge | k-shot | 15 | 1.078 [1.012, 1.148] | Holm p = 1 | 414.30 | 2.41 |
+| Geneformer-104M-ridge | k-shot | 16 | 1.094 [0.995, 1.203] | Holm p = 1 | 436.43 | 2.72 |
+| ESM2-ridge | k-shot | 17 | 1.095 [0.986, 1.216] | Holm p = 1 | 410.77 | 1.91 |
+| scGPT-PCA-ridge | k-shot | 18 | 1.103 [1.042, 1.167] | Holm p = 1 | 398.89 | 2.55 |
+| scPRINT-ridge | k-shot | 19 | 1.108 [1.013, 1.212] | Holm p = 1 | 414.61 | 2.23 |
+| SCimilarity-ridge | k-shot | 20 | 1.125 [1.024, 1.236] | Holm p = 1 | 505.31 | 2.41 |
+| AE-Linear | k-shot | 21 | 1.163 [1.113, 1.215] | Holm p = 1 | 542.74 | 3.41 |
+| DeKegel-RF | k-shot | 22 | 1.215 [1.098, 1.344] | Holm p = 1 | 402.19 | 8.39 |
+| GenePT-ridge | k-shot | 23 | 1.287 [1.217, 1.361] | Holm p = 1 | 425.59 | 1.92 |
+| GenePert | k-shot | 24 | 1.350 [1.340, 1.361] | Holm p = 1 | 795.48 | 233.98 |
+| GEARS-fitness | k-shot | 25 | 1.550 [1.476, 1.628] | Holm p = 1 | 835.38 | 18.81 |
+
+#### Locked test, k = 0, high
+
+4 labs, 31 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 350.75 | 8.98 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| Opal-v1-API-K562 | 3 | 1.010 [1.000, 1.025] | Holm p = 1 | 836.21 | 28.92 |
+| ADD | 4 | 1.011 [0.473, 1.610] | Holm p = 1 | 350.35 | 8.28 |
+| NG-MC | 5 | 1.130 [0.602, 1.732] | Holm p = 1 | 487.06 | 22.77 |
+| Geneformer-104M-ridge | 6 | 1.203 [0.809, 1.709] | Holm p = 1 | 528.39 | 18.08 |
+| SCimilarity-ridge | 7 | 1.208 [0.779, 1.714] | Holm p = 1 | 598.80 | 14.34 |
+| AE-Linear | 8 | 1.210 [0.752, 1.795] | Holm p = 1 | 635.81 | 19.78 |
+| scGPT-PCA-ridge | 9 | 1.245 [0.900, 1.697] | Holm p = 1 | 491.12 | 18.83 |
+| MIN | 10 | 1.273 [0.799, 2.128] | Holm p = 1 | 351.06 | 8.22 |
+| Singles-ridge | 11 | 1.326 [1.039, 1.654] | Holm p = 1 | 387.49 | 8.94 |
+| scBIG-module-ridge | 12 | 1.370 [1.066, 1.791] | Holm p = 1 | 461.85 | 13.89 |
+| GenePT-ridge | 13 | 1.683 [1.305, 2.359] | Holm p = 1 | 518.05 | 16.77 |
+| ESM2-ridge | 14 | 1.707 [1.355, 2.447] | Holm p = 1 | 505.91 | 17.05 |
+| scGPT-pancancer-ridge | 15 | 1.710 [1.454, 2.163] | Holm p = 1 | 508.79 | 17.48 |
+| GenePert | 16 | 1.716 [1.167, 2.482] | Holm p = 1 | 887.64 | 249.22 |
+| GeneCompass-ridge | 17 | 1.767 [1.470, 2.267] | Holm p = 1 | 509.44 | 18.20 |
+| scPRINT-ridge | 18 | 1.783 [1.437, 2.505] | Holm p = 1 | 510.15 | 17.31 |
+| scGPT-human-ridge | 19 | 1.809 [1.462, 2.525] | Holm p = 1 | 510.16 | 17.02 |
+| Geneformer-v2-ridge | 20 | 1.853 [1.485, 2.587] | Holm p = 1 | 510.18 | 18.09 |
+| UCE-33L-ridge | 21 | 1.860 [1.471, 2.603] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | 22 | 1.946 [1.479, 2.924] | Holm p = 1 | 510.18 | 17.17 |
+| GEARS-fitness | 23 | 1.976 [1.037, 4.080] | Holm p = 1 | 925.56 | 42.97 |
+| DeKegel-RF | 24 | 2.024 [1.167, 3.575] | Holm p = 1 | 495.46 | 114.06 |
+
+#### Locked test, k = 0, low
+
+4 labs, 31 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 350.75 | 8.98 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| NG-MC | 3 | 1.050 [0.405, 1.803] | Holm p = 1 | 487.06 | 22.77 |
+| Singles-ridge | 4 | 1.148 [0.792, 1.789] | Holm p = 1 | 387.49 | 8.94 |
+| ADD | 5 | 1.175 [0.535, 1.881] | Holm p = 1 | 350.35 | 8.28 |
+| scBIG-module-ridge | 6 | 1.206 [0.833, 1.949] | Holm p = 1 | 461.85 | 13.89 |
+| AE-Linear | 7 | 1.228 [0.549, 2.061] | Holm p = 1 | 635.81 | 19.78 |
+| Geneformer-104M-ridge | 8 | 1.259 [0.659, 1.982] | Holm p = 1 | 528.39 | 18.08 |
+| scGPT-PCA-ridge | 9 | 1.264 [0.633, 2.054] | Holm p = 1 | 491.12 | 18.83 |
+| SCimilarity-ridge | 10 | 1.281 [0.674, 1.979] | Holm p = 1 | 598.80 | 14.34 |
+| MIN | 11 | 1.398 [0.723, 2.858] | Holm p = 1 | 351.06 | 8.22 |
+| GenePert | 12 | 1.484 [0.915, 2.605] | Holm p = 1 | 887.64 | 249.22 |
+| ESM2-ridge | 13 | 1.529 [1.070, 2.178] | Holm p = 1 | 505.91 | 17.05 |
+| scPRINT-ridge | 14 | 1.531 [1.143, 1.999] | Holm p = 1 | 510.15 | 17.31 |
+| scGPT-pancancer-ridge | 15 | 1.577 [1.257, 2.015] | Holm p = 1 | 508.79 | 17.48 |
+| Geneformer-v2-ridge | 16 | 1.583 [1.309, 1.945] | Holm p = 1 | 510.18 | 18.09 |
+| GenePT-ridge | 17 | 1.605 [1.233, 2.058] | Holm p = 1 | 518.05 | 16.77 |
+| scGPT-human-ridge | 18 | 1.627 [1.295, 2.166] | Holm p = 1 | 510.16 | 17.02 |
+| DeKegel-RF | 19 | 1.631 [1.100, 2.878] | Holm p = 1 | 495.46 | 114.06 |
+| GeneCompass-ridge | 20 | 1.640 [1.307, 2.174] | Holm p = 1 | 509.44 | 18.20 |
+| UCE-33L-ridge | 21 | 1.642 [1.297, 2.162] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | 22 | 1.683 [1.305, 2.289] | Holm p = 1 | 510.18 | 17.17 |
+| GEARS-fitness | 23 | 1.945 [1.195, 3.158] | Holm p = 1 | 925.56 | 42.97 |
+| Opal-v1-API-K562 | 24 | 2.448 [1.099, 8.824] | Holm p = 1 | 836.21 | 28.92 |
+
+#### Locked test, k = 0, mid
+
+4 labs, 31 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| ADD | 1 | 0.949 [0.339, 1.688] |  | 350.35 | 8.28 |
+| MID | 2 | 1.000 [1.000, 1.000] | Holm p = 1 | 350.75 | 8.98 |
+| NetProp | 2 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| NG-MC | 4 | 1.056 [0.489, 1.656] | Holm p = 1 | 487.06 | 22.77 |
+| AE-Linear | 5 | 1.086 [0.482, 1.841] | Holm p = 1 | 635.81 | 19.78 |
+| Geneformer-104M-ridge | 6 | 1.093 [0.516, 1.809] | Holm p = 1 | 528.39 | 18.08 |
+| scGPT-PCA-ridge | 7 | 1.149 [0.612, 1.791] | Holm p = 1 | 491.12 | 18.83 |
+| Singles-ridge | 8 | 1.166 [0.760, 1.723] | Holm p = 1 | 387.49 | 8.94 |
+| SCimilarity-ridge | 9 | 1.168 [0.606, 1.812] | Holm p = 1 | 598.80 | 14.34 |
+| scBIG-module-ridge | 10 | 1.286 [0.827, 1.933] | Holm p = 1 | 461.85 | 13.89 |
+| MIN | 11 | 1.322 [0.747, 2.523] | Holm p = 1 | 351.06 | 8.22 |
+| scGPT-human-ridge | 12 | 1.472 [1.087, 1.948] | Holm p = 1 | 510.16 | 17.02 |
+| scGPT-pancancer-ridge | 13 | 1.477 [1.075, 1.925] | Holm p = 1 | 508.79 | 17.48 |
+| Geneformer-v2-ridge | 14 | 1.487 [1.144, 1.848] | Holm p = 1 | 510.18 | 18.09 |
+| scPRINT-ridge | 15 | 1.499 [1.058, 2.029] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | 16 | 1.517 [0.980, 2.340] | Holm p = 1 | 505.91 | 17.05 |
+| UCE-33L-ridge | 17 | 1.552 [1.148, 2.072] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | 18 | 1.556 [1.151, 2.061] | Holm p = 1 | 510.18 | 17.17 |
+| GeneCompass-ridge | 19 | 1.565 [1.168, 2.099] | Holm p = 1 | 509.44 | 18.20 |
+| GenePT-ridge | 20 | 1.571 [1.003, 2.373] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | 21 | 1.703 [1.195, 2.658] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | 22 | 1.719 [1.176, 2.622] | Holm p = 1 | 887.64 | 249.22 |
+| Opal-v1-API-K562 | 23 | 1.847 [1.033, 5.423] | Holm p = 1 | 836.21 | 28.92 |
+| GEARS-fitness | 24 | 2.103 [1.000, 4.443] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 0, unknown
+
+4 labs, 31 units.
+
+| Method | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | ---: | ---: | --- | ---: | ---: |
+| MID | 1 | 1.000 [1.000, 1.000] |  | 350.75 | 8.98 |
+| NetProp | 1 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| Opal-v1-API-K562 | 3 | 1.001 [1.000, 1.003] | Holm p = 1 | 836.21 | 28.92 |
+| ADD | 4 | 1.155 [0.598, 1.690] | Holm p = 1 | 350.35 | 8.28 |
+| NG-MC | 5 | 1.158 [0.604, 1.686] | Holm p = 1 | 487.06 | 22.77 |
+| MIN | 6 | 1.259 [0.789, 2.146] | Holm p = 1 | 351.06 | 8.22 |
+| scGPT-PCA-ridge | 7 | 1.369 [1.005, 1.731] | Holm p = 1 | 491.12 | 18.83 |
+| AE-Linear | 8 | 1.381 [1.001, 1.726] | Holm p = 1 | 635.81 | 19.78 |
+| Geneformer-104M-ridge | 9 | 1.455 [1.122, 1.834] | Holm p = 1 | 528.39 | 18.08 |
+| SCimilarity-ridge | 10 | 1.456 [1.168, 1.745] | Holm p = 1 | 598.80 | 14.34 |
+| Singles-ridge | 11 | 1.641 [1.156, 2.354] | Holm p = 1 | 387.49 | 8.94 |
+| scBIG-module-ridge | 12 | 1.774 [1.218, 2.625] | Holm p = 1 | 461.85 | 13.89 |
+| DeKegel-RF | 13 | 1.993 [1.427, 2.915] | Holm p = 1 | 495.46 | 114.06 |
+| GEARS-fitness | 14 | 2.012 [1.178, 4.270] | Holm p = 1 | 925.56 | 42.97 |
+| GenePert | 15 | 2.051 [1.324, 3.235] | Holm p = 1 | 887.64 | 249.22 |
+| GenePT-ridge | 16 | 2.095 [1.557, 3.438] | Holm p = 1 | 518.05 | 16.77 |
+| ESM2-ridge | 17 | 2.098 [1.534, 3.426] | Holm p = 1 | 505.91 | 17.05 |
+| scPRINT-ridge | 18 | 2.118 [1.537, 3.439] | Holm p = 1 | 510.15 | 17.31 |
+| scGPT-pancancer-ridge | 19 | 2.129 [1.562, 3.421] | Holm p = 1 | 508.79 | 17.48 |
+| scGPT-human-ridge | 20 | 2.152 [1.551, 3.538] | Holm p = 1 | 510.16 | 17.02 |
+| Geneformer-v2-ridge | 21 | 2.203 [1.577, 3.649] | Holm p = 1 | 510.18 | 18.09 |
+| GeneCompass-ridge | 22 | 2.236 [1.583, 3.773] | Holm p = 1 | 509.44 | 18.20 |
+| UCE-33L-ridge | 23 | 2.252 [1.600, 3.755] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | 24 | 2.256 [1.592, 3.801] | Holm p = 1 | 510.18 | 17.17 |
+
+#### Locked test, k = 5, high
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.643 [0.382, 1.086] |  | 350.35 | 8.28 |
+| MID | k-shot | 2 | 0.707 [0.429, 1.089] | Holm p = 1 | 350.75 | 8.98 |
+| Opal-v1-API-K562 | k-shot | 3 | 0.710 [0.429, 1.100] | Holm p = 1 | 836.21 | 28.92 |
+| Singles-ridge | k-shot | 4 | 0.711 [0.409, 1.138] | Holm p = 1 | 387.49 | 8.94 |
+| NG-MC | k-shot | 5 | 0.734 [0.430, 1.230] | Holm p = 1 | 487.06 | 22.77 |
+| UCE-33L-ridge | k-shot | 6 | 0.742 [0.418, 1.161] | Holm p = 1 | 509.94 | 17.98 |
+| Geneformer-v2-ridge | k-shot | 7 | 0.755 [0.411, 1.206] | Holm p = 1 | 510.18 | 18.09 |
+| scFoundation-ridge | k-shot | 8 | 0.762 [0.426, 1.180] | Holm p = 1 | 510.18 | 17.17 |
+| scBIG-module-ridge | k-shot | 9 | 0.770 [0.418, 1.275] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-pancancer-ridge | k-shot | 10 | 0.773 [0.416, 1.252] | Holm p = 1 | 508.79 | 17.48 |
+| GeneCompass-ridge | k-shot | 11 | 0.785 [0.419, 1.228] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 12 | 0.795 [0.412, 1.275] | Holm p = 1 | 510.16 | 17.02 |
+| AE-Linear | k-shot | 13 | 0.813 [0.425, 1.354] | Holm p = 1 | 635.81 | 19.78 |
+| SCimilarity-ridge | k-shot | 14 | 0.824 [0.438, 1.305] | Holm p = 1 | 598.80 | 14.34 |
+| Geneformer-104M-ridge | k-shot | 15 | 0.827 [0.443, 1.268] | Holm p = 1 | 528.39 | 18.08 |
+| MIN | k-shot | 16 | 0.855 [0.470, 1.281] | Holm p = 1 | 351.06 | 8.22 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.869 [0.453, 1.363] | Holm p = 1 | 491.12 | 18.83 |
+| ESM2-ridge | k-shot | 18 | 0.872 [0.426, 1.376] | Holm p = 1 | 505.91 | 17.05 |
+| scPRINT-ridge | k-shot | 19 | 0.878 [0.425, 1.397] | Holm p = 1 | 510.15 | 17.31 |
+| GenePT-ridge | k-shot | 20 | 0.924 [0.444, 1.493] | Holm p = 1 | 518.05 | 16.77 |
+| FS_LIN5_lam | k-shot | 21 | 0.959 [0.485, 1.462] | Holm p = 1 | 350.47 | 8.17 |
+| NetProp | k-shot | 22 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GenePert | k-shot | 23 | 1.283 [0.594, 2.324] | Holm p = 1 | 887.64 | 249.22 |
+| DeKegel-RF | k-shot | 24 | 1.291 [0.602, 2.320] | Holm p = 1 | 495.46 | 114.06 |
+| GEARS-fitness | k-shot | 25 | 1.970 [0.892, 3.731] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 5, low
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| NG-MC | k-shot | 1 | 0.622 [0.342, 1.148] |  | 487.06 | 22.77 |
+| ADD | k-shot | 2 | 0.632 [0.369, 1.118] | Holm p = 1 | 350.35 | 8.28 |
+| MID | k-shot | 3 | 0.636 [0.381, 1.099] | Holm p = 1 | 350.75 | 8.98 |
+| Singles-ridge | k-shot | 4 | 0.651 [0.379, 1.152] | Holm p = 1 | 387.49 | 8.94 |
+| UCE-33L-ridge | k-shot | 5 | 0.678 [0.391, 1.184] | Holm p = 1 | 509.94 | 17.98 |
+| Geneformer-v2-ridge | k-shot | 6 | 0.682 [0.388, 1.229] | Holm p = 1 | 510.18 | 18.09 |
+| scFoundation-ridge | k-shot | 7 | 0.695 [0.390, 1.216] | Holm p = 1 | 510.18 | 17.17 |
+| scGPT-human-ridge | k-shot | 8 | 0.716 [0.390, 1.287] | Holm p = 1 | 510.16 | 17.02 |
+| GeneCompass-ridge | k-shot | 9 | 0.717 [0.388, 1.279] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-pancancer-ridge | k-shot | 10 | 0.724 [0.399, 1.319] | Holm p = 1 | 508.79 | 17.48 |
+| scPRINT-ridge | k-shot | 11 | 0.742 [0.391, 1.351] | Holm p = 1 | 510.15 | 17.31 |
+| scBIG-module-ridge | k-shot | 12 | 0.779 [0.388, 1.519] | Holm p = 1 | 461.85 | 13.89 |
+| Geneformer-104M-ridge | k-shot | 13 | 0.786 [0.432, 1.330] | Holm p = 1 | 528.39 | 18.08 |
+| AE-Linear | k-shot | 14 | 0.794 [0.430, 1.463] | Holm p = 1 | 635.81 | 19.78 |
+| ESM2-ridge | k-shot | 15 | 0.798 [0.410, 1.445] | Holm p = 1 | 505.91 | 17.05 |
+| MIN | k-shot | 16 | 0.811 [0.458, 1.352] | Holm p = 1 | 351.06 | 8.22 |
+| SCimilarity-ridge | k-shot | 17 | 0.827 [0.446, 1.419] | Holm p = 1 | 598.80 | 14.34 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.827 [0.456, 1.435] | Holm p = 1 | 491.12 | 18.83 |
+| GenePT-ridge | k-shot | 19 | 0.919 [0.443, 1.672] | Holm p = 1 | 518.05 | 16.77 |
+| FS_LIN5_lam | k-shot | 20 | 0.936 [0.482, 1.624] | Holm p = 1 | 350.47 | 8.17 |
+| NetProp | k-shot | 21 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| DeKegel-RF | k-shot | 22 | 1.137 [0.557, 2.002] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 23 | 1.289 [0.583, 2.444] | Holm p = 1 | 887.64 | 249.22 |
+| Opal-v1-API-K562 | k-shot | 24 | 1.621 [0.530, 6.344] | Holm p = 1 | 836.21 | 28.92 |
+| GEARS-fitness | k-shot | 25 | 1.844 [0.873, 2.878] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 5, mid
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.567 [0.329, 0.991] |  | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 2 | 0.610 [0.379, 1.007] | Holm p = 1 | 387.49 | 8.94 |
+| MID | k-shot | 3 | 0.625 [0.404, 1.005] | Holm p = 1 | 350.75 | 8.98 |
+| scFoundation-ridge | k-shot | 3 | 0.625 [0.389, 1.031] | Holm p = 1 | 510.18 | 17.17 |
+| UCE-33L-ridge | k-shot | 5 | 0.628 [0.395, 1.031] | Holm p = 1 | 509.94 | 17.98 |
+| Geneformer-v2-ridge | k-shot | 6 | 0.642 [0.406, 1.072] | Holm p = 1 | 510.18 | 18.09 |
+| NG-MC | k-shot | 7 | 0.647 [0.414, 1.075] | Holm p = 1 | 487.06 | 22.77 |
+| scGPT-pancancer-ridge | k-shot | 8 | 0.663 [0.403, 1.122] | Holm p = 1 | 508.79 | 17.48 |
+| scGPT-human-ridge | k-shot | 9 | 0.679 [0.416, 1.151] | Holm p = 1 | 510.16 | 17.02 |
+| GeneCompass-ridge | k-shot | 10 | 0.701 [0.427, 1.170] | Holm p = 1 | 509.44 | 18.20 |
+| AE-Linear | k-shot | 11 | 0.739 [0.453, 1.285] | Holm p = 1 | 635.81 | 19.78 |
+| scPRINT-ridge | k-shot | 12 | 0.742 [0.438, 1.246] | Holm p = 1 | 510.15 | 17.31 |
+| Geneformer-104M-ridge | k-shot | 13 | 0.749 [0.470, 1.199] | Holm p = 1 | 528.39 | 18.08 |
+| ESM2-ridge | k-shot | 14 | 0.765 [0.444, 1.284] | Holm p = 1 | 505.91 | 17.05 |
+| scBIG-module-ridge | k-shot | 15 | 0.767 [0.441, 1.348] | Holm p = 1 | 461.85 | 13.89 |
+| MIN | k-shot | 16 | 0.794 [0.501, 1.228] | Holm p = 1 | 351.06 | 8.22 |
+| SCimilarity-ridge | k-shot | 17 | 0.798 [0.472, 1.302] | Holm p = 1 | 598.80 | 14.34 |
+| scGPT-PCA-ridge | k-shot | 18 | 0.813 [0.483, 1.355] | Holm p = 1 | 491.12 | 18.83 |
+| GenePT-ridge | k-shot | 19 | 0.863 [0.476, 1.461] | Holm p = 1 | 518.05 | 16.77 |
+| FS_LIN5_lam | k-shot | 20 | 0.892 [0.532, 1.481] | Holm p = 1 | 350.47 | 8.17 |
+| NetProp | k-shot | 21 | 1.000 [0.999, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| DeKegel-RF | k-shot | 22 | 1.113 [0.573, 1.824] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 23 | 1.239 [0.596, 2.206] | Holm p = 1 | 887.64 | 249.22 |
+| Opal-v1-API-K562 | k-shot | 24 | 1.283 [0.530, 3.867] | Holm p = 1 | 836.21 | 28.92 |
+| GEARS-fitness | k-shot | 25 | 1.912 [0.950, 3.311] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 5, unknown
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.709 [0.390, 1.199] |  | 350.35 | 8.28 |
+| NG-MC | k-shot | 2 | 0.724 [0.391, 1.240] | Holm p = 1 | 487.06 | 22.77 |
+| MID | k-shot | 3 | 0.745 [0.398, 1.181] | Holm p = 1 | 350.75 | 8.98 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.747 [0.400, 1.183] | Holm p = 1 | 836.21 | 28.92 |
+| Singles-ridge | k-shot | 5 | 0.780 [0.380, 1.257] | Holm p = 1 | 387.49 | 8.94 |
+| UCE-33L-ridge | k-shot | 6 | 0.814 [0.393, 1.286] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 7 | 0.822 [0.396, 1.301] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.842 [0.392, 1.329] | Holm p = 1 | 510.18 | 18.09 |
+| scGPT-human-ridge | k-shot | 9 | 0.871 [0.398, 1.365] | Holm p = 1 | 510.16 | 17.02 |
+| scGPT-pancancer-ridge | k-shot | 10 | 0.877 [0.398, 1.396] | Holm p = 1 | 508.79 | 17.48 |
+| MIN | k-shot | 11 | 0.894 [0.444, 1.386] | Holm p = 1 | 351.06 | 8.22 |
+| GeneCompass-ridge | k-shot | 12 | 0.908 [0.409, 1.421] | Holm p = 1 | 509.44 | 18.20 |
+| AE-Linear | k-shot | 13 | 0.926 [0.412, 1.505] | Holm p = 1 | 635.81 | 19.78 |
+| ESM2-ridge | k-shot | 14 | 0.955 [0.408, 1.529] | Holm p = 1 | 505.91 | 17.05 |
+| Geneformer-104M-ridge | k-shot | 15 | 0.971 [0.442, 1.510] | Holm p = 1 | 528.39 | 18.08 |
+| scGPT-PCA-ridge | k-shot | 15 | 0.971 [0.454, 1.520] | Holm p = 1 | 491.12 | 18.83 |
+| scPRINT-ridge | k-shot | 17 | 0.974 [0.425, 1.551] | Holm p = 1 | 510.15 | 17.31 |
+| SCimilarity-ridge | k-shot | 18 | 0.978 [0.449, 1.582] | Holm p = 1 | 598.80 | 14.34 |
+| scBIG-module-ridge | k-shot | 19 | 0.980 [0.420, 1.619] | Holm p = 1 | 461.85 | 13.89 |
+| FS_LIN5_lam | k-shot | 20 | 0.989 [0.448, 1.587] | Holm p = 1 | 350.47 | 8.17 |
+| NetProp | k-shot | 21 | 1.000 [1.000, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GenePT-ridge | k-shot | 22 | 1.079 [0.457, 1.755] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 23 | 1.320 [0.528, 2.220] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 24 | 1.423 [0.557, 2.780] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 2.067 [0.845, 4.473] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 10, high
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.580 [0.362, 0.925] |  | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 2 | 0.598 [0.378, 0.941] | Holm p = 1 | 387.49 | 8.94 |
+| MID | k-shot | 3 | 0.612 [0.400, 0.930] | Holm p = 1 | 350.75 | 8.98 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.615 [0.399, 0.940] | Holm p = 1 | 836.21 | 28.92 |
+| UCE-33L-ridge | k-shot | 5 | 0.623 [0.404, 0.956] | Holm p = 1 | 509.94 | 17.98 |
+| Geneformer-v2-ridge | k-shot | 6 | 0.627 [0.394, 0.996] | Holm p = 1 | 510.18 | 18.09 |
+| scFoundation-ridge | k-shot | 7 | 0.641 [0.421, 0.964] | Holm p = 1 | 510.18 | 17.17 |
+| GeneCompass-ridge | k-shot | 8 | 0.652 [0.414, 0.998] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-pancancer-ridge | k-shot | 9 | 0.655 [0.409, 1.019] | Holm p = 1 | 508.79 | 17.48 |
+| NG-MC | k-shot | 10 | 0.674 [0.422, 1.070] | Holm p = 1 | 487.06 | 22.77 |
+| MIN | k-shot | 11 | 0.680 [0.426, 0.980] | Holm p = 1 | 351.06 | 8.22 |
+| scBIG-module-ridge | k-shot | 11 | 0.680 [0.436, 1.055] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-human-ridge | k-shot | 13 | 0.683 [0.408, 1.037] | Holm p = 1 | 510.16 | 17.02 |
+| AE-Linear | k-shot | 14 | 0.714 [0.419, 1.101] | Holm p = 1 | 635.81 | 19.78 |
+| FS_LIN5_lam | k-shot | 15 | 0.719 [0.424, 1.023] | Holm p = 1 | 350.47 | 8.17 |
+| Geneformer-104M-ridge | k-shot | 16 | 0.733 [0.443, 1.070] | Holm p = 1 | 528.39 | 18.08 |
+| scPRINT-ridge | k-shot | 17 | 0.735 [0.406, 1.111] | Holm p = 1 | 510.15 | 17.31 |
+| SCimilarity-ridge | k-shot | 18 | 0.748 [0.422, 1.116] | Holm p = 1 | 598.80 | 14.34 |
+| ESM2-ridge | k-shot | 19 | 0.754 [0.428, 1.100] | Holm p = 1 | 505.91 | 17.05 |
+| scGPT-PCA-ridge | k-shot | 20 | 0.763 [0.438, 1.145] | Holm p = 1 | 491.12 | 18.83 |
+| GenePT-ridge | k-shot | 21 | 0.786 [0.426, 1.181] | Holm p = 1 | 518.05 | 16.77 |
+| NetProp | k-shot | 22 | 0.999 [0.999, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GenePert | k-shot | 23 | 1.101 [0.563, 1.861] | Holm p = 1 | 887.64 | 249.22 |
+| DeKegel-RF | k-shot | 24 | 1.196 [0.569, 2.171] | Holm p = 1 | 495.46 | 114.06 |
+| GEARS-fitness | k-shot | 25 | 1.804 [0.834, 3.474] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 10, low
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| Singles-ridge | k-shot | 1 | 0.595 [0.377, 0.960] |  | 387.49 | 8.94 |
+| NG-MC | k-shot | 2 | 0.600 [0.366, 0.996] | Holm p = 1 | 487.06 | 22.77 |
+| MID | k-shot | 3 | 0.611 [0.404, 0.974] | Holm p = 1 | 350.75 | 8.98 |
+| ADD | k-shot | 4 | 0.612 [0.404, 0.972] | Holm p = 1 | 350.35 | 8.28 |
+| scFoundation-ridge | k-shot | 5 | 0.615 [0.394, 0.991] | Holm p = 1 | 510.18 | 17.17 |
+| UCE-33L-ridge | k-shot | 6 | 0.618 [0.398, 0.993] | Holm p = 1 | 509.94 | 17.98 |
+| GeneCompass-ridge | k-shot | 7 | 0.639 [0.403, 1.052] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-pancancer-ridge | k-shot | 8 | 0.642 [0.392, 1.086] | Holm p = 1 | 508.79 | 17.48 |
+| scGPT-human-ridge | k-shot | 9 | 0.644 [0.403, 1.063] | Holm p = 1 | 510.16 | 17.02 |
+| Geneformer-v2-ridge | k-shot | 10 | 0.648 [0.410, 1.053] | Holm p = 1 | 510.18 | 18.09 |
+| scPRINT-ridge | k-shot | 11 | 0.692 [0.394, 1.170] | Holm p = 1 | 510.15 | 17.31 |
+| Geneformer-104M-ridge | k-shot | 12 | 0.705 [0.448, 1.114] | Holm p = 1 | 528.39 | 18.08 |
+| MIN | k-shot | 13 | 0.712 [0.442, 1.116] | Holm p = 1 | 351.06 | 8.22 |
+| ESM2-ridge | k-shot | 14 | 0.722 [0.440, 1.179] | Holm p = 1 | 505.91 | 17.05 |
+| scBIG-module-ridge | k-shot | 14 | 0.722 [0.427, 1.296] | Holm p = 1 | 461.85 | 13.89 |
+| FS_LIN5_lam | k-shot | 16 | 0.738 [0.439, 1.138] | Holm p = 1 | 350.47 | 8.17 |
+| AE-Linear | k-shot | 17 | 0.748 [0.447, 1.249] | Holm p = 1 | 635.81 | 19.78 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.748 [0.463, 1.211] | Holm p = 1 | 491.12 | 18.83 |
+| SCimilarity-ridge | k-shot | 19 | 0.754 [0.445, 1.212] | Holm p = 1 | 598.80 | 14.34 |
+| GenePT-ridge | k-shot | 20 | 0.856 [0.466, 1.423] | Holm p = 1 | 518.05 | 16.77 |
+| NetProp | k-shot | 21 | 0.999 [0.999, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| DeKegel-RF | k-shot | 22 | 1.146 [0.623, 1.902] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 23 | 1.167 [0.604, 1.978] | Holm p = 1 | 887.64 | 249.22 |
+| Opal-v1-API-K562 | k-shot | 24 | 1.445 [0.492, 5.450] | Holm p = 1 | 836.21 | 28.92 |
+| GEARS-fitness | k-shot | 25 | 1.759 [0.821, 3.010] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 10, mid
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.542 [0.346, 0.879] |  | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 2 | 0.543 [0.347, 0.877] | Holm p = 1 | 387.49 | 8.94 |
+| scFoundation-ridge | k-shot | 3 | 0.557 [0.360, 0.883] | Holm p = 1 | 510.18 | 17.17 |
+| UCE-33L-ridge | k-shot | 4 | 0.558 [0.359, 0.890] | Holm p = 1 | 509.94 | 17.98 |
+| MID | k-shot | 5 | 0.577 [0.391, 0.883] | Holm p = 1 | 350.75 | 8.98 |
+| Geneformer-v2-ridge | k-shot | 6 | 0.583 [0.385, 0.904] | Holm p = 1 | 510.18 | 18.09 |
+| scGPT-pancancer-ridge | k-shot | 7 | 0.584 [0.363, 0.941] | Holm p = 1 | 508.79 | 17.48 |
+| NG-MC | k-shot | 8 | 0.594 [0.397, 0.922] | Holm p = 1 | 487.06 | 22.77 |
+| GeneCompass-ridge | k-shot | 9 | 0.612 [0.405, 0.941] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 10 | 0.615 [0.407, 0.954] | Holm p = 1 | 510.16 | 17.02 |
+| MIN | k-shot | 11 | 0.671 [0.472, 0.996] | Holm p = 1 | 351.06 | 8.22 |
+| scPRINT-ridge | k-shot | 12 | 0.672 [0.441, 1.046] | Holm p = 1 | 510.15 | 17.31 |
+| Geneformer-104M-ridge | k-shot | 13 | 0.676 [0.473, 1.007] | Holm p = 1 | 528.39 | 18.08 |
+| AE-Linear | k-shot | 14 | 0.686 [0.473, 1.076] | Holm p = 1 | 635.81 | 19.78 |
+| ESM2-ridge | k-shot | 15 | 0.695 [0.480, 1.051] | Holm p = 1 | 505.91 | 17.05 |
+| FS_LIN5_lam | k-shot | 15 | 0.695 [0.473, 1.021] | Holm p = 1 | 350.47 | 8.17 |
+| scBIG-module-ridge | k-shot | 17 | 0.705 [0.484, 1.132] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-PCA-ridge | k-shot | 18 | 0.725 [0.494, 1.136] | Holm p = 1 | 491.12 | 18.83 |
+| SCimilarity-ridge | k-shot | 19 | 0.740 [0.476, 1.127] | Holm p = 1 | 598.80 | 14.34 |
+| GenePT-ridge | k-shot | 20 | 0.798 [0.500, 1.221] | Holm p = 1 | 518.05 | 16.77 |
+| NetProp | k-shot | 21 | 0.999 [0.999, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| DeKegel-RF | k-shot | 22 | 1.095 [0.605, 1.639] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 23 | 1.103 [0.615, 1.759] | Holm p = 1 | 887.64 | 249.22 |
+| Opal-v1-API-K562 | k-shot | 24 | 1.166 [0.514, 3.325] | Holm p = 1 | 836.21 | 28.92 |
+| GEARS-fitness | k-shot | 25 | 1.803 [0.908, 3.275] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 10, unknown
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.640 [0.398, 1.017] |  | 350.35 | 8.28 |
+| MID | k-shot | 2 | 0.646 [0.399, 1.010] | Holm p = 1 | 350.75 | 8.98 |
+| Opal-v1-API-K562 | k-shot | 3 | 0.649 [0.401, 1.014] | Holm p = 1 | 836.21 | 28.92 |
+| Singles-ridge | k-shot | 4 | 0.651 [0.391, 1.038] | Holm p = 1 | 387.49 | 8.94 |
+| NG-MC | k-shot | 5 | 0.660 [0.403, 1.070] | Holm p = 1 | 487.06 | 22.77 |
+| UCE-33L-ridge | k-shot | 6 | 0.673 [0.395, 1.060] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 7 | 0.683 [0.395, 1.064] | Holm p = 1 | 510.18 | 17.17 |
+| MIN | k-shot | 8 | 0.703 [0.404, 1.047] | Holm p = 1 | 351.06 | 8.22 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.708 [0.399, 1.094] | Holm p = 1 | 510.18 | 18.09 |
+| scGPT-pancancer-ridge | k-shot | 10 | 0.728 [0.388, 1.129] | Holm p = 1 | 508.79 | 17.48 |
+| GeneCompass-ridge | k-shot | 11 | 0.742 [0.399, 1.104] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 11 | 0.742 [0.392, 1.112] | Holm p = 1 | 510.16 | 17.02 |
+| FS_LIN5_lam | k-shot | 13 | 0.743 [0.398, 1.088] | Holm p = 1 | 350.47 | 8.17 |
+| scPRINT-ridge | k-shot | 14 | 0.805 [0.396, 1.209] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | k-shot | 15 | 0.820 [0.413, 1.221] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 16 | 0.827 [0.418, 1.253] | Holm p = 1 | 635.81 | 19.78 |
+| scGPT-PCA-ridge | k-shot | 17 | 0.847 [0.428, 1.260] | Holm p = 1 | 491.12 | 18.83 |
+| Geneformer-104M-ridge | k-shot | 18 | 0.865 [0.440, 1.258] | Holm p = 1 | 528.39 | 18.08 |
+| scBIG-module-ridge | k-shot | 19 | 0.871 [0.433, 1.322] | Holm p = 1 | 461.85 | 13.89 |
+| SCimilarity-ridge | k-shot | 20 | 0.873 [0.428, 1.376] | Holm p = 1 | 598.80 | 14.34 |
+| GenePT-ridge | k-shot | 21 | 0.925 [0.444, 1.395] | Holm p = 1 | 518.05 | 16.77 |
+| NetProp | k-shot | 22 | 1.000 [0.999, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| DeKegel-RF | k-shot | 23 | 1.240 [0.529, 2.024] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 24 | 1.266 [0.548, 2.341] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 1.843 [0.727, 4.135] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 20, high
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.493 [0.296, 0.818] |  | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 1 | 0.493 [0.295, 0.821] | Holm p = 1 | 387.49 | 8.94 |
+| MID | k-shot | 3 | 0.503 [0.308, 0.821] | Holm p = 1 | 350.75 | 8.98 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.507 [0.307, 0.832] | Holm p = 1 | 836.21 | 28.92 |
+| Geneformer-v2-ridge | k-shot | 5 | 0.514 [0.307, 0.856] | Holm p = 1 | 510.18 | 18.09 |
+| UCE-33L-ridge | k-shot | 6 | 0.518 [0.313, 0.829] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 6 | 0.518 [0.318, 0.832] | Holm p = 1 | 510.18 | 17.17 |
+| FS_LIN5_lam | k-shot | 8 | 0.525 [0.313, 0.837] | Holm p = 1 | 350.47 | 8.17 |
+| MIN | k-shot | 9 | 0.529 [0.314, 0.829] | Holm p = 1 | 351.06 | 8.22 |
+| GeneCompass-ridge | k-shot | 10 | 0.552 [0.310, 0.867] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 11 | 0.557 [0.307, 0.908] | Holm p = 1 | 510.16 | 17.02 |
+| scBIG-module-ridge | k-shot | 12 | 0.558 [0.329, 0.901] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.569 [0.312, 0.904] | Holm p = 1 | 508.79 | 17.48 |
+| NG-MC | k-shot | 14 | 0.578 [0.329, 0.947] | Holm p = 1 | 487.06 | 22.77 |
+| scPRINT-ridge | k-shot | 15 | 0.595 [0.308, 0.965] | Holm p = 1 | 510.15 | 17.31 |
+| AE-Linear | k-shot | 16 | 0.601 [0.320, 0.966] | Holm p = 1 | 635.81 | 19.78 |
+| Geneformer-104M-ridge | k-shot | 17 | 0.633 [0.329, 0.974] | Holm p = 1 | 528.39 | 18.08 |
+| ESM2-ridge | k-shot | 18 | 0.640 [0.320, 0.981] | Holm p = 1 | 505.91 | 17.05 |
+| SCimilarity-ridge | k-shot | 18 | 0.640 [0.324, 1.008] | Holm p = 1 | 598.80 | 14.34 |
+| GenePT-ridge | k-shot | 20 | 0.653 [0.319, 1.037] | Holm p = 1 | 518.05 | 16.77 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.664 [0.343, 1.041] | Holm p = 1 | 491.12 | 18.83 |
+| GenePert | k-shot | 22 | 0.921 [0.432, 1.628] | Holm p = 1 | 887.64 | 249.22 |
+| DeKegel-RF | k-shot | 23 | 0.999 [0.435, 1.955] | Holm p = 1 | 495.46 | 114.06 |
+| NetProp | k-shot | 23 | 0.999 [0.998, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GEARS-fitness | k-shot | 25 | 1.460 [0.629, 2.882] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 20, low
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.488 [0.266, 0.874] |  | 350.75 | 8.98 |
+| MIN | k-shot | 2 | 0.494 [0.267, 0.889] | Holm p = 1 | 351.06 | 8.22 |
+| NG-MC | k-shot | 3 | 0.500 [0.273, 0.912] | Holm p = 1 | 487.06 | 22.77 |
+| FS_LIN5_lam | k-shot | 4 | 0.501 [0.264, 0.907] | Holm p = 1 | 350.47 | 8.17 |
+| ADD | k-shot | 5 | 0.513 [0.265, 0.912] | Holm p = 1 | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 5 | 0.513 [0.264, 0.915] | Holm p = 1 | 387.49 | 8.94 |
+| UCE-33L-ridge | k-shot | 7 | 0.524 [0.267, 0.934] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 8 | 0.527 [0.267, 0.933] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 9 | 0.543 [0.268, 0.981] | Holm p = 1 | 510.18 | 18.09 |
+| scGPT-human-ridge | k-shot | 10 | 0.547 [0.266, 1.001] | Holm p = 1 | 510.16 | 17.02 |
+| scPRINT-ridge | k-shot | 11 | 0.548 [0.265, 1.016] | Holm p = 1 | 510.15 | 17.31 |
+| GeneCompass-ridge | k-shot | 12 | 0.551 [0.265, 0.995] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.580 [0.274, 1.060] | Holm p = 1 | 508.79 | 17.48 |
+| SCimilarity-ridge | k-shot | 14 | 0.597 [0.290, 1.074] | Holm p = 1 | 598.80 | 14.34 |
+| ESM2-ridge | k-shot | 15 | 0.601 [0.285, 1.072] | Holm p = 1 | 505.91 | 17.05 |
+| Geneformer-104M-ridge | k-shot | 16 | 0.608 [0.287, 1.062] | Holm p = 1 | 528.39 | 18.08 |
+| scBIG-module-ridge | k-shot | 17 | 0.623 [0.291, 1.194] | Holm p = 1 | 461.85 | 13.89 |
+| AE-Linear | k-shot | 18 | 0.634 [0.293, 1.152] | Holm p = 1 | 635.81 | 19.78 |
+| scGPT-PCA-ridge | k-shot | 19 | 0.651 [0.317, 1.143] | Holm p = 1 | 491.12 | 18.83 |
+| GenePT-ridge | k-shot | 20 | 0.706 [0.306, 1.289] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 21 | 0.896 [0.415, 1.616] | Holm p = 1 | 495.46 | 114.06 |
+| NetProp | k-shot | 22 | 0.999 [0.998, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GenePert | k-shot | 23 | 1.053 [0.478, 2.094] | Holm p = 1 | 887.64 | 249.22 |
+| Opal-v1-API-K562 | k-shot | 24 | 1.220 [0.402, 4.564] | Holm p = 1 | 836.21 | 28.92 |
+| GEARS-fitness | k-shot | 25 | 1.349 [0.597, 2.223] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 20, mid
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| MID | k-shot | 1 | 0.453 [0.271, 0.755] |  | 350.75 | 8.98 |
+| Singles-ridge | k-shot | 2 | 0.463 [0.283, 0.759] | Holm p = 1 | 387.49 | 8.94 |
+| ADD | k-shot | 2 | 0.463 [0.284, 0.758] | Holm p = 1 | 350.35 | 8.28 |
+| UCE-33L-ridge | k-shot | 4 | 0.468 [0.286, 0.770] | Holm p = 1 | 509.94 | 17.98 |
+| MIN | k-shot | 5 | 0.471 [0.291, 0.771] | Holm p = 1 | 351.06 | 8.22 |
+| FS_LIN5_lam | k-shot | 5 | 0.471 [0.292, 0.773] | Holm p = 1 | 350.47 | 8.17 |
+| scFoundation-ridge | k-shot | 7 | 0.474 [0.295, 0.771] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.493 [0.307, 0.818] | Holm p = 1 | 510.18 | 18.09 |
+| NG-MC | k-shot | 9 | 0.494 [0.307, 0.823] | Holm p = 1 | 487.06 | 22.77 |
+| GeneCompass-ridge | k-shot | 10 | 0.514 [0.318, 0.848] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-pancancer-ridge | k-shot | 11 | 0.524 [0.315, 0.877] | Holm p = 1 | 508.79 | 17.48 |
+| scGPT-human-ridge | k-shot | 12 | 0.525 [0.310, 0.884] | Holm p = 1 | 510.16 | 17.02 |
+| scPRINT-ridge | k-shot | 13 | 0.531 [0.318, 0.891] | Holm p = 1 | 510.15 | 17.31 |
+| AE-Linear | k-shot | 14 | 0.571 [0.335, 0.962] | Holm p = 1 | 635.81 | 19.78 |
+| ESM2-ridge | k-shot | 15 | 0.576 [0.325, 0.943] | Holm p = 1 | 505.91 | 17.05 |
+| SCimilarity-ridge | k-shot | 16 | 0.594 [0.329, 0.986] | Holm p = 1 | 598.80 | 14.34 |
+| Geneformer-104M-ridge | k-shot | 17 | 0.600 [0.332, 0.959] | Holm p = 1 | 528.39 | 18.08 |
+| scBIG-module-ridge | k-shot | 18 | 0.604 [0.344, 1.029] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-PCA-ridge | k-shot | 19 | 0.633 [0.350, 1.057] | Holm p = 1 | 491.12 | 18.83 |
+| GenePT-ridge | k-shot | 20 | 0.644 [0.338, 1.069] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 21 | 0.889 [0.414, 1.431] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 22 | 0.942 [0.453, 1.628] | Holm p = 1 | 887.64 | 249.22 |
+| Opal-v1-API-K562 | k-shot | 23 | 0.947 [0.388, 2.773] | Holm p = 1 | 836.21 | 28.92 |
+| NetProp | k-shot | 24 | 0.999 [0.998, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GEARS-fitness | k-shot | 25 | 1.392 [0.659, 2.424] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 20, unknown
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| Singles-ridge | k-shot | 1 | 0.524 [0.269, 0.893] |  | 387.49 | 8.94 |
+| ADD | k-shot | 2 | 0.527 [0.270, 0.890] | Holm p = 1 | 350.35 | 8.28 |
+| MID | k-shot | 3 | 0.529 [0.269, 0.884] | Holm p = 1 | 350.75 | 8.98 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.531 [0.272, 0.887] | Holm p = 1 | 836.21 | 28.92 |
+| FS_LIN5_lam | k-shot | 5 | 0.534 [0.269, 0.896] | Holm p = 1 | 350.47 | 8.17 |
+| UCE-33L-ridge | k-shot | 6 | 0.540 [0.270, 0.908] | Holm p = 1 | 509.94 | 17.98 |
+| NG-MC | k-shot | 7 | 0.543 [0.276, 0.929] | Holm p = 1 | 487.06 | 22.77 |
+| MIN | k-shot | 8 | 0.545 [0.269, 0.888] | Holm p = 1 | 351.06 | 8.22 |
+| scFoundation-ridge | k-shot | 9 | 0.550 [0.276, 0.900] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 10 | 0.564 [0.271, 0.928] | Holm p = 1 | 510.18 | 18.09 |
+| scGPT-human-ridge | k-shot | 11 | 0.588 [0.270, 0.960] | Holm p = 1 | 510.16 | 17.02 |
+| GeneCompass-ridge | k-shot | 11 | 0.588 [0.274, 0.949] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.609 [0.273, 0.988] | Holm p = 1 | 508.79 | 17.48 |
+| scPRINT-ridge | k-shot | 14 | 0.640 [0.279, 1.040] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | k-shot | 15 | 0.658 [0.277, 1.064] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 16 | 0.682 [0.297, 1.110] | Holm p = 1 | 635.81 | 19.78 |
+| scBIG-module-ridge | k-shot | 17 | 0.697 [0.304, 1.148] | Holm p = 1 | 461.85 | 13.89 |
+| SCimilarity-ridge | k-shot | 18 | 0.701 [0.295, 1.189] | Holm p = 1 | 598.80 | 14.34 |
+| scGPT-PCA-ridge | k-shot | 19 | 0.703 [0.311, 1.135] | Holm p = 1 | 491.12 | 18.83 |
+| Geneformer-104M-ridge | k-shot | 20 | 0.711 [0.299, 1.181] | Holm p = 1 | 528.39 | 18.08 |
+| GenePT-ridge | k-shot | 21 | 0.739 [0.304, 1.245] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 22 | 0.972 [0.356, 1.715] | Holm p = 1 | 495.46 | 114.06 |
+| NetProp | k-shot | 23 | 0.999 [0.999, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GenePert | k-shot | 24 | 1.057 [0.388, 2.212] | Holm p = 1 | 887.64 | 249.22 |
+| GEARS-fitness | k-shot | 25 | 1.470 [0.536, 3.456] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 50, high
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.446 [0.274, 0.720] |  | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 2 | 0.447 [0.275, 0.721] | Holm p = 1 | 387.49 | 8.94 |
+| MID | k-shot | 3 | 0.451 [0.280, 0.723] | Holm p = 1 | 350.75 | 8.98 |
+| Opal-v1-API-K562 | k-shot | 4 | 0.455 [0.280, 0.736] | Holm p = 1 | 836.21 | 28.92 |
+| MIN | k-shot | 5 | 0.459 [0.281, 0.726] | Holm p = 1 | 351.06 | 8.22 |
+| FS_LIN5_lam | k-shot | 5 | 0.459 [0.281, 0.727] | Holm p = 1 | 350.47 | 8.17 |
+| UCE-33L-ridge | k-shot | 7 | 0.468 [0.280, 0.731] | Holm p = 1 | 509.94 | 17.98 |
+| Geneformer-v2-ridge | k-shot | 7 | 0.468 [0.278, 0.754] | Holm p = 1 | 510.18 | 18.09 |
+| scFoundation-ridge | k-shot | 9 | 0.479 [0.282, 0.738] | Holm p = 1 | 510.18 | 17.17 |
+| scBIG-module-ridge | k-shot | 10 | 0.488 [0.290, 0.801] | Holm p = 1 | 461.85 | 13.89 |
+| GeneCompass-ridge | k-shot | 11 | 0.489 [0.279, 0.770] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.502 [0.280, 0.801] | Holm p = 1 | 508.79 | 17.48 |
+| scGPT-human-ridge | k-shot | 13 | 0.507 [0.275, 0.821] | Holm p = 1 | 510.16 | 17.02 |
+| NG-MC | k-shot | 14 | 0.527 [0.295, 0.856] | Holm p = 1 | 487.06 | 22.77 |
+| AE-Linear | k-shot | 15 | 0.542 [0.285, 0.879] | Holm p = 1 | 635.81 | 19.78 |
+| scPRINT-ridge | k-shot | 16 | 0.549 [0.280, 0.877] | Holm p = 1 | 510.15 | 17.31 |
+| Geneformer-104M-ridge | k-shot | 17 | 0.557 [0.292, 0.863] | Holm p = 1 | 528.39 | 18.08 |
+| SCimilarity-ridge | k-shot | 18 | 0.559 [0.287, 0.893] | Holm p = 1 | 598.80 | 14.34 |
+| GenePT-ridge | k-shot | 19 | 0.573 [0.283, 0.925] | Holm p = 1 | 518.05 | 16.77 |
+| ESM2-ridge | k-shot | 20 | 0.578 [0.293, 0.886] | Holm p = 1 | 505.91 | 17.05 |
+| scGPT-PCA-ridge | k-shot | 21 | 0.587 [0.303, 0.924] | Holm p = 1 | 491.12 | 18.83 |
+| GenePert | k-shot | 22 | 0.825 [0.387, 1.480] | Holm p = 1 | 887.64 | 249.22 |
+| DeKegel-RF | k-shot | 23 | 0.902 [0.389, 1.806] | Holm p = 1 | 495.46 | 114.06 |
+| NetProp | k-shot | 24 | 0.997 [0.995, 0.999] | Holm p = 1 | 364.56 | 104.00 |
+| GEARS-fitness | k-shot | 25 | 1.334 [0.597, 2.546] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 50, low
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.426 [0.215, 0.781] |  | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 2 | 0.430 [0.214, 0.784] | Holm p = 1 | 387.49 | 8.94 |
+| MID | k-shot | 2 | 0.430 [0.215, 0.787] | Holm p = 1 | 350.75 | 8.98 |
+| MIN | k-shot | 4 | 0.437 [0.215, 0.802] | Holm p = 1 | 351.06 | 8.22 |
+| UCE-33L-ridge | k-shot | 5 | 0.439 [0.218, 0.802] | Holm p = 1 | 509.94 | 17.98 |
+| scFoundation-ridge | k-shot | 6 | 0.440 [0.212, 0.808] | Holm p = 1 | 510.18 | 17.17 |
+| FS_LIN5_lam | k-shot | 7 | 0.443 [0.214, 0.817] | Holm p = 1 | 350.47 | 8.17 |
+| GeneCompass-ridge | k-shot | 8 | 0.446 [0.215, 0.836] | Holm p = 1 | 509.44 | 18.20 |
+| NG-MC | k-shot | 9 | 0.448 [0.217, 0.857] | Holm p = 1 | 487.06 | 22.77 |
+| Geneformer-v2-ridge | k-shot | 10 | 0.452 [0.221, 0.840] | Holm p = 1 | 510.18 | 18.09 |
+| scGPT-human-ridge | k-shot | 11 | 0.464 [0.219, 0.877] | Holm p = 1 | 510.16 | 17.02 |
+| scGPT-pancancer-ridge | k-shot | 12 | 0.473 [0.223, 0.893] | Holm p = 1 | 508.79 | 17.48 |
+| scPRINT-ridge | k-shot | 13 | 0.476 [0.220, 0.899] | Holm p = 1 | 510.15 | 17.31 |
+| Geneformer-104M-ridge | k-shot | 14 | 0.494 [0.228, 0.903] | Holm p = 1 | 528.39 | 18.08 |
+| scBIG-module-ridge | k-shot | 15 | 0.513 [0.222, 1.057] | Holm p = 1 | 461.85 | 13.89 |
+| SCimilarity-ridge | k-shot | 16 | 0.514 [0.234, 0.953] | Holm p = 1 | 598.80 | 14.34 |
+| ESM2-ridge | k-shot | 17 | 0.517 [0.236, 0.952] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 18 | 0.525 [0.236, 1.001] | Holm p = 1 | 635.81 | 19.78 |
+| scGPT-PCA-ridge | k-shot | 19 | 0.528 [0.250, 0.968] | Holm p = 1 | 491.12 | 18.83 |
+| GenePT-ridge | k-shot | 20 | 0.587 [0.241, 1.134] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 21 | 0.739 [0.324, 1.343] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 22 | 0.833 [0.347, 1.572] | Holm p = 1 | 887.64 | 249.22 |
+| NetProp | k-shot | 23 | 0.997 [0.996, 0.999] | Holm p = 1 | 364.56 | 104.00 |
+| Opal-v1-API-K562 | k-shot | 24 | 1.175 [0.361, 4.817] | Holm p = 1 | 836.21 | 28.92 |
+| GEARS-fitness | k-shot | 25 | 1.199 [0.511, 1.941] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 50, mid
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.410 [0.241, 0.696] |  | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 2 | 0.411 [0.242, 0.697] | Holm p = 1 | 387.49 | 8.94 |
+| MID | k-shot | 2 | 0.411 [0.242, 0.697] | Holm p = 1 | 350.75 | 8.98 |
+| MIN | k-shot | 4 | 0.415 [0.246, 0.698] | Holm p = 1 | 351.06 | 8.22 |
+| UCE-33L-ridge | k-shot | 5 | 0.417 [0.245, 0.708] | Holm p = 1 | 509.94 | 17.98 |
+| FS_LIN5_lam | k-shot | 5 | 0.417 [0.249, 0.701] | Holm p = 1 | 350.47 | 8.17 |
+| scFoundation-ridge | k-shot | 7 | 0.418 [0.247, 0.706] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 8 | 0.438 [0.257, 0.744] | Holm p = 1 | 510.18 | 18.09 |
+| scGPT-pancancer-ridge | k-shot | 9 | 0.449 [0.263, 0.772] | Holm p = 1 | 508.79 | 17.48 |
+| GeneCompass-ridge | k-shot | 10 | 0.452 [0.267, 0.770] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 11 | 0.467 [0.262, 0.802] | Holm p = 1 | 510.16 | 17.02 |
+| NG-MC | k-shot | 12 | 0.477 [0.260, 0.819] | Holm p = 1 | 487.06 | 22.77 |
+| scPRINT-ridge | k-shot | 13 | 0.491 [0.274, 0.830] | Holm p = 1 | 510.15 | 17.31 |
+| AE-Linear | k-shot | 14 | 0.509 [0.277, 0.885] | Holm p = 1 | 635.81 | 19.78 |
+| Geneformer-104M-ridge | k-shot | 15 | 0.511 [0.279, 0.847] | Holm p = 1 | 528.39 | 18.08 |
+| ESM2-ridge | k-shot | 16 | 0.513 [0.280, 0.859] | Holm p = 1 | 505.91 | 17.05 |
+| SCimilarity-ridge | k-shot | 17 | 0.526 [0.275, 0.899] | Holm p = 1 | 598.80 | 14.34 |
+| scBIG-module-ridge | k-shot | 18 | 0.530 [0.285, 0.944] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-PCA-ridge | k-shot | 19 | 0.546 [0.291, 0.947] | Holm p = 1 | 491.12 | 18.83 |
+| GenePT-ridge | k-shot | 20 | 0.563 [0.282, 0.977] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 21 | 0.772 [0.331, 1.281] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 22 | 0.809 [0.350, 1.450] | Holm p = 1 | 887.64 | 249.22 |
+| Opal-v1-API-K562 | k-shot | 23 | 0.891 [0.328, 2.959] | Holm p = 1 | 836.21 | 28.92 |
+| NetProp | k-shot | 24 | 0.997 [0.994, 1.000] | Holm p = 1 | 364.56 | 104.00 |
+| GEARS-fitness | k-shot | 25 | 1.276 [0.619, 2.112] | Holm p = 1 | 925.56 | 42.97 |
+
+#### Locked test, k = 50, unknown
+
+4 labs, 31 units.
+
+| Method | Variant | Point rank | MSE / MID [95% CI] | vs point leader | Peak RAM MiB | CPU s |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| ADD | k-shot | 1 | 0.441 [0.213, 0.770] |  | 350.35 | 8.28 |
+| Singles-ridge | k-shot | 2 | 0.442 [0.213, 0.770] | Holm p = 1 | 387.49 | 8.94 |
+| MID | k-shot | 3 | 0.443 [0.213, 0.771] | Holm p = 1 | 350.75 | 8.98 |
+| MIN | k-shot | 4 | 0.446 [0.214, 0.773] | Holm p = 1 | 351.06 | 8.22 |
+| Opal-v1-API-K562 | k-shot | 5 | 0.447 [0.217, 0.773] | Holm p = 1 | 836.21 | 28.92 |
+| FS_LIN5_lam | k-shot | 5 | 0.447 [0.213, 0.773] | Holm p = 1 | 350.47 | 8.17 |
+| UCE-33L-ridge | k-shot | 7 | 0.455 [0.214, 0.784] | Holm p = 1 | 509.94 | 17.98 |
+| NG-MC | k-shot | 8 | 0.456 [0.217, 0.800] | Holm p = 1 | 487.06 | 22.77 |
+| scFoundation-ridge | k-shot | 9 | 0.464 [0.215, 0.785] | Holm p = 1 | 510.18 | 17.17 |
+| Geneformer-v2-ridge | k-shot | 10 | 0.483 [0.217, 0.808] | Holm p = 1 | 510.18 | 18.09 |
+| GeneCompass-ridge | k-shot | 11 | 0.500 [0.218, 0.837] | Holm p = 1 | 509.44 | 18.20 |
+| scGPT-human-ridge | k-shot | 12 | 0.505 [0.216, 0.849] | Holm p = 1 | 510.16 | 17.02 |
+| scGPT-pancancer-ridge | k-shot | 13 | 0.511 [0.219, 0.864] | Holm p = 1 | 508.79 | 17.48 |
+| scPRINT-ridge | k-shot | 14 | 0.555 [0.227, 0.923] | Holm p = 1 | 510.15 | 17.31 |
+| ESM2-ridge | k-shot | 15 | 0.564 [0.227, 0.937] | Holm p = 1 | 505.91 | 17.05 |
+| AE-Linear | k-shot | 16 | 0.571 [0.232, 0.970] | Holm p = 1 | 635.81 | 19.78 |
+| scBIG-module-ridge | k-shot | 17 | 0.588 [0.241, 1.013] | Holm p = 1 | 461.85 | 13.89 |
+| scGPT-PCA-ridge | k-shot | 18 | 0.590 [0.243, 0.992] | Holm p = 1 | 491.12 | 18.83 |
+| SCimilarity-ridge | k-shot | 19 | 0.596 [0.238, 1.046] | Holm p = 1 | 598.80 | 14.34 |
+| Geneformer-104M-ridge | k-shot | 20 | 0.601 [0.241, 1.019] | Holm p = 1 | 528.39 | 18.08 |
+| GenePT-ridge | k-shot | 21 | 0.622 [0.242, 1.079] | Holm p = 1 | 518.05 | 16.77 |
+| DeKegel-RF | k-shot | 22 | 0.838 [0.286, 1.548] | Holm p = 1 | 495.46 | 114.06 |
+| GenePert | k-shot | 23 | 0.863 [0.304, 1.830] | Holm p = 1 | 887.64 | 249.22 |
+| NetProp | k-shot | 24 | 0.998 [0.997, 0.999] | Holm p = 1 | 364.56 | 104.00 |
+| GEARS-fitness | k-shot | 25 | 1.278 [0.466, 2.926] | Holm p = 1 | 925.56 | 42.97 |
+
+</details>
+
+<details>
+<summary>Peak RAM and CPU by method and track</summary>
+
+| Track | Method | Peak RAM MiB | Process CPU s |
+| --- | --- | ---: | ---: |
+| Development | ADD | 557.59 | 26.77 |
+| Development | AE-Linear | 791.33 | 67.88 |
+| Development | DeKegel-RF | 705.08 | 236.80 |
+| Development | ESM2-ridge | 690.54 | 39.58 |
+| Development | FS_LIN5_lam | 558.29 | 26.88 |
+| Development | GEARS-fitness | 1211.15 | 255.48 |
+| Development | GeneCompass-ridge | 692.88 | 40.02 |
+| Development | GenePT-ridge | 714.34 | 39.86 |
+| Development | GenePert | 2334.18 | 165.45 |
+| Development | Geneformer-104M-ridge | 686.70 | 44.47 |
+| Development | Geneformer-v2-ridge | 693.59 | 40.23 |
+| Development | MID | 558.13 | 27.03 |
+| Development | MIN | 558.55 | 26.67 |
+| Development | NG-MC | 641.63 | 169.44 |
+| Development | NetProp | 567.59 | 73.19 |
+| Development | Opal-v1-API-K562 | 1071.80 | 33.64 |
+| Development | SCimilarity-ridge | 750.58 | 34.58 |
+| Development | Singles-ridge | 559.36 | 25.59 |
+| Development | UCE-33L-ridge | 690.81 | 41.06 |
+| Development | scBIG-module-ridge | 632.45 | 25.75 |
+| Development | scFoundation-ridge | 692.50 | 34.69 |
+| Development | scGPT-PCA-ridge | 666.01 | 42.83 |
+| Development | scGPT-human-ridge | 691.59 | 42.08 |
+| Development | scGPT-pancancer-ridge | 691.89 | 42.50 |
+| Development | scPRINT-ridge | 691.91 | 33.52 |
+| Retrospective SHEN26 | ADD | 258.21 | 1.38 |
+| Retrospective SHEN26 | AE-Linear | 542.74 | 3.41 |
+| Retrospective SHEN26 | DeKegel-RF | 402.19 | 8.39 |
+| Retrospective SHEN26 | ESM2-ridge | 410.77 | 1.91 |
+| Retrospective SHEN26 | FS_LIN5_lam | 258.07 | 1.31 |
+| Retrospective SHEN26 | GEARS-fitness | 835.38 | 18.81 |
+| Retrospective SHEN26 | GeneCompass-ridge | 413.49 | 2.48 |
+| Retrospective SHEN26 | GenePT-ridge | 425.59 | 1.92 |
+| Retrospective SHEN26 | GenePert | 795.48 | 233.98 |
+| Retrospective SHEN26 | Geneformer-104M-ridge | 436.43 | 2.72 |
+| Retrospective SHEN26 | Geneformer-v2-ridge | 415.00 | 2.58 |
+| Retrospective SHEN26 | MID | 260.62 | 1.33 |
+| Retrospective SHEN26 | MIN | 258.65 | 1.39 |
+| Retrospective SHEN26 | NG-MC | 412.61 | 6.92 |
+| Retrospective SHEN26 | NetProp | 271.36 | 10.72 |
+| Retrospective SHEN26 | Opal-v1-API-K562 | 719.59 | 2.55 |
+| Retrospective SHEN26 | SCimilarity-ridge | 505.31 | 2.41 |
+| Retrospective SHEN26 | Singles-ridge | 295.15 | 1.42 |
+| Retrospective SHEN26 | UCE-33L-ridge | 415.40 | 2.58 |
+| Retrospective SHEN26 | scBIG-module-ridge | 369.09 | 2.70 |
+| Retrospective SHEN26 | scFoundation-ridge | 415.68 | 2.34 |
+| Retrospective SHEN26 | scGPT-PCA-ridge | 398.89 | 2.55 |
+| Retrospective SHEN26 | scGPT-human-ridge | 414.30 | 2.41 |
+| Retrospective SHEN26 | scGPT-pancancer-ridge | 413.54 | 2.47 |
+| Retrospective SHEN26 | scPRINT-ridge | 414.61 | 2.23 |
+| Locked test | ADD | 350.35 | 8.28 |
+| Locked test | AE-Linear | 635.81 | 19.78 |
+| Locked test | DeKegel-RF | 495.46 | 114.06 |
+| Locked test | ESM2-ridge | 505.91 | 17.05 |
+| Locked test | FS_LIN5_lam | 350.47 | 8.17 |
+| Locked test | GEARS-fitness | 925.56 | 42.97 |
+| Locked test | GeneCompass-ridge | 509.44 | 18.20 |
+| Locked test | GenePT-ridge | 518.05 | 16.77 |
+| Locked test | GenePert | 887.64 | 249.22 |
+| Locked test | Geneformer-104M-ridge | 528.39 | 18.08 |
+| Locked test | Geneformer-v2-ridge | 510.18 | 18.09 |
+| Locked test | MID | 350.75 | 8.98 |
+| Locked test | MIN | 351.06 | 8.22 |
+| Locked test | NG-MC | 487.06 | 22.77 |
+| Locked test | NetProp | 364.56 | 104.00 |
+| Locked test | Opal-v1-API-K562 | 836.21 | 28.92 |
+| Locked test | SCimilarity-ridge | 598.80 | 14.34 |
+| Locked test | Singles-ridge | 387.49 | 8.94 |
+| Locked test | UCE-33L-ridge | 509.94 | 17.98 |
+| Locked test | scBIG-module-ridge | 461.85 | 13.89 |
+| Locked test | scFoundation-ridge | 510.18 | 17.17 |
+| Locked test | scGPT-PCA-ridge | 491.12 | 18.83 |
+| Locked test | scGPT-human-ridge | 510.16 | 17.02 |
+| Locked test | scGPT-pancancer-ridge | 508.79 | 17.48 |
+| Locked test | scPRINT-ridge | 510.15 | 17.31 |
+
+</details>
+
+### Pending or incomplete entries
+
+- **CellGemma**. GPU precomputation stopped with a CUDA error before the full cache was available.
+- **PARPI25**. Source and licence unverified.
 
 ## Restricted-licence labs
 
@@ -928,52 +4635,54 @@ Noise ceiling (replicate MSE / MID, k = 0). 2.236 over 1 of 1 units.
 
 | Method | Variant | k = 0 | k = 5 | k = 10 | k = 20 | k = 50 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| ADD | frozen | 2.441 (#17) | 2.441 (#41) | 2.441 (#41) | 2.441 (#41) | 2.441 (#41) |
+| ADD | frozen | 2.441 (#17) | 2.441 (#42) | 2.441 (#42) | 2.441 (#42) | 2.441 (#42) |
 | ADD | k-shot | — | 0.770 (#11) | 0.577 (#7) | 0.546 (#7) | 0.483 (#2) |
-| AE-Linear | frozen | 2.906 (#23) | 2.907 (#47) | 2.906 (#47) | 2.907 (#47) | 2.907 (#47) |
-| AE-Linear | k-shot | — | 0.818 (#18) | 0.624 (#20) | 0.567 (#18) | 0.502 (#18) |
-| DeKegel-RF | frozen | 2.706 (#21) | 2.706 (#45) | 2.705 (#45) | 2.706 (#45) | 2.706 (#45) |
-| DeKegel-RF | k-shot | — | 1.249 (#29) | 0.983 (#24) | 0.932 (#23) | 0.792 (#23) |
-| ESM2-ridge | frozen | 2.179 (#14) | 2.179 (#38) | 2.179 (#38) | 2.179 (#38) | 2.179 (#38) |
-| ESM2-ridge | k-shot | — | 0.790 (#14) | 0.600 (#17) | 0.566 (#17) | 0.506 (#20) |
+| AE-Linear | frozen | 2.906 (#24) | 2.907 (#49) | 2.906 (#49) | 2.907 (#49) | 2.907 (#49) |
+| AE-Linear | k-shot | — | 0.818 (#19) | 0.624 (#21) | 0.567 (#19) | 0.502 (#19) |
+| DeKegel-RF | frozen | 2.706 (#22) | 2.706 (#47) | 2.705 (#47) | 2.706 (#47) | 2.706 (#47) |
+| DeKegel-RF | k-shot | — | 1.249 (#30) | 0.983 (#25) | 0.932 (#24) | 0.792 (#24) |
+| ESM2-ridge | frozen | 2.179 (#14) | 2.179 (#39) | 2.179 (#39) | 2.179 (#39) | 2.179 (#39) |
+| ESM2-ridge | k-shot | — | 0.790 (#15) | 0.600 (#18) | 0.566 (#18) | 0.506 (#21) |
 | FS_LIN5_lam | k-shot | — | 0.743 (#6) | 0.575 (#5) | 0.540 (#2) | 0.482 (#1) |
-| GEARS-fitness | frozen | 1.197 (#5) | 1.197 (#28) | 1.197 (#29) | 1.197 (#29) | 1.197 (#29) |
-| GEARS-fitness | k-shot | — | 1.125 (#27) | 0.941 (#23) | 0.932 (#23) | 0.799 (#24) |
-| GeneCompass-ridge | frozen | 2.111 (#10) | 2.111 (#34) | 2.111 (#34) | 2.111 (#34) | 2.111 (#34) |
+| GEARS-fitness | frozen | 1.197 (#5) | 1.197 (#29) | 1.197 (#30) | 1.197 (#30) | 1.197 (#30) |
+| GEARS-fitness | k-shot | — | 1.125 (#28) | 0.941 (#24) | 0.932 (#24) | 0.799 (#25) |
+| GeneCompass-ridge | frozen | 2.111 (#10) | 2.111 (#35) | 2.111 (#35) | 2.111 (#35) | 2.111 (#35) |
 | GeneCompass-ridge | k-shot | — | 0.725 (#2) | 0.578 (#9) | 0.546 (#7) | 0.486 (#7) |
-| GenePT-ridge | frozen | 2.253 (#16) | 2.253 (#40) | 2.253 (#40) | 2.252 (#40) | 2.253 (#40) |
-| GenePT-ridge | k-shot | — | 0.783 (#12) | 0.586 (#15) | 0.556 (#16) | 0.501 (#17) |
-| GenePert | frozen | 2.521 (#19) | 2.521 (#43) | 2.521 (#43) | 2.521 (#43) | 2.521 (#43) |
-| GenePert | k-shot | — | 0.868 (#21) | 0.658 (#22) | 0.594 (#21) | 0.530 (#21) |
-| Geneformer-104M-ridge | frozen | 2.637 (#20) | 2.637 (#44) | 2.636 (#44) | 2.637 (#44) | 2.637 (#44) |
-| Geneformer-104M-ridge | k-shot | — | 0.810 (#16) | 0.600 (#17) | 0.555 (#14) | 0.497 (#16) |
-| Geneformer-v2-ridge | frozen | 2.142 (#13) | 2.142 (#37) | 2.142 (#37) | 2.142 (#37) | 2.142 (#37) |
+| GenePT-ridge | frozen | 2.253 (#16) | 2.253 (#41) | 2.253 (#41) | 2.252 (#41) | 2.253 (#41) |
+| GenePT-ridge | k-shot | — | 0.783 (#13) | 0.586 (#15) | 0.556 (#16) | 0.501 (#18) |
+| GenePert | frozen | 2.521 (#20) | 2.521 (#45) | 2.521 (#45) | 2.521 (#45) | 2.521 (#45) |
+| GenePert | k-shot | — | 0.868 (#22) | 0.658 (#23) | 0.594 (#22) | 0.530 (#22) |
+| Geneformer-104M-ridge | frozen | 2.637 (#21) | 2.637 (#46) | 2.636 (#46) | 2.637 (#46) | 2.637 (#46) |
+| Geneformer-104M-ridge | k-shot | — | 0.810 (#17) | 0.600 (#18) | 0.555 (#14) | 0.497 (#17) |
+| Geneformer-v2-ridge | frozen | 2.142 (#13) | 2.142 (#38) | 2.142 (#38) | 2.142 (#38) | 2.142 (#38) |
 | Geneformer-v2-ridge | k-shot | — | 0.748 (#10) | 0.582 (#12) | 0.547 (#12) | 0.488 (#11) |
-| MID | frozen | 1.000 (#2) | 1.000 (#24) | 1.000 (#26) | 1.000 (#26) | 1.000 (#26) |
-| MID | k-shot | — | 0.786 (#13) | 0.575 (#5) | 0.546 (#7) | 0.483 (#2) |
+| MID | frozen | 1.000 (#2) | 1.000 (#25) | 1.000 (#27) | 1.000 (#27) | 1.000 (#27) |
+| MID | k-shot | — | 0.786 (#14) | 0.575 (#5) | 0.546 (#7) | 0.483 (#2) |
 | MIN | frozen | 0.485 (#1) | 0.485 (#1) | 0.485 (#1) | 0.485 (#1) | 0.485 (#6) |
-| MIN | k-shot | — | 0.820 (#19) | 0.579 (#11) | 0.546 (#7) | 0.484 (#5) |
-| NG-MC | frozen | 2.462 (#18) | 2.462 (#42) | 2.462 (#42) | 2.462 (#42) | 2.462 (#42) |
-| NG-MC | k-shot | — | 0.816 (#17) | 0.585 (#13) | 0.546 (#7) | 0.486 (#7) |
-| NetProp | frozen | 1.000 (#2) | 1.000 (#24) | 1.000 (#26) | 1.000 (#26) | 1.000 (#26) |
-| NetProp | k-shot | — | 0.999 (#23) | 0.998 (#25) | 0.996 (#25) | 0.990 (#25) |
-| Opal-v1-API-K562 | frozen | 1.027 (#4) | 1.027 (#26) | 1.027 (#28) | 1.027 (#28) | 1.027 (#28) |
-| Opal-v1-API-K562 | k-shot | — | 0.949 (#22) | 0.623 (#19) | 0.628 (#22) | 0.532 (#22) |
-| Singles-ridge | frozen | 1.448 (#6) | 1.448 (#30) | 1.448 (#30) | 1.447 (#30) | 1.448 (#30) |
+| MIN | k-shot | — | 0.820 (#20) | 0.579 (#11) | 0.546 (#7) | 0.484 (#5) |
+| NG-MC | frozen | 2.462 (#18) | 2.462 (#43) | 2.462 (#43) | 2.462 (#43) | 2.462 (#43) |
+| NG-MC | k-shot | — | 0.816 (#18) | 0.585 (#13) | 0.546 (#7) | 0.486 (#7) |
+| NetProp | frozen | 1.000 (#2) | 1.000 (#25) | 1.000 (#27) | 1.000 (#27) | 1.000 (#27) |
+| NetProp | k-shot | — | 0.999 (#24) | 0.998 (#26) | 0.996 (#26) | 0.990 (#26) |
+| Opal-v1-API-K562 | frozen | 1.027 (#4) | 1.027 (#27) | 1.027 (#29) | 1.027 (#29) | 1.027 (#29) |
+| Opal-v1-API-K562 | k-shot | — | 0.949 (#23) | 0.623 (#20) | 0.628 (#23) | 0.532 (#23) |
+| SCimilarity-ridge | frozen | 2.509 (#19) | 2.509 (#44) | 2.509 (#44) | 2.509 (#44) | 2.509 (#44) |
+| SCimilarity-ridge | k-shot | — | 0.781 (#12) | 0.593 (#17) | 0.560 (#17) | 0.491 (#14) |
+| Singles-ridge | frozen | 1.448 (#6) | 1.448 (#31) | 1.448 (#31) | 1.447 (#31) | 1.448 (#31) |
 | Singles-ridge | k-shot | — | 0.745 (#9) | 0.570 (#2) | 0.543 (#4) | 0.483 (#2) |
-| UCE-33L-ridge | frozen | 2.117 (#12) | 2.117 (#36) | 2.117 (#36) | 2.117 (#36) | 2.117 (#36) |
+| UCE-33L-ridge | frozen | 2.117 (#12) | 2.117 (#37) | 2.117 (#37) | 2.117 (#37) | 2.117 (#37) |
 | UCE-33L-ridge | k-shot | — | 0.729 (#3) | 0.574 (#4) | 0.543 (#4) | 0.487 (#9) |
-| scBIG-module-ridge | frozen | 1.529 (#7) | 1.529 (#31) | 1.529 (#31) | 1.529 (#31) | 1.529 (#31) |
-| scBIG-module-ridge | k-shot | — | 0.809 (#15) | 0.585 (#13) | 0.573 (#20) | 0.496 (#15) |
-| scFoundation-ridge | frozen | 2.102 (#9) | 2.102 (#33) | 2.102 (#33) | 2.102 (#33) | 2.102 (#33) |
+| scBIG-module-ridge | frozen | 1.529 (#7) | 1.529 (#32) | 1.529 (#32) | 1.529 (#32) | 1.529 (#32) |
+| scBIG-module-ridge | k-shot | — | 0.809 (#16) | 0.585 (#13) | 0.573 (#21) | 0.496 (#16) |
+| scFoundation-ridge | frozen | 2.102 (#9) | 2.102 (#34) | 2.102 (#34) | 2.102 (#34) | 2.102 (#34) |
 | scFoundation-ridge | k-shot | — | 0.733 (#5) | 0.571 (#3) | 0.542 (#3) | 0.487 (#9) |
-| scGPT-PCA-ridge | frozen | 2.869 (#22) | 2.869 (#46) | 2.869 (#46) | 2.869 (#46) | 2.869 (#46) |
-| scGPT-PCA-ridge | k-shot | — | 0.828 (#20) | 0.630 (#21) | 0.572 (#19) | 0.504 (#19) |
-| scGPT-human-ridge | frozen | 2.111 (#10) | 2.111 (#34) | 2.111 (#34) | 2.111 (#34) | 2.111 (#34) |
+| scGPT-PCA-ridge | frozen | 2.869 (#23) | 2.869 (#48) | 2.869 (#48) | 2.869 (#48) | 2.869 (#48) |
+| scGPT-PCA-ridge | k-shot | — | 0.828 (#21) | 0.630 (#22) | 0.572 (#20) | 0.504 (#20) |
+| scGPT-human-ridge | frozen | 2.111 (#10) | 2.111 (#35) | 2.111 (#35) | 2.111 (#35) | 2.111 (#35) |
 | scGPT-human-ridge | k-shot | — | 0.743 (#6) | 0.578 (#9) | 0.553 (#13) | 0.488 (#11) |
-| scGPT-pancancer-ridge | frozen | 2.099 (#8) | 2.099 (#32) | 2.099 (#32) | 2.099 (#32) | 2.099 (#32) |
+| scGPT-pancancer-ridge | frozen | 2.099 (#8) | 2.099 (#33) | 2.099 (#33) | 2.099 (#33) | 2.099 (#33) |
 | scGPT-pancancer-ridge | k-shot | — | 0.732 (#4) | 0.577 (#7) | 0.545 (#6) | 0.488 (#11) |
-| scPRINT-ridge | frozen | 2.195 (#15) | 2.195 (#39) | 2.195 (#39) | 2.195 (#39) | 2.195 (#39) |
+| scPRINT-ridge | frozen | 2.195 (#15) | 2.195 (#40) | 2.195 (#40) | 2.195 (#40) | 2.195 (#40) |
 | scPRINT-ridge | k-shot | — | 0.744 (#8) | 0.586 (#15) | 0.555 (#14) | 0.491 (#14) |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
@@ -987,50 +4696,52 @@ Noise ceiling (replicate MSE / MID). No matched replicate units.
 | ADD | frozen | 0.424 (#1) | 0.424 (#1) | 0.424 (#1) | 0.424 (#1) | 0.424 (#1) |
 | ADD | k-shot | — | 0.635 (#3) | 0.543 (#3) | 0.532 (#4) | 0.450 (#3) |
 | AE-Linear | frozen | 0.843 (#3) | 0.843 (#6) | 0.843 (#13) | 0.843 (#16) | 0.843 (#17) |
-| AE-Linear | k-shot | — | 1.283 (#20) | 1.069 (#24) | 1.039 (#24) | 0.881 (#20) |
-| DeKegel-RF | frozen | 2.383 (#9) | 2.383 (#31) | 2.383 (#31) | 2.383 (#31) | 2.382 (#32) |
-| DeKegel-RF | k-shot | — | 1.942 (#30) | 1.993 (#30) | 1.647 (#30) | 1.506 (#30) |
-| ESM2-ridge | frozen | 4.314 (#15) | 4.314 (#38) | 4.314 (#38) | 4.314 (#39) | 4.313 (#39) |
-| ESM2-ridge | k-shot | — | 1.479 (#24) | 1.055 (#22) | 0.995 (#20) | 0.880 (#19) |
-| FS_LIN5_lam | k-shot | — | 1.667 (#28) | 0.915 (#17) | 0.550 (#7) | 0.468 (#8) |
-| GEARS-fitness | frozen | 6.000 (#23) | 6.000 (#47) | 6.000 (#47) | 6.000 (#47) | 5.997 (#47) |
-| GEARS-fitness | k-shot | — | 5.534 (#46) | 5.192 (#46) | 4.309 (#38) | 3.598 (#36) |
-| GeneCompass-ridge | frozen | 4.715 (#21) | 4.715 (#44) | 4.715 (#44) | 4.715 (#45) | 4.713 (#45) |
-| GeneCompass-ridge | k-shot | — | 1.388 (#22) | 0.857 (#15) | 0.727 (#14) | 0.640 (#13) |
-| GenePT-ridge | frozen | 4.325 (#17) | 4.325 (#40) | 4.325 (#40) | 4.325 (#41) | 4.324 (#41) |
-| GenePT-ridge | k-shot | — | 1.744 (#29) | 1.374 (#29) | 1.256 (#28) | 1.054 (#28) |
-| GenePert | frozen | 3.662 (#13) | 3.662 (#36) | 3.662 (#36) | 3.662 (#36) | 3.661 (#37) |
-| GenePert | k-shot | — | 2.950 (#34) | 2.623 (#32) | 2.602 (#32) | 2.009 (#31) |
+| AE-Linear | k-shot | — | 1.283 (#21) | 1.069 (#25) | 1.039 (#25) | 0.881 (#20) |
+| DeKegel-RF | frozen | 2.383 (#10) | 2.383 (#33) | 2.383 (#33) | 2.383 (#33) | 2.382 (#34) |
+| DeKegel-RF | k-shot | — | 1.942 (#32) | 1.993 (#32) | 1.647 (#32) | 1.506 (#32) |
+| ESM2-ridge | frozen | 4.314 (#16) | 4.314 (#40) | 4.314 (#40) | 4.314 (#41) | 4.313 (#41) |
+| ESM2-ridge | k-shot | — | 1.479 (#25) | 1.055 (#23) | 0.995 (#20) | 0.880 (#19) |
+| FS_LIN5_lam | k-shot | — | 1.667 (#30) | 0.915 (#17) | 0.550 (#7) | 0.468 (#8) |
+| GEARS-fitness | frozen | 6.000 (#24) | 6.000 (#49) | 6.000 (#49) | 6.000 (#49) | 5.997 (#49) |
+| GEARS-fitness | k-shot | — | 5.534 (#48) | 5.192 (#48) | 4.309 (#40) | 3.598 (#38) |
+| GeneCompass-ridge | frozen | 4.715 (#22) | 4.715 (#46) | 4.715 (#46) | 4.715 (#47) | 4.713 (#47) |
+| GeneCompass-ridge | k-shot | — | 1.388 (#23) | 0.857 (#15) | 0.727 (#14) | 0.640 (#13) |
+| GenePT-ridge | frozen | 4.325 (#18) | 4.325 (#42) | 4.325 (#42) | 4.325 (#43) | 4.324 (#43) |
+| GenePT-ridge | k-shot | — | 1.744 (#31) | 1.374 (#30) | 1.256 (#29) | 1.054 (#29) |
+| GenePert | frozen | 3.662 (#14) | 3.662 (#38) | 3.662 (#38) | 3.662 (#38) | 3.661 (#39) |
+| GenePert | k-shot | — | 2.950 (#36) | 2.623 (#34) | 2.602 (#34) | 2.009 (#33) |
 | Geneformer-104M-ridge | frozen | 0.983 (#5) | 0.983 (#10) | 0.983 (#18) | 0.983 (#19) | 0.982 (#23) |
-| Geneformer-104M-ridge | k-shot | — | 1.504 (#25) | 1.222 (#26) | 1.219 (#27) | 1.033 (#27) |
-| Geneformer-v2-ridge | frozen | 4.514 (#19) | 4.514 (#42) | 4.514 (#42) | 4.514 (#43) | 4.512 (#43) |
-| Geneformer-v2-ridge | k-shot | — | 1.086 (#16) | 0.723 (#9) | 0.641 (#11) | 0.585 (#11) |
+| Geneformer-104M-ridge | k-shot | — | 1.504 (#26) | 1.222 (#27) | 1.219 (#28) | 1.033 (#27) |
+| Geneformer-v2-ridge | frozen | 4.514 (#20) | 4.514 (#44) | 4.514 (#44) | 4.514 (#45) | 4.512 (#45) |
+| Geneformer-v2-ridge | k-shot | — | 1.086 (#17) | 0.723 (#9) | 0.641 (#11) | 0.585 (#11) |
 | MID | frozen | 1.000 (#6) | 1.000 (#12) | 1.000 (#19) | 1.000 (#21) | 1.000 (#25) |
 | MID | k-shot | — | 0.787 (#5) | 0.569 (#5) | 0.537 (#6) | 0.454 (#5) |
-| MIN | frozen | 2.830 (#11) | 2.830 (#33) | 2.830 (#34) | 2.830 (#34) | 2.829 (#34) |
-| MIN | k-shot | — | 1.326 (#21) | 0.755 (#11) | 0.598 (#9) | 0.465 (#6) |
+| MIN | frozen | 2.830 (#12) | 2.830 (#35) | 2.830 (#36) | 2.830 (#36) | 2.829 (#36) |
+| MIN | k-shot | — | 1.326 (#22) | 0.755 (#11) | 0.598 (#9) | 0.465 (#6) |
 | NG-MC | frozen | 0.430 (#2) | 0.430 (#2) | 0.430 (#2) | 0.430 (#2) | 0.430 (#2) |
 | NG-MC | k-shot | — | 0.646 (#4) | 0.554 (#4) | 0.536 (#5) | 0.465 (#6) |
 | NetProp | frozen | 1.000 (#6) | 1.000 (#12) | 1.000 (#19) | 1.000 (#21) | 1.000 (#25) |
 | NetProp | k-shot | — | 1.000 (#12) | 1.000 (#19) | 1.000 (#21) | 0.999 (#24) |
-| Opal-v1-API-K562 | frozen | 1.261 (#8) | 1.261 (#19) | 1.261 (#27) | 1.261 (#29) | 1.262 (#29) |
+| Opal-v1-API-K562 | frozen | 1.261 (#9) | 1.261 (#20) | 1.261 (#28) | 1.261 (#31) | 1.262 (#31) |
 | Opal-v1-API-K562 | k-shot | — | 1.008 (#15) | 0.748 (#10) | 0.690 (#12) | 0.619 (#12) |
-| Singles-ridge | frozen | 2.725 (#10) | 2.725 (#32) | 2.726 (#33) | 2.725 (#33) | 2.725 (#33) |
+| SCimilarity-ridge | frozen | 1.033 (#8) | 1.033 (#16) | 1.034 (#22) | 1.034 (#24) | 1.033 (#27) |
+| SCimilarity-ridge | k-shot | — | 1.648 (#29) | 1.462 (#31) | 1.258 (#30) | 1.101 (#30) |
+| Singles-ridge | frozen | 2.725 (#11) | 2.725 (#34) | 2.726 (#35) | 2.725 (#35) | 2.725 (#35) |
 | Singles-ridge | k-shot | — | 0.898 (#8) | 0.577 (#6) | 0.518 (#3) | 0.452 (#4) |
-| UCE-33L-ridge | frozen | 4.651 (#20) | 4.651 (#43) | 4.651 (#43) | 4.651 (#44) | 4.650 (#44) |
+| UCE-33L-ridge | frozen | 4.651 (#21) | 4.651 (#45) | 4.651 (#45) | 4.651 (#46) | 4.650 (#46) |
 | UCE-33L-ridge | k-shot | — | 0.981 (#9) | 0.629 (#7) | 0.562 (#8) | 0.486 (#9) |
-| scBIG-module-ridge | frozen | 3.168 (#12) | 3.168 (#35) | 3.169 (#35) | 3.168 (#35) | 3.167 (#35) |
-| scBIG-module-ridge | k-shot | — | 1.588 (#27) | 1.281 (#28) | 1.136 (#26) | 0.975 (#22) |
-| scFoundation-ridge | frozen | 4.736 (#22) | 4.737 (#45) | 4.737 (#45) | 4.736 (#46) | 4.735 (#46) |
+| scBIG-module-ridge | frozen | 3.168 (#13) | 3.168 (#37) | 3.169 (#37) | 3.168 (#37) | 3.167 (#37) |
+| scBIG-module-ridge | k-shot | — | 1.588 (#28) | 1.281 (#29) | 1.136 (#27) | 0.975 (#22) |
+| scFoundation-ridge | frozen | 4.736 (#23) | 4.737 (#47) | 4.737 (#47) | 4.736 (#48) | 4.735 (#48) |
 | scFoundation-ridge | k-shot | — | 0.992 (#11) | 0.663 (#8) | 0.598 (#9) | 0.527 (#10) |
 | scGPT-PCA-ridge | frozen | 0.845 (#4) | 0.845 (#7) | 0.845 (#14) | 0.845 (#17) | 0.845 (#18) |
-| scGPT-PCA-ridge | k-shot | — | 1.476 (#23) | 1.132 (#25) | 1.083 (#25) | 0.927 (#21) |
-| scGPT-human-ridge | frozen | 4.386 (#18) | 4.386 (#41) | 4.386 (#41) | 4.386 (#42) | 4.384 (#42) |
-| scGPT-human-ridge | k-shot | — | 1.177 (#18) | 0.872 (#16) | 0.724 (#13) | 0.671 (#15) |
-| scGPT-pancancer-ridge | frozen | 4.213 (#14) | 4.213 (#37) | 4.214 (#37) | 4.213 (#37) | 4.212 (#38) |
-| scGPT-pancancer-ridge | k-shot | — | 1.165 (#17) | 0.788 (#12) | 0.800 (#15) | 0.669 (#14) |
-| scPRINT-ridge | frozen | 4.319 (#16) | 4.319 (#39) | 4.319 (#39) | 4.319 (#40) | 4.318 (#40) |
-| scPRINT-ridge | k-shot | — | 1.542 (#26) | 1.061 (#23) | 0.871 (#18) | 0.813 (#16) |
+| scGPT-PCA-ridge | k-shot | — | 1.476 (#24) | 1.132 (#26) | 1.083 (#26) | 0.927 (#21) |
+| scGPT-human-ridge | frozen | 4.386 (#19) | 4.386 (#43) | 4.386 (#43) | 4.386 (#44) | 4.384 (#44) |
+| scGPT-human-ridge | k-shot | — | 1.177 (#19) | 0.872 (#16) | 0.724 (#13) | 0.671 (#15) |
+| scGPT-pancancer-ridge | frozen | 4.213 (#15) | 4.213 (#39) | 4.214 (#39) | 4.213 (#39) | 4.212 (#40) |
+| scGPT-pancancer-ridge | k-shot | — | 1.165 (#18) | 0.788 (#12) | 0.800 (#15) | 0.669 (#14) |
+| scPRINT-ridge | frozen | 4.319 (#17) | 4.319 (#41) | 4.319 (#41) | 4.319 (#42) | 4.318 (#42) |
+| scPRINT-ridge | k-shot | — | 1.542 (#27) | 1.061 (#24) | 0.871 (#18) | 0.813 (#16) |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
@@ -1040,53 +4751,55 @@ Noise ceiling (replicate MSE / MID, k = 0). 0.136 over 1 of 22 units.
 
 | Method | Variant | k = 0 | k = 5 | k = 10 | k = 20 | k = 50 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| ADD | frozen | 1.450 (#16) | 1.450 (#37) | 1.450 (#38) | 1.450 (#39) | 1.450 (#39) |
+| ADD | frozen | 1.450 (#17) | 1.450 (#39) | 1.450 (#40) | 1.450 (#41) | 1.450 (#41) |
 | ADD | k-shot | — | 0.966 (#6) | 0.849 (#4) | 0.739 (#4) | 0.647 (#2) |
-| AE-Linear | frozen | 1.375 (#13) | 1.375 (#34) | 1.375 (#35) | 1.375 (#36) | 1.376 (#36) |
+| AE-Linear | frozen | 1.375 (#13) | 1.375 (#35) | 1.375 (#36) | 1.375 (#37) | 1.376 (#37) |
 | AE-Linear | k-shot | — | 1.085 (#17) | 0.945 (#16) | 0.815 (#14) | 0.712 (#14) |
-| DeKegel-RF | frozen | 1.228 (#8) | 1.228 (#28) | 1.228 (#29) | 1.229 (#30) | 1.229 (#31) |
-| DeKegel-RF | k-shot | — | 1.665 (#46) | 1.471 (#39) | 1.244 (#31) | 1.095 (#29) |
-| ESM2-ridge | frozen | 1.343 (#12) | 1.343 (#33) | 1.343 (#34) | 1.343 (#35) | 1.343 (#35) |
-| ESM2-ridge | k-shot | — | 1.197 (#27) | 1.025 (#26) | 0.853 (#19) | 0.753 (#19) |
-| FS_LIN5_lam | k-shot | — | 1.191 (#26) | 0.897 (#8) | 0.741 (#5) | 0.648 (#3) |
-| GEARS-fitness | frozen | 1.599 (#21) | 1.599 (#43) | 1.599 (#44) | 1.599 (#44) | 1.600 (#45) |
-| GEARS-fitness | k-shot | — | 2.380 (#47) | 2.099 (#47) | 1.765 (#47) | 1.589 (#44) |
-| GeneCompass-ridge | frozen | 1.576 (#20) | 1.577 (#42) | 1.577 (#43) | 1.576 (#43) | 1.577 (#43) |
-| GeneCompass-ridge | k-shot | — | 1.103 (#18) | 0.920 (#13) | 0.774 (#10) | 0.679 (#10) |
-| GenePT-ridge | frozen | 1.302 (#9) | 1.302 (#29) | 1.302 (#31) | 1.301 (#32) | 1.302 (#32) |
-| GenePT-ridge | k-shot | — | 1.311 (#31) | 1.092 (#27) | 0.914 (#21) | 0.799 (#20) |
-| GenePert | frozen | 1.103 (#7) | 1.103 (#18) | 1.103 (#28) | 1.103 (#29) | 1.103 (#30) |
-| GenePert | k-shot | — | 1.486 (#39) | 1.272 (#30) | 1.092 (#28) | 0.958 (#23) |
-| Geneformer-104M-ridge | frozen | 1.312 (#11) | 1.312 (#32) | 1.312 (#33) | 1.312 (#34) | 1.312 (#34) |
-| Geneformer-104M-ridge | k-shot | — | 1.141 (#23) | 0.986 (#20) | 0.847 (#18) | 0.746 (#18) |
-| Geneformer-v2-ridge | frozen | 1.561 (#19) | 1.562 (#41) | 1.562 (#42) | 1.561 (#42) | 1.562 (#42) |
+| DeKegel-RF | frozen | 1.228 (#8) | 1.228 (#29) | 1.228 (#30) | 1.229 (#31) | 1.229 (#32) |
+| DeKegel-RF | k-shot | — | 1.665 (#48) | 1.471 (#41) | 1.244 (#32) | 1.095 (#30) |
+| ESM2-ridge | frozen | 1.343 (#12) | 1.343 (#34) | 1.343 (#35) | 1.343 (#36) | 1.343 (#36) |
+| ESM2-ridge | k-shot | — | 1.197 (#28) | 1.025 (#27) | 0.853 (#20) | 0.753 (#20) |
+| FS_LIN5_lam | k-shot | — | 1.191 (#27) | 0.897 (#8) | 0.741 (#5) | 0.648 (#3) |
+| GEARS-fitness | frozen | 1.599 (#22) | 1.599 (#45) | 1.599 (#46) | 1.599 (#46) | 1.600 (#47) |
+| GEARS-fitness | k-shot | — | 2.380 (#49) | 2.099 (#49) | 1.765 (#49) | 1.589 (#46) |
+| GeneCompass-ridge | frozen | 1.576 (#21) | 1.577 (#44) | 1.577 (#45) | 1.576 (#45) | 1.577 (#45) |
+| GeneCompass-ridge | k-shot | — | 1.103 (#19) | 0.920 (#13) | 0.774 (#10) | 0.679 (#10) |
+| GenePT-ridge | frozen | 1.302 (#9) | 1.302 (#30) | 1.302 (#32) | 1.301 (#33) | 1.302 (#33) |
+| GenePT-ridge | k-shot | — | 1.311 (#32) | 1.092 (#28) | 0.914 (#22) | 0.799 (#21) |
+| GenePert | frozen | 1.103 (#7) | 1.103 (#19) | 1.103 (#29) | 1.103 (#30) | 1.103 (#31) |
+| GenePert | k-shot | — | 1.486 (#41) | 1.272 (#31) | 1.092 (#29) | 0.958 (#24) |
+| Geneformer-104M-ridge | frozen | 1.312 (#11) | 1.312 (#33) | 1.312 (#34) | 1.312 (#35) | 1.312 (#35) |
+| Geneformer-104M-ridge | k-shot | — | 1.141 (#24) | 0.986 (#21) | 0.847 (#19) | 0.746 (#19) |
+| Geneformer-v2-ridge | frozen | 1.561 (#20) | 1.562 (#43) | 1.562 (#44) | 1.561 (#44) | 1.562 (#44) |
 | Geneformer-v2-ridge | k-shot | — | 1.068 (#16) | 0.904 (#10) | 0.764 (#9) | 0.664 (#9) |
-| MID | frozen | 1.000 (#4) | 1.000 (#8) | 1.000 (#23) | 1.000 (#25) | 1.000 (#26) |
+| MID | frozen | 1.000 (#4) | 1.000 (#8) | 1.000 (#24) | 1.000 (#26) | 1.000 (#27) |
 | MID | k-shot | — | 0.931 (#3) | 0.834 (#1) | 0.735 (#1) | 0.648 (#3) |
-| MIN | frozen | 0.899 (#1) | 0.899 (#1) | 0.899 (#9) | 0.899 (#20) | 0.899 (#21) |
+| MIN | frozen | 0.899 (#1) | 0.899 (#1) | 0.899 (#9) | 0.899 (#21) | 0.899 (#22) |
 | MIN | k-shot | — | 0.988 (#7) | 0.847 (#3) | 0.736 (#3) | 0.649 (#6) |
-| NG-MC | frozen | 1.447 (#15) | 1.447 (#36) | 1.447 (#37) | 1.447 (#38) | 1.447 (#38) |
+| NG-MC | frozen | 1.447 (#16) | 1.447 (#38) | 1.447 (#39) | 1.447 (#40) | 1.447 (#40) |
 | NG-MC | k-shot | — | 1.001 (#12) | 0.915 (#12) | 0.795 (#13) | 0.695 (#13) |
-| NetProp | frozen | 1.000 (#4) | 1.000 (#8) | 1.000 (#23) | 1.000 (#25) | 1.000 (#26) |
-| NetProp | k-shot | — | 1.000 (#8) | 0.999 (#22) | 0.998 (#24) | 0.996 (#25) |
-| Opal-v1-API-K562 | frozen | 1.000 (#4) | 1.000 (#8) | 1.000 (#23) | 1.000 (#25) | 1.000 (#26) |
+| NetProp | frozen | 1.000 (#4) | 1.000 (#8) | 1.000 (#24) | 1.000 (#26) | 1.000 (#27) |
+| NetProp | k-shot | — | 1.000 (#8) | 0.999 (#23) | 0.998 (#25) | 0.996 (#26) |
+| Opal-v1-API-K562 | frozen | 1.000 (#4) | 1.000 (#8) | 1.000 (#24) | 1.000 (#26) | 1.000 (#27) |
 | Opal-v1-API-K562 | k-shot | — | 0.931 (#3) | 0.834 (#1) | 0.735 (#1) | 0.648 (#3) |
-| Singles-ridge | frozen | 0.914 (#2) | 0.914 (#2) | 0.914 (#11) | 0.914 (#21) | 0.914 (#22) |
+| SCimilarity-ridge | frozen | 1.378 (#14) | 1.378 (#36) | 1.378 (#37) | 1.378 (#38) | 1.378 (#38) |
+| SCimilarity-ridge | k-shot | — | 1.095 (#18) | 0.949 (#17) | 0.820 (#15) | 0.725 (#16) |
+| Singles-ridge | frozen | 0.914 (#2) | 0.914 (#2) | 0.914 (#11) | 0.914 (#22) | 0.914 (#23) |
 | Singles-ridge | k-shot | — | 1.026 (#13) | 0.871 (#5) | 0.742 (#6) | 0.646 (#1) |
-| UCE-33L-ridge | frozen | 1.605 (#22) | 1.606 (#44) | 1.606 (#45) | 1.605 (#45) | 1.606 (#46) |
+| UCE-33L-ridge | frozen | 1.605 (#23) | 1.606 (#46) | 1.606 (#47) | 1.605 (#47) | 1.606 (#48) |
 | UCE-33L-ridge | k-shot | — | 1.053 (#14) | 0.886 (#6) | 0.752 (#8) | 0.655 (#7) |
-| scBIG-module-ridge | frozen | 0.964 (#3) | 0.964 (#5) | 0.964 (#17) | 0.964 (#23) | 0.964 (#24) |
-| scBIG-module-ridge | k-shot | — | 1.142 (#24) | 0.970 (#18) | 0.820 (#15) | 0.713 (#15) |
-| scFoundation-ridge | frozen | 1.606 (#23) | 1.607 (#45) | 1.607 (#46) | 1.606 (#46) | 1.607 (#47) |
+| scBIG-module-ridge | frozen | 0.964 (#3) | 0.964 (#5) | 0.964 (#18) | 0.964 (#24) | 0.964 (#25) |
+| scBIG-module-ridge | k-shot | — | 1.142 (#25) | 0.970 (#19) | 0.820 (#15) | 0.713 (#15) |
+| scFoundation-ridge | frozen | 1.606 (#24) | 1.607 (#47) | 1.607 (#48) | 1.606 (#48) | 1.607 (#49) |
 | scFoundation-ridge | k-shot | — | 1.062 (#15) | 0.895 (#7) | 0.751 (#7) | 0.657 (#8) |
-| scGPT-PCA-ridge | frozen | 1.302 (#9) | 1.302 (#29) | 1.302 (#31) | 1.302 (#33) | 1.302 (#32) |
-| scGPT-PCA-ridge | k-shot | — | 1.107 (#22) | 0.977 (#19) | 0.838 (#16) | 0.735 (#16) |
-| scGPT-human-ridge | frozen | 1.514 (#18) | 1.514 (#40) | 1.514 (#41) | 1.514 (#41) | 1.514 (#41) |
-| scGPT-human-ridge | k-shot | — | 1.103 (#18) | 0.933 (#15) | 0.790 (#12) | 0.686 (#12) |
-| scGPT-pancancer-ridge | frozen | 1.473 (#17) | 1.473 (#38) | 1.473 (#40) | 1.473 (#40) | 1.473 (#40) |
-| scGPT-pancancer-ridge | k-shot | — | 1.106 (#21) | 0.930 (#14) | 0.781 (#11) | 0.683 (#11) |
-| scPRINT-ridge | frozen | 1.417 (#14) | 1.417 (#35) | 1.417 (#36) | 1.417 (#37) | 1.417 (#37) |
-| scPRINT-ridge | k-shot | — | 1.190 (#25) | 0.997 (#21) | 0.839 (#17) | 0.738 (#17) |
+| scGPT-PCA-ridge | frozen | 1.302 (#9) | 1.302 (#30) | 1.302 (#32) | 1.302 (#34) | 1.302 (#33) |
+| scGPT-PCA-ridge | k-shot | — | 1.107 (#23) | 0.977 (#20) | 0.838 (#17) | 0.735 (#17) |
+| scGPT-human-ridge | frozen | 1.514 (#19) | 1.514 (#42) | 1.514 (#43) | 1.514 (#43) | 1.514 (#43) |
+| scGPT-human-ridge | k-shot | — | 1.103 (#19) | 0.933 (#15) | 0.790 (#12) | 0.686 (#12) |
+| scGPT-pancancer-ridge | frozen | 1.473 (#18) | 1.473 (#40) | 1.473 (#42) | 1.473 (#42) | 1.473 (#42) |
+| scGPT-pancancer-ridge | k-shot | — | 1.106 (#22) | 0.930 (#14) | 0.781 (#11) | 0.683 (#11) |
+| scPRINT-ridge | frozen | 1.417 (#15) | 1.417 (#37) | 1.417 (#38) | 1.417 (#39) | 1.417 (#39) |
+| scPRINT-ridge | k-shot | — | 1.190 (#26) | 0.997 (#22) | 0.839 (#18) | 0.738 (#18) |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
@@ -1096,53 +4809,55 @@ Noise ceiling (replicate MSE / MID, k = 0). 0.321 over 7 of 7 units.
 
 | Method | Variant | k = 0 | k = 5 | k = 10 | k = 20 | k = 50 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| ADD | frozen | 1.635 (#14) | 1.635 (#34) | 1.635 (#35) | 1.635 (#35) | 1.635 (#38) |
+| ADD | frozen | 1.635 (#14) | 1.635 (#35) | 1.635 (#36) | 1.635 (#36) | 1.635 (#39) |
 | ADD | k-shot | — | 1.312 (#6) | 1.089 (#5) | 0.955 (#1) | 0.847 (#1) |
-| AE-Linear | frozen | 1.787 (#18) | 1.787 (#39) | 1.787 (#39) | 1.787 (#42) | 1.787 (#42) |
-| AE-Linear | k-shot | — | 1.605 (#31) | 1.317 (#22) | 1.142 (#22) | 1.017 (#21) |
-| DeKegel-RF | frozen | 3.252 (#23) | 3.252 (#47) | 3.252 (#47) | 3.252 (#47) | 3.252 (#47) |
-| DeKegel-RF | k-shot | — | 2.257 (#43) | 1.932 (#41) | 1.670 (#37) | 1.504 (#33) |
-| ESM2-ridge | frozen | 1.506 (#12) | 1.506 (#27) | 1.506 (#33) | 1.506 (#33) | 1.506 (#34) |
-| ESM2-ridge | k-shot | — | 1.525 (#29) | 1.235 (#18) | 1.085 (#18) | 0.961 (#14) |
+| AE-Linear | frozen | 1.787 (#18) | 1.787 (#40) | 1.787 (#40) | 1.787 (#43) | 1.787 (#43) |
+| AE-Linear | k-shot | — | 1.605 (#32) | 1.317 (#23) | 1.142 (#23) | 1.017 (#22) |
+| DeKegel-RF | frozen | 3.252 (#24) | 3.252 (#49) | 3.252 (#49) | 3.252 (#49) | 3.252 (#49) |
+| DeKegel-RF | k-shot | — | 2.257 (#45) | 1.932 (#43) | 1.670 (#38) | 1.504 (#34) |
+| ESM2-ridge | frozen | 1.506 (#12) | 1.506 (#28) | 1.506 (#34) | 1.506 (#34) | 1.506 (#35) |
+| ESM2-ridge | k-shot | — | 1.525 (#30) | 1.235 (#19) | 1.085 (#19) | 0.961 (#14) |
 | FS_LIN5_lam | k-shot | — | 1.431 (#16) | 1.140 (#11) | 0.976 (#8) | 0.854 (#5) |
-| GEARS-fitness | frozen | 1.871 (#19) | 1.871 (#40) | 1.871 (#40) | 1.871 (#43) | 1.871 (#43) |
-| GEARS-fitness | k-shot | — | 2.283 (#44) | 2.067 (#45) | 1.735 (#38) | 1.572 (#35) |
-| GeneCompass-ridge | frozen | 1.473 (#8) | 1.473 (#23) | 1.473 (#29) | 1.474 (#29) | 1.474 (#29) |
+| GEARS-fitness | frozen | 1.871 (#20) | 1.871 (#42) | 1.871 (#42) | 1.871 (#45) | 1.871 (#45) |
+| GEARS-fitness | k-shot | — | 2.283 (#46) | 2.067 (#47) | 1.735 (#39) | 1.572 (#36) |
+| GeneCompass-ridge | frozen | 1.473 (#8) | 1.473 (#24) | 1.473 (#30) | 1.474 (#30) | 1.474 (#30) |
 | GeneCompass-ridge | k-shot | — | 1.411 (#13) | 1.170 (#15) | 1.026 (#15) | 0.910 (#11) |
-| GenePT-ridge | frozen | 1.607 (#13) | 1.607 (#33) | 1.607 (#34) | 1.607 (#34) | 1.607 (#37) |
-| GenePT-ridge | k-shot | — | 1.709 (#36) | 1.375 (#24) | 1.202 (#24) | 1.079 (#24) |
-| GenePert | frozen | 2.693 (#22) | 2.693 (#46) | 2.693 (#46) | 2.693 (#46) | 2.693 (#46) |
-| GenePert | k-shot | — | 2.489 (#45) | 1.971 (#43) | 1.751 (#39) | 1.580 (#36) |
-| Geneformer-104M-ridge | frozen | 1.954 (#20) | 1.954 (#41) | 1.954 (#42) | 1.954 (#44) | 1.954 (#44) |
-| Geneformer-104M-ridge | k-shot | — | 1.466 (#20) | 1.246 (#20) | 1.095 (#20) | 0.974 (#16) |
-| Geneformer-v2-ridge | frozen | 1.471 (#7) | 1.471 (#22) | 1.471 (#28) | 1.471 (#28) | 1.471 (#28) |
+| GenePT-ridge | frozen | 1.607 (#13) | 1.607 (#34) | 1.607 (#35) | 1.607 (#35) | 1.607 (#38) |
+| GenePT-ridge | k-shot | — | 1.709 (#37) | 1.375 (#25) | 1.202 (#25) | 1.079 (#25) |
+| GenePert | frozen | 2.693 (#23) | 2.693 (#48) | 2.693 (#48) | 2.693 (#48) | 2.693 (#48) |
+| GenePert | k-shot | — | 2.489 (#47) | 1.971 (#45) | 1.751 (#40) | 1.580 (#37) |
+| Geneformer-104M-ridge | frozen | 1.954 (#21) | 1.954 (#43) | 1.954 (#44) | 1.954 (#46) | 1.954 (#46) |
+| Geneformer-104M-ridge | k-shot | — | 1.466 (#20) | 1.246 (#21) | 1.095 (#21) | 0.974 (#17) |
+| Geneformer-v2-ridge | frozen | 1.471 (#7) | 1.471 (#23) | 1.471 (#29) | 1.471 (#29) | 1.471 (#29) |
 | Geneformer-v2-ridge | k-shot | — | 1.395 (#11) | 1.161 (#13) | 1.003 (#12) | 0.891 (#9) |
-| MID | frozen | 1.000 (#1) | 1.000 (#1) | 1.000 (#1) | 1.000 (#9) | 1.000 (#18) |
+| MID | frozen | 1.000 (#1) | 1.000 (#1) | 1.000 (#1) | 1.000 (#9) | 1.000 (#19) |
 | MID | k-shot | — | 1.306 (#5) | 1.105 (#7) | 0.962 (#3) | 0.849 (#3) |
-| MIN | frozen | 1.445 (#4) | 1.445 (#17) | 1.445 (#25) | 1.445 (#25) | 1.445 (#25) |
+| MIN | frozen | 1.445 (#4) | 1.445 (#17) | 1.445 (#26) | 1.445 (#26) | 1.445 (#26) |
 | MIN | k-shot | — | 1.420 (#14) | 1.144 (#12) | 0.972 (#5) | 0.852 (#4) |
-| NG-MC | frozen | 1.649 (#15) | 1.649 (#35) | 1.649 (#36) | 1.649 (#36) | 1.649 (#39) |
+| NG-MC | frozen | 1.649 (#15) | 1.649 (#36) | 1.649 (#37) | 1.649 (#37) | 1.649 (#40) |
 | NG-MC | k-shot | — | 1.404 (#12) | 1.162 (#14) | 1.019 (#14) | 0.906 (#10) |
-| NetProp | frozen | 1.000 (#1) | 1.000 (#1) | 1.000 (#1) | 1.000 (#9) | 1.000 (#18) |
-| NetProp | k-shot | — | 1.000 (#1) | 1.000 (#1) | 1.000 (#9) | 0.999 (#17) |
-| Opal-v1-API-K562 | frozen | 1.014 (#3) | 1.014 (#4) | 1.014 (#4) | 1.014 (#13) | 1.014 (#20) |
+| NetProp | frozen | 1.000 (#1) | 1.000 (#1) | 1.000 (#1) | 1.000 (#9) | 1.000 (#19) |
+| NetProp | k-shot | — | 1.000 (#1) | 1.000 (#1) | 1.000 (#9) | 0.999 (#18) |
+| Opal-v1-API-K562 | frozen | 1.014 (#3) | 1.014 (#4) | 1.014 (#4) | 1.014 (#13) | 1.014 (#21) |
 | Opal-v1-API-K562 | k-shot | — | 1.318 (#7) | 1.121 (#10) | 0.974 (#6) | 0.866 (#7) |
-| Singles-ridge | frozen | 1.774 (#16) | 1.774 (#37) | 1.774 (#37) | 1.774 (#40) | 1.774 (#40) |
+| SCimilarity-ridge | frozen | 1.791 (#19) | 1.791 (#41) | 1.791 (#41) | 1.791 (#44) | 1.791 (#44) |
+| SCimilarity-ridge | k-shot | — | 1.469 (#22) | 1.225 (#18) | 1.081 (#18) | 0.961 (#14) |
+| Singles-ridge | frozen | 1.774 (#16) | 1.774 (#38) | 1.774 (#38) | 1.774 (#41) | 1.774 (#41) |
 | Singles-ridge | k-shot | — | 1.331 (#8) | 1.095 (#6) | 0.958 (#2) | 0.848 (#2) |
-| UCE-33L-ridge | frozen | 1.475 (#9) | 1.475 (#24) | 1.475 (#30) | 1.475 (#30) | 1.475 (#30) |
+| UCE-33L-ridge | frozen | 1.475 (#9) | 1.475 (#25) | 1.475 (#31) | 1.475 (#31) | 1.475 (#31) |
 | UCE-33L-ridge | k-shot | — | 1.351 (#9) | 1.119 (#9) | 0.975 (#7) | 0.866 (#7) |
-| scBIG-module-ridge | frozen | 1.995 (#21) | 1.995 (#42) | 1.995 (#44) | 1.995 (#45) | 1.995 (#45) |
-| scBIG-module-ridge | k-shot | — | 1.606 (#32) | 1.325 (#23) | 1.134 (#21) | 1.028 (#22) |
-| scFoundation-ridge | frozen | 1.463 (#5) | 1.463 (#18) | 1.463 (#26) | 1.463 (#26) | 1.463 (#26) |
+| scBIG-module-ridge | frozen | 1.995 (#22) | 1.995 (#44) | 1.995 (#46) | 1.995 (#47) | 1.995 (#47) |
+| scBIG-module-ridge | k-shot | — | 1.606 (#33) | 1.325 (#24) | 1.134 (#22) | 1.028 (#23) |
+| scFoundation-ridge | frozen | 1.463 (#5) | 1.463 (#18) | 1.463 (#27) | 1.463 (#27) | 1.463 (#27) |
 | scFoundation-ridge | k-shot | — | 1.371 (#10) | 1.114 (#8) | 0.968 (#4) | 0.862 (#6) |
-| scGPT-PCA-ridge | frozen | 1.780 (#17) | 1.780 (#38) | 1.780 (#38) | 1.780 (#41) | 1.780 (#41) |
-| scGPT-PCA-ridge | k-shot | — | 1.530 (#30) | 1.306 (#21) | 1.161 (#23) | 1.030 (#23) |
-| scGPT-human-ridge | frozen | 1.463 (#5) | 1.463 (#18) | 1.463 (#26) | 1.463 (#26) | 1.463 (#26) |
+| scGPT-PCA-ridge | frozen | 1.780 (#17) | 1.780 (#39) | 1.780 (#39) | 1.780 (#42) | 1.780 (#42) |
+| scGPT-PCA-ridge | k-shot | — | 1.530 (#31) | 1.306 (#22) | 1.161 (#24) | 1.030 (#24) |
+| scGPT-human-ridge | frozen | 1.463 (#5) | 1.463 (#18) | 1.463 (#27) | 1.463 (#27) | 1.463 (#27) |
 | scGPT-human-ridge | k-shot | — | 1.423 (#15) | 1.171 (#16) | 1.039 (#16) | 0.921 (#12) |
-| scGPT-pancancer-ridge | frozen | 1.484 (#11) | 1.484 (#26) | 1.484 (#32) | 1.484 (#32) | 1.484 (#32) |
+| scGPT-pancancer-ridge | frozen | 1.484 (#11) | 1.484 (#27) | 1.484 (#33) | 1.484 (#33) | 1.484 (#33) |
 | scGPT-pancancer-ridge | k-shot | — | 1.466 (#20) | 1.206 (#17) | 1.058 (#17) | 0.939 (#13) |
-| scPRINT-ridge | frozen | 1.481 (#10) | 1.481 (#25) | 1.481 (#31) | 1.481 (#31) | 1.481 (#31) |
-| scPRINT-ridge | k-shot | — | 1.515 (#28) | 1.242 (#19) | 1.094 (#19) | 0.968 (#15) |
+| scPRINT-ridge | frozen | 1.481 (#10) | 1.481 (#26) | 1.481 (#32) | 1.481 (#32) | 1.481 (#32) |
+| scPRINT-ridge | k-shot | — | 1.515 (#29) | 1.242 (#20) | 1.094 (#20) | 0.968 (#16) |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
@@ -1274,7 +4989,7 @@ Noise ceiling (replicate MSE / MID). Unavailable for this aggregation.
 
 Task b uses the MID fallback for Opal because its fixed checkpoint has no verified fold-specific training roster. Its k-shot correction uses eligible calibration pairs. The nine embedding heads fit their point estimates on the eligible fold and omit the second-lab interval reference.
 
-24 of 24 methods completed the supplement. The [supplemental receipts](supplemental-results.json) include attempt times and failures.
+24 of 25 methods completed the supplement. The [supplemental receipts](supplemental-results.json) include attempt times and failures.
 
 ## Run status by model
 
@@ -1306,6 +5021,7 @@ The [archived amendments](external-receipts.zip) document the registered roster 
 | scFoundation-ridge | Scored | Scored | Scored |
 | scPRINT-ridge | Scored | Scored | Scored |
 | Opal-v1-API-K562 | Scored | Scored | Scored |
+| SCimilarity-ridge | Scored | Scored | Scored |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
@@ -1315,30 +5031,31 @@ Footprints use one CPU thread. The byte count covers the embedding or pretrained
 
 | Model | Fitted + target params | Embedding MiB | Peak MiB | Train CPU s | CPU s / 1k | Hardware |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| ADD | 0 + 6 | 0.00 | 366.61 | 0.438 | 0.00006 | Intel Core i7-14700K |
-| MIN | 0 + 6 | 0.00 | 366.22 | 0.391 | 0.00006 | Intel Core i7-14700K |
-| MID | 0 + 6 | 0.00 | 366.69 | 0.406 | 0.00006 | Intel Core i7-14700K |
-| FS_LIN5_lam | 0 + 6 | 0.00 | 366.36 | 0.391 | 0.00006 | Intel Core i7-14700K |
-| AE-Linear | 99904 + 6 | 98.84 | 577.73 | 14.547 | 0.00063 | Intel Core i7-14700K |
-| GenePert | 3072 + 6 | 98.84 | 2095.73 | 81.625 | 0.00057 | Intel Core i7-14700K |
-| Geneformer-104M-ridge | 13088 + 6 | 54.43 | 502.62 | 6.578 | 0.00041 | Intel Core i7-14700K |
-| scGPT-PCA-ridge | 8736 + 6 | 34.95 | 480.61 | 5.500 | 0.00041 | Intel Core i7-14700K |
-| GEARS-fitness | 69449 + 6 | 0.00 | 701.56 | 162.938 | 0.00031 | Intel Core i7-14700K |
-| NG-MC | 138128 + 6 | 0.00 | 429.84 | 91.766 | 0.00023 | Intel Core i7-14700K |
-| DeKegel-RF | 19679 + 6 | 0.00 | 523.72 | 69.719 | 0.00344 | Intel Core i7-14700K |
-| NetProp | 0 + 0 | 0.00 | 371.47 | 0.516 | 0.00175 | Intel Core i7-14700K |
-| scBIG-module-ridge | 159 + 6 | 0.00 | 448.33 | 3.391 | 0.00021 | Intel Core i7-14700K |
-| Singles-ridge | 6 + 6 | 0.00 | 367.93 | 1.328 | 0.00011 | Intel Core i7-14700K |
-| GenePT-ridge | 39 + 6 | 3.74 | 467.87 | 3.500 | 0.00057 | Intel Core i7-14700K |
-| ESM2-ridge | 39 + 6 | 1.18 | 441.97 | 2.938 | 0.00059 | Intel Core i7-14700K |
-| Geneformer-v2-ridge | 39 + 6 | 81.55 | 444.98 | 3.688 | 0.00058 | Intel Core i7-14700K |
-| scGPT-human-ridge | 39 + 6 | 34.88 | 444.13 | 3.234 | 0.00057 | Intel Core i7-14700K |
-| scGPT-pancancer-ridge | 39 + 6 | 34.51 | 443.77 | 3.219 | 0.00057 | Intel Core i7-14700K |
-| GeneCompass-ridge | 39 + 6 | 45.08 | 441.64 | 3.469 | 0.00057 | Intel Core i7-14700K |
-| UCE-33L-ridge | 39 + 6 | 85.57 | 442.84 | 3.547 | 0.00060 | Intel Core i7-14700K |
-| scFoundation-ridge | 39 + 6 | 51.72 | 442.60 | 3.250 | 0.00055 | Intel Core i7-14700K |
-| scPRINT-ridge | 39 + 6 | 18.11 | 443.11 | 3.219 | 0.00057 | Intel Core i7-14700K |
-| Opal-v1-API-K562 | 91809 + 6 | 0.63 | 565.88 | 1.969 | 0.00033 | Intel Core i7-14700K |
+| ADD | 0 + 6 | 0.00 | 557.59 | 0.484 | 0.00006 | Intel Core i7-14700K |
+| MIN | 0 + 6 | 0.00 | 558.55 | 0.422 | 0.00007 | Intel Core i7-14700K |
+| MID | 0 + 6 | 0.00 | 558.13 | 0.516 | 0.00006 | Intel Core i7-14700K |
+| FS_LIN5_lam | 0 + 6 | 0.00 | 558.29 | 0.422 | 0.00006 | Intel Core i7-14700K |
+| AE-Linear | 99904 + 6 | 98.84 | 791.33 | 21.297 | 0.00077 | Intel Core i7-14700K |
+| GenePert | 3072 + 6 | 98.84 | 2334.18 | 125.156 | 0.00056 | Intel Core i7-14700K |
+| Geneformer-104M-ridge | 13088 + 6 | 54.43 | 686.70 | 7.109 | 0.00043 | Intel Core i7-14700K |
+| scGPT-PCA-ridge | 8736 + 6 | 34.95 | 666.01 | 5.828 | 0.00043 | Intel Core i7-14700K |
+| GEARS-fitness | 69449 + 6 | 0.00 | 1211.15 | 217.984 | 0.00039 | Intel Core i7-14700K |
+| NG-MC | 138128 + 6 | 0.00 | 641.63 | 133.375 | 0.00031 | Intel Core i7-14700K |
+| DeKegel-RF | 19679 + 6 | 0.00 | 705.08 | 79.031 | 0.00502 | Intel Core i7-14700K |
+| NetProp | 0 + 0 | 0.00 | 567.59 | 0.438 | 0.00183 | Intel Core i7-14700K |
+| scBIG-module-ridge | 159 + 6 | 0.00 | 632.45 | 2.688 | 0.00016 | Intel Core i7-14700K |
+| Singles-ridge | 6 + 6 | 0.00 | 559.36 | 1.109 | 0.00008 | Intel Core i7-14700K |
+| GenePT-ridge | 39 + 6 | 3.74 | 714.34 | 3.234 | 0.00049 | Intel Core i7-14700K |
+| ESM2-ridge | 39 + 6 | 1.18 | 690.54 | 2.609 | 0.00052 | Intel Core i7-14700K |
+| Geneformer-v2-ridge | 39 + 6 | 81.55 | 693.59 | 3.078 | 0.00051 | Intel Core i7-14700K |
+| scGPT-human-ridge | 39 + 6 | 34.88 | 691.59 | 2.984 | 0.00055 | Intel Core i7-14700K |
+| scGPT-pancancer-ridge | 39 + 6 | 34.51 | 691.89 | 3.016 | 0.00057 | Intel Core i7-14700K |
+| GeneCompass-ridge | 39 + 6 | 45.08 | 692.88 | 2.906 | 0.00051 | Intel Core i7-14700K |
+| UCE-33L-ridge | 39 + 6 | 85.57 | 690.81 | 3.172 | 0.00053 | Intel Core i7-14700K |
+| scFoundation-ridge | 39 + 6 | 51.72 | 692.50 | 3.031 | 0.00048 | Intel Core i7-14700K |
+| scPRINT-ridge | 39 + 6 | 18.11 | 691.91 | 2.750 | 0.00049 | Intel Core i7-14700K |
+| Opal-v1-API-K562 | 91809 + 6 | 0.63 | 1071.80 | 1.531 | 0.00035 | Intel Core i7-14700K |
+| SCimilarity-ridge | 17440 + 6 | 112.00 | 750.58 | 6.703 | 0.00032 | Intel Core i7-14700K |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
@@ -1348,21 +5065,21 @@ scBIG-module-ridge transfers a module representation into a scalar readout.
 
 | Cohort | Track and k | Track and k | Common methods | Kendall τ-b |
 | --- | --- | --- | ---: | ---: |
-| registered | dev/0 | fresh/0 | 23 | 0.032 |
-| registered | dev/0 | test/0 | 23 | 0.659 |
-| registered | dev/5 | fresh/5 | 47 | -0.071 |
-| registered | dev/5 | test/5 | 47 | 0.756 |
-| registered | dev/10 | fresh/10 | 47 | -0.114 |
-| registered | dev/10 | test/10 | 47 | 0.843 |
-| registered | dev/20 | fresh/20 | 47 | 0.008 |
-| registered | dev/20 | test/20 | 47 | 0.850 |
-| registered | dev/50 | fresh/50 | 47 | 0.548 |
-| registered | dev/50 | test/50 | 47 | 0.869 |
-| registered | fresh/0 | test/0 | 23 | 0.167 |
-| registered | fresh/5 | test/5 | 47 | -0.053 |
-| registered | fresh/10 | test/10 | 47 | -0.105 |
-| registered | fresh/20 | test/20 | 47 | -0.001 |
-| registered | fresh/50 | test/50 | 47 | 0.550 |
+| registered | dev/0 | fresh/0 | 24 | 0.018 |
+| registered | dev/0 | test/0 | 24 | 0.513 |
+| registered | dev/5 | fresh/5 | 49 | -0.078 |
+| registered | dev/5 | test/5 | 49 | 0.717 |
+| registered | dev/10 | fresh/10 | 49 | -0.116 |
+| registered | dev/10 | test/10 | 49 | 0.796 |
+| registered | dev/20 | fresh/20 | 49 | 0.024 |
+| registered | dev/20 | test/20 | 49 | 0.811 |
+| registered | dev/50 | fresh/50 | 49 | 0.544 |
+| registered | dev/50 | test/50 | 49 | 0.830 |
+| registered | fresh/0 | test/0 | 24 | -0.033 |
+| registered | fresh/5 | test/5 | 49 | -0.208 |
+| registered | fresh/10 | test/10 | 49 | -0.147 |
+| registered | fresh/20 | test/20 | 49 | -0.019 |
+| registered | fresh/50 | test/50 | 49 | 0.510 |
 
 *Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
 
@@ -1398,6 +5115,7 @@ The shipped pilot selected and reported on the same historically normalized deve
 | scFoundation-ridge | Scored |
 | scPRINT-ridge | Scored |
 | Opal-v1-API-K562 | Scored |
+| SCimilarity-ridge | Pending |
 
 ### Shipped development pilot
 

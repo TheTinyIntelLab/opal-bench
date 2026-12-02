@@ -43,7 +43,7 @@ configs:
 
 Predict combinatorial CRISPR pair growth from single-gene scores and a small set of measured pairs in a new screen. Opal-Bench is a benchmark from The Tiny Intelligence Lab. The [GitHub repository](https://github.com/TheTinyIntelLab/opal-bench) contains the scorer, tests and full leaderboard.
 
-The registered round compares 24 methods on 17 rebuilt development labs, four locked-test labs and retrospective SHEN26, with k = 0, 5, 10, 20, 50 on each track. No method pair reached Holm significance on the locked test or SHEN26. [Registered results](https://github.com/TheTinyIntelLab/opal-bench/blob/main/leaderboard/LEADERBOARD.md#leaderboard-views)
+The corrected round compares 25 scored methods on 17 rebuilt development labs, four locked-test labs and retrospective SHEN26, with k = 0, 5, 10, 20, 50 on each track. The leaderboard reports Holm-adjusted comparisons. [Registered results](leaderboard/LEADERBOARD.md#leaderboard-views)
 
 ## Choose a configuration
 
@@ -68,6 +68,8 @@ In these units, the additive prediction is sa + sb. The scorer compares each met
 - Registered development uses 17 rebuilt labs with nested leave-one-lab-out evaluation. The locked test and SHEN26 use these same 17 training labs.
 - The locked test uses BURGOLD25, HAN17, KLINGBEIL24 and SCHEMATIC25 at cell-line level, covering 31 lines.
 - SHEN26 covers two cell lines. It was held out of the original development and is public and retrospective for the external comparison.
+- SHEN26 and the four registered locked-test labs are Cas9 knockout screens, including paired Cas9. Development also includes CRISPRi, Cas12a and CHyMErA. The leaderboard records each lab's technology and separates zero-shot from adapted scores.
+- BURGOLD25's corrected independent rebuild uses the Cas9-positive HT-29 endpoints CPID1020, CPID1023 and CPID1026. The original registered rebuild used Cas9-negative parental endpoints. The correction preserves the 16,940 scored pairs. [Erratum](leaderboard/LEADERBOARD.md)
 
 The locked-test labs appeared in earlier zero-shot pilots, but weren't used to develop or tune a few-shot method. Their held-out status applies to the few-shot task, not to every earlier research experiment.
 
