@@ -13,6 +13,28 @@ from opal_bench.external.normalization import independent_log_fold_change
 from opal_bench.external.score import AMENDMENTS, protocol_hash
 
 
+def test_burgold_correction_preserves_other_locked_rows(tmp_path):
+    from tools.prepare_burgold import OUTCOMES, replace_locked_burgold
+
+    assert OUTCOMES == tuple(f"SIDM00136_CPID{number}" for number in (1020, 1023, 1026))
+    rows = pd.DataFrame({"lab": ["BURGOLD25", "HAN17"], "key": ["A|B", "A|B"],
+                         "sa": [1.0, 2.0], "sb": [2.0, 3.0], "y": [3.0, 4.0]})
+    before, after = tmp_path / "original.csv.gz", tmp_path / "corrected.csv.gz"
+    rows.to_csv(before, index=False)
+    replace_locked_burgold(rows.iloc[:1].assign(sa=-1.0, sb=-2.0, y=-3.0), before, after)
+    expected = rows.copy()
+    expected.loc[0, ["sa", "sb", "y"]] *= -1
+    pd.testing.assert_frame_equal(pd.read_csv(after), expected)
+
+
+def test_bench_variance_groups_use_cross_line_single_effects():
+    from tools.replay_burgold import strata_from_lines
+
+    lines = pd.DataFrame({"key": ["low"] * 2 + ["mid"] * 2 + ["high"] * 2 + ["unknown"],
+                          "sa": [1, 1, 0, 2, 0, 20, 0], "sb": [4, 4, 0, 4, 0, 40, 1]})
+    assert strata_from_lines(lines).to_dict() == {"low": "low", "mid": "mid", "high": "high"}
+
+
 def test_cellgemma_report_adds_only_dev_winner_and_checks_mid(tmp_path):
     from opal_bench.external.cellgemma import registration
     from opal_bench.external.score import BUDGETS, CELLGEMMA, write_json
