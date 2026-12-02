@@ -122,7 +122,7 @@ For the registered external comparison, submit reproducible adapter code, asset 
 
 <img src="images/data_coverage.svg" width="100%" alt="Pair counts for the 17 shipped labs, including the locked-test lab BURGOLD25." />
 
-The [dataset card](DATASET_CARD.md) covers the public historical inputs in `data/redistributable/` and `data/fresh/`. The shipped locked test is BURGOLD25 HT-29 with 16,940 rows. SHEN26 adds 1,530 rows across HCT116 and GM12878.
+The [dataset card](DATASET_CARD.md) covers the shipped inputs in `data/redistributable/` and `data/fresh/`. The default local scorer uses the historical BURGOLD25 HT-29 table with 16,940 rows. SHEN26 adds 1,530 rows across HCT116 and GM12878. The registered leaderboard uses the corrected BURGOLD25 rebuild and the full four-lab locked cohort. To regenerate those rankings from the archived aggregate errors, run `python -m tools.reproduce_external_report --output build/registered-report` with the external dependencies installed.
 
 DU17, HAN17, KLINGBEIL24 and SCHEMATIC25 are in the registered round under restricted licences. Reproduction in this checkout is receipts-only for those labs. The 24 original methods also completed the separate exploratory ABBVIE25 holdout on published abundances and both supplemental tracks at k = 20. Princeton's GSE284018 is a plausible source for PARPI25. The repository history does not identify it as the benchmark lab, so PARPI25 remains unscored. [Source licences](DATA_LICENSES.md) · [Restricted-licence scores](leaderboard/LEADERBOARD.md#restricted-licence-labs) · [Candidate source](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284018)
 
