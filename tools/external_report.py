@@ -104,7 +104,7 @@ def historical():
     return rows.merge(mid, on=match, validate="many_to_one")
 
 
-def load_runs(directory, splits):
+def load_runs(directory, splits, methods=None):
     tables, footprint, receipts = [], {}, {}
     for filename in sorted(directory.glob("*.report.*.json")):
         split = filename.name.split(".", 1)[0]
@@ -117,6 +117,8 @@ def load_runs(directory, splits):
         table = pd.DataFrame(report["rows"])
         stored_name = table.model.iat[0]
         name = OPAL if stored_name == PREVIOUS_OPAL_LABEL else stored_name
+        if methods is not None and name not in methods:
+            continue
         if name in receipts.get(split, {}) or set(table.split) != {split} or set(table.model) != {stored_name}:
             raise ValueError(f"Duplicate or mismatched report rows in {filename.name}")
         table["model"] = name
@@ -148,6 +150,85 @@ def locked_status(directory):
         status[split] = {"attempt": load_json(attempt) if attempt.is_file() else None,
                          "completion": load_json(complete) if complete.is_file() else None}
     return status
+
+
+def attach_cellgemma(directory, reference, reference_receipts):
+    from opal_bench.external.cellgemma import registration
+    from opal_bench.external.score import CELLGEMMA
+
+    selected = load_json(directory / "selection.json")
+    winner, route_a = selected["registered"], selected["route_a"]
+    if winner not in CELLGEMMA or route_a not in CELLGEMMA[:2] or winner not in {route_a, CELLGEMMA[2]}:
+        raise ValueError("Invalid CellGemma selection")
+    finalists = {route_a, CELLGEMMA[2]}
+    choices = {method: load_json(directory / f"{method}.selection.json") for method in CELLGEMMA}
+    metrics = {}
+    for method, choice in choices.items():
+        trials = choice["grid_log_ratios"]
+        if len(trials) != 3 or not np.isfinite(trials).all() or choice["winner"] != int(np.argmin(trials)):
+            raise ValueError(f"Invalid CellGemma development trials for {method}")
+        metrics[method] = trials[choice["winner"]]
+    if min(CELLGEMMA[:2], key=metrics.__getitem__) != route_a or min((route_a, CELLGEMMA[2]), key=metrics.__getitem__) != winner:
+        raise ValueError("CellGemma selection disagrees with the registered development rule")
+    locks = locked_status(directory)
+    for split, record in locks.items():
+        attempt, completion = record["attempt"], record["completion"]
+        expected_configs = {method: choices[method]["winner"] for method in finalists}
+        if not attempt or not completion or attempt["methods"] != expected_configs or set(completion["completed"]) != finalists:
+            raise ValueError(f"CellGemma has no complete single scoring attempt for {split}")
+    rows, footprints, receipts = load_runs(directory, set(TRACK_NAMES), finalists)
+    registration_sha256 = registration()["sha256"]
+    for split in TRACK_NAMES:
+        baseline = reference_receipts[split]["MID"]
+        actual = receipts.get(split, {})
+        if set(actual) != finalists or any(
+            entry["cellgemma_registration"] != registration_sha256
+            or any(entry[key] != baseline[key] for key in ("protocol", "files"))
+            for entry in actual.values()
+        ):
+            raise ValueError(f"CellGemma's {split} results differ from the archived cohort or registration")
+        for method, current in actual.items():
+            prior = choices[method]["inputs"]
+            config = choices[method]["winner"]
+            if (not (directory / f"{split}.{method}.report.{config}.json").is_file()
+                    or any(prior[key] != current[key]
+                           for key in ("cellgemma_registration", "code", "assets", "inference_receipt_sha256"))):
+                raise ValueError(f"CellGemma's {split} configuration changed after development")
+
+    keys = ["split", "lab", "unit", "k", "draw"]
+    anchor = reference.loc[reference.model.eq("MID"), [*keys, "mid"]].sort_values(keys).reset_index(drop=True)
+    for method in finalists:
+        frozen = rows.loc[rows.model.eq(method), [*keys, "mid"]].sort_values(keys).reset_index(drop=True)
+        if not anchor[keys].equals(frozen[keys]) or not np.allclose(anchor.mid, frozen.mid, atol=0, rtol=1e-12):
+            raise ValueError(f"{method} results disagree with the registered MID draws")
+    winner_rows = rows.loc[rows.model.isin([winner, f"{winner} + k-shot"])]
+    strata = pd.DataFrame(load_json(directory / "variance-strata.json"))
+    if not all((track, winner) in footprints for track in TRACK_NAMES):
+        raise ValueError("CellGemma's winning route is missing a footprint")
+    return winner, winner_rows, footprints, receipts, locks, strata
+
+
+def cellgemma_breakdowns(rows, tables, winner, strata, technologies):
+    data = rows.merge(strata, on=["split", "unit"], how="left", validate="many_to_one")
+    data["technology"] = data.lab.map(technologies)
+    if data[["technology", "variance_stratum"]].isna().any().any():
+        raise ValueError("CellGemma reporting strata do not cover the registered cohort")
+    breakdowns = {}
+    for field in ("technology", "variance_stratum"):
+        breakdowns[field] = [
+            {"track": track, "k": int(k), "group": label, **summarize(group)}
+            for (track, k, label), group in data.groupby(["split", "k", field])
+        ]
+    calibrated = f"{winner} + k-shot"
+    variants = {key: {row["model"]: row["ratio"] for row in table["scores"] if row["model"] in {winner, calibrated}}
+                for key, table in tables.items()}
+    breakdowns["adaptation"] = [
+        {"track": track, "k": k, "zero_shot": variants[f"{track}/0"][winner],
+         "frozen_same_draws": variants[f"{track}/{k}"][winner],
+         "adapted": variants[f"{track}/{k}"].get(calibrated)}
+        for track in TRACK_NAMES for k in BUDGETS
+    ]
+    return breakdowns
 
 
 def model_status(models, pilot, registered, locks, pilot_failures, registered_failures):
@@ -304,6 +385,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, required=True, help="Shipped development pilot checkpoints")
     parser.add_argument("--registered-runs", type=Path, help="Clean development and locked checkpoints")
+    parser.add_argument("--cellgemma-runs", type=Path, help="Completed separate CellGemma scoring round")
     parser.add_argument("--out", type=Path, help="Write a standalone comparison report")
     parser.add_argument("--json", type=Path, required=True)
     parser.add_argument("--hardware", help="Verified CPU model for this run")
@@ -334,6 +416,17 @@ def main(argv=None):
         if (scored & failed or scored | failed != set(attempt["methods"]) or set(attempt["methods"]) != set(models)
                 or scored != set(registered_receipts.get(split, {}))):
             parser.error(f"The {split} results disagree with the locked attempt receipts")
+    cellgemma_runs = None
+    if args.cellgemma_runs:
+        name, rows, extra_footprints, extra_receipts, extra_locks, strata = attach_cellgemma(
+            args.cellgemma_runs, registered_rows, registered_receipts,
+        )
+        cellgemma_runs = {"registered": name, "attempts": extra_locks, "inputs": extra_receipts}
+        models = (*models, name)
+        registered_rows = pd.concat([registered_rows, rows], ignore_index=True)
+        registered_footprints.update({key: value for key, value in extra_footprints.items() if key[1] == name})
+        for split, receipts_by_method in extra_receipts.items():
+            registered_receipts[split][name] = receipts_by_method[name]
     footprint = {name: f for (split, name), f in footprints.items() if split == "dev"}
     registered_dev = {name: f for (split, name), f in registered_footprints.items() if split == "dev"}
     pilot_failures, registered_failures = {}, {}
@@ -394,7 +487,7 @@ def main(argv=None):
 
     text = [
         "# Registered external comparison", "",
-        "24 registered methods, 17 rebuilt development labs, and k = 0, 5, 10, 20, 50 on every main track.", "",
+        f"{len(models)} registered methods, 17 rebuilt development labs, and k = 0, 5, 10, 20, 50 on every main track.", "",
         "## Leaderboard views", "",
         "<details>", "<summary>Overall score</summary>", "",
         "Each method contributes its k-shot MSE / MID on the locked test and retrospective SHEN26 at "
@@ -406,8 +499,11 @@ def main(argv=None):
         *(["Setting aside the calibrated ADD, MIN and MID rules, the top three by overall score are "
            f"{beyond_rules[0]}, {beyond_rules[1]} and {beyond_rules[2]}, in that order.", ""]
           if len(beyond_rules) >= 3 else []),
-        "The scoring formula was defined after the registered round. No method pair reached Holm significance "
-        "on either holdout at any individual budget. [Scoring code](../tools/external_report.py) · "
+        "The scoring formula was defined after the registered round. "
+        + ("No method pair reached Holm significance on either holdout at any individual budget. "
+           if not any(pair["p_holm"] < 0.05 for key, table in results["registered"].items()
+                      if not key.startswith("dev/") for pair in table["comparisons"]) else "")
+        + "[Scoring code](../tools/external_report.py) · "
         "[Full-precision scores](external-results.json)", "",
         f"- Locked test. {noise_note(audit['registered_noise_vs_mid'].get('test'))}",
         f"- SHEN26. {noise_note(audit['registered_noise_vs_mid'].get('fresh'))}", "",
@@ -445,6 +541,37 @@ def main(argv=None):
                 text.extend(["<details>", f"<summary>{label}</summary>", "",
                              noise_note(audit["registered_noise_vs_mid"].get(track)), "",
                              *describe(report, show_variants=k > 0), OPAL_NOTE, "", "</details>", ""])
+
+    if cellgemma_runs:
+        from opal_bench.external.cellgemma import registration
+
+        winner = cellgemma_runs["registered"]
+        technologies = registration()["protocol"]["reporting"]["technologies"]
+        breakdowns = cellgemma_breakdowns(registered_rows, results["registered"], winner, strata, technologies)
+        cellgemma_runs["breakdowns"] = breakdowns
+        text.extend(["## CellGemma breakdowns", "",
+                     "Zero-shot uses the full screen. The frozen and adapted columns use identical evaluation draws.", "",
+                     "| Track | k | Zero-shot MSE / MID | Frozen MSE / MID | Adapted MSE / MID |",
+                     "| --- | ---: | ---: | ---: | ---: |"])
+        for entry in breakdowns["adaptation"]:
+            adapted = f"{entry['adapted']:.3f}" if entry["adapted"] is not None else "—"
+            text.append(f"| {TRACK_NAMES[entry['track']]} | {entry['k']} | {entry['zero_shot']:.3f} | "
+                        f"{entry['frozen_same_draws']:.3f} | {adapted} |")
+        for field, title in (("technology", "Screening technology"), ("variance_stratum", "Growth variance strata")):
+            text.extend(["", f"### {title}", "",
+                         "| Track | k | Group | Labs | Units | Variant | Point rank | MSE / MID [95% CI] |",
+                         "| --- | ---: | --- | ---: | ---: | --- | ---: | ---: |"])
+            for entry in breakdowns[field]:
+                for item in entry["scores"]:
+                    method, variant = model_variant(item["model"])
+                    if method == winner:
+                        interval = "" if item["interval"] is None else " [" + ", ".join(
+                            f"{end:.3f}" for end in item["interval"]
+                        ) + "]"
+                        text.append(f"| {TRACK_NAMES[entry['track']]} | {entry['k']} | {entry['group']} | "
+                                    f"{entry['labs']} | {entry['units']} | {variant} | {item['rank']} | "
+                                    f"{item['ratio']:.3f}{interval} |")
+        text.append("")
 
     text.extend(["## Restricted-licence labs", "",
                  "These tables report per-lab scores for the registered methods. Each cell shows MSE / MID "
@@ -490,7 +617,7 @@ def main(argv=None):
                      "The nine embedding heads fit their point estimates on the eligible fold and omit the "
                      "second-lab interval reference.", ""])
         n = len(supplemental["completed"])
-        text.extend([f"{n} of {len(models)} methods completed the supplement. "
+        text.extend([f"{n} of {len(models) - int(cellgemma_runs is not None)} methods completed the supplement. "
                      "The [supplemental receipts](supplemental-results.json) include attempt times and failures.", ""])
 
     text.extend(["## Run status by model", "",
@@ -507,9 +634,16 @@ def main(argv=None):
     for name in models:
         if name in registered_dev:
             f = registered_dev[name]
+            hardware = f["cpu"] if cellgemma_runs and name == cellgemma_runs["registered"] else args.hardware or f["cpu"]
             text.append(f"| {name} | {f['params']} + {f['calibration_params']} | "
-                        f"{f['embedding_input_bytes'] / 2**20:.2f} | {f['peak_ram_mib']:.2f} | "
-                        f"{f['training_cpu_s']:.3f} | {f['inference_cpu_s_per_1000']:.5f} | {args.hardware or f['cpu']} |")
+                        f"{f.get('embedding_input_bytes', f.get('model_bytes', 0)) / 2**20:.2f} | {f['peak_ram_mib']:.2f} | "
+                        f"{f['training_cpu_s']:.3f} | {f['inference_cpu_s_per_1000']:.5f} | {hardware} |")
+    if cellgemma_runs:
+        f = registered_dev[cellgemma_runs["registered"]]
+        text.extend(["", f"CellGemma GPU precomputation used {f['gpu']} for {f['gpu_hours']:.3f} hours, "
+                     f"with peak VRAM {f['peak_vram_mib']:.2f} MiB, "
+                     f"peak RAM {f['gpu_precompute_peak_ram_mib']:.2f} MiB, and "
+                     f"{f['gpu_precompute_cpu_s']:.2f} CPU seconds."])
     text.extend(["", OPAL_NOTE, "", f"{frontier} transfers a module representation into a scalar readout.", ""])
     for cohorts, level in (({"registered"}, "##"), ({"pilot", "historical"}, "###")):
         if level == "###":
@@ -550,6 +684,9 @@ def main(argv=None):
         if not opening or not closing:
             raise ValueError("The main leaderboard must have external comparison markers")
         section = "\n".join(["## Registered external comparison", *text[1:]]).rstrip()
+        if cellgemma_runs:
+            prefix = prefix.replace("Its preregistered adaptation targets growth and is awaiting GPU precomputation.",
+                                    "Its registered ridge adaptation predicts growth.")
         args.leaderboard.write_text(f"{prefix}{begin}\n\n{section}\n\n{end}{suffix}", encoding="utf-8", newline="\n")
     by_track = {split: {name: f for (track, name), f in (footprints if split == "dev" else registered_footprints).items()
                        if track == split}
@@ -584,6 +721,7 @@ def main(argv=None):
                                     "registered_footprints": {split: {name: f for (track, name), f in registered_footprints.items()
                                                                      if track == split} for split in ("dev", "test", "fresh")},
                                     "model_status": statuses, "locked_attempts": locks,
+                                    **({"cellgemma_round": cellgemma_runs} if cellgemma_runs else {}),
                                     "restricted_labs": restricted, "registered_noise_vs_mid": audit["registered_noise_vs_mid"],
                                     "failures": [failure for entries in (pilot_failures, registered_failures)
                                                  for group in entries.values() for failure in group]}, indent=2,

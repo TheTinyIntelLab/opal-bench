@@ -13,6 +13,48 @@ from opal_bench.external.normalization import independent_log_fold_change
 from opal_bench.external.score import AMENDMENTS, protocol_hash
 
 
+def test_cellgemma_report_adds_only_dev_winner_and_checks_mid(tmp_path):
+    from opal_bench.external.cellgemma import registration
+    from opal_bench.external.score import BUDGETS, CELLGEMMA, write_json
+    from tools.external_report import TRACK_NAMES, attach_cellgemma, cellgemma_breakdowns, summarize
+
+    token, prompt, response = CELLGEMMA
+    input_receipt = dict(protocol="pinned", files={"data": "unchanged"}, cellgemma_registration=registration()["sha256"],
+                         code={}, assets={}, inference_receipt_sha256="gpu")
+    for method, values in zip(CELLGEMMA, ([0.9, 0.1, 0.5], [0.9, 0.4, 0.5], [0.9, 0.2, 0.5]), strict=True):
+        write_json(tmp_path / f"{method}.selection.json", dict(winner=1, grid_log_ratios=values, inputs=input_receipt))
+    write_json(tmp_path / "selection.json", dict(registered=token, route_a=token))
+    reference = []
+    for split in TRACK_NAMES:
+        rows = [dict(split=split, lab="L", unit="U", k=k, draw=0, mid=1.0, model="MID", mse=1.0) for k in BUDGETS]
+        reference.extend(rows)
+        for method in (token, response):
+            report = [dict(row, model=method, mse=0.6, frozen_mse=0.8) for row in rows]
+            write_json(tmp_path / f"{split}.{method}.report.1.json", dict(rows=report))
+            write_json(tmp_path / f"{split}.{method}.report.1.inputs.json", input_receipt)
+            write_json(tmp_path / f"{split}.{method}.footprint.json", {})
+        if split != "dev":
+            write_json(tmp_path / f"{split}.locked-attempt.json", dict(methods={token: 1, response: 1}))
+            write_json(tmp_path / f"{split}.locked-complete.json", dict(completed=[token, response], failed=[]))
+    write_json(tmp_path / "variance-strata.json",
+               [dict(split=split, unit="U", variance_stratum="Middle") for split in TRACK_NAMES])
+
+    baseline = pd.DataFrame(reference)
+    receipts = {split: {"MID": input_receipt} for split in TRACK_NAMES}
+    winner, rows, _, _, _, strata = attach_cellgemma(tmp_path, baseline, receipts)
+    assert winner == token and set(rows.model) == {token, f"{token} + k-shot"}
+    combined = pd.concat([baseline, rows])
+    tables = {f"{track}/{k}": summarize(group) for (track, k), group in combined.groupby(["split", "k"])}
+    breakdowns = cellgemma_breakdowns(combined, tables, winner, strata, {"L": "Cas9"})
+    assert len(breakdowns["technology"]) == len(breakdowns["variance_stratum"]) == 15
+    assert breakdowns["adaptation"][1]["zero_shot"] == pytest.approx(0.8)
+    assert breakdowns["adaptation"][1]["adapted"] == pytest.approx(0.6)
+
+    baseline.loc[0, "mid"] = 0.9
+    with pytest.raises(ValueError, match="registered MID draws"):
+        attach_cellgemma(tmp_path, baseline, receipts)
+
+
 def test_seventeen_labs_resolve_holm_significance_for_full_family():
     from threadpoolctl import threadpool_limits
 

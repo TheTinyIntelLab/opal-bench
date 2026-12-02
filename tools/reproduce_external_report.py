@@ -17,20 +17,22 @@ else:
     import external_report
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
+    parser.add_argument("--cellgemma-runs", type=Path, help="Completed local CellGemma scoring round")
+    parser.add_argument("--archive", type=Path, help="Scoring receipt archive to replay")
+    args = parser.parse_args(argv)
     leaderboard = ROOT / "leaderboard"
 
-    with TemporaryDirectory() as work, ZipFile(leaderboard / "external-receipts.zip") as archive:
+    with TemporaryDirectory() as work, ZipFile(args.archive or leaderboard / "external-receipts.zip") as archive:
         root = Path(work)
         protocol_entries = {f"protocol/{document}{suffix}" for document in AMENDMENTS
                             for suffix in (".md", ".sha256.json")}
         for entry in archive.infolist():
             if entry.filename in protocol_entries:
                 continue
-            if not re.fullmatch(r"(?:bundle\.json|(?:pilot|registered)/[A-Za-z0-9][A-Za-z0-9_. -]*\.json)",
+            if not re.fullmatch(r"(?:bundle\.json|(?:pilot|registered|cellgemma)/[A-Za-z0-9][A-Za-z0-9_. -]*\.json)",
                                 entry.filename):
                 raise ValueError(f"Unexpected receipt path: {entry.filename}")
             target = root / entry.filename
@@ -60,11 +62,14 @@ def main():
 
         args.output.mkdir(parents=True, exist_ok=True)
         board = args.output / "LEADERBOARD.md"
-        copyfile(leaderboard / board.name, board)
+        if board.resolve() != (leaderboard / board.name).resolve():
+            copyfile(leaderboard / board.name, board)
+        cellgemma_runs = args.cellgemma_runs or root / "cellgemma"
         with threadpool_limits(limits=1):
             external_report.main(["--runs", str(root / "pilot"), "--registered-runs", str(registered),
                                   "--hardware", metadata["hardware"], "--leaderboard", str(board),
-                                  "--json", str(args.output / "external-results.json")])
+                                  "--json", str(args.output / "external-results.json"),
+                                  *(["--cellgemma-runs", str(cellgemma_runs)] if cellgemma_runs.is_dir() else [])])
 
 
 if __name__ == "__main__":

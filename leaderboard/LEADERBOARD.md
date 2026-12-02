@@ -2,6 +2,8 @@
 
 [Leaderboard views](#leaderboard-views) · [Machine-readable results](external-results.json) · [Audit](external-audit.json)
 
+CellGemma was built to predict gene expression. Its preregistered adaptation targets growth and is awaiting GPU precomputation. [Registration and SHA-256](../PREREG_EXTERNAL.sha256.json)
+
 <!-- begin generated external comparison -->
 
 ## Registered external comparison
