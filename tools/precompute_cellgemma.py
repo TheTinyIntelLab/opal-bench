@@ -130,7 +130,8 @@ def load_cuda_model(model_dir, *, offload):
     model.model.embed_tokens_per_layer = HostEmbedding(model.model.embed_tokens_per_layer)
     free, _ = torch.cuda.mem_get_info()
     tied_embedding = model.get_input_embeddings().weight
-    resident_bytes = free - tied_embedding.numel() * tied_embedding.element_size() - 1536 * 2**20
+    # Keep room for decoder activations, the generation cache and Windows desktop use.
+    resident_bytes = free - tied_embedding.numel() * tied_embedding.element_size() - 3072 * 2**20
     device_map = {f"model.{name}": "cuda:0" for name, _ in model.model.named_children() if name != "layers"}
     device_map["lm_head"] = "cuda:0"
     for i, layer in enumerate(model.model.layers):
@@ -202,15 +203,22 @@ def precompute(model_dir, data, cache, database, *, offload, embeddings_only):
             database.commit()
         if prompt_bank.name not in existing:
             tokenizer.padding_side = "right"
-            prompts = []
-            for start in range(0, len(genes), 8):
-                batch = tokenizer([knockdown(g) for g in genes[start:start + 8]], padding=True,
-                                  return_tensors="pt").to(device)
-                hidden = model.model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
-                                     use_cache=False).last_hidden_state.float()
-                mask = batch.attention_mask.unsqueeze(-1)
-                prompts.append(((hidden * mask).sum(1) / mask.sum(1)).cpu().numpy())
-            np.savez(prompt_bank, genes=np.asarray(genes), embedding=np.concatenate(prompts))
+            database.execute("CREATE TABLE IF NOT EXISTS prompt (gene TEXT PRIMARY KEY, vector BLOB NOT NULL)")
+            prompts = dict(database.execute("SELECT gene, vector FROM prompt"))
+            print(f"Route A: resuming from {len(prompts):,}/{len(genes):,} prompt vectors", flush=True)
+            for i, gene in enumerate(genes, start=1):
+                if gene not in prompts:
+                    batch = tokenizer(knockdown(gene), return_tensors="pt").to(device)
+                    hidden = model.model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
+                                         use_cache=False).last_hidden_state.float()
+                    vector = hidden.mean(1).cpu().numpy().tobytes()
+                    database.execute("INSERT INTO prompt VALUES (?, ?)", (gene, vector))
+                    database.commit()
+                    prompts[gene] = vector
+                if i % 25 == 0:
+                    print(f"Route A: {i:,}/{len(genes):,} prompt vectors ready", flush=True)
+            embeddings = np.stack([np.frombuffer(prompts[gene], dtype=np.float32) for gene in genes])
+            np.savez(prompt_bank, genes=np.asarray(genes), embedding=embeddings)
             database.execute("INSERT INTO embedding VALUES (?, ?)", (prompt_bank.name, score.digest(prompt_bank)))
             database.commit()
         print(f"Route A embeddings ready for {len(genes):,} genes", flush=True)
@@ -219,8 +227,18 @@ def precompute(model_dir, data, cache, database, *, offload, embeddings_only):
 
         raw_name = "cellgemma-lfc.jsonl.gz"
         summaries = []
+        decoders = sorted(rows.decoder.unique(), key=lambda name: (name not in controls, name))
+        missing_controls = [name for name in decoders if name not in controls]
+        if missing_controls:
+            print(f"Route B: no matching controls for {', '.join(missing_controls)}; running available decoders first",
+                  flush=True)
         with gzip.open(cache / raw_name, "xt", encoding="utf-8") as raw:
-            for name, group in rows.groupby("decoder", sort=True):
+            for name in decoders:
+                if name not in controls:
+                    raise ValueError(f"Route B cannot complete without matching CellGemma controls for: "
+                                     f"{', '.join(missing_controls)}")
+                group = rows.loc[rows.decoder.eq(name)]
+                print(f"Route B: generating {name} responses", flush=True)
                 folder = model_dir / "decoders" / name
                 decoder = ExpressionDecoder(**score.load_json(folder / "config.json")).to(device).eval()
                 decoder.load_state_dict(safetensors.torch.load_file(folder / "model.safetensors"))

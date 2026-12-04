@@ -1,11 +1,14 @@
-"""Select CellGemma on rebuilt dev and score both finalists once with the registered worker."""
+"""Select CellGemma heads on development and score the finalists on holdouts."""
 
 import argparse
 from datetime import datetime
+import hashlib
 import json
 import os
 from pathlib import Path
 from shutil import copyfile
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -16,6 +19,7 @@ from threadpoolctl import threadpool_limits
 from opal_bench.external import cellgemma, score
 from tools.external_report import load_runs, summarize
 from tools import reproduce_external_report
+from tools.burgold_results import read_overlay
 from tools.precompute_cellgemma import TOKEN_RECEIPT
 
 
@@ -64,15 +68,122 @@ def render_local_leaderboard(directory, finalists, candidates):
         ), encoding="utf-8", newline="\n")
 
 
+def score_corrected(cohort, original, cache, output, inference, receipt_path, *, route_a_only=False):
+    """Score against the published correction while retaining the original inference keys."""
+    local = original.parent
+    output.mkdir(parents=True, exist_ok=True)
+    with ZipFile(cellgemma.COHORT_ARCHIVE) as archive:
+        baseline = {}
+        with TemporaryDirectory(dir=output) as work:
+            overlay = read_overlay(Path(archive.extract("burgold/replay.json", work)))
+        if "cellgemma" in overlay:
+            raise ValueError("The corrected leaderboard already contains a CellGemma round")
+        for split in ("dev", "fresh"):
+            baseline[split] = json.loads(archive.read(f"registered/{split}.MID.report.0.json"))["rows"]
+        baseline["test"] = [row for row in overlay["rows"] if row["split"] == "test" and row["model"] == "MID"]
+    corrected_files = {**inference["cohort_files"], "test_units.csv.gz": overlay["burgold"]["corrected_test_sha256"]}
+    if {name: score.digest(cohort / name) for name in corrected_files} != corrected_files:
+        raise ValueError("CellGemma scoring requires the published corrected cohort")
+    keys = ["lab", "unit", "key", "a", "b"]
+    old, new = (pd.read_csv(path / "test_units.csv.gz", usecols=keys) for path in (original, cohort))
+    if not old.equals(new):
+        raise ValueError("Corrected benchmark keys differ from the verified inference cohort")
+    keys = ["split", "lab", "unit", "k", "draw"]
+    anchors = {split: pd.DataFrame(rows).set_index(keys).mid.sort_index() for split, rows in baseline.items()}
+    runner = Path(__file__).with_name("replay_burgold.py")
+    inputs = dict(cohort_sha256=corrected_files, overlay_sha256=hashlib.sha256(json.dumps(
+        overlay, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+        inference_sha256=score.digest(receipt_path),
+        runner_sha256=score.digest(runner), scorer_sha256=score.digest(Path(__file__)))
+    if any((output / f"{split}.locked-attempt.json").exists() for split in ("test", "fresh")):
+        raise ValueError("A corrected CellGemma holdout attempt already exists")
+    environment = {**os.environ, **score.THREADS, "OPAL_BENCH_EXTERNAL_ASSETS": str(cache)}
+    environment.pop("PYTHONPATH", None)
+
+    def run(split, method, config, stage):
+        path = output / f"{split}.{method}.{stage}.{config}.json"
+        attempt = path.with_suffix(".attempt.json")
+        expected = dict(inputs=inputs, method=method, config=config, stage=stage, split=split)
+        if path.is_file() and score.load_json(attempt)["run"] == expected:
+            return score.load_json(path)
+        score.write_json(attempt, dict(run=expected, timestamp_ist=datetime.now(score.IST).isoformat(timespec="seconds")),
+                         exclusive=True)
+        subprocess.run([sys.executable, "-m", "tools.replay_burgold", "--worker", "--local", str(local),
+                        "--data", str(cohort), "--output", str(output), "--split", split, "--method", method,
+                        "--config", str(config), "--stage", stage, "--result", str(path)], env=environment, check=True)
+        return score.load_json(path)
+
+    choices = {}
+    for method in (score.CELLGEMMA[:2] if route_a_only else score.CELLGEMMA):
+        grid = cellgemma.registration()["protocol"]["routes"][method]["grid"]
+        metrics = [score._selection(run("dev", method, config, "select")["rows"]) for config in range(len(grid))]
+        if not np.isfinite(metrics).all():
+            raise ValueError(f"Non-finite dev trial for {method}")
+        choices[method] = dict(winner=int(np.argmin(metrics)), grid_log_ratios=metrics)
+    best = {method: choice["grid_log_ratios"][choice["winner"]] for method, choice in choices.items()}
+    route_a = min(score.CELLGEMMA[:2], key=best.__getitem__)
+    finalists = (route_a,) if route_a_only else (route_a, score.CELLGEMMA[2])
+    winner = min(finalists, key=best.__getitem__)
+    comparison = dict(registered=winner, route_a=route_a, development=choices, inputs=inputs, routes={})
+    for split in ("dev", "test", "fresh"):
+        if split != "dev":
+            score.write_json(output / f"{split}.locked-attempt.json",
+                             dict(timestamp_ist=datetime.now(score.IST).isoformat(timespec="seconds"), inputs=inputs,
+                                  methods={method: choices[method]["winner"] for method in finalists}), exclusive=True)
+        for method in finalists:
+            result = run(split, method, choices[method]["winner"], "report")
+            actual = pd.DataFrame(result["rows"]).set_index(keys).mid.sort_index()
+            if not actual.index.equals(anchors[split].index) or not np.allclose(actual, anchors[split], rtol=1e-12, atol=0):
+                raise ValueError(f"{method} does not match the published {split} MID draws")
+            comparison["routes"].setdefault(method, {})[split] = result
+        if split != "dev":
+            score.write_json(output / f"{split}.locked-complete.json", dict(completed=list(finalists)), exclusive=True)
+    comparison["inference"] = inference
+    comparison["holdout_receipts"] = {
+        split: {kind: score.load_json(output / f"{split}.locked-{kind}.json") for kind in ("attempt", "complete")}
+        for split in ("test", "fresh")
+    }
+    score.write_json(output / "corrected-route-comparison.json", comparison, exclusive=True)
+    for split, result in comparison["routes"][winner].items():
+        overlay["rows"].extend(result["rows"])
+        overlay["strata"].extend(result["strata"])
+        overlay["footprints"][f"{split}/{winner}"] = {**result["footprint"], **inference["footprint"]}
+    overlay["failures"].pop("CellGemma", None)
+    if route_a_only:
+        overlay["cellgemma_route_b_status"] = "Withdrawn before holdout scoring because full generation was impractical on the RTX 4060."
+    overlay["cellgemma"] = {
+        **{key: value for key, value in comparison.items() if key != "routes"},
+        "finalist_rows": {method: [row for result in blocks.values() for row in result["rows"]]
+                          for method, blocks in comparison["routes"].items()},
+    }
+    overlay["sha256"] = hashlib.sha256(json.dumps(overlay, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    with TemporaryDirectory(dir=output) as work:
+        staging = Path(work)
+        archive_path = staging / cellgemma.COHORT_ARCHIVE.name
+        with ZipFile(cellgemma.COHORT_ARCHIVE) as before, ZipFile(archive_path, "w", compression=ZIP_DEFLATED) as after:
+            for entry in before.infolist():
+                data = (json.dumps(overlay, separators=(",", ":")).encode() if entry.filename == "burgold/replay.json"
+                        else before.read(entry))
+                after.writestr(entry, data)
+        reproduce_external_report.main(["--output", str(staging), "--archive", str(archive_path)])
+        for name in ("LEADERBOARD.md", "external-results.json", archive_path.name):
+            copyfile(staging / name, output / name)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True, help="Locally retained, exact rebuilt cohort")
     parser.add_argument("--cache", type=Path, required=True, help="Checksummed completed GPU precomputation")
     parser.add_argument("--token-dev", action="store_true", help="Run only the completed token head on development")
+    parser.add_argument("--corrected-data", type=Path, help="Published BURGOLD25-corrected cohort for CPU scoring")
+    parser.add_argument("--output", type=Path, help="Local scoring receipt directory")
+    parser.add_argument("--route-a-only", action="store_true", help="Use the amended embedding-only protocol")
     args = parser.parse_args(argv)
     args.data = args.data.resolve()
     cache = args.cache.resolve()
-    args.output = score.ROOT / "build" / "cellgemma-score"
+    args.output = args.output.resolve() if args.output else score.ROOT / "build" / "cellgemma-score"
+    if (args.corrected_data and args.token_dev) or (args.route_a_only and not args.corrected_data):
+        parser.error("Route A-only scoring requires --corrected-data and both embedding banks")
     registration = cellgemma.registration()
     files, review_hash = cellgemma.verify_cohort(args.data)
     token_head = score.CELLGEMMA[0]
@@ -87,7 +198,20 @@ def main(argv=None):
     ):
         parser.error("The token bank differs from the registered model or cohort")
     inference_receipt = cache / "cellgemma-inference.json"
-    if args.token_dev:
+    if args.route_a_only:
+        amendment = score.load_json(score.ROOT / "PREREG_EXTERNAL.sha256.json")["cellgemma_route_a_only"]
+        protocol = amendment["protocol"]
+        canonical = json.dumps(protocol, sort_keys=True, separators=(",", ":")).encode()
+        inference_receipt = cache / "cellgemma-route-a.json"
+        receipt = score.load_json(inference_receipt)
+        expected = {cellgemma.ASSET_FILES[method]: score.digest(cache / cellgemma.ASSET_FILES[method])
+                    for method in score.CELLGEMMA[:2]}
+        if (token is None or hashlib.sha256(canonical).hexdigest() != amendment["sha256"]
+                or protocol["parent_registration_sha256"] != registration["sha256"]
+                or receipt["amendment_sha256"] != amendment["sha256"] or receipt["cohort_files"] != files
+                or receipt["artifacts"] != expected or protocol["embedding_banks"] != expected):
+            parser.error("Route A embedding banks differ from the amended registration")
+    elif args.token_dev:
         if token is None:
             parser.error("The completed GPU token bank receipt is missing")
         methods = (token_head,)
@@ -104,6 +228,10 @@ def main(argv=None):
             parser.error("GPU cache and receipt do not match this registration and cohort")
         methods = score.CELLGEMMA
         assets = receipt["artifacts"]
+    if args.corrected_data:
+        score_corrected(args.corrected_data.resolve(), args.data, cache, args.output, receipt, inference_receipt,
+                        route_a_only=args.route_a_only)
+        return
     if any((args.output / f"{split}.locked-attempt.json").exists() for split in ("test", "fresh")):
         parser.error("A holdout attempt already exists in this round")
     args.output.mkdir(parents=True, exist_ok=True)

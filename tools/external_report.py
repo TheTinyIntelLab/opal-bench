@@ -454,11 +454,13 @@ def main(argv=None):
             split, name = key.split("/", 1)
             previous = registered_footprints.get((split, name), {})
             asset_bytes = (burgold["attempts"][key]["assets"]["bank_bytes"] if name == SCIMILARITY
-                           else previous.get("embedding_input_bytes", 0))
+                           else profile.get("model_bytes", previous.get("embedding_input_bytes", 0)))
             registered_footprints[split, name] = {**previous, **profile, "cpu": args.hardware,
                                                 "embedding_input_bytes": asset_bytes}
         if corrected.model.eq(SCIMILARITY).any():
             models = (*models, SCIMILARITY)
+        if "cellgemma" in burgold:
+            models = (*models, burgold["cellgemma"]["registered"])
     footprint = {name: f for (split, name), f in footprints.items() if split == "dev"}
     registered_dev = {name: f for (split, name), f in registered_footprints.items() if split == "dev"}
     pilot_failures, registered_failures = {}, {}
@@ -673,6 +675,46 @@ def main(argv=None):
             track, name = key.split("/", 1)
             text.append(f"| {TRACK_NAMES[track]} | {name} | {profile['peak_ram_mib']:.2f} | {profile['cpu_s']:.2f} |")
         text.extend(["", "</details>", ""])
+        if "cellgemma" in burgold:
+            cellgemma = burgold["cellgemma"]
+            winner = cellgemma["registered"]
+            reference = registered_rows.loc[~registered_rows.model.isin([winner, f"{winner} + k-shot"])]
+            route_summaries = {}
+            for method, raw_rows in cellgemma["finalist_rows"].items():
+                route_summaries[method] = {}
+                trial = pd.concat([reference, variants(pd.DataFrame(raw_rows))], ignore_index=True)
+                for (track, k), block in trial.groupby(["split", "k"]):
+                    anchor = "MID"
+                    if k > 0:
+                        block = block.loc[block.model.str.endswith(" + k-shot") | block.model.eq("FS_LIN5_lam")]
+                        anchor = "MID + k-shot"
+                    stats = summarize(block, anchor=anchor)
+                    method_label = method if k == 0 else f"{method} + k-shot"
+                    route_summaries[method][f"{track}/{k}"] = next(row for row in stats["scores"]
+                                                                    if row["model"] == method_label)
+            burgold_summary["cellgemma"] = {**{key: value for key, value in cellgemma.items() if key != "finalist_rows"},
+                                            "route_scores": route_summaries}
+            route_b_status = burgold.get("cellgemma_route_b_status")
+            display_name = f"{winner} (embedding baseline)" if route_b_status else winner
+            text.extend(["### CellGemma evaluation", "",
+                         "CellGemma was built to predict gene expression and was adapted here to predict growth.",
+                         f"{winner} is the registered row because it had the lowest development selection error.", ""])
+            if route_b_status:
+                burgold_summary["cellgemma"].update(route_b_status=route_b_status, display_name=display_name)
+                text.extend([f"Route B. {route_b_status}", ""])
+            text.extend(["| Route | Track | k | MSE / MID | Point rank |", "| --- | --- | ---: | ---: | ---: |"])
+            for method, tables in route_summaries.items():
+                for key, row in tables.items():
+                    track, k = key.split("/")
+                    text.append(f"| {method} | {TRACK_NAMES[track]} | {k} | {row['ratio']:.3f} | {row['rank']} |")
+            profile = cellgemma["inference"]["footprint"]
+            qualifier = (" These measurements cover the recorded sessions. One interrupted session lacks resource accounting."
+                         if profile.get("unmeasured_interrupted_sessions") else "")
+            text.extend(["", f"GPU precompute recorded {profile['gpu_hours']:.2f} hours on the {profile['gpu']}. "
+                         f"Peak reserved VRAM was {profile['peak_vram_mib']:.2f} MiB and peak host RAM was "
+                         f"{profile['gpu_precompute_peak_ram_mib']:.2f} MiB. The process used "
+                         f"{profile['gpu_precompute_cpu_s']:.2f} CPU seconds. "
+                         f"The BF16 checkpoint was {profile['model_bytes']:,} bytes.{qualifier}", ""])
         if burgold["failures"]:
             text.extend(["### Pending or incomplete entries", ""])
             text.extend(f"- **{key}**. {reason}." for key, reason in sorted(burgold["failures"].items()))
@@ -809,6 +851,9 @@ def main(argv=None):
             value = f"{row['tau']:.3f}" if row["tau"] is not None else "unavailable"
             text.append(f"| {row['cohort']} | {row['a']} | {row['b']} | {row['methods']} | {value} |")
         text.extend(["", OPAL_NOTE, ""] if level == "##" else [""])
+    if burgold and (cellgemma_display := burgold_summary.get("cellgemma", {}).get("display_name")):
+        registered_name = burgold_summary["cellgemma"]["registered"]
+        text = [line.replace(registered_name, cellgemma_display) for line in text]
     if args.out:
         args.out.write_text("\n".join(text) + "\n", encoding="utf-8")
     if args.leaderboard:
@@ -823,6 +868,9 @@ def main(argv=None):
         if cellgemma_runs:
             prefix = prefix.replace("Its preregistered adaptation targets growth and is awaiting GPU precomputation.",
                                     "Its registered ridge adaptation predicts growth.")
+        if burgold and "cellgemma" in burgold:
+            prefix = prefix.replace("Its preregistered growth adaptation remains unscored after GPU precomputation "
+                                    "stopped with a CUDA error.", "Its registered ridge adaptation predicts growth.")
         args.leaderboard.write_text(f"{prefix}{begin}\n\n{section}\n\n{end}{suffix}", encoding="utf-8", newline="\n")
     by_track = {split: {name: f for (track, name), f in (footprints if split == "dev" else registered_footprints).items()
                        if track == split}

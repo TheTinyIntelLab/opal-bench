@@ -184,5 +184,65 @@
       "tables_and_statistics": "Use MSE/MID only, tie equal displayed scores, keep zero-shot and adapted boards separate, and give peak RAM and process CPU measurement for each scored method. Use the existing 2000 paired hierarchical bootstrap and lab-level Holm-adjusted sign flip tests, separately within each displayed track, budget and breakdown. No significance claim without an adjusted p-value.",
       "release": "Use the name Opal-Bench in user-facing text. Update existing files only for prose, leave the blog untouched, and leave all edits in the local working tree for Arjun."
     }
+  },
+  "cellgemma_route_b_rebuilt_controls": {
+    "sha256": "c318f33b749cfb834684a8a13955b2ef854cfa123301ca893534e3bb9e13fe68",
+    "timestamp_ist": "2026-12-03T10:02:38+05:30",
+    "protocol": {
+      "parent_registration_sha256": "d1efb9b0a85556b9d0ff1cbed7546fe34ad3d89f0d863b31ec70c5a340ffa291",
+      "reason": "The pinned release includes K562 controls but does not supply Jurkat and RPE-1 controls. The original released-controls variant remains incomplete.",
+      "sources": {
+        "jurkat": {
+          "study": "Nadig et al., GSE264667",
+          "doi": "10.1038/s41588-025-02169-3",
+          "file": "GSE264667_jurkat_raw_singlecell_01.h5ad",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE264nnn/GSE264667/suppl/GSE264667_jurkat_raw_singlecell_01.h5ad",
+          "bytes": 9366490264
+        },
+        "rpe1": {
+          "study": "Replogle et al., figshare version 1",
+          "doi": "10.25452/figshare.plus.20029387.v1",
+          "file": "rpe1_raw_singlecell_01.h5ad",
+          "url": "https://ndownloader.figshare.com/files/35775606",
+          "bytes": 8700873216,
+          "publisher_md5": "6a2a9d0d2bf4ec147f4d1104043b268c"
+        }
+      },
+      "profile": "Use only cells the original deposit explicitly labels non-targeting controls. Rank their unique source observation IDs by lowercase hex SHA-256 of UTF-8 '371|decoder|observation_id', then take the first three. Sum their raw integer UMI counts, uppercase official gene symbols, collapse repeated symbols by summation, and retain the sorted uppercase gene keys of the matching released decoder mean shift. Zero-fill missing genes in this fixed axis. Scale the retained sum to 12142 counts and apply natural log1p. Require a positive retained sum, a unique verified observation ID and explicit gene symbols. Record source SHA-256, selected-ID hash and output SHA-256 before inference. This is a new deterministic control pseudobulk and represents neither an exact Google profile nor validation of that profile.",
+      "scope": "Replace only the two missing control profiles and keep the preregistered decoder assignment, released K562 control, matching released mean shifts, model, prompt, generation settings, seeds, feature definition, ridge grid, dev-only selection, tracks, budgets and score. Reuse K562 outputs only if their model, control, prompt and sampling provenance matches. Use the corrected locked-test cohort. Do not score any holdout until all GPU artifacts are complete and checksummed.",
+      "output": "Keep raw sources and profiles local on G:, and publish only benchmark aggregate outputs and provenance receipts after review. Report this entry as Route B with rebuilt controls, including which decoders used rebuilt inputs.",
+      "prior_citation_receipt_sha256": "4cd11b3a4425733518a389c2eb51f42b12e5f5bcfec0f3ddd9e1b837e54cfa8a"
+    }
+  },
+  "cellgemma_route_b_rpe1_source_fallback": {
+    "sha256": "2f099b93fba80825ee756a9b9c7376ca83124cf93a6a9df066339f9b0dfaed60",
+    "timestamp_ist": "2026-12-03T10:05:15+05:30",
+    "protocol": {
+      "parent_registration_sha256": "c318f33b749cfb834684a8a13955b2ef854cfa123301ca893534e3bb9e13fe68",
+      "trigger": "Use only when the registered author Figshare download returns 403, or a public Figshare alias cannot deliver the file. Record the failed source retrieval. Prefer the registered author file if it is retrieved and verified before building a profile.",
+      "source": {
+        "study": "Replogle et al. RPE-1 essential screen, harmonized by scPerturb",
+        "record": "https://zenodo.org/records/13350497",
+        "url": "https://zenodo.org/records/13350497/files/ReplogleWeissman2022_rpe1.h5ad?download=1",
+        "file": "ReplogleWeissman2022_rpe1.h5ad",
+        "bytes": 1236886900,
+        "publisher_md5": "cc7f1ec50aeb3a3e1b4a6cfa713d80fa"
+      },
+      "conditions": "Apply the frozen profile construction to the preserved observation IDs and raw integer UMI counts of the same RPE-1 experiment. Require the original non-targeting status to be identifiable from the deposited metadata or the harmonizer's documented label mapping. Stop if the deposit lacks an auditable count layer or non-targeting labels. Record that the harmonized deposit supplied a filtered source cell and gene universe. The resulting control is a rebuilt profile."
+    }
+  },
+  "cellgemma_route_a_only": {
+    "timestamp_ist": "2026-12-03T16:49:59+05:30",
+    "sha256": "e5e035ea0a0cb48761d26f6420e2a579f7f914edfe30b5f972fa44de706b1fee",
+    "protocol": {
+      "parent_registration_sha256": "d1efb9b0a85556b9d0ff1cbed7546fe34ad3d89f0d863b31ec70c5a340ffa291",
+      "embedding_banks": {
+        "cellgemma-token.npz": "61b02ab0e4d117ddaf98836112c988f8e7f4855fc3f29be85db9a1d453aa05ef",
+        "cellgemma-prompt.npz": "0ccd952617a23d1ecef5fed995435cc1cefffdf3d0aa49af3d2e56cc7871c4d9"
+      },
+      "reason": "Withdraw Route B before holdout scoring because the full response workload is impractical on the RTX 4060.",
+      "selection": "Compare the unchanged token and prompt heads and their three registered configurations on leave-one-lab-out development, using the original metric and tie-break rule. Score only the selected Route A head on the corrected locked test and SHEN26 once. Use the original benchmarks, shared calibration budgets, MID denominator, bootstrap and Holm tests. Prior token-only development diagnostics were available before this amendment. No CellGemma holdout scores were available.",
+      "footprint": "Use the saved GPU measurements for both embedding banks. Report them as measured-session lower bounds where the reboot interrupted process accounting. Exclude Route B attempts."
+    }
   }
 }

@@ -20,7 +20,7 @@
   <a href="#citation">Citation</a>
 </p>
 
-Opal-Bench tests whether a method can predict pair growth in a held-out CRISPR screen from single-gene scores and up to k measured pairs. The corrected round compares 25 scored methods on 17 rebuilt development labs, a four-lab locked test and retrospective SHEN26. All three tracks use k = 0, 5, 10, 20, 50. [Registered leaderboard](leaderboard/LEADERBOARD.md#leaderboard-views)
+Opal-Bench tests whether a method can predict pair growth in a held-out CRISPR screen from single-gene scores and up to k measured pairs. The corrected comparison covers 17 rebuilt development labs, a four-lab locked test and retrospective SHEN26. All three tracks use k = 0, 5, 10, 20, 50. [Registered leaderboard](leaderboard/LEADERBOARD.md#leaderboard-views)
 
 ## How it works
 
@@ -69,7 +69,7 @@ Open the leaderboard views for separate zero-shot and adapted rankings. The adap
 
 SCimilarity-ridge uses the released encoder's first linear layer to represent each gene, with the same train-only PCA and ridge head as the registered Geneformer-104M and scGPT-PCA adaptations. Genentech released the model weights under CC BY-SA 4.0 and the source code under Apache 2.0. [Model archive](https://zenodo.org/records/10685499) · [Code licence](https://github.com/Genentech/scimilarity/blob/main/LICENSE)
 
-CellGemma was built to predict expression. Its preregistered growth adaptation remains unscored after GPU precomputation stopped with a CUDA error. [Registration and SHA-256](PREREG_EXTERNAL.sha256.json) · [Pending entries](leaderboard/LEADERBOARD.md#pending-or-incomplete-entries)
+CellGemma-A-token (embedding baseline) uses frozen CellGemma gene-token embeddings and a fitted growth head. The token head was selected on development before it was scored on the holdouts. The CellGemma predicted-response route was withdrawn before holdout scoring. [Registration and SHA-256](PREREG_EXTERNAL.sha256.json) · [CellGemma evaluation](leaderboard/LEADERBOARD.md#cellgemma-evaluation)
 
 ### Audit
 

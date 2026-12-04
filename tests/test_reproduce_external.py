@@ -40,6 +40,20 @@ def test_reproduce_external_leaderboard(tmp_path):
         assert math.isclose(row["score"], 100 / math.prod(cells) ** (1 / 8))
 
     if correction := results.get("burgold_correction"):
+        cellgemma = correction.get("cellgemma")
+        if cellgemma and cellgemma.get("route_b_status"):
+            assert set(cellgemma["development"]) == {"CellGemma-A-token", "CellGemma-A-prompt"}
+            winner = cellgemma["registered"]
+            assert set(cellgemma["route_scores"]) == {winner}
+            assert set(cellgemma["route_scores"][winner]) == set(results["registered"])
+            assert {name for name in results["model_status"] if name.startswith("CellGemma-")} == {winner}
+            if winner == "CellGemma-A-token":
+                label = "CellGemma-A-token (embedding baseline)"
+                assert cellgemma["display_name"] == label
+                assert f"| {label} |" in (tmp_path / "LEADERBOARD.md").read_text(encoding="utf-8")
+            for receipt in cellgemma["holdout_receipts"].values():
+                assert receipt["attempt"]["methods"] == {winner: cellgemma["development"][winner]["winner"]}
+                assert receipt["complete"]["completed"] == [winner]
         assert "FS_LIN5_lam" not in {row["model"] for row in correction["zero_shot"]}
         assert set(correction["adapted_tables"]) == {
             f"{track}/{k}" for track in ("dev", "test", "fresh") for k in overall["budgets"]
