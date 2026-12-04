@@ -1,6 +1,6 @@
 6ce8f3a90d29b0f1b430e4de30f644f156d3de85bc2d891dfd7616f3b3a32d71  ./.gitattributes
 7819d49a34c3b4661fa1619ce0587245d0b2bea5c40f7e30c7e0fe4b3569172e  ./.github/workflows/score-submission.yml
-2c4124138b6ff06165eedf7f35d7ee07d8167b3fec3e1b6fcc56c1d2a4d05c35  ./.github/workflows/tests.yml
+14c4e8f6ed1f8a6d2c9d751e968bb4a732b7a03c3373589d4e6f00a6a1075dd2  ./.github/workflows/tests.yml
 78cd8a39e99036c6fb087b53165355388810275ebd9909531eece352ab5358c2  ./.gitignore
 a3c1031631e89bddd65ef22311f8268e239bee1939a1d9a033e834d4540b4ad9  ./.python-version
 0fafd29c8b34d9dec91a84fded493fbafa5f97326ab5547f8a84922621c9bd40  ./CITATION.cff
