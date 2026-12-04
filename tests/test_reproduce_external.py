@@ -6,16 +6,52 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
+
+def assert_report_equal(actual, expected, path="results"):
+    """Keep report structure exact while allowing floating-point roundoff."""
+    assert type(actual) is type(expected), path
+    if isinstance(expected, dict):
+        assert actual.keys() == expected.keys(), path
+        for key in expected:
+            assert_report_equal(actual[key], expected[key], f"{path}.{key}")
+    elif isinstance(expected, list):
+        assert len(actual) == len(expected), path
+        for index, (value, reference) in enumerate(zip(actual, expected)):
+            assert_report_equal(value, reference, f"{path}[{index}]")
+    elif isinstance(expected, float):
+        assert actual == pytest.approx(expected, rel=1e-12, abs=1e-15), path
+    else:
+        assert actual == expected, path
+
+
+def test_report_comparison_allows_roundoff():
+    assert_report_equal({"scores": [0.1 + 0.2]}, {"scores": [0.3]})
+
+
+@pytest.mark.parametrize("actual", [
+    {"scores": [0.300001]},
+    {"scores": ["0.3"]},
+    {"scores": []},
+    {"other": [0.3]},
+])
+def test_report_comparison_rejects_changes(actual):
+    with pytest.raises(AssertionError):
+        assert_report_equal(actual, {"scores": [0.3]})
+
 
 def test_reproduce_external_leaderboard(tmp_path):
     root = Path(__file__).resolve().parents[1]
     subprocess.run([sys.executable, "-m", "tools.reproduce_external_report", "--output", str(tmp_path)],
                    cwd=root, check=True)
-    for name in ("LEADERBOARD.md", "external-results.json"):
-        expected = (root / "leaderboard" / name).read_text(encoding="utf-8")
-        assert (tmp_path / name).read_text(encoding="utf-8") == expected, name
+    name = "LEADERBOARD.md"
+    expected = (root / "leaderboard" / name).read_text(encoding="utf-8")
+    assert (tmp_path / name).read_text(encoding="utf-8") == expected, name
 
     results = json.loads((tmp_path / "external-results.json").read_text(encoding="utf-8"))
+    expected_results = json.loads((root / "leaderboard/external-results.json").read_text(encoding="utf-8"))
+    assert_report_equal(results, expected_results)
     for table in results["registered"].values():
         ranks = {}
         for row in table["scores"]:

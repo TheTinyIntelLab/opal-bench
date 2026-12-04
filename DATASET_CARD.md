@@ -43,7 +43,13 @@ configs:
 
 Predict combinatorial CRISPR pair growth from single-gene scores and a small set of measured pairs in a new screen. Opal-Bench is a benchmark from The Tiny Intelligence Lab. The [GitHub repository](https://github.com/TheTinyIntelLab/opal-bench) contains the scorer, tests and full leaderboard.
 
-The corrected comparison covers 17 rebuilt development labs, four locked-test labs and retrospective SHEN26, with k = 0, 5, 10, 20, 50 on each track. The leaderboard reports Holm-adjusted comparisons. [Registered results](leaderboard/LEADERBOARD.md#leaderboard-views)
+The v1.5.0 registered comparison covers 26 methods on 17 rebuilt development labs, four locked-test labs and retrospective SHEN26, with k = 0, 5, 10, 20, 50 on each track. The leaderboard reports Holm-adjusted comparisons. [Registered results](leaderboard/LEADERBOARD.md#leaderboard-views)
+
+## BURGOLD25 erratum, 2 December 2026
+
+The registered locked run on 28 November used Cas9-negative HT-29 parental endpoints CPID2437, CPID2440 and CPID2443. The corrected replay uses Cas9-positive endpoints CPID1020, CPID1023 and CPID1026, preserving all 16,940 pair keys and 444 singles. Corrected pair and single growth values correlate 0.9953 and 0.9980 with the historical table. The BURGOLD25 replicate MSE / MID ratio changed from 0.057 to 0.053, and adapted Overall leader ADD changed from 123.215 to 126.757 points. This updates locked-test scores and both Overall rankings; development and SHEN26 retain their original inputs. [Published correction and v1.5.0 results](https://github.com/TheTinyIntelLab/opal-bench/blob/v1.5.0/README.md#results)
+
+The data files in this dataset, including `test_units` and the BURGOLD25 rows in `pairs` and `by_source/`, still contain the historical fixture. The `leaderboard_rows` configuration also contains historical errors. They do not reproduce the corrected registered rankings. Use the [v1.5.0 report replay](https://github.com/TheTinyIntelLab/opal-bench/tree/v1.5.0#data-and-reproduction) and its archived aggregate errors for those rankings.
 
 ## Choose a configuration
 
@@ -84,6 +90,8 @@ DU17, HAN17, KLINGBEIL24 and SCHEMATIC25 stay in the registered evaluation under
 Lab-level means hide differences between cell lines. Gene symbols are kept as published, and library designs differ substantially across sources, including paralog-focused, random and functional gene sets. A model that does well on one source may fail on another.
 
 The Tiny Intelligence Lab built both Opal-Bench and Opal-v1-API-K562 and had already seen every public track before the external comparison. The study split holds out labs, so a pair, gene or cell line can recur in another lab. Tune only on development. Historical library totals let measured doubles influence the supplied singles. The registered round computes size factors from controls and singles. [Split and input checks](leaderboard/external-audit.json) · [Prospective protocol](PROSPECTIVE.md)
+
+The historical DIEHL21 fixture is shifted positive: 87% of its 200 represented single-gene effects and 91.5% of its 10,720 pair effects are above zero; the median pair effect is 5.119 in normalized units. The legacy preprocessing centers on the median of control constructs when at least 20 pass coverage, otherwise on singles, then scales by the negative fifth percentile of gene-averaged singles. It does not force the median gene or pair effect to zero. These summaries establish the offset, not whether the source controls are biologically appropriate. Treat the absolute growth scale cautiously pending a source-count and control-annotation audit. This observation concerns the shipped historical fixture and does not establish an error in the separately rebuilt registered inputs.
 
 ## Citation
 
