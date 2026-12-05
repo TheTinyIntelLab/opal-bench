@@ -6,7 +6,8 @@
 
 <div align="center">
   <a href="https://thetinyintelligencelab.vercel.app/"><img src="images/lab_badge.svg" alt="The Tiny Intelligence Lab" /></a>
-  <a href="LICENSE"><img src="images/license_badge.svg" alt="Code license: MIT" /></a>
+  <a href="https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.5.1"><img src="https://img.shields.io/badge/release-v1.5.1-blue" alt="Release v1.5.1" /></a>
+  <a href="LICENSE"><img src="images/license_badge.svg" alt="Code license: Apache-2.0" /></a>
   <a href="DATA_LICENSES.md"><img src="images/data_badge.svg" alt="Data: per-source licenses" /></a>
 </div>
 
@@ -50,9 +51,11 @@ Supplemental metrics average draws within cell lines, then cell lines within lab
 
 ## Install
 
-Use Python 3.14.0 to reproduce the published environment. Create and activate a virtual environment, then install the pinned dependencies and run the tests.
+Download the wheel, source distribution, and SHA-256 checksums from the [Opal-Bench v1.5.1 release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.5.1). To reproduce the published environment from source, create and activate a virtual environment with Python 3.14.0, then run:
 
 ```bash
+git clone --branch v1.5.1 https://github.com/TheTinyIntelLab/opal-bench.git
+cd opal-bench
 python -m pip install -r requirements.lock
 python -m pip install --no-build-isolation --no-deps -e .
 python -X utf8 -m pytest -q
@@ -179,7 +182,7 @@ Planned extensions cover CRISPRa/i by intervention direction, drug–gene pairs 
 
 ## License
 
-Code is [MIT licensed](LICENSE). Data follow their [source licenses](DATA_LICENSES.md), including GPL-3.0-or-later terms for SLKB-derived labs.
+Opal-Bench software is licensed under [Apache License 2.0](LICENSE). Benchmark data retain their [per-source terms](DATA_LICENSES.md), including GPL-3.0-or-later terms for SLKB-derived labs.
 
 ## Citation
 

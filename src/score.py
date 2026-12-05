@@ -10,9 +10,11 @@
                            [--baseline-intervals] [--training-intervals] [--historical-rows leaderboard/rows.csv.gz]
       Score unseen-gene MSE, top-5% hits and optional 90% prediction intervals.
   opal-bench-score table ROWS.csv.gz [--out leaderboard.md]
+  opal-bench-score --version
       Rebuild ratios, ranks and rank intervals from per-draw MSE rows.
 """
 import argparse, importlib, json, sys, pandas as pd
+from importlib.metadata import version
 from pathlib import Path
 from . import fewshot as F, leaderboard as LB
 
@@ -23,6 +25,9 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__); return
+    if argv == ["--version"]:
+        print(f"Opal-Bench {version('Opal-Bench')}")
+        return
     cmd, rest = argv[0], argv[1:]
     if cmd == "tasks":
         from .evaluate import main as ev; return ev(rest)

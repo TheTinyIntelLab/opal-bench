@@ -31,4 +31,4 @@ The checkout excludes input data from ABBVIE25, KLINGBEIL24, SCHEMATIC25, DU17, 
 
 `leaderboard/rows.csv.gz` contains per-draw MSE summaries for all 22 labs. Those aggregate errors aren't the underlying screen data.
 
-The [MIT license](LICENSE) covers the original code. It doesn't change the data licenses. Cite the original sources you use and follow their terms when redistributing derived tables.
+The [Apache License 2.0](LICENSE) covers the original code. It doesn't change the data licenses. Cite the original sources you use and follow their terms when redistributing derived tables.
