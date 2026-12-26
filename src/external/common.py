@@ -3,6 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 import os
+import zlib
 
 import numpy as np
 import pandas as pd
@@ -47,6 +48,54 @@ def row_normalize(mat):
 def row_weights(train):
     counts = train.groupby("lab").key.transform("size").to_numpy()
     return len(train) / (train.lab.nunique() * counts)
+
+
+def balanced_sample(train, per_lab, seed=371):
+    """Positions of at most `per_lab` rows from each training lab, reproducible for each lab on its own."""
+    chosen = []
+    for lab, positions in train.groupby("lab", sort=True).indices.items():
+        if len(positions) > per_lab:
+            positions = np.random.default_rng([seed, zlib.crc32(str(lab).encode())]).choice(
+                positions, per_lab, replace=False)
+        chosen.append(positions)
+    return np.sort(np.concatenate(chosen)) if chosen else np.empty(0, dtype=np.intp)
+
+
+def residual_scales(train):
+    """Per-row lab scale of the MID residual and its mean over labs (target standardization)."""
+    residual = (train.y - train.MID).to_numpy()
+    spread = pd.Series(residual).groupby(train.lab.to_numpy()).std(ddof=0)
+    valid = spread[spread > 1e-8]
+    spread = spread.where(spread > 1e-8, valid.mean() if len(valid) else 1.0)
+    return spread.reindex(train.lab.to_numpy()).to_numpy(), float(spread.mean())
+
+
+def memoise(compute):
+    """Cache a deterministic per-pair function over the many k-shot draws of one screen.
+
+    Values depend on the pair's single-gene effects, which differ between units, so each unit has its own cache.
+    """
+    stores = {}
+
+    def predict(rows):
+        if len(rows) == 0 or rows.unit.nunique() != 1:
+            return compute(rows)
+        unit = rows.unit.iat[0]
+        index, values = stores.get(unit, (pd.Index([], dtype=object), None))
+        keys = pd.Index(rows.key)
+        positions = index.get_indexer(keys)
+        fresh = positions < 0
+        if fresh.any():
+            new = rows[fresh].drop_duplicates("key")
+            output = np.asarray(compute(new))
+            new_keys = pd.Index(new.key)
+            positions[fresh] = len(index) + new_keys.get_indexer(keys[fresh])
+            index = index.append(new_keys)
+            values = output if values is None else np.concatenate((values, output))
+            stores[unit] = (index, values)
+        return values[positions]
+
+    return predict
 
 
 class GrowthPredictor:

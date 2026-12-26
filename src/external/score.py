@@ -37,6 +37,16 @@ METHODS = {
     "scBIG-module-ridge": "scbig",
     "Singles-ridge": "singles_ridge",
 }
+ADDITIONS = {
+    "ParalogMap-RF": "paralogmap_rf",
+    "TL-iGeneCombo": "tl_igenecombo",
+    "GAIN-MLP": "gain_mlp",
+    "AE-MultiFM-Ridge": "ae_multifm_ridge",
+    "scLAMBDA-fitness": "sclambda",
+    "TxPert-KG": "txpert_kg",
+    "PiLSL-GNN": "pilsl",
+}
+ADAPTERS = {**METHODS, **ADDITIONS}
 RULES = ("ADD", "MIN", "MID", "FS_LIN5_lam")
 CELLGEMMA = ("CellGemma-A-token", "CellGemma-A-prompt", "CellGemma-B-response")
 LEGACY_HEADS = ("GenePT-ridge", "ESM2-ridge", "Geneformer-v2-ridge", "scGPT-human-ridge",
@@ -116,8 +126,8 @@ def _factory(name, configuration, split, stage):
 
         return lambda train: make_method(train, name, configuration)
 
-    if name in METHODS:
-        module = importlib.import_module(f"{__package__}.{METHODS[name]}")
+    if name in ADAPTERS:
+        module = importlib.import_module(f"{__package__}.{ADAPTERS[name]}")
         config = module.CONFIGS[configuration]
         if name == "GenePert":
             if split == "dev":
@@ -302,7 +312,7 @@ def _run_job(args, name, config, stage, fingerprint):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=("dev", "test", "fresh"), required=True)
-    parser.add_argument("--method", action="append", choices=(*RULES, *METHODS, *LEGACY_HEADS, OPAL, *CELLGEMMA),
+    parser.add_argument("--method", action="append", choices=(*RULES, *ADAPTERS, *LEGACY_HEADS, OPAL, *CELLGEMMA),
                         required=True)
     parser.add_argument("--data", type=Path, default=SHIPPED)
     parser.add_argument("--output", type=Path, required=True)
@@ -313,6 +323,10 @@ def main(argv=None):
     parser.add_argument("--resume-dev-selection", action="store_true",
                         help="Reuse the documented GenePert pilot selection receipts for a report-only retry")
     args = parser.parse_args(argv)
+    if args.split != "dev":
+        for name in args.method:
+            if name in ADDITIONS:
+                parser.error(f"{name} needs a preregistration amendment before locked scoring")
     signature = protocol_hash()
     amendment = protocol_hash("PREREG_EXTERNAL_AMENDMENT_01") if OPAL in args.method or args.split != "dev" else None
     scope_amendment = protocol_hash("PREREG_EXTERNAL_AMENDMENT_03") if amendment else None
@@ -364,7 +378,7 @@ def main(argv=None):
         parser.error("Locked scorer code differs from the reviewed manifest")
     entries = {}
     for name in args.method:
-        module = importlib.import_module(f"{__package__}.{METHODS[name]}") if name in METHODS else None
+        module = importlib.import_module(f"{__package__}.{ADAPTERS[name]}") if name in ADAPTERS else None
         inputs = {asset: digest(Path(os.environ["OPAL_BENCH_EXTERNAL_ASSETS"]) / asset)
                   for asset in module.ASSETS} if module else {}
         embedding_bytes = sum((Path(os.environ["OPAL_BENCH_EXTERNAL_ASSETS"]) / asset).stat().st_size
