@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "Opal-Bench"
-version = "1.5.0"
+version = "1.5.1"
 description = "Held-out-lab benchmark for predicting combinatorial CRISPR pair growth from single-gene growth (The Tiny Intelligence Lab)"
 readme = "README.md"
-license = {text = "MIT (code); data under per-source licences, see DATA_LICENSES.md"}
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "pandas>=2.0"]
 

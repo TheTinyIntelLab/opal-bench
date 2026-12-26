@@ -3,3 +3,6 @@
 # Hash-checked Python inputs must retain the registered LF bytes.
 /tools/score_supplemental.py text eol=lf
 /submissions/template/adapter.py text eol=lf
+
+# Keep the official Apache license text identical in checkouts and packages.
+/LICENSE -text

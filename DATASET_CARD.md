@@ -45,6 +45,15 @@ Predict combinatorial CRISPR pair growth from single-gene scores and a small set
 
 The v1.5.0 registered comparison covers 26 methods on 17 rebuilt development labs, four locked-test labs and retrospective SHEN26, with k = 0, 5, 10, 20, 50 on each track. The leaderboard reports Holm-adjusted comparisons. [Registered results](leaderboard/LEADERBOARD.md#leaderboard-views)
 
+## Install the scorer
+
+Install Opal-Bench v1.5.1 from the [GitHub release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.5.1). Opal-Bench software is licensed under [Apache License 2.0](https://github.com/TheTinyIntelLab/opal-bench/blob/v1.5.1/LICENSE). Benchmark data retain their per-source terms.
+
+```bash
+python -m pip install https://github.com/TheTinyIntelLab/opal-bench/releases/download/v1.5.1/opal_bench-1.5.1-py3-none-any.whl
+opal-bench-score --version
+```
+
 ## BURGOLD25 erratum, 2 December 2026
 
 The registered locked run on 28 November used Cas9-negative HT-29 parental endpoints CPID2437, CPID2440 and CPID2443. The corrected replay uses Cas9-positive endpoints CPID1020, CPID1023 and CPID1026, preserving all 16,940 pair keys and 444 singles. Corrected pair and single growth values correlate 0.9953 and 0.9980 with the historical table. The BURGOLD25 replicate MSE / MID ratio changed from 0.057 to 0.053, and adapted Overall leader ADD changed from 123.215 to 126.757 points. This updates locked-test scores and both Overall rankings; development and SHEN26 retain their original inputs. [Published correction and v1.5.0 results](https://github.com/TheTinyIntelLab/opal-bench/blob/v1.5.0/README.md#results)
