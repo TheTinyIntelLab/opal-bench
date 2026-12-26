@@ -32,7 +32,7 @@ def main(argv=None):
         for entry in archive.infolist():
             if entry.filename in protocol_entries:
                 continue
-            if not re.fullmatch(r"(?:bundle\.json|(?:pilot|registered|cellgemma|burgold)/[A-Za-z0-9][A-Za-z0-9_. -]*\.json)",
+            if not re.fullmatch(r"(?:bundle\.json|(?:pilot|registered|cellgemma|burgold|frontier)/[A-Za-z0-9][A-Za-z0-9_. -]*\.json)",
                                 entry.filename):
                 raise ValueError(f"Unexpected receipt path: {entry.filename}")
             target = root / entry.filename
@@ -66,12 +66,14 @@ def main(argv=None):
             copyfile(leaderboard / board.name, board)
         cellgemma_runs = args.cellgemma_runs or root / "cellgemma"
         burgold = root / "burgold" / "replay.json"
+        frontier = root / "frontier"
         with threadpool_limits(limits=1):
             external_report.main(["--runs", str(root / "pilot"), "--registered-runs", str(registered),
                                   "--hardware", metadata["hardware"], "--leaderboard", str(board),
                                   "--json", str(args.output / "external-results.json"),
                                   *(["--cellgemma-runs", str(cellgemma_runs)] if cellgemma_runs.is_dir() else []),
-                                  *(["--burgold-replay", str(burgold)] if burgold.is_file() else [])])
+                                  *(["--burgold-replay", str(burgold)] if burgold.is_file() else []),
+                                  *(["--frontier-runs", str(frontier)] if frontier.is_dir() else [])])
 
 
 if __name__ == "__main__":

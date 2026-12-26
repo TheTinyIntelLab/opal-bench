@@ -1,6 +1,7 @@
 """Synthetic-only coverage for the post-registration external adapters."""
 
 from importlib import import_module
+import json
 from itertools import combinations
 
 import numpy as np
@@ -100,6 +101,7 @@ def test_frontier_prediction(frontier, monkeypatch, name, config_idx):
     assert not np.allclose(frozen, adapted)
     np.testing.assert_allclose(adapted, direct(cal, ev), rtol=1e-6, atol=1e-7)
     assert predictor.params > 0
+    json.dumps(predictor.params)  # the worker writes this count to its JSON footprint
     assert predictor.calibration_params == (8 if name == "TL-iGeneCombo" else 6)
 
 

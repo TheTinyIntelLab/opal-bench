@@ -208,6 +208,60 @@ def attach_cellgemma(directory, reference, reference_receipts):
     return winner, winner_rows, footprints, receipts, locks, strata
 
 
+FRONTIER_KEY = "frontier_post_hoc_round"
+FRONTIER_MARK = {"Opal-v2": "\u2021"}
+FRONTIER_FIELDS = ["split", "unit", "lab", "k", "draw", "model", "mse", "frozen_mse", "mid"]
+
+
+def frontier_registration():
+    receipt = load_json(ROOT / "PREREG_EXTERNAL.sha256.json")[FRONTIER_KEY]
+    canonical = json.dumps(receipt["protocol"], sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
+    if hashlib.sha256(canonical).hexdigest() != receipt["sha256"]:
+        raise ValueError("Post-hoc frontier registration hash mismatch")
+    return receipt
+
+
+def attach_frontier(directory, reference):
+    """Load the post-hoc frontier receipts and require them to share the registered MID anchor."""
+    receipt = frontier_registration()
+    protocol = receipt["protocol"]
+    found = {path.name: digest(path) for path in sorted(directory.glob("*.json"))}
+    if found != protocol["files_sha256"]:
+        raise ValueError("The frontier receipts do not match their registration")
+    mid = reference.loc[reference.model.eq("MID")].set_index(["split", "unit", "k", "draw"]).mid.sort_index()
+    tables, footprints, selections, trials = [], {}, {}, {}
+    for name, entry in protocol["models"].items():
+        label, config = entry["report_name"], entry["selected_config"]
+        if "grid_log_ratios" in entry:
+            grid = entry["grid_log_ratios"]
+            if int(min(grid, key=grid.get)) != config:
+                raise ValueError(f"{name} did not use its development-selected configuration")
+            selections[name] = {"winner": config, "grid_log_ratios": grid}
+            for trial in "012":
+                trials.setdefault(name, {})[trial] = load_json(directory / f"dev.{label}.select.{trial}.json")["footprint"]
+        for split in ("dev", "test", "fresh"):
+            report = load_json(directory / f"{split}.{label}.report.{config}.json")
+            table = pd.DataFrame(report["rows"])
+            if (list(table.columns) != FRONTIER_FIELDS or set(table.split) != {split} or set(table.model) != {label}
+                    or table.duplicated(["unit", "k", "draw"]).any()):
+                raise ValueError(f"Unexpected frontier rows for {name} on {split}")
+            observed = table.set_index(["split", "unit", "k", "draw"]).mid.sort_index()
+            anchor = mid.loc[[split]]
+            if not observed.index.equals(anchor.index) or not np.allclose(observed, anchor, rtol=1e-12, atol=0):
+                raise ValueError(f"{name} does not share the registered MID anchor on {split}")
+            if not table.loc[table.k.eq(0), "mse"].equals(table.loc[table.k.eq(0), "frozen_mse"]):
+                raise ValueError(f"{name} zero-shot rows must equal the frozen prediction")
+            table["model"] = name
+            tables.append(table)
+            footprints[split, name] = report["footprint"]
+    return dict(rows=pd.concat(tables, ignore_index=True), footprints=footprints, selections=selections,
+                trials=trials, registration=receipt)
+
+
+def frontier_mark(name):
+    return FRONTIER_MARK.get(name, "\u2020")
+
+
 def cellgemma_breakdowns(rows, tables, winner, strata, technologies):
     data = rows.merge(strata, on=["split", "unit"], how="left", validate="many_to_one")
     data["technology"] = data.lab.map(technologies)
@@ -398,6 +452,7 @@ def main(argv=None):
     parser.add_argument("--registered-runs", type=Path, help="Clean development and locked checkpoints")
     parser.add_argument("--cellgemma-runs", type=Path, help="Completed separate CellGemma scoring round")
     parser.add_argument("--burgold-replay", type=Path, help="Checksummed corrected BURGOLD25 aggregate replay")
+    parser.add_argument("--frontier-runs", type=Path, help="Post-hoc frontier receipts scored after the locked round")
     parser.add_argument("--out", type=Path, help="Write a standalone comparison report")
     parser.add_argument("--json", type=Path, required=True)
     parser.add_argument("--hardware", help="Verified CPU model for this run")
@@ -407,6 +462,8 @@ def main(argv=None):
         parser.error("Pass --leaderboard or --out for the Markdown report")
     if args.burgold_replay and args.cellgemma_runs:
         parser.error("CellGemma's original locked-test receipts require a corrected-cohort replay")
+    if args.frontier_runs and not args.burgold_replay:
+        parser.error("The post-hoc frontier receipts use the corrected locked test and require the corrected replay")
     frontier = "scBIG-module-ridge"
     models = (*RULES, *METHODS, *LEGACY_HEADS, OPAL)
     pilot_rows, footprints, receipts = load_runs(args.runs, {"dev"})
@@ -575,6 +632,9 @@ def main(argv=None):
         *(["Unranked due to incomplete holdout coverage. " + ", ".join(overall["unranked"]) + ".", ""]
           if overall["unranked"] else []),
         "</details>", "",
+        *(["Post-hoc entries scored after the locked round are not in this table. "
+           "See [the post-hoc frontier round](#post-hoc-frontier-round) for their joint ranking.", ""]
+          if args.frontier_runs else []),
         f"**Conflict of interest.** The Tiny Intelligence Lab developed Opal-Bench and {OPAL}. The team had seen "
         "every public track before this round. Outside entrants may have had less access.", "",
         *(line
@@ -631,6 +691,116 @@ def main(argv=None):
         )
         position = text.index("## Registered development and holdout evaluation")
         text[position:position] = [*zero_text, ""]
+    frontier_summary = None
+    if args.frontier_runs:
+        from tools.burgold_results import variants
+
+        info = attach_frontier(args.frontier_runs, registered_rows)
+        registration_receipt = info["registration"]
+        protocol = registration_receipt["protocol"]
+        post_names = list(protocol["models"])
+        joint = pd.concat([registered_rows, variants(info["rows"])], ignore_index=True)
+        joint_tables = {}
+        for (track, k), block in joint.groupby(["split", "k"]):
+            if k == 0:
+                joint_tables[f"{track}/0"] = summarize(block)
+            else:
+                adapted = block.model.str.endswith(" + k-shot") | block.model.eq("FS_LIN5_lam")
+                joint_tables[f"{track}/{k}"] = summarize(block.loc[adapted], anchor="MID + k-shot")
+        joint_overall = overall_scores(joint_tables, (*models, *post_names))
+        registered_rank = {row["model"]: row["rank"] for row in overall["scores"]}
+        for row in joint_overall["scores"]:
+            row["registered_rank"] = registered_rank.get(row["model"])
+            row["post_hoc"] = row["model"] in post_names
+        joint_zero = {track: {entry["model"]: entry["ratio"] for entry in joint_tables[f"{track}/0"]["scores"]}
+                      for track in ("test", "fresh")}
+        zero_pairs = sorted(((100 / np.sqrt(joint_zero["test"][name] * joint_zero["fresh"][name]), name)
+                             for name in set(joint_zero["test"]) & set(joint_zero["fresh"])), reverse=True)
+        zero_joint_ranks = displayed_ranks([points for points, _ in zero_pairs], descending=True)
+        joint_zero_shot = [dict(rank=rank, model=name, points=points, locked_test=joint_zero["test"][name],
+                                shen26=joint_zero["fresh"][name], post_hoc=name in post_names)
+                           for rank, (points, name) in zip(zero_joint_ranks, zero_pairs, strict=True)]
+        post_scores = {}
+        for name in post_names:
+            post_scores[name] = {}
+            for track in TRACK_NAMES:
+                for k in BUDGETS:
+                    label = name if k == 0 else f"{name} + k-shot"
+                    post_scores[name][f"{track}/{k}"] = next(
+                        row for row in joint_tables[f"{track}/{k}"]["scores"] if row["model"] == label)
+        significant = sorted({(key, pair["a"], pair["b"]) for key, table in joint_tables.items()
+                              if not key.startswith("dev/") for pair in table["comparisons"]
+                              if pair["p_holm"] < 0.05
+                              and (model_variant(pair["a"])[0] in post_names or model_variant(pair["b"])[0] in post_names)})
+        mark = frontier_mark
+        text_block = [
+            "## Post-hoc frontier round", "",
+            "This round adds seven CPU adapters (\u2020) and the released Opal-v2 artifact (\u2021) after the locked round. "
+            "**It is not preregistered.** All development, locked-test and SHEN26 scoring finished before this round was "
+            f"registered ({protocol['timing']['scoring_window_ist']}; registration "
+            f"{registration_receipt['timestamp_ist']}). Each adapter's configuration was chosen by the registered "
+            "three-point leave-one-lab-out development rule and each holdout was scored once at that configuration. "
+            "The authors had already seen the locked results and the public board when they chose which model "
+            "families to add. The registered rows above, and their Overall scores, are unchanged. "
+            "The table below applies the same Overall formula to all entries together. "
+            "A joint rank does not make a post-hoc row preregistered.", "",
+            "\u2021 Opal-v2 is the released Opal v2 artifact, scored as a fixed artifact with no three-point selection. "
+            "Earlier Opal development cycles used the locked-test labs as restricted diagnostics and spent SHEN26 as a "
+            "holdout. Its locked-test and SHEN26 ratios are therefore not blind holdouts. Its weights train on the 16 open "
+            "development labs (no DU17 and no restricted lab), development folds refit without the held-out lab, and it is "
+            "released under GPL-3.0-only. This checkout stores its aggregate receipts only. "
+            f"[Artifact SHA-256](../PREREG_EXTERNAL.sha256.json): `{protocol['models']['Opal-v2']['artifact_sha256']}`.", "",
+            f"The receipts come from a separate {protocol['harness']['host']} host that ran the official worker one "
+            "model at a time with one CPU thread. They carry no per-run input fingerprints. Resource figures are "
+            "not comparable with the registered hardware. Every receipt matches the registered MID anchor on "
+            "every unit, draw and budget.", "",
+            "No joint pair involving a post-hoc entry reached Holm significance on either holdout at any individual "
+            "budget." if not significant else
+            "Holm-significant pairs involving a post-hoc entry: " + "; ".join(
+                f"{key} {a} vs {b}" for key, a, b in significant) + ".", "",
+            "Excluded and not scored: " + "; ".join(f"{name} ({reason})" for name, reason in protocol["excluded"].items())
+            + ".", "",
+            "### Joint Overall ranking", "",
+            "| Rank | Method | Status | Opal-Bench score ↑ | Locked test MSE / MID ↓ | SHEN26 MSE / MID ↓ | Registered-board rank |",
+            "| ---: | --- | --- | ---: | ---: | ---: | ---: |",
+            *(f"| {row['rank']} | {row['model']}{(' ' + mark(row['model'])) if row['post_hoc'] else ''} | "
+              f"{'post-hoc' if row['post_hoc'] else 'registered'} | {row['score']:.3f} | "
+              f"{row['track_ratios']['test']:.3f} | {row['track_ratios']['fresh']:.3f} | "
+              f"{row['registered_rank'] if row['registered_rank'] is not None else '—'} |"
+              for row in joint_overall["scores"]),
+            "", OPAL_NOTE, "",
+            "### Joint zero-shot ranking", "",
+            "| Rank | Method | Status | Opal-Bench score | Locked test MSE / MID | SHEN26 MSE / MID |",
+            "| ---: | --- | --- | ---: | ---: | ---: |",
+            *(f"| {row['rank']} | {row['model']}{(' ' + mark(row['model'])) if row['post_hoc'] else ''} | "
+              f"{'post-hoc' if row['post_hoc'] else 'registered'} | {row['points']:.3f} | "
+              f"{row['locked_test']:.3f} | {row['shen26']:.3f} |" for row in joint_zero_shot),
+            "", "### Post-hoc entries by track and budget", "",
+            "MSE / MID with the joint point rank in parentheses. k > 0 columns use the adapted variant.", "",
+            "| Method | Track | " + " | ".join(f"k = {k}" for k in BUDGETS) + " |",
+            "| --- | --- | " + " | ".join("---:" for _ in BUDGETS) + " |",
+            *(f"| {name} {mark(name)} | {TRACK_NAMES[track]} | " + " | ".join(
+                f"{post_scores[name][f'{track}/{k}']['ratio']:.3f} ({post_scores[name][f'{track}/{k}']['rank']})"
+                for k in BUDGETS) + " |" for name in post_names for track in TRACK_NAMES),
+            "", "### Post-hoc development selection and footprint", "",
+            "| Method | Selected config | Fitted + target params | Peak MiB | Train CPU s | CPU s / 1k | Host |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | --- |",
+            *(f"| {name} {mark(name)} | {protocol['models'][name]['selected_config']} | "
+              f"{info['footprints']['dev', name]['params']} + {info['footprints']['dev', name]['calibration_params']} | "
+              f"{info['footprints']['dev', name]['peak_ram_mib']:.2f} | "
+              f"{info['footprints']['dev', name]['training_cpu_s']:.3f} | "
+              f"{info['footprints']['dev', name]['inference_cpu_s_per_1000']:.5f} | "
+              f"{info['footprints']['dev', name]['platform']} |" for name in post_names), ""]
+        position = text.index("## Registered development and holdout evaluation")
+        text[position:position] = text_block
+        frontier_summary = dict(
+            registration_sha256=registration_receipt["sha256"], timestamp_ist=registration_receipt["timestamp_ist"],
+            models=post_names, overall=joint_overall, zero_shot=joint_zero_shot, scores=post_scores,
+            holm_significant_pairs=[list(item) for item in significant],
+            footprints={split: {name: info["footprints"][split, name] for name in post_names}
+                        for split in ("dev", "test", "fresh")},
+            selections=info["selections"], trial_profiles=info["trials"],
+            excluded=protocol["excluded"], protocol=protocol)
     for track, title in TRACK_NAMES.items():
         for k in BUDGETS:
             report = results["registered"].get(f"{track}/{k}")
@@ -907,6 +1077,7 @@ def main(argv=None):
                                     "model_status": statuses, "locked_attempts": locks,
                                     **({"cellgemma_round": cellgemma_runs} if cellgemma_runs else {}),
                                     **({"burgold_correction": burgold_summary} if burgold else {}),
+                                    **({"post_hoc_frontier": frontier_summary} if frontier_summary else {}),
                                     "restricted_labs": restricted, "registered_noise_vs_mid": audit["registered_noise_vs_mid"],
                                     "failures": [failure for entries in (pilot_failures, registered_failures)
                                                  for group in entries.values() for failure in group]}, indent=2,

@@ -143,6 +143,6 @@ def make_method(train, config=CONFIGS[1]):
     model = RandomForestRegressor(n_estimators=trees, max_depth=depth, min_samples_leaf=leaf,
                                   max_features=0.4, n_jobs=1, random_state=371)
     model.fit(pair_features(train.iloc[sample]), target[sample])
-    params = sum(2 * tree.tree_.node_count - tree.tree_.n_leaves for tree in model.estimators_)
+    params = int(sum(2 * tree.tree_.node_count - tree.tree_.n_leaves for tree in model.estimators_))
     residual = memoise(lambda rows: model.predict(pair_features(rows)) if len(rows) else np.empty(0))
     return GrowthPredictor(lambda rows: rows.MID.to_numpy() + mean_sd * residual(rows), params)

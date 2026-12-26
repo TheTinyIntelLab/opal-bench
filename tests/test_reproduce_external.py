@@ -75,6 +75,27 @@ def test_reproduce_external_leaderboard(tmp_path):
                  for track in overall["tracks"] for k in overall["budgets"]]
         assert math.isclose(row["score"], 100 / math.prod(cells) ** (1 / 8))
 
+    frontier = results["post_hoc_frontier"]
+    post = {"ParalogMap-RF", "TL-iGeneCombo", "GAIN-MLP", "AE-MultiFM-Ridge", "scLAMBDA-fitness", "TxPert-KG",
+            "PiLSL-GNN", "Opal-v2"}
+    assert set(frontier["models"]) == post and post.isdisjoint(results["model_status"])
+    registered_scores = {row["model"]: row for row in overall["scores"]}
+    joint = {row["model"]: row for row in frontier["overall"]["scores"]}
+    assert set(joint) == set(registered_scores) | post and not frontier["overall"]["unranked"]
+    for name, row in registered_scores.items():
+        # Post-hoc entries may move a registered method's rank but never its score.
+        assert joint[name]["score"] == pytest.approx(row["score"], rel=1e-12)
+        assert joint[name]["registered_rank"] == row["rank"] and not joint[name]["post_hoc"]
+    assert all(joint[name]["post_hoc"] and joint[name]["registered_rank"] is None for name in post)
+    ranks = {}
+    for row in frontier["overall"]["scores"]:
+        assert row["rank"] == ranks.setdefault(f"{row['score']:.3f}", row["rank"])
+    board = (tmp_path / "LEADERBOARD.md").read_text(encoding="utf-8")
+    assert "**It is not preregistered.**" in board and "\u2021 Opal-v2" in board
+    assert all(f"| {name} \u2020 |" in board for name in post - {"Opal-v2"})
+    for pair in frontier["holm_significant_pairs"]:
+        assert any(name in pair[1] + pair[2] for name in post)
+
     if correction := results.get("burgold_correction"):
         cellgemma = correction.get("cellgemma")
         if cellgemma and cellgemma.get("route_b_status"):
@@ -113,3 +134,25 @@ def test_reproduce_external_leaderboard(tmp_path):
                     assert row["rank"] == ranks.setdefault(f"{row['ratio']:.3f}", row["rank"])
                     assert row["model"].endswith(" + k-shot") or row["model"] == "FS_LIN5_lam" or table["k"] == 0
                 assert all(0 <= comparison["p_holm"] <= 1 for comparison in table["comparisons"])
+
+
+def test_frontier_receipts_must_match_their_registration(tmp_path):
+    from zipfile import ZipFile
+
+    import pandas as pd
+    from tools.external_report import attach_frontier, frontier_registration
+
+    root = Path(__file__).resolve().parents[1]
+    protocol = frontier_registration()["protocol"]
+    with ZipFile(root / "leaderboard" / "external-receipts.zip") as archive:
+        for name in protocol["files_sha256"]:
+            (tmp_path / name).write_bytes(archive.read(f"frontier/{name}"))
+        assert {entry.filename.removeprefix("frontier/") for entry in archive.infolist()
+                if entry.filename.startswith("frontier/")} == set(protocol["files_sha256"])
+    assert "scELMo-ridge" in protocol["excluded"] and "State-SE-ridge" in protocol["excluded"]
+    assert protocol["models"]["Opal-v2"]["licence"] == "GPL-3.0-only"
+    assert protocol["status"].startswith("Post-hoc") and "Not preregistered" in protocol["status"]
+    victim = tmp_path / "dev.GAIN-MLP.select.0.json"
+    victim.write_bytes(victim.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="do not match their registration"):
+        attach_frontier(tmp_path, pd.DataFrame())
