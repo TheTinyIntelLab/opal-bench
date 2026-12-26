@@ -247,7 +247,7 @@
   },
   "frontier_post_hoc_round": {
     "timestamp_ist": "2026-12-27T03:37:03+05:30",
-    "sha256": "79dbd0cce6903c4ca3936775fd42017b12efea2dde6ee9c012221da3e0b981d3",
+    "sha256": "19346a9a89af30c886be97e9c53b0543eaf4e695db0864807176ffbc8f5f4f7f",
     "protocol": {
       "status": "Post-hoc round registered after scoring. Not preregistered.",
       "timing": {
@@ -264,8 +264,7 @@
       "statistics": "Same MSE/MID, Overall formula, paired hierarchical bootstrap and Holm sign-flip tests as the registered board, computed jointly over registered and post-hoc entries. The registered rows and their scores are unchanged.",
       "disclosures": [
         "The authors and Opal-Bench developers had seen the locked results and the public board before choosing which model families to add.",
-        "GAIN-MLP has no published upstream method. The other adapters are CPU adaptations to scalar growth residuals, not the upstream models.",
-        "Opal-v2 holdout exposure: Earlier Opal development cycles scored the locked-test labs as restricted diagnostics and spent SHEN26 as a holdout, so the locked-test and SHEN26 ratios are not blind."
+        "GAIN-MLP has no published upstream method. The other adapters are CPU adaptations to scalar growth residuals, not the upstream models."
       ],
       "excluded": {
         "scELMo-ridge": "upstream repository declares no licence",
@@ -506,37 +505,6 @@
           "upstream_licence_note": "Upstream JieZheng-ShanghaiTech/PiLSL is MIT; no upstream code used; independent MIT implementation",
           "adapter_licence": "MIT",
           "adapter_sha256": "3dd83c41925cbc0bcc102b412492a0d15b3c55fe1406a83aa46e2e0804ad8f64"
-        },
-        "Opal-v2": {
-          "report_name": "Opal-v2-C8",
-          "selected_config": 0,
-          "licence": "GPL-3.0-only",
-          "artifact_sha256": "3d6655eabdd0eafcc13e81d57987ec9926770a7fd225faf9859086d5850082c7",
-          "reference_code_sha256": "476c71e26be5baad906b7a4a31f3ebb380f46e83ddda6bcfc355994b3c4d8666",
-          "training_labs": [
-            "CHYMERA20",
-            "DEDE20",
-            "DIEHL21",
-            "HARLE25",
-            "HORLBECK18",
-            "IN4MER24",
-            "ITO21",
-            "NAJM18",
-            "PARRISH21",
-            "SHEN17",
-            "SLC25",
-            "SPIDR25",
-            "TANG22",
-            "THOMPSON21",
-            "WONG16",
-            "ZHAO18"
-          ],
-          "excluded_training_labs": [
-            "DU17"
-          ],
-          "selection": "Fixed released artifact. No three-point development selection.",
-          "holdout_exposure": "Earlier Opal development cycles scored the locked-test labs as restricted diagnostics and spent SHEN26 as a holdout, so the locked-test and SHEN26 ratios are not blind.",
-          "redistribution": "Weights and code stay in the Opal v2 repository. This checkout stores aggregate receipts only."
         }
       },
       "files_sha256": {
@@ -554,7 +522,6 @@
         "dev.GAIN-MLP.select.0.json": "0ef029dcc4535c8900f6e86561fc3855451fc13ab35c69d72e8e3362eb2a5653",
         "dev.GAIN-MLP.select.1.json": "df8da2e181b18dd6919cdfbbccb527ebe409d7f72d2adedc3187a7cbb7dc86a0",
         "dev.GAIN-MLP.select.2.json": "a8154532ce13eb01d98b8718a7adf058fc184804a8826c7b5b6301b4e5ea2210",
-        "dev.Opal-v2-C8.report.0.json": "7ed0ebf78b552ee37c8eb3b15f96c1d67e9d4ff2017dccbf6ff253a4197c82b4",
         "dev.ParalogMap-RF.report.0.json": "dc1cc9f9699e5ed8178f22d4c2cf9c828591577e8ded08f1c0745c48bbe1cc42",
         "dev.ParalogMap-RF.select.0.json": "931e5fb5bddcd15ae3cfa01766a7598c7b431076c0894128fbfcaa3116c4edf1",
         "dev.ParalogMap-RF.select.1.json": "932858b601c1e6bc1f8e0d7c1bc6ab35b54faa9b56189883cd38cfd7ce3bd1c7",
@@ -577,7 +544,6 @@
         "dev.scLAMBDA-fitness.select.2.json": "5d112da429afa0603cf7b67e8beb7c5fc51acc5f425eeb7e2a4522186930f59f",
         "fresh.AE-MultiFM-Ridge.report.2.json": "5932b64a6dcb10899bfed636dddb08c9a1f4863c5bc3e88b17028cb99824b78d",
         "fresh.GAIN-MLP.report.1.json": "5648c07f67b55db17a97c6aefc3d625fb659c74a62e24f958fb8c5926aebfe07",
-        "fresh.Opal-v2-C8.report.0.json": "a7c11989ee4213e2ad5ebb9b3b620d206e6f12325e53d7a73b28b244487cc28e",
         "fresh.ParalogMap-RF.report.0.json": "0f255e9f0c452cc7b2d318a9b298c84d73a78f9b2997dc6247140ed35c75f7e8",
         "fresh.PiLSL-GNN.report.0.json": "f81f04f758e8cdf2c180f212695be1e93474a380ef37ed0009dd7687332b2ee1",
         "fresh.TL-iGeneCombo.report.0.json": "de45b7d9938bf74fdcd574e12bb4040ea7788692e611ba91cbd481346bbe953e",
@@ -586,7 +552,6 @@
         "scLAMBDA-fitness.selection.json": "0463e984767bef8f7f4dbf012ba9f6b54ddc3f8b73f372e9d721e9935007979e",
         "test.AE-MultiFM-Ridge.report.2.json": "77a8fbc7ecdcd3d686b9a9e00372c774376d2161de627cd8d3d8511cdfb96ef7",
         "test.GAIN-MLP.report.1.json": "1a409748c2bba027a8dae9d87322f6231cdc72e4574756b7369f947d10f67d23",
-        "test.Opal-v2-C8.report.0.json": "1e1ef34008cd77c1088b1eaeb32cd7dc9a9858a192bf96ecff7bfe29610aec27",
         "test.ParalogMap-RF.report.0.json": "0e2cc744469454bf097c0dd52cecb4ce7011139070746a570090f227a71783ee",
         "test.PiLSL-GNN.report.0.json": "05853e26084c83b1f6c7c2046ceabb6bd69678899e12639b54bc5bf4cb03bae2",
         "test.TL-iGeneCombo.report.0.json": "1c8b6689a9d6e82d6624dda6259d5a5ea1f4d8eae88dd9ef84bc10912ef0e9fc",

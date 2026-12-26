@@ -209,7 +209,6 @@ def attach_cellgemma(directory, reference, reference_receipts):
 
 
 FRONTIER_KEY = "frontier_post_hoc_round"
-FRONTIER_MARK = {"Opal-v2": "\u2021"}
 FRONTIER_FIELDS = ["split", "unit", "lab", "k", "draw", "model", "mse", "frozen_mse", "mid"]
 
 
@@ -259,7 +258,7 @@ def attach_frontier(directory, reference):
 
 
 def frontier_mark(name):
-    return FRONTIER_MARK.get(name, "\u2020")
+    return "\u2020"
 
 
 def cellgemma_breakdowns(rows, tables, winner, strata, technologies):
@@ -735,7 +734,7 @@ def main(argv=None):
         mark = frontier_mark
         text_block = [
             "## Post-hoc frontier round", "",
-            "This round adds seven CPU adapters (\u2020) and the released Opal-v2 artifact (\u2021) after the locked round. "
+            "This round adds seven CPU adapters (\u2020) after the locked round. "
             "**It is not preregistered.** All development, locked-test and SHEN26 scoring finished before this round was "
             f"registered ({protocol['timing']['scoring_window_ist']}; registration "
             f"{registration_receipt['timestamp_ist']}). Each adapter's configuration was chosen by the registered "
@@ -744,12 +743,6 @@ def main(argv=None):
             "families to add. The registered rows above, and their Overall scores, are unchanged. "
             "The table below applies the same Overall formula to all entries together. "
             "A joint rank does not make a post-hoc row preregistered.", "",
-            "\u2021 Opal-v2 is the released Opal v2 artifact, scored as a fixed artifact with no three-point selection. "
-            "Earlier Opal development cycles used the locked-test labs as restricted diagnostics and spent SHEN26 as a "
-            "holdout. Its locked-test and SHEN26 ratios are therefore not blind holdouts. Its weights train on the 16 open "
-            "development labs (no DU17 and no restricted lab), development folds refit without the held-out lab, and it is "
-            "released under GPL-3.0-only. This checkout stores its aggregate receipts only. "
-            f"[Artifact SHA-256](../PREREG_EXTERNAL.sha256.json): `{protocol['models']['Opal-v2']['artifact_sha256']}`.", "",
             f"The receipts come from a separate {protocol['harness']['host']} host that ran the official worker one "
             "model at a time with one CPU thread. They carry no per-run input fingerprints. Resource figures are "
             "not comparable with the registered hardware. Every receipt matches the registered MID anchor on "

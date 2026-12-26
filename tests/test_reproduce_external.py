@@ -77,7 +77,7 @@ def test_reproduce_external_leaderboard(tmp_path):
 
     frontier = results["post_hoc_frontier"]
     post = {"ParalogMap-RF", "TL-iGeneCombo", "GAIN-MLP", "AE-MultiFM-Ridge", "scLAMBDA-fitness", "TxPert-KG",
-            "PiLSL-GNN", "Opal-v2"}
+            "PiLSL-GNN"}
     assert set(frontier["models"]) == post and post.isdisjoint(results["model_status"])
     registered_scores = {row["model"]: row for row in overall["scores"]}
     joint = {row["model"]: row for row in frontier["overall"]["scores"]}
@@ -91,8 +91,8 @@ def test_reproduce_external_leaderboard(tmp_path):
     for row in frontier["overall"]["scores"]:
         assert row["rank"] == ranks.setdefault(f"{row['score']:.3f}", row["rank"])
     board = (tmp_path / "LEADERBOARD.md").read_text(encoding="utf-8")
-    assert "**It is not preregistered.**" in board and "\u2021 Opal-v2" in board
-    assert all(f"| {name} \u2020 |" in board for name in post - {"Opal-v2"})
+    assert "**It is not preregistered.**" in board
+    assert all(f"| {name} \u2020 |" in board for name in post)
     for pair in frontier["holm_significant_pairs"]:
         assert any(name in pair[1] + pair[2] for name in post)
 
@@ -150,7 +150,6 @@ def test_frontier_receipts_must_match_their_registration(tmp_path):
         assert {entry.filename.removeprefix("frontier/") for entry in archive.infolist()
                 if entry.filename.startswith("frontier/")} == set(protocol["files_sha256"])
     assert "scELMo-ridge" in protocol["excluded"] and "State-SE-ridge" in protocol["excluded"]
-    assert protocol["models"]["Opal-v2"]["licence"] == "GPL-3.0-only"
     assert protocol["status"].startswith("Post-hoc") and "Not preregistered" in protocol["status"]
     victim = tmp_path / "dev.GAIN-MLP.select.0.json"
     victim.write_bytes(victim.read_bytes() + b" ")
