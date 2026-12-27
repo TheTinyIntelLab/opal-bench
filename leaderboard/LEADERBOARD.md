@@ -63,6 +63,8 @@ The Overall formula was introduced after the original round and preregistered fo
 
 </details>
 
+Post-hoc entries scored after the locked round are not in this table. See [the post-hoc frontier round](#post-hoc-frontier-round) for their joint ranking.
+
 **Conflict of interest.** The Tiny Intelligence Lab developed Opal-Bench and Opal-v1-API-K562. The team had seen every public track before this round. Outside entrants may have had less access.
 
 The sole researcher completed the locked test attempt under the retrospective protocol. Independent validation was unavailable.
@@ -106,6 +108,135 @@ This score uses only k = 0 on the locked test and SHEN26, with equal weight for 
 | 23 | GEARS-fitness | 65.530 | 2.061 | 1.130 | 925.56 | 61.78 |
 | 24 | DeKegel-RF | 61.112 | 1.899 | 1.410 | 495.46 | 122.45 |
 | 25 | GenePert | 56.362 | 1.993 | 1.579 | 887.64 | 483.20 |
+
+## Post-hoc frontier round
+
+This round adds seven CPU adapters (†) after the locked round. **It is not preregistered.** All development, locked-test and SHEN26 scoring finished before this round was registered (2026-12-27 01:53 to 03:17 IST, from receipt file times; registration 2026-12-27T03:37:03+05:30). Each adapter's configuration was chosen by the registered three-point leave-one-lab-out development rule and each holdout was scored once at that configuration. The authors had already seen the locked results and the public board when they chose which model families to add. The registered rows above, and their Overall scores, are unchanged. The table below applies the same Overall formula to all entries together. A joint rank does not make a post-hoc row preregistered.
+
+The receipts come from a separate Linux-6.12.115+-x86_64-with-glibc2.41, Python 3.13.5 host that ran the official worker one model at a time with one CPU thread. They carry no per-run input fingerprints. Resource figures are not comparable with the registered hardware. Every receipt matches the registered MID anchor on every unit, draw and budget.
+
+The scoring host ran an unhashed copy of the adapters, so its identity with the committed adapters is unverified. The registration records the hashes of the committed adapters only.
+
+No joint pair involving a post-hoc entry reached Holm significance on either holdout at any individual budget.
+
+Excluded and not scored: scELMo-ridge (upstream repository declares no licence); State-SE-ridge (non-commercial licence, no open pretrained gene embeddings).
+
+### Joint Overall ranking
+
+| Rank | Method | Status | Opal-Bench score ↑ | Locked test MSE / MID ↓ | SHEN26 MSE / MID ↓ | Registered-board rank |
+| ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 1 | ADD | registered | 126.757 | 0.556 | 1.119 | 1 |
+| 2 | TL-iGeneCombo † | post-hoc | 126.329 | 0.562 | 1.114 | — |
+| 3 | TxPert-KG † | post-hoc | 126.091 | 0.565 | 1.113 | — |
+| 4 | MID | registered | 126.073 | 0.567 | 1.110 | 2 |
+| 5 | Singles-ridge | registered | 124.783 | 0.571 | 1.125 | 3 |
+| 6 | NG-MC | registered | 122.732 | 0.579 | 1.147 | 4 |
+| 7 | UCE-33L-ridge | registered | 122.326 | 0.590 | 1.133 | 5 |
+| 8 | Opal-v1-API-K562 | registered | 121.444 | 0.611 | 1.110 | 6 |
+| 9 | MIN | registered | 121.140 | 0.612 | 1.113 | 7 |
+| 10 | scFoundation-ridge | registered | 120.811 | 0.600 | 1.142 | 8 |
+| 11 | AE-MultiFM-Ridge † | post-hoc | 119.979 | 0.604 | 1.150 | — |
+| 12 | Geneformer-v2-ridge | registered | 119.463 | 0.618 | 1.134 | 9 |
+| 13 | FS_LIN5_lam | registered | 118.295 | 0.632 | 1.131 | 10 |
+| 14 | GeneCompass-ridge | registered | 115.925 | 0.650 | 1.145 | 11 |
+| 15 | scGPT-pancancer-ridge | registered | 115.412 | 0.649 | 1.157 | 12 |
+| 16 | scGPT-human-ridge | registered | 115.245 | 0.645 | 1.167 | 13 |
+| 17 | scPRINT-ridge | registered | 109.539 | 0.705 | 1.183 | 14 |
+| 18 | scBIG-module-ridge | registered | 108.526 | 0.745 | 1.140 | 15 |
+| 19 | Geneformer-104M-ridge | registered | 108.010 | 0.744 | 1.152 | 16 |
+| 20 | ESM2-ridge | registered | 107.145 | 0.714 | 1.221 | 17 |
+| 21 | scGPT-PCA-ridge | registered | 106.464 | 0.742 | 1.190 | 18 |
+| 22 | SCimilarity-ridge | registered | 105.828 | 0.751 | 1.189 | 19 |
+| 23 | AE-Linear | registered | 105.477 | 0.716 | 1.256 | 20 |
+| 24 | CellGemma-A-token (embedding baseline) | registered | 104.281 | 0.797 | 1.154 | 21 |
+| 25 | ParalogMap-RF † | post-hoc | 102.228 | 0.820 | 1.167 | — |
+| 26 | NetProp | registered | 100.062 | 0.999 | 1.000 | 22 |
+| 27 | GenePT-ridge | registered | 97.000 | 0.796 | 1.335 | 23 |
+| 28 | DeKegel-RF | registered | 90.622 | 1.025 | 1.188 | 24 |
+| 29 | scLAMBDA-fitness † | post-hoc | 81.766 | 1.072 | 1.396 | — |
+| 30 | GenePert | registered | 78.718 | 1.102 | 1.464 | 25 |
+| 31 | GAIN-MLP † | post-hoc | 67.584 | 1.538 | 1.424 | — |
+| 32 | GEARS-fitness | registered | 66.532 | 1.618 | 1.396 | 26 |
+| 33 | PiLSL-GNN † | post-hoc | 63.471 | 1.792 | 1.385 | — |
+
+*Opal-v1-API-K562 uses MID for its frozen prediction wherever the API abstains. In the shipped coverage check the API returned estimates for 849 of 213,776 non-source development rows. It abstained on every SHEN26 pair. At positive k the shared calibration can adjust the MID fallback.*
+
+### Joint zero-shot ranking
+
+| Rank | Method | Status | Opal-Bench score | Locked test MSE / MID | SHEN26 MSE / MID |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 1 | TL-iGeneCombo † | post-hoc | 101.986 | 1.056 | 0.910 |
+| 2 | NetProp | registered | 100.000 | 1.000 | 1.000 |
+| 2 | MID | registered | 100.000 | 1.000 | 1.000 |
+| 4 | TxPert-KG † | post-hoc | 97.949 | 1.162 | 0.897 |
+| 5 | Opal-v1-API-K562 | registered | 96.920 | 1.065 | 1.000 |
+| 6 | ParalogMap-RF † | post-hoc | 92.860 | 1.227 | 0.945 |
+| 7 | ADD | registered | 89.351 | 1.135 | 1.104 |
+| 8 | NG-MC | registered | 88.329 | 1.140 | 1.124 |
+| 9 | MIN | registered | 78.415 | 1.255 | 1.296 |
+| 10 | scGPT-PCA-ridge | registered | 78.409 | 1.338 | 1.216 |
+| 11 | AE-Linear | registered | 78.120 | 1.350 | 1.214 |
+| 12 | Geneformer-104M-ridge | registered | 78.058 | 1.417 | 1.158 |
+| 13 | Singles-ridge | registered | 77.409 | 1.586 | 1.052 |
+| 14 | SCimilarity-ridge | registered | 76.695 | 1.424 | 1.193 |
+| 15 | CellGemma-A-token (embedding baseline) | registered | 76.581 | 1.639 | 1.040 |
+| 16 | scBIG-module-ridge | registered | 73.942 | 1.711 | 1.069 |
+| 17 | ESM2-ridge | registered | 69.670 | 1.994 | 1.033 |
+| 18 | scPRINT-ridge | registered | 69.536 | 2.033 | 1.017 |
+| 19 | scGPT-pancancer-ridge | registered | 69.073 | 2.037 | 1.029 |
+| 20 | scGPT-human-ridge | registered | 67.883 | 2.064 | 1.051 |
+| 21 | Geneformer-v2-ridge | registered | 67.617 | 2.112 | 1.035 |
+| 22 | GeneCompass-ridge | registered | 66.828 | 2.146 | 1.043 |
+| 23 | AE-MultiFM-Ridge † | post-hoc | 66.768 | 1.613 | 1.391 |
+| 24 | GenePT-ridge | registered | 66.415 | 1.992 | 1.138 |
+| 25 | UCE-33L-ridge | registered | 66.371 | 2.159 | 1.052 |
+| 26 | scFoundation-ridge | registered | 66.027 | 2.166 | 1.059 |
+| 27 | GEARS-fitness | registered | 65.530 | 2.061 | 1.130 |
+| 28 | GAIN-MLP † | post-hoc | 64.564 | 2.048 | 1.172 |
+| 29 | PiLSL-GNN † | post-hoc | 63.004 | 2.245 | 1.122 |
+| 30 | DeKegel-RF | registered | 61.112 | 1.899 | 1.410 |
+| 31 | scLAMBDA-fitness † | post-hoc | 60.844 | 1.978 | 1.366 |
+| 32 | GenePert | registered | 56.362 | 1.993 | 1.579 |
+
+### Post-hoc entries by track and budget
+
+MSE / MID with the joint point rank in parentheses. k > 0 columns use the adapted variant.
+
+| Method | Track | k = 0 | k = 5 | k = 10 | k = 20 | k = 50 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| ParalogMap-RF † | Development | 1.444 (9) | 1.150 (26) | 0.957 (24) | 0.770 (24) | 0.663 (24) |
+| ParalogMap-RF † | Locked test | 1.227 (8) | 1.071 (27) | 0.933 (26) | 0.735 (26) | 0.615 (25) |
+| ParalogMap-RF † | Retrospective SHEN26 | 0.945 (3) | 1.330 (24) | 1.225 (20) | 1.136 (16) | 1.003 (19) |
+| TL-iGeneCombo † | Development | 1.132 (4) | 0.814 (2) | 0.680 (4) | 0.533 (2) | 0.445 (1) |
+| TL-iGeneCombo † | Locked test | 1.056 (3) | 0.699 (2) | 0.622 (1) | 0.514 (3) | 0.447 (7) |
+| TL-iGeneCombo † | Retrospective SHEN26 | 0.910 (2) | 1.210 (2) | 1.163 (2) | 1.115 (9) | 0.982 (11) |
+| GAIN-MLP † | Development | 1.804 (18) | 1.772 (31) | 1.507 (32) | 1.238 (31) | 1.064 (31) |
+| GAIN-MLP † | Locked test | 2.048 (25) | 1.963 (31) | 1.731 (31) | 1.383 (31) | 1.190 (31) |
+| GAIN-MLP † | Retrospective SHEN26 | 1.172 (24) | 1.638 (32) | 1.495 (32) | 1.364 (31) | 1.231 (32) |
+| AE-MultiFM-Ridge † | Development | 1.775 (17) | 0.883 (7) | 0.722 (8) | 0.582 (10) | 0.498 (10) |
+| AE-MultiFM-Ridge † | Locked test | 1.613 (15) | 0.744 (6) | 0.674 (9) | 0.560 (13) | 0.474 (11) |
+| AE-MultiFM-Ridge † | Retrospective SHEN26 | 1.391 (30) | 1.278 (14) | 1.213 (18) | 1.137 (17) | 0.993 (14) |
+| scLAMBDA-fitness † | Development | 1.994 (28) | 1.528 (28) | 1.250 (28) | 1.008 (28) | 0.875 (27) |
+| scLAMBDA-fitness † | Locked test | 1.978 (19) | 1.361 (29) | 1.206 (29) | 0.973 (28) | 0.826 (28) |
+| scLAMBDA-fitness † | Retrospective SHEN26 | 1.366 (29) | 1.566 (30) | 1.462 (30) | 1.366 (32) | 1.215 (31) |
+| TxPert-KG † | Development | 1.301 (6) | 0.817 (3) | 0.676 (3) | 0.534 (3) | 0.457 (3) |
+| TxPert-KG † | Locked test | 1.162 (7) | 0.722 (4) | 0.634 (5) | 0.511 (1) | 0.436 (2) |
+| TxPert-KG † | Retrospective SHEN26 | 0.897 (1) | 1.221 (5) | 1.175 (6) | 1.106 (5) | 0.967 (3) |
+| PiLSL-GNN † | Development | 2.116 (30) | 2.144 (33) | 1.827 (33) | 1.486 (33) | 1.292 (33) |
+| PiLSL-GNN † | Locked test | 2.245 (32) | 2.283 (33) | 1.994 (33) | 1.615 (33) | 1.403 (33) |
+| PiLSL-GNN † | Retrospective SHEN26 | 1.122 (19) | 1.555 (29) | 1.452 (29) | 1.354 (30) | 1.204 (29) |
+
+### Post-hoc development selection and footprint
+
+| Method | Selected config | Fitted + target params | Peak MiB | Train CPU s | CPU s / 1k | Host |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| ParalogMap-RF † | 0 | 10614 + 6 | 448.64 | 22.657 | 0.00019 | Linux-6.12.115+-x86_64-with-glibc2.41 |
+| TL-iGeneCombo † | 0 | 51347 + 22 | 463.85 | 4.578 | 0.00068 | Linux-6.12.115+-x86_64-with-glibc2.41 |
+| GAIN-MLP † | 1 | 11569 + 6 | 529.63 | 27.349 | 0.00018 | Linux-6.12.115+-x86_64-with-glibc2.41 |
+| AE-MultiFM-Ridge † | 2 | 50496 + 6 | 672.75 | 10.969 | 0.00015 | Linux-6.12.115+-x86_64-with-glibc2.41 |
+| scLAMBDA-fitness † | 0 | 8941 + 6 | 749.60 | 11.536 | 0.00022 | Linux-6.12.115+-x86_64-with-glibc2.41 |
+| TxPert-KG † | 2 | 294 + 6 | 405.55 | 3.693 | 0.00014 | Linux-6.12.115+-x86_64-with-glibc2.41 |
+| PiLSL-GNN † | 0 | 3195 + 6 | 457.18 | 16.281 | 0.00016 | Linux-6.12.115+-x86_64-with-glibc2.41 |
 
 ## Registered development and holdout evaluation
 

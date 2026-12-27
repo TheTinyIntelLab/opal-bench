@@ -74,6 +74,8 @@ SCimilarity-ridge uses the released encoder's first linear layer to represent ea
 
 CellGemma-A-token (embedding baseline) uses frozen CellGemma gene-token embeddings and a fitted growth head. The token head was selected on development before it was scored on the holdouts. The CellGemma predicted-response route was withdrawn before holdout scoring. [Registration and SHA-256](PREREG_EXTERNAL.sha256.json) · [CellGemma evaluation](leaderboard/LEADERBOARD.md#cellgemma-evaluation)
 
+**Post-hoc frontier round.** Seven CPU adapters (ParalogMap-RF, TL-iGeneCombo, GAIN-MLP, AE-MultiFM-Ridge, scLAMBDA-fitness, TxPert-KG and PiLSL-GNN) were scored after the locked round. This round is **not preregistered**: all scoring finished before it was registered, and the authors had already seen the locked results. The 26 registered rows and their scores are unchanged. The leaderboard adds a separate joint ranking that marks every post-hoc row. scELMo-ridge (no declared upstream licence) and State-SE-ridge (non-commercial licence) were not scored. [Registration and SHA-256](PREREG_EXTERNAL.sha256.json) · [Post-hoc frontier round](leaderboard/LEADERBOARD.md#post-hoc-frontier-round)
+
 ### Audit
 
 <!-- begin generated audit -->

@@ -244,5 +244,320 @@
       "selection": "Compare the unchanged token and prompt heads and their three registered configurations on leave-one-lab-out development, using the original metric and tie-break rule. Score only the selected Route A head on the corrected locked test and SHEN26 once. Use the original benchmarks, shared calibration budgets, MID denominator, bootstrap and Holm tests. Prior token-only development diagnostics were available before this amendment. No CellGemma holdout scores were available.",
       "footprint": "Use the saved GPU measurements for both embedding banks. Report them as measured-session lower bounds where the reboot interrupted process accounting. Exclude Route B attempts."
     }
+  },
+  "frontier_post_hoc_round": {
+    "timestamp_ist": "2026-12-27T03:37:03+05:30",
+    "sha256": "19346a9a89af30c886be97e9c53b0543eaf4e695db0864807176ffbc8f5f4f7f",
+    "protocol": {
+      "status": "Post-hoc round registered after scoring. Not preregistered.",
+      "timing": {
+        "scoring_window_ist": "2026-12-27 01:53 to 03:17 IST, from receipt file times",
+        "statement": "All frontier development, locked-test and SHEN26 scoring finished before this registration. Unlike the CellGemma round, no part of it was registered in advance."
+      },
+      "harness": {
+        "host": "Linux-6.12.115+-x86_64-with-glibc2.41, Python 3.13.5",
+        "description": "A separate driver called opal_bench.external.score._worker directly for each model and split with one CPU thread. It did not run score.main with a reviewed locked manifest, so the receipts have no per-run input fingerprints.",
+        "code_note": "adapter_sha256 values are the hashes of the committed adapters. The scoring host ran an unhashed copy of the same adapters, so code identity with the receipts is not verified."
+      },
+      "cohort": "Same rebuilt 17-lab development cohort, corrected locked test (31 units) and SHEN26 as the registered board. Every receipt row matches the registered MID anchor.",
+      "selection": "For the seven adapters, leave-one-lab-out development, three-point grid, lowest mean log MSE/MID by score._selection, first config breaking ties. Each holdout was scored once at the selected config.",
+      "statistics": "Same MSE/MID, Overall formula, paired hierarchical bootstrap and Holm sign-flip tests as the registered board, computed jointly over registered and post-hoc entries. The registered rows and their scores are unchanged.",
+      "disclosures": [
+        "The authors and Opal-Bench developers had seen the locked results and the public board before choosing which model families to add.",
+        "GAIN-MLP has no published upstream method. The other adapters are CPU adaptations to scalar growth residuals, not the upstream models."
+      ],
+      "excluded": {
+        "scELMo-ridge": "upstream repository declares no licence",
+        "State-SE-ridge": "non-commercial licence, no open pretrained gene embeddings"
+      },
+      "assets_sha256": {
+        "corum.tsv.gz": "b0be013f3044b05210781fe61333b6093aed1641da0bf6e05e53c7a106839da1",
+        "geneformer-104m.npz": "1a0ac1d429f2847e8f95feebfc8c48b0e8d4b6f301661f5e6b9d1eecc7e0cb10",
+        "genept.npz": "257cd723890efdb8ac07968e87132bdfc957df898873ff62d93e179dd0038861",
+        "go-terms.tsv.gz": "8539af9bd4b7b196bb4fb9f9fce230f5ec2cb4526dc6d8d1cc50c6e6668fce69",
+        "go.tsv.gz": "666779a8e9a690b1cffdc170459753377075fb28cdd247b1f30ac53784e3c445",
+        "paralogs.tsv.gz": "17ceca07089b13be061f349992b2c2b35a7cdc9dfa47eba4d1d59f688a199788",
+        "scgpt-human.npz": "4a23a31d794fc0cdf6932d655ae9365cbebf2b2d1cdab10d40ae24d8eb0e2e0e",
+        "string.tsv.gz": "07ab2c4ca5a50e4cc6d13e4be8218a79d8fee1cb39c3eadfc3b2156e46ee0eaf"
+      },
+      "models": {
+        "ParalogMap-RF": {
+          "module": "paralogmap_rf",
+          "report_name": "ParalogMap-RF",
+          "selected_config": 0,
+          "grid": [
+            [
+              60,
+              7,
+              60
+            ],
+            [
+              60,
+              9,
+              30
+            ],
+            [
+              60,
+              11,
+              15
+            ]
+          ],
+          "grid_log_ratios": {
+            "0": -0.037705845353708675,
+            "1": 0.027735232750569182,
+            "2": 0.09325252846523435
+          },
+          "assets": [
+            "string.tsv.gz",
+            "paralogs.tsv.gz",
+            "go-terms.tsv.gz",
+            "corum.tsv.gz"
+          ],
+          "reference": "Flister et al., Cell Reports 2025, doi:10.1016/j.celrep.2025.116512; Daldal et al., Genome Medicine 2026, doi:10.1186/s13073-026-01759-y",
+          "upstream_licence_note": "No upstream code used; independent MIT implementation",
+          "adapter_licence": "MIT",
+          "adapter_sha256": "878b556e0bb035cbdb5a188c0de4e7a9fd533cde6b1fc4b22dd200a00c46d24e"
+        },
+        "TL-iGeneCombo": {
+          "module": "tl_igenecombo",
+          "report_name": "TL-iGeneCombo",
+          "selected_config": 0,
+          "grid": [
+            5.0,
+            20.0,
+            80.0
+          ],
+          "grid_log_ratios": {
+            "0": -0.37990895727423113,
+            "1": -0.36947113501553164,
+            "2": -0.3581176811141756
+          },
+          "assets": [
+            "string.tsv.gz",
+            "paralogs.tsv.gz",
+            "go-terms.tsv.gz",
+            "corum.tsv.gz"
+          ],
+          "reference": "Gokbag et al., Bioinformatics 2026, doi:10.1093/bioinformatics/btag760 (PMC13744699)",
+          "upstream_licence_note": "Upstream BirkanGokbag/TL-iGeneCombo is GPL-3.0; no upstream code used; independent MIT implementation",
+          "adapter_licence": "MIT",
+          "adapter_sha256": "31a6a43c1518b0d830dd1e7ceba64f47daa0fcae308747719194490ba66ff0b4"
+        },
+        "GAIN-MLP": {
+          "module": "gain_mlp",
+          "report_name": "GAIN-MLP",
+          "selected_config": 1,
+          "grid": [
+            [
+              64,
+              32,
+              0.1
+            ],
+            [
+              128,
+              64,
+              0.01
+            ],
+            [
+              256,
+              128,
+              0.001
+            ]
+          ],
+          "grid_log_ratios": {
+            "0": 0.36893584488943443,
+            "1": 0.3642865693142966,
+            "2": 0.4586438588237341
+          },
+          "assets": [
+            "string.tsv.gz",
+            "paralogs.tsv.gz",
+            "go-terms.tsv.gz",
+            "corum.tsv.gz"
+          ],
+          "reference": "No published upstream method; Opal-internal reference baseline",
+          "upstream_licence_note": "Independent MIT implementation",
+          "adapter_licence": "MIT",
+          "adapter_sha256": "5a232ece48cd9bcf6bfb6c1662ae7da5b8110d488e728771a421f105f9ea7ba5"
+        },
+        "AE-MultiFM-Ridge": {
+          "module": "ae_multifm_ridge",
+          "report_name": "AE-MultiFM-Ridge",
+          "selected_config": 2,
+          "grid": [
+            50.0,
+            500.0,
+            5000.0
+          ],
+          "grid_log_ratios": {
+            "0": 0.5105852644288691,
+            "1": 0.1663860516258002,
+            "2": -0.2301804255487116
+          },
+          "assets": [
+            "genept.npz",
+            "geneformer-104m.npz",
+            "scgpt-human.npz"
+          ],
+          "reference": "Extends AE-Linear (Ahlmann-Eltze, Huber and Anders, Nature Methods 2025, doi:10.1038/s41592-025-02772-6)",
+          "upstream_licence_note": "Independent MIT implementation",
+          "adapter_licence": "MIT",
+          "adapter_sha256": "09e789eab9bae5b4e1e82aca027b7a3d264646bd62232275a9706cf7183dffc5"
+        },
+        "scLAMBDA-fitness": {
+          "module": "sclambda",
+          "report_name": "scLAMBDA-fitness",
+          "selected_config": 0,
+          "grid": [
+            [
+              8,
+              10,
+              0.01
+            ],
+            [
+              16,
+              15,
+              0.01
+            ],
+            [
+              32,
+              20,
+              0.005
+            ]
+          ],
+          "grid_log_ratios": {
+            "0": 0.242080836592404,
+            "1": 0.34123298561666693,
+            "2": 0.5012327438563526
+          },
+          "assets": [
+            "genept.npz"
+          ],
+          "reference": "Wang et al., bioRxiv 2024, doi:10.1101/2024.12.04.626878 (PMC11643044)",
+          "upstream_licence_note": "Upstream gefeiwang/scLAMBDA is GPL-3.0; no upstream code used; independent MIT implementation",
+          "adapter_licence": "MIT",
+          "adapter_sha256": "79f4604dc2c68694862077925c927469121e0fbe72f897b8c8337a8914726370"
+        },
+        "TxPert-KG": {
+          "module": "txpert_kg",
+          "report_name": "TxPert-KG",
+          "selected_config": 2,
+          "grid": [
+            [
+              16,
+              10.0
+            ],
+            [
+              32,
+              100.0
+            ],
+            [
+              48,
+              1000.0
+            ]
+          ],
+          "grid_log_ratios": {
+            "0": -0.2829745098897707,
+            "1": -0.3403649079591652,
+            "2": -0.350763327933616
+          },
+          "assets": [
+            "string.tsv.gz",
+            "go.tsv.gz",
+            "corum.tsv.gz"
+          ],
+          "reference": "Wenkel et al., Nature Biotechnology 2026, doi:10.1038/s41587-026-03113-4",
+          "upstream_licence_note": "Upstream valence-labs/TxPert has no standard licence; no upstream code used; independent MIT implementation",
+          "adapter_licence": "MIT",
+          "adapter_sha256": "6e264c9e895e68d64ce3f9e19c8c635204bc761e2d1eac9bf8ff5247ccc75c37"
+        },
+        "PiLSL-GNN": {
+          "module": "pilsl",
+          "report_name": "PiLSL-GNN",
+          "selected_config": 0,
+          "grid": [
+            [
+              32,
+              16,
+              0.1
+            ],
+            [
+              64,
+              32,
+              0.01
+            ],
+            [
+              128,
+              64,
+              0.001
+            ]
+          ],
+          "grid_log_ratios": {
+            "0": 0.560739322366009,
+            "1": 0.602323852493305,
+            "2": 0.605985691283095
+          },
+          "assets": [
+            "string.tsv.gz",
+            "go-terms.tsv.gz"
+          ],
+          "reference": "Liu et al., Bioinformatics 2022, doi:10.1093/bioinformatics/btac476",
+          "upstream_licence_note": "Upstream JieZheng-ShanghaiTech/PiLSL is MIT; no upstream code used; independent MIT implementation",
+          "adapter_licence": "MIT",
+          "adapter_sha256": "3dd83c41925cbc0bcc102b412492a0d15b3c55fe1406a83aa46e2e0804ad8f64"
+        }
+      },
+      "files_sha256": {
+        "AE-MultiFM-Ridge.selection.json": "9278bd9fa20e1a7d1c8a9460694314500999c2697fa60e32670909b7b1ec3b45",
+        "GAIN-MLP.selection.json": "5f29f2cde8e87db65474691f3a150a1f1558b441e4ae14637a8957ef9900dc75",
+        "ParalogMap-RF.selection.json": "794b971d9fa13f1f8f9f0e25357ee75df15d9cffe6c885f8a1bfd65f133f434c",
+        "PiLSL-GNN.selection.json": "98820ba4271456b0f13dab23308d6687ebc283e5748ceabd389e4650aa7da93d",
+        "TL-iGeneCombo.selection.json": "39514030ef1df7e5ae725e965a43874ec4ca39acaa0c2f98adf39c2eac49a5a8",
+        "TxPert-KG.selection.json": "4b975a565c94dece29d4b3c15538e4fa733368bbe22372203b246db759a62259",
+        "dev.AE-MultiFM-Ridge.report.2.json": "e5df48ed5c2963bf197a2649496a577fffecc39c09947b48edf185a2229f1200",
+        "dev.AE-MultiFM-Ridge.select.0.json": "dbda7b61d84683373d6524ed5699c6c9f64ed6c99356100925df04075e1460ae",
+        "dev.AE-MultiFM-Ridge.select.1.json": "ad56199d3a17d702a8036d8f02d9f0aa26766e587f8c706ec0c27fba47ba0a6e",
+        "dev.AE-MultiFM-Ridge.select.2.json": "c898d3d0e19480378cb1fa82f72bd6700b0c1a275da2cc83c330c3401c7793f0",
+        "dev.GAIN-MLP.report.1.json": "e8afd3a71899ced7e0c0328d94307d9bc8e9005d75fbb0607e1688c667f7baff",
+        "dev.GAIN-MLP.select.0.json": "0ef029dcc4535c8900f6e86561fc3855451fc13ab35c69d72e8e3362eb2a5653",
+        "dev.GAIN-MLP.select.1.json": "df8da2e181b18dd6919cdfbbccb527ebe409d7f72d2adedc3187a7cbb7dc86a0",
+        "dev.GAIN-MLP.select.2.json": "a8154532ce13eb01d98b8718a7adf058fc184804a8826c7b5b6301b4e5ea2210",
+        "dev.ParalogMap-RF.report.0.json": "dc1cc9f9699e5ed8178f22d4c2cf9c828591577e8ded08f1c0745c48bbe1cc42",
+        "dev.ParalogMap-RF.select.0.json": "931e5fb5bddcd15ae3cfa01766a7598c7b431076c0894128fbfcaa3116c4edf1",
+        "dev.ParalogMap-RF.select.1.json": "932858b601c1e6bc1f8e0d7c1bc6ab35b54faa9b56189883cd38cfd7ce3bd1c7",
+        "dev.ParalogMap-RF.select.2.json": "7799732b812208a6a28836cf72b3e981a1c860ca3fc2cdda8c7b75f8d21b93a4",
+        "dev.PiLSL-GNN.report.0.json": "d07e60b907e6eedc88ebbfcc4b210011a199eeceb0a97bb203c0ee4f6302b3ea",
+        "dev.PiLSL-GNN.select.0.json": "4bcb68618bc51a80800128817ead149ead64a4acda20d7a21d681af3c81c35e7",
+        "dev.PiLSL-GNN.select.1.json": "431a7f634548ee3cd833ebdf3e818be5d445375329efe39e7cec8ac7ff84aa29",
+        "dev.PiLSL-GNN.select.2.json": "4ec1e586712eb455902a53dbbc906c9aa369444156ef6677eca89234fbcb3af9",
+        "dev.TL-iGeneCombo.report.0.json": "5bacf342c52f044fd27b9a78b00656747b646394e38f2500c52d4f18c67aae21",
+        "dev.TL-iGeneCombo.select.0.json": "f98fd4ffa435c4c052b3d008389b6490701b9e0910769d9325457e8200ace65b",
+        "dev.TL-iGeneCombo.select.1.json": "2ca1581e90aea264ef68a4308e60ed499fdb6d708238b625cfabf83fdeaef36f",
+        "dev.TL-iGeneCombo.select.2.json": "4879bc6208c33610227927ca09c62bc985e31595a330232d21263fb1b3130698",
+        "dev.TxPert-KG.report.2.json": "b16bf3190844d3750912fe2419b7fa6f0c30d6d2df843d944828e79eab3d6bc9",
+        "dev.TxPert-KG.select.0.json": "2e08a8c36ffeac2684be3df731b1c4c14c5f01c9084dc73fcf0a5f7a62d8823d",
+        "dev.TxPert-KG.select.1.json": "bfd353faf5c771a52a202f3e7c90a9c0ba6e2f1bd0c6797a7d09e119886783c0",
+        "dev.TxPert-KG.select.2.json": "1e081c8805853c0853eda2ccdec753ff0cacf245c973f3059146fff4042f3124",
+        "dev.scLAMBDA-fitness.report.0.json": "e003f96a173001133789e08cb4f42a6474158221d8c0d07066a54b52ba33d710",
+        "dev.scLAMBDA-fitness.select.0.json": "8eb881a27cac24d7d2dcb995cd37d8054621e50db4c4a79b5233f9e83d037178",
+        "dev.scLAMBDA-fitness.select.1.json": "c029c69d8bde76ab452f51de1c5efc80f1833c0e2e46d402edd3657963a1ec02",
+        "dev.scLAMBDA-fitness.select.2.json": "5d112da429afa0603cf7b67e8beb7c5fc51acc5f425eeb7e2a4522186930f59f",
+        "fresh.AE-MultiFM-Ridge.report.2.json": "5932b64a6dcb10899bfed636dddb08c9a1f4863c5bc3e88b17028cb99824b78d",
+        "fresh.GAIN-MLP.report.1.json": "5648c07f67b55db17a97c6aefc3d625fb659c74a62e24f958fb8c5926aebfe07",
+        "fresh.ParalogMap-RF.report.0.json": "0f255e9f0c452cc7b2d318a9b298c84d73a78f9b2997dc6247140ed35c75f7e8",
+        "fresh.PiLSL-GNN.report.0.json": "f81f04f758e8cdf2c180f212695be1e93474a380ef37ed0009dd7687332b2ee1",
+        "fresh.TL-iGeneCombo.report.0.json": "de45b7d9938bf74fdcd574e12bb4040ea7788692e611ba91cbd481346bbe953e",
+        "fresh.TxPert-KG.report.2.json": "064d3d263e72c1e8f305640c75494ffdb5875c98e7e3dcc4da0c893aa08bc9e9",
+        "fresh.scLAMBDA-fitness.report.0.json": "98e091a3d936336acc61bf22cf2e76cc91b187b7e5b020954fab9a32db1bd401",
+        "scLAMBDA-fitness.selection.json": "0463e984767bef8f7f4dbf012ba9f6b54ddc3f8b73f372e9d721e9935007979e",
+        "test.AE-MultiFM-Ridge.report.2.json": "77a8fbc7ecdcd3d686b9a9e00372c774376d2161de627cd8d3d8511cdfb96ef7",
+        "test.GAIN-MLP.report.1.json": "1a409748c2bba027a8dae9d87322f6231cdc72e4574756b7369f947d10f67d23",
+        "test.ParalogMap-RF.report.0.json": "0e2cc744469454bf097c0dd52cecb4ce7011139070746a570090f227a71783ee",
+        "test.PiLSL-GNN.report.0.json": "05853e26084c83b1f6c7c2046ceabb6bd69678899e12639b54bc5bf4cb03bae2",
+        "test.TL-iGeneCombo.report.0.json": "1c8b6689a9d6e82d6624dda6259d5a5ea1f4d8eae88dd9ef84bc10912ef0e9fc",
+        "test.TxPert-KG.report.2.json": "fa245071b11b45c5e8d28437e55924216dc15abb0a99de6d4e7644a15e85da1e",
+        "test.scLAMBDA-fitness.report.0.json": "dd6c70c94a0164106a67c51a685e7b1e48925db7c931dc7ea42bdecc1b55f86f"
+      }
+    }
   }
 }

@@ -66,11 +66,14 @@ def main(argv=None):
                                 "files": {name: hashes[name] for name in (TRAINING_FILE, filename)}})
         subprocess.run([*command, "--split", split, "--lock", str(lock)], check=True)
 
-    leaderboard = score.ROOT / "leaderboard"
+    # Write to a separate directory. The published board also carries the corrected replay and the post-hoc
+    # frontier round, which this registered run does not reproduce. Use tools.reproduce_external_report to publish.
+    report = args.output / "report"
+    report.mkdir(exist_ok=True)
     subprocess.run([sys.executable, "-m", "tools.external_report", "--runs", str(args.pilot_runs),
                     "--registered-runs", str(args.output),
-                    "--json", str(leaderboard / "external-results.json"),
-                    "--leaderboard", str(leaderboard / "LEADERBOARD.md")], check=True)
+                    "--json", str(report / "external-results.json"),
+                    "--out", str(report / "LEADERBOARD.md")], check=True)
 
 
 if __name__ == "__main__":
