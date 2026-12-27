@@ -115,6 +115,8 @@ This round adds seven CPU adapters (†) after the locked round. **It is not pre
 
 The receipts come from a separate Linux-6.12.115+-x86_64-with-glibc2.41, Python 3.13.5 host that ran the official worker one model at a time with one CPU thread. They carry no per-run input fingerprints. Resource figures are not comparable with the registered hardware. Every receipt matches the registered MID anchor on every unit, draw and budget.
 
+The scoring host ran an unhashed copy of the adapters, so its identity with the committed adapters is unverified. The registration records the hashes of the committed adapters only.
+
 No joint pair involving a post-hoc entry reached Holm significance on either holdout at any individual budget.
 
 Excluded and not scored: scELMo-ridge (upstream repository declares no licence); State-SE-ridge (non-commercial licence, no open pretrained gene embeddings).

@@ -1,5 +1,7 @@
 """Regression tests that use synthetic rows and leave the test tracks sealed."""
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -251,6 +253,8 @@ def test_full_launcher_validates_inputs_and_runs_tracks_in_order(tmp_path, monke
         assert check
         if "--split" not in command:
             seen.append("report")
+            assert Path(command[command.index("--out") + 1]) == output / "report" / "LEADERBOARD.md"
+            assert Path(command[command.index("--json") + 1]) == output / "report" / "external-results.json"
             return
         split = command[command.index("--split") + 1]
         seen.append(split)

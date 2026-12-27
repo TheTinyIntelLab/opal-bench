@@ -60,20 +60,24 @@ def main(argv=None):
                         or receipt["assets"] != registered_input["methods"][name]):
                     raise ValueError(f"Registered {split} inputs changed for {name}")
 
-        args.output.mkdir(parents=True, exist_ok=True)
-        board = args.output / "LEADERBOARD.md"
-        if board.resolve() != (leaderboard / board.name).resolve():
-            copyfile(leaderboard / board.name, board)
+        stage = root / "output"
+        stage.mkdir()
+        board = stage / "LEADERBOARD.md"
+        copyfile(leaderboard / board.name, board)
         cellgemma_runs = args.cellgemma_runs or root / "cellgemma"
         burgold = root / "burgold" / "replay.json"
         frontier = root / "frontier"
         with threadpool_limits(limits=1):
             external_report.main(["--runs", str(root / "pilot"), "--registered-runs", str(registered),
                                   "--hardware", metadata["hardware"], "--leaderboard", str(board),
-                                  "--json", str(args.output / "external-results.json"),
+                                  "--json", str(stage / "external-results.json"),
                                   *(["--cellgemma-runs", str(cellgemma_runs)] if cellgemma_runs.is_dir() else []),
                                   *(["--burgold-replay", str(burgold)] if burgold.is_file() else []),
                                   *(["--frontier-runs", str(frontier)] if frontier.is_dir() else [])])
+        # Replace both outputs only after the whole report has validated.
+        args.output.mkdir(parents=True, exist_ok=True)
+        for name in ("LEADERBOARD.md", "external-results.json"):
+            copyfile(stage / name, args.output / name)
 
 
 if __name__ == "__main__":

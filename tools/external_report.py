@@ -473,6 +473,11 @@ def main(argv=None):
     complete_splits = {split for split, entry in locks.items() if entry["completion"] is not None}
     registered_splits = complete_splits | ({"dev"} if args.registered_runs else set())
     registered_rows, registered_footprints, registered_receipts = load_runs(registered_dir, registered_splits)
+    stray = {name for cohort in (receipts, registered_receipts) for reports in cohort.values()
+             for name in reports} - set(models)
+    if stray:
+        parser.error("Registered and pilot reports contain methods outside the registered roster: "
+                     + ", ".join(sorted(stray)))
     pilot_hash = digest(SHIPPED / "bench_pairs.csv.gz")
     if any(item["files"]["bench_pairs.csv.gz"] != pilot_hash for item in receipts.get("dev", {}).values()):
         parser.error("--runs must contain the shipped development pilot. Use --registered-runs for the rebuilt cohort.")
@@ -524,7 +529,7 @@ def main(argv=None):
                                         (registered_dir, registered_failures, registered_splits | {"test", "fresh"})):
         for path in sorted(directory.glob("*.failure.json")):
             failure = load_json(path)
-            if failure["split"] in splits:
+            if failure["split"] in splits and failure["model"] in models:
                 failures.setdefault((failure["split"], failure["model"]), []).append(failure)
     old_rows = historical()
     if not registered_rows.empty and "dev" in set(registered_rows.split):
@@ -747,6 +752,8 @@ def main(argv=None):
             "model at a time with one CPU thread. They carry no per-run input fingerprints. Resource figures are "
             "not comparable with the registered hardware. Every receipt matches the registered MID anchor on "
             "every unit, draw and budget.", "",
+            "The scoring host ran an unhashed copy of the adapters, so its identity with the committed adapters "
+            "is unverified. The registration records the hashes of the committed adapters only.", "",
             "No joint pair involving a post-hoc entry reached Holm significance on either holdout at any individual "
             "budget." if not significant else
             "Holm-significant pairs involving a post-hoc entry: " + "; ".join(
@@ -790,6 +797,7 @@ def main(argv=None):
             registration_sha256=registration_receipt["sha256"], timestamp_ist=registration_receipt["timestamp_ist"],
             models=post_names, overall=joint_overall, zero_shot=joint_zero_shot, scores=post_scores,
             holm_significant_pairs=[list(item) for item in significant],
+            joint_comparisons={key: table["comparisons"] for key, table in joint_tables.items()},
             footprints={split: {name: info["footprints"][split, name] for name in post_names}
                         for split in ("dev", "test", "fresh")},
             selections=info["selections"], trial_profiles=info["trials"],
@@ -1056,9 +1064,14 @@ def main(argv=None):
         for table in results[cohort].values():
             for row in table["scores"]:
                 row["model"], row["variant"] = model_variant(row["model"])
-            for pair in table["comparisons"]:
-                pair["a"], pair["a_variant"] = model_variant(pair["a"])
-                pair["b"], pair["b_variant"] = model_variant(pair["b"])
+    comparison_tables = [table["comparisons"] for cohort in ("pilot", "registered")
+                         for table in results[cohort].values()]
+    if frontier_summary:
+        comparison_tables.extend(frontier_summary["joint_comparisons"].values())
+    for comparisons in comparison_tables:
+        for pair in comparisons:
+            pair["a"], pair["a_variant"] = model_variant(pair["a"])
+            pair["b"], pair["b_variant"] = model_variant(pair["b"])
     args.json.write_text(json.dumps({**results, "overall": overall, "agreement": agreement, "footprint": by_track,
                                     "hardware": args.hardware, "selections": selections["pilot"],
                                     "trial_profiles": trial_profiles["pilot"],

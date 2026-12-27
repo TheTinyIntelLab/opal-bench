@@ -4,6 +4,7 @@ import json
 import math
 import subprocess
 import sys
+from itertools import combinations
 from pathlib import Path
 
 import pytest
@@ -95,6 +96,16 @@ def test_reproduce_external_leaderboard(tmp_path):
     assert all(f"| {name} \u2020 |" in board for name in post)
     for pair in frontier["holm_significant_pairs"]:
         assert any(name in pair[1] + pair[2] for name in post)
+    assert "unverified" in board and "unhashed copy" in board
+    assert set(frontier["joint_comparisons"]) == set(results["registered"])
+    for key, pairs in frontier["joint_comparisons"].items():
+        variant = "frozen" if key.endswith("/0") else "k-shot"
+        names = post | {row["model"] for row in results["registered"][key]["scores"] if row["variant"] == variant}
+        expected_pairs = {frozenset(pair) for pair in combinations(names, 2)}
+        assert {frozenset((pair["a"], pair["b"])) for pair in pairs} == expected_pairs
+        assert len(pairs) == len(expected_pairs)
+        assert all(pair["a_variant"] == pair["b_variant"] == variant for pair in pairs)
+        assert all(0 <= pair["p_holm"] <= 1 for pair in pairs)
 
     if correction := results.get("burgold_correction"):
         cellgemma = correction.get("cellgemma")
@@ -134,6 +145,44 @@ def test_reproduce_external_leaderboard(tmp_path):
                     assert row["rank"] == ranks.setdefault(f"{row['ratio']:.3f}", row["rank"])
                     assert row["model"].endswith(" + k-shot") or row["model"] == "FS_LIN5_lam" or table["k"] == 0
                 assert all(0 <= comparison["p_holm"] <= 1 for comparison in table["comparisons"])
+
+
+@pytest.mark.parametrize("cohort", ("pilot", "registered"))
+def test_report_rejects_frontier_receipt_in_registered_roster(tmp_path, capsys, cohort):
+    from tools import external_report
+
+    pilot = tmp_path / "pilot"
+    registered = tmp_path / "registered"
+    runs = tmp_path / cohort
+    runs.mkdir()
+    stem = runs / "dev.GAIN-MLP.report.0"
+    rows = [{"model": "GAIN-MLP", "split": "dev", "k": 0, "mse": 1.0, "frozen_mse": 1.0}]
+    Path(f"{stem}.json").write_text(json.dumps({"rows": rows}), encoding="utf-8")
+    Path(f"{stem}.inputs.json").write_text(json.dumps({"files": {"bench_pairs.csv.gz": "cohort"},
+                                                     "protocol": "protocol"}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="2"):
+        external_report.main(["--runs", str(pilot), "--registered-runs", str(registered),
+                              "--out", str(tmp_path / "board.md"), "--json", str(tmp_path / "results.json")])
+    assert "outside the registered roster: GAIN-MLP" in capsys.readouterr().err
+    assert not (tmp_path / "board.md").exists()
+
+
+def test_failed_replay_preserves_existing_outputs(tmp_path, monkeypatch):
+    from tools import reproduce_external_report as replay
+
+    board = tmp_path / "LEADERBOARD.md"
+    results = tmp_path / "external-results.json"
+    board.write_bytes(b"previous board")
+    results.write_bytes(b"previous results")
+
+    def reject_frontier(*_):
+        raise ValueError("Frontier receipts do not match their registration")
+
+    monkeypatch.setattr(replay.external_report, "attach_frontier", reject_frontier)
+    with pytest.raises(ValueError, match="do not match their registration"):
+        replay.main(["--output", str(tmp_path)])
+    assert board.read_bytes() == b"previous board"
+    assert results.read_bytes() == b"previous results"
 
 
 def test_frontier_receipts_must_match_their_registration(tmp_path):
