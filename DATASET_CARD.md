@@ -47,10 +47,10 @@ The v1.5.0 registered comparison covers 26 methods on 17 rebuilt development lab
 
 ## Install the scorer
 
-Install Opal-Bench v1.5.1 from the [GitHub release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.5.1). Opal-Bench software is licensed under [Apache License 2.0](https://github.com/TheTinyIntelLab/opal-bench/blob/v1.5.1/LICENSE). Benchmark data retain their per-source terms.
+Install Opal-Bench v1.6.0 from the [GitHub release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.6.0). Opal-Bench software is licensed under [Apache License 2.0](https://github.com/TheTinyIntelLab/opal-bench/blob/v1.6.0/LICENSE). Benchmark data retain their per-source terms.
 
 ```bash
-python -m pip install https://github.com/TheTinyIntelLab/opal-bench/releases/download/v1.5.1/opal_bench-1.5.1-py3-none-any.whl
+python -m pip install https://github.com/TheTinyIntelLab/opal-bench/releases/download/v1.6.0/opal_bench-1.6.0-py3-none-any.whl
 opal-bench-score --version
 ```
 

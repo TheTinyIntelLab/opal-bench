@@ -6,7 +6,7 @@
 
 <div align="center">
   <a href="https://thetinyintelligencelab.vercel.app/"><img src="images/lab_badge.svg" alt="The Tiny Intelligence Lab" /></a>
-  <a href="https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.5.1"><img src="https://img.shields.io/badge/release-v1.5.1-blue" alt="Release v1.5.1" /></a>
+  <a href="https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.6.0"><img src="https://img.shields.io/badge/release-v1.6.0-blue" alt="Release v1.6.0" /></a>
   <a href="LICENSE"><img src="images/license_badge.svg" alt="Code license: Apache-2.0" /></a>
   <a href="DATA_LICENSES.md"><img src="images/data_badge.svg" alt="Data: per-source licenses" /></a>
 </div>
@@ -51,10 +51,10 @@ Supplemental metrics average draws within cell lines, then cell lines within lab
 
 ## Install
 
-Download the wheel, source distribution, and SHA-256 checksums from the [Opal-Bench v1.5.1 release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.5.1). To reproduce the published environment from source, create and activate a virtual environment with Python 3.14.0, then run:
+Download the wheel, source distribution, and SHA-256 checksums from the [Opal-Bench v1.6.0 release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.6.0). To reproduce the published environment from source, create and activate a virtual environment with Python 3.14.0, then run:
 
 ```bash
-git clone --branch v1.5.1 https://github.com/TheTinyIntelLab/opal-bench.git
+git clone --branch v1.6.0 https://github.com/TheTinyIntelLab/opal-bench.git
 cd opal-bench
 python -m pip install -r requirements.lock
 python -m pip install --no-build-isolation --no-deps -e .
