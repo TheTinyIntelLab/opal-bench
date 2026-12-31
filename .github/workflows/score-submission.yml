@@ -27,6 +27,9 @@ jobs:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
+      BLIS_NUM_THREADS: '1'
+      VECLIB_MAXIMUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,8 +60,10 @@ jobs:
           opts=(--data data/redistributable --method "$ADAPTER" --name "$METHOD")
           unseen=()
           if [[ "$UNSEEN" == true ]]; then unseen=(--unseen-method "$METHOD"); fi
-          python -m opal_bench.score fewshot "${opts[@]}" --out fewshot.md --json fewshot.json --rows fewshot.csv.gz
-          python -m opal_bench.score tracks "${opts[@]}" "${unseen[@]}" --baseline-intervals --training-intervals --out tracks.md --json tracks.json --rows tracks.csv.gz
+          python -m opal_bench.score fewshot "${opts[@]}" --out fewshot.md --json fewshot.json --rows fewshot.csv.gz \
+            --environment fewshot.environment.json
+          python -m opal_bench.score tracks "${opts[@]}" "${unseen[@]}" --baseline-intervals --training-intervals --out tracks.md --json tracks.json --rows tracks.csv.gz \
+            --environment tracks.environment.json
           python - "$METHOD" <<'PY'
           import json
           import sys
@@ -80,5 +85,7 @@ jobs:
           path: |
             fewshot.json
             fewshot.csv.gz
+            fewshot.environment.json
             tracks.json
             tracks.csv.gz
+            tracks.environment.json

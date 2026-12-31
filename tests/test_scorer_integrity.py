@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from submissions.validate_submission import check_training, validate_schema
+from submissions.validate_submission import check_training, validate_numerical_environment, validate_schema
 
 
 def _load_module(name: str, path: Path):
@@ -64,6 +64,7 @@ def test_growth_scorer_strips_outcomes_and_validates_zeroshot():
     )
     assert rec["data_sha256"] == "a" * 64
     assert rec["symmetry_max_diff"] == 0.0
+    validate_numerical_environment(rec["numerical_environment"])
 
     # Bad zero-shot shape or NaN must raise ValueError even under -O
     def bad_k0_factory(lab, D_screen):
@@ -132,6 +133,92 @@ def test_emeraldbay_outcome_isolation_and_calibration_deepcopy():
     assert base.seen == 0
 
 
+def test_max_abs_opposite_ties_average_and_do_not_depend_on_input_order():
+    from opal_bench.pair_rules import max_abs
+
+    tiny = np.nextafter(0.0, 1.0)
+    a = np.array([-3.0, 4.0, -6.0, 2.0, 0.0, -5.0, tiny, -tiny, tiny])
+    b = np.array([3.0, -4.0, -2.0, 5.0, 0.0, -5.0, tiny, -tiny, -tiny])
+    expected = np.array([0.0, 0.0, -6.0, 5.0, 0.0, -5.0, tiny, -tiny, 0.0])
+    np.testing.assert_array_equal(max_abs(a, b), expected)
+    np.testing.assert_array_equal(max_abs(b, a), expected)
+
+
+def test_emeraldbay_full_resource_scope(tmp_path, monkeypatch):
+    eb_dir = ROOT / "tracks/emeraldbay-chem"
+    _stub_missing_rdkit()
+    monkeypatch.syspath_prepend(str(eb_dir))
+    harness = _load_module("eb_harness_resource_test", eb_dir / "harness.py")
+    data = tmp_path / "data.npz"
+    split = tmp_path / "split.json"
+    prereg = tmp_path / "prereg.json"
+    data.write_bytes(b"fixture")
+    split.write_bytes(b"{}")
+    prereg.write_text(json.dumps({
+        "data_npz_sha256": harness.sha256_file(data),
+        "splits_sha256": harness.sha256_file(split),
+    }), encoding="utf-8")
+    monkeypatch.setattr(harness, "DATA_NPZ", data)
+    monkeypatch.setattr(harness, "SPLITS_JSON", split)
+    monkeypatch.setattr(harness, "PREREG_JSON", prereg)
+    monkeypatch.setattr(harness, "DatasetPublicView", lambda ds: ds)
+    monkeypatch.setattr(harness, "_add_anchor_preds", lambda *_: None)
+    monkeypatch.setattr(harness, "score_predictions", lambda *args, **kwargs: {"mse_ratio_vs_ADD": 1.0})
+    monkeypatch.setattr(harness, "get_peak_ram_mb", lambda: 10.0)
+    monkeypatch.setattr(harness, "FEWSHOT_KS", [0, 2])
+    monkeypatch.setattr(harness, "_deterministic_fewshot_splits", lambda records, k: [(records[:k], records[k:])])
+
+    def row(a, b, dev=False):
+        return {"context": "DEV" if dev else "SEALED", "is_dev": dev, "family": a,
+                "drug_a": a, "drug_b": b, "dose_a": 1.0, "dose_b": 1.0, "y": np.array([0.0])}
+
+    class Dataset:
+        n_genes = 1
+        matched = [row("A", "B", True), row("C", "D", True), row("A", "B"), row("C", "D"), row("A", "B")]
+        unmatched_dose = [row("A", "D")]
+
+    tick = 0.0
+
+    class Model:
+        def __init__(self, ds):
+            nonlocal tick
+            tick += 1.0
+            self.n = 1
+
+        def fit(self, records):
+            nonlocal tick
+            tick += 2.0
+
+        def adapt(self, records):
+            nonlocal tick
+            tick += 3.0
+            self.n += len(records)
+
+        def predict(self, records):
+            nonlocal tick
+            tick += 4.0
+            assert all("y" not in r for r in records)
+            return np.zeros((len(records), 1))
+
+        def footprint(self):
+            return {"n_params": self.n, "raw_bytes": 8 * self.n, "gzip_bytes": 8 * self.n}
+
+    monkeypatch.setattr(harness.time, "process_time", lambda: tick)
+    result = harness.evaluate_entrant("FIXTURE", Model, Dataset(), split="sealed")
+    validate_numerical_environment(result["numerical_environment"])
+    fp = result["footprint"]
+    assert fp["construct_cpu_s"] == 8.0
+    assert fp["fit_cpu_s"] == 16.0
+    assert fp["adapt_cpu_s"] == 3.0
+    assert fp["infer_cpu_s"] == 36.0
+    assert fp["infer_pairs"] == 14
+    assert fp["total_cpu_s"] == 71.0  # includes the two pair-order checks
+    assert (fp["n_params"], fp["raw_bytes"], fp["gzip_bytes"]) == (3, 24, 24)
+    monkeypatch.setattr(harness, "CAP_CPU_S", 2.0)
+    with pytest.raises(RuntimeError, match="compute cap exceeded"):
+        harness.evaluate_entrant("FIXTURE", Model, Dataset(), split="sealed")
+
+
 def test_dataset_hash_mismatch_rejected(tmp_path):
     sb = _load_module("gb_score_blind_hash", ROOT / "tracks/growth-blind/score_blind.py")
     ns = _load_module("nm_scorer_hash", ROOT / "tracks/norman-expression/scorer.py")
@@ -190,11 +277,11 @@ def test_norman_rejects_impossible_pair_indices_and_bad_semver():
 
 def test_combined_qualification_fields_and_counterexamples():
     board = json.loads((ROOT / "tracks/combined_leaderboard.json").read_text(encoding="utf-8"))
-    by_name = {r["model"]: r for r in board["eligible"]}
+    by_name = {r["model"]: r for r in board["eligible"] + board["unqualified"]}
     assert by_name["Opal v2"]["qualification_status"] == "qualified_legacy_symmetry"
     assert by_name["Opal v2"]["growth_zeroshot_geom_ratio"] < 1.0
     assert by_name["MAX_ABS"]["growth_zeroshot_geom_ratio"] > 1.0
-    assert by_name["ADD"]["qualification_status"] == "grandfathered_baseline"
+    assert by_name["ADD"]["qualification_status"] == "below_emeraldbay_floor"
 
 
 def _stub_missing_rdkit():

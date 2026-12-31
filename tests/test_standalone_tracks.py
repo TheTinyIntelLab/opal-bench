@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
 import hashlib
 import json
+import runpy
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -61,6 +63,23 @@ def test_norman_leaderboard_and_ledger_match_frozen_receipts():
     assert leaderboard["holdout"][0]["name"] == "OPAL_V2_NORMAN"
 
 
+def test_emeraldbay_floor_uses_unrounded_zero_and_positive_correlation(tmp_path, monkeypatch):
+    load_rows = runpy.run_path(str(EMERALDBAY / "build_leaderboard.py"))["load_rows"]
+    monkeypatch.setitem(load_rows.__globals__, "RECEIPT_DIR", tmp_path)
+    for entrant in ("ZERO", "SINGLES_RIDGE"):
+        for split in ("dev", "sealed"):
+            shutil.copyfile(EMERALDBAY / "receipts" / f"{entrant}__{split}.json",
+                            tmp_path / f"{entrant}__{split}.json")
+    path = tmp_path / "SINGLES_RIDGE__sealed.json"
+    candidate = read_json(path)
+    zero = read_json(tmp_path / "ZERO__sealed.json")["emeraldbay_chem_score"]
+    candidate["emeraldbay_chem_score"] = zero + 1e-7
+    for correlation, expected in [(0.0, "below_emeraldbay_floor"), (1e-7, "qualified")]:
+        candidate["track_A_unseen_context"]["k=0"]["pearson_delta"] = correlation
+        path.write_text(json.dumps(candidate), encoding="utf-8")
+        assert load_rows()[0]["qualification_status"] == expected
+
+
 def test_emeraldbay_leaderboard_and_ledger_match_frozen_receipts(tmp_path):
     subprocess.run(
         [sys.executable, str(EMERALDBAY / "build_leaderboard.py"), "--check"],
@@ -78,7 +97,14 @@ def test_emeraldbay_leaderboard_and_ledger_match_frozen_receipts(tmp_path):
     rows = read_json(EMERALDBAY / "leaderboard.json")["sealed"]
     assert len(rows) == 13
     names = set()
+    zero = next(row["sealed_score"] for row in rows if row["entrant"] == "ZERO")
+    assert {row["entrant"] for row in rows if row["qualification_status"] == "below_emeraldbay_floor"} == {
+        "ADD", "BLISS_EXPR", "MAX_ABS", "MID", "ZERO",
+    }
     for row in rows:
+        assert (row["qualification_status"] == "qualified") == (
+            row["sealed_score"] > zero and row["track_A_k0_pearson_delta"] > 0
+        )
         for mode in ("dev", "sealed"):
             path = EMERALDBAY / row[f"{mode}_receipt"]
             names.add(path.name)

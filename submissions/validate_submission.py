@@ -10,6 +10,7 @@ from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from typing import Literal, TypedDict
 
 from jsonschema import Draft202012Validator
 import pandas as pd
@@ -29,11 +30,25 @@ TRACK_ASSETS = {
 RESTRICTIVE_LICENCE = {"CC-BY-NC", "CC-BY-ND", "LicenseRef-", "PolyForm-Noncommercial"}
 
 
+class ValidationResult(TypedDict):
+    mechanical_status: Literal["passed"]
+    external_asset_provenance: Literal["not_applicable", "pending_review"]
+
+
 def validate_schema(name, instance, root=ROOT):
     validator = Draft202012Validator(read_json(root / "schemas" / f"{name}.schema.json"))
     error = next(validator.iter_errors(instance), None)
     if error:
         raise ValueError(f"{name} {error.json_path}: {error.message}")
+
+
+def validate_numerical_environment(record, root=ROOT):
+    """Check a receipt's numerical-environment record against the receipt schema definition."""
+    definitions = read_json(root / "schemas" / "receipt.schema.json")["$defs"]
+    validator = Draft202012Validator({"$defs": definitions, "$ref": "#/$defs/numerical_environment"})
+    error = next(validator.iter_errors(record), None)
+    if error:
+        raise ValueError(f"numerical_environment {error.json_path}: {error.message}")
 
 
 def spdx(expression, *, data=False):
@@ -125,7 +140,7 @@ def is_link(path):
     return path.is_symlink() or getattr(path, "is_junction", lambda: False)()
 
 
-def validate(directory, *, root=ROOT, assets=None, smoke=True):
+def validate(directory, *, root=ROOT, assets=None, smoke=True) -> ValidationResult:
     directory = directory.absolute()
     require(directory.is_dir() and not is_link(directory), f"Invalid submission directory: {directory}")
     manifest_path = directory / "submission.json"
@@ -207,7 +222,10 @@ def validate(directory, *, root=ROOT, assets=None, smoke=True):
         # Separate interpreter and disposable working directory. Reviewed code is still trusted code.
         environment_keys = ("SYSTEMROOT", "WINDIR", "PATH", "APPDATA", "LOCALAPPDATA", "USERPROFILE", "HOME")
         env = {key: os.environ[key] for key in environment_keys if key in os.environ}
-        env.update({key: "1" for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")})
+        env.update({key: "1" for key in (
+            "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+            "BLIS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS",
+        )})
         with TemporaryDirectory() as sandbox:
             env.update(TEMP=sandbox, TMP=sandbox, TMPDIR=sandbox)
             worker = Path(__file__).with_name("_smoke_adapter.py")
@@ -218,6 +236,11 @@ def validate(directory, *, root=ROOT, assets=None, smoke=True):
             )
         require(result.returncode == 0, f"Synthetic adapter failed: {result.stderr.strip()}")
 
+    return {
+        "mechanical_status": "passed",
+        "external_asset_provenance": "pending_review" if asset_names else "not_applicable",
+    }
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -226,10 +249,10 @@ def main():
     parser.add_argument("--static-only", action="store_true", help="validate without loading adapter code")
     args = parser.parse_args()
     try:
-        validate(args.directory, assets=args.assets, smoke=not args.static_only)
+        result = validate(args.directory, assets=args.assets, smoke=not args.static_only)
     except (ValueError, OSError, SyntaxError, subprocess.TimeoutExpired) as exc:
         parser.exit(1, f"{exc}\n")
-    print("Submission validation passed.")
+    print(json.dumps(result))
 
 
 if __name__ == "__main__":

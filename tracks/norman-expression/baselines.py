@@ -13,6 +13,8 @@ import os
 from pathlib import Path
 import numpy as np
 
+from opal_bench.pair_rules import max_abs
+
 
 def _npz_footprint(arrays: dict, n_params: int) -> dict:
     buf = io.BytesIO()
@@ -84,7 +86,7 @@ class MaxAbsBaseline:
     def predict(self, pairs):
         sa = self.singles[pairs[:, 0]]
         sb = self.singles[pairs[:, 1]]
-        return np.where(np.abs(sa) >= np.abs(sb), sa, sb)
+        return max_abs(sa, sb)
     def footprint(self):
         return {"n_params": 0, "raw_bytes": 0, "gzip_bytes": 0}
 

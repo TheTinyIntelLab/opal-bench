@@ -7,6 +7,10 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
+
+from tracks import build_combined_leaderboard as combined
+
 
 ROOT = Path(__file__).resolve().parents[1]
 TRACKS = ROOT / "tracks"
@@ -76,7 +80,16 @@ def test_eligible_combined_scores_recompute_from_track_leaderboards():
         "ADD": ("ADD", "ADD", "ADD"),
         "ZERO": ("ZERO", "ZERO", "ZERO"),
     }
-    assert {row["model"] for row in board["eligible"]} == expected_ids.keys()
+    assert {row["model"] for row in board["eligible"]} == {"Opal v2", "Opal v1", "Singles-ridge"}
+    assert {row["model"] for row in board["unqualified"]} == {"MID", "MAX_ABS", "ADD", "ZERO"}
+    for row in board["unqualified"]:
+        growth_id, norman_id, emeraldbay_id = expected_ids[row["model"]]
+        assert tuple(row["entrant_ids"].values()) == expected_ids[row["model"]]
+        g, n, e = growth_scores[growth_id], norman_scores[norman_id], emeraldbay_scores[emeraldbay_id]
+        assert tuple(row["track_scores"].values()) == (g, n, e)
+        assert row["comparison_score"] == (g * n * e) ** (1 / 3)
+        assert row["combined_score"] is None and row["rank"] is None
+        assert row["qualification_status"] == "below_emeraldbay_floor"
     assert board["eligible"][0]["model"] == "Opal v2"
     for rank, row in enumerate(board["eligible"], start=1):
         growth_id, norman_id, emeraldbay_id = expected_ids[row["model"]]
@@ -101,6 +114,35 @@ def test_eligible_combined_scores_recompute_from_track_leaderboards():
     assert historical["growth_protocol"] == "historical_post_hoc"
     assert historical["combined_score"] is None
     assert historical["rank"] is None
+
+
+@pytest.mark.parametrize(("norman_score", "score_all", "expected"), [
+    (100.0, 100.0, "eligible"),
+    (99.9999, 100.0, "unqualified"),
+    (100.0, 99.9999, "unqualified"),
+])
+def test_combined_norman_floor(monkeypatch, norman_score, score_all, expected):
+    def with_candidate(path):
+        board = read_json(path)
+        track = path.parent.name
+        if track == "growth-blind":
+            board["sealed"].append({
+                "name": "candidate", "growth_blind_score": 110.0, "zeroshot_k0_ratio": 1.0,
+            })
+        elif track == "norman-expression":
+            board["holdout"].append({
+                "name": "candidate", "holdout_fewshot": {
+                    "norman_score": norman_score, "score_all": score_all, "score_de20": 100.0,
+                },
+            })
+        elif track == "emeraldbay-chem":
+            board["sealed"].append({
+                "entrant": "candidate", "sealed_score": 210.0, "qualification_status": "qualified",
+            })
+        return board
+
+    monkeypatch.setattr(combined, "read_json", with_candidate)
+    assert any(row["model"] == "candidate" for row in combined.build_leaderboard()[expected])
 
 
 def test_ineligible_models_render_a_dash():

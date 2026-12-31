@@ -93,8 +93,10 @@ def build_leaderboard():
 
     gb_rows = {row["name"]: row for row in growth_blind["sealed"]}
     gb_scores = {k: r["growth_blind_score"] for k, r in gb_rows.items()}
-    norman_scores = {row["name"]: row["holdout_fewshot"]["norman_score"] for row in norman["holdout"]}
-    eb_scores = {row["entrant"]: row["sealed_score"] for row in emeraldbay["sealed"]}
+    norman_rows = {row["name"]: row["holdout_fewshot"] for row in norman["holdout"]}
+    norman_scores = {name: metrics["norman_score"] for name, metrics in norman_rows.items()}
+    eb_rows = {row["entrant"]: row for row in emeraldbay["sealed"]}
+    eb_scores = {name: row["sealed_score"] for name, row in eb_rows.items()}
 
     indices = (gb_scores, norman_scores, eb_scores)
     aliases = tuple(
@@ -117,36 +119,53 @@ def build_leaderboard():
                 "growth_symmetry_max_diff": None,
                 "qualification_status": "incomplete",
                 "combined_score": None,
+                "comparison_score": None,
+                "emeraldbay_qualification_status": None,
             })
             if row["entrant_ids"][track] is not None:
                 raise ValueError(f"Duplicate {track} entrant mapping for {model}: {source_id}")
             row["entrant_ids"][track] = source_id
             row["track_scores"][track] = score
+            if track == "emeraldbay-chem":
+                row["emeraldbay_qualification_status"] = eb_rows[source_id]["qualification_status"]
             if track == "growth":
                 row["growth_protocol"] = "sealed_blind"
                 row["growth_zeroshot_geom_ratio"] = gb_rows[source_id].get("zeroshot_k0_ratio")
                 row["growth_symmetry_max_diff"] = gb_rows[source_id].get("symmetry_max_diff")
 
     grandfathered = {"ADD", "MID", "MAX_ABS", "ZERO", "Singles-ridge", "Opal v1"}
-    eligible, incomplete = [], []
+    eligible, unqualified, incomplete = [], [], []
     for row in entrants.values():
         g, n, e = row["track_scores"].values()
-        if all(v is not None for v in (g, n, e)):
-            row["combined_score"] = (g * n * e) ** (1 / 3)
-            k0 = row["growth_zeroshot_geom_ratio"]
-            if row["model"] in grandfathered:
-                row["qualification_status"] = "grandfathered_baseline"
-            elif k0 is not None and k0 <= 1.0 and n > 100.0 and e > 208.3067:
-                row["qualification_status"] = "qualified_legacy_symmetry" if (row["growth_symmetry_max_diff"] or 0.0) > 1e-10 else "qualified"
-            else:
-                row["qualification_status"] = "below_prospective_floor"
-            eligible.append(row)
-        else:
+        if None in (g, n, e):
             incomplete.append(row)
+            continue
+
+        score = (g * n * e) ** (1 / 3)
+        k0 = row["growth_zeroshot_geom_ratio"]
+        if row["emeraldbay_qualification_status"] != "qualified":
+            row["qualification_status"] = "below_emeraldbay_floor"
+        elif row["model"] in grandfathered:
+            row["qualification_status"] = "grandfathered_baseline"
+        elif k0 is not None and k0 <= 1.0 and all(
+            norman_rows[row["entrant_ids"]["norman-expression"]][metric] >= 100.0
+            for metric in ("norman_score", "score_all", "score_de20")
+        ):
+            row["qualification_status"] = "qualified_legacy_symmetry" if (row["growth_symmetry_max_diff"] or 0.0) > 1e-10 else "qualified"
+        else:
+            row["qualification_status"] = "below_prospective_floor"
+
+        if row["qualification_status"].startswith("below_"):
+            row["comparison_score"] = score
+            unqualified.append(row)
+        else:
+            row["combined_score"] = score
+            eligible.append(row)
 
     eligible.sort(key=lambda row: (-row["combined_score"], row["model"]))
     for rank, row in enumerate(eligible, start=1):
         row["rank"] = rank
+    unqualified.sort(key=lambda row: (-row["comparison_score"], row["model"]))
     incomplete.sort(key=lambda row: row["model"])
 
     hist_g = historical_growth(provenance)
@@ -173,11 +192,13 @@ def build_leaderboard():
     return {
         "benchmark": "Opal-Bench",
         "spec_sha256": spec["sha256"],
+        "qualification_amendment": "V2_1_ERRATA.md#emeraldbay-qualification",
         "growth_source": "tracks/growth-blind/leaderboard.json",
         "growth_preregistration_sha256": growth_blind["preregistration_sha256"],
         "caveat": CAVEAT,
         "historical_growth_provenance": provenance,
         "eligible": eligible,
+        "unqualified": unqualified,
         "historical": historical,
         "ineligible": incomplete,
     }
@@ -187,18 +208,19 @@ def format_score(score):
     return "—" if score is None else f"{score:.3f}"
 
 
-def render_table(rows, *, historical=False):
+def render_table(rows, *, historical=False, unqualified=False):
     names = {
         "sealed_blind": "sealed blind",
         "registered": "registered",
         "post_hoc": "post-hoc",
         "historical_post_hoc": "historical post-hoc",
     }
-    extra = " Historical comparison |" if historical else ""
+    extra = " Historical comparison |" if historical else (" Unranked comparison |" if unqualified else "")
+    status_col = "" if historical else " Qualification |"
     g_col = "Growth score" if historical else "growth-blind"
     lines = [
-        f"| Rank | Entrant | {g_col} | norman-expression | emeraldbay-chem | Combined |{extra} Growth protocol |",
-        "| ---: | --- | ---: | ---: | ---: | ---: |" + (" ---: |" if historical else "") + " --- |",
+        f"| Rank | Entrant | {g_col} | norman-expression | emeraldbay-chem | Combined |{extra} Growth protocol |{status_col}",
+        "| ---: | --- | ---: | ---: | ---: | ---: |" + (" ---: |" if extra else "") + " --- |" + (" --- |" if status_col else ""),
     ]
     for row in rows:
         cells = [str(row["rank"] or "—"), row["model"]]
@@ -206,7 +228,11 @@ def render_table(rows, *, historical=False):
         cells.append(format_score(row["combined_score"]))
         if historical:
             cells.append(format_score(row["historical_combined_score"]))
+        if unqualified:
+            cells.append(format_score(row["comparison_score"]))
         cells.append(names.get(row["growth_protocol"], "—"))
+        if not historical:
+            cells.append(row["qualification_status"])
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -217,6 +243,11 @@ def render_summary(board):
         "**Retrospective suite-level leaderboard (descriptive point ranks; architecture-exposed growth refit)**",
         render_table(board["eligible"]),
         BLIND_GROWTH_NOTE,
+        "**Complete entries below the qualification floor**",
+        "v2.1 requires the EmeraldBay component to beat ZERO with positive Track A k = 0 Pearson delta correlation. "
+        "The unranked comparisons retain the same geometric mean. "
+        "[v2.0.0 combined board](https://github.com/TheTinyIntelLab/opal-bench/blob/v2.0.0/tracks/combined_leaderboard.md)",
+        render_table(board["unqualified"], unqualified=True),
         "**Historical post-hoc growth reference (unranked)**",
         render_table(board["historical"], historical=True),
         V2_HIST_NOTE,

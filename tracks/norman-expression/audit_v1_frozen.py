@@ -4,6 +4,11 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+
+from opal_bench.numerical_env import pin_threads
+
+pin_threads()
+
 import numpy as np
 
 TRACK_DIR = Path(__file__).resolve().parent

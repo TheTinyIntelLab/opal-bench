@@ -9,9 +9,9 @@ training set (12 open-licence screens) and scores the 4 sealed holdout screens
 
 from __future__ import annotations
 
-import os
-for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "BLIS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
-    os.environ.setdefault(_v, "1")
+from opal_bench.numerical_env import pin_threads, record as numerical_environment
+
+pin_threads()
 
 import argparse
 from datetime import datetime, timedelta, timezone
@@ -24,6 +24,8 @@ import time
 import tracemalloc
 import numpy as np
 import pandas as pd
+
+from opal_bench.pair_rules import max_abs
 
 TRACK_DIR = Path(__file__).resolve().parent
 ROOT = TRACK_DIR.parents[1]
@@ -519,6 +521,8 @@ def score_entrant(name: str, spec: str, predict_for_screen, screens: dict[str, p
         "zeroshot_k0_ratio": per_k_ratio["0"],
         "per_k_ratio": per_k_ratio,
         "per_screen": per_screen,
+        # Additive record; receipts frozen before v2.1 have no numerical_environment field.
+        "numerical_environment": numerical_environment(),
     }
 
 
@@ -651,9 +655,8 @@ def main() -> None:
         ("ADD", "sa + sb (+ k-shot ridge)", lambda d: d["ADD"].to_numpy(dtype=np.float64)),
         ("MID", "lo + 0.5*hi (+ k-shot ridge)", lambda d: d["MID"].to_numpy(dtype=np.float64)),
         ("MIN", "min(sa, sb) (+ k-shot ridge)", lambda d: d["MIN"].to_numpy(dtype=np.float64)),
-        ("MAX_ABS", "sa if |sa|>=|sb| else sb (+ k-shot ridge)",
-         lambda d: np.where(np.abs(d["sa"].to_numpy(dtype=np.float64)) >= np.abs(d["sb"].to_numpy(dtype=np.float64)),
-                            d["sa"].to_numpy(dtype=np.float64), d["sb"].to_numpy(dtype=np.float64))),
+        ("MAX_ABS", "larger absolute single, average exact ties (+ k-shot ridge)",
+         lambda d: max_abs(d["sa"].to_numpy(dtype=np.float64), d["sb"].to_numpy(dtype=np.float64))),
     ]
     for rname, rspec, rfn in rule_specs:
         save_receipt(score_entrant(

@@ -228,7 +228,7 @@ The seen-gene regimes use the full DEV fit. Full LOCO is the separate leave-one-
 
 Against ADD use the registered Track A k=0 rule: ratio at most 0.900 and upper 95% bound below 1. Against ZERO or another entrant, require a paired cell-line interval on the MSE difference excluding zero and inspect Tracks B/C/D separately. Marginal ADD intervals alone cannot test that comparison.
 
-EmeraldBay records Track A fit CPU and an inference latency in ms/pair. The receipt has no total inference CPU time.
+The table below uses frozen v2.0.0 resources: Track A fit, Track A k=0 inference, and first fitted state before adaptation. See [v2.1 errata](V2_1_ERRATA.md#emeraldbay-resource-measurements) for both scopes and all measured values.
 
 | Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

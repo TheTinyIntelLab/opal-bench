@@ -15,8 +15,8 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tracks.governance import (
-    ROOT, STATUSES, TRACKS, check_or_write, published_score, read_json, receipt_paths,
-    require, sha256,
+    ROOT, STATUSES, TRACKS, V21_REPLAYS, check_or_write, published_score, read_json, receipt_paths,
+    require, sha256, verified_replay_score,
 )
 
 ARCHIVE = "leaderboard/external-receipts.zip"
@@ -207,15 +207,36 @@ def standalone_events(root, track):
 
 
 def build(root=ROOT):
+    replay_path = root / V21_REPLAYS
+    replay_digest = sha256(replay_path)
+    evidence = read_json(replay_path)
+    combined = read_json(root / "tracks/combined_leaderboard.json")
+    emerald = read_json(root / "tracks/emeraldbay-chem/leaderboard.json")
     tracks = {}
     for track, status in STATUSES.items():
         rows = legacy_events(root) if track == "growth" else standalone_events(root, track)
+        for index, replay in enumerate(evidence["replays"]):
+            if replay["track"] == track and replay["split"] != "dev":
+                rows.append(event(
+                    replay["entrant"], "v2.1 monitoring replay", V21_REPLAYS, replay_digest,
+                    timestamp=replay["timestamp_ist"], evaluator=replay["purpose"],
+                    score=verified_replay_score(replay), metric=SCORE_FIELDS[track], selector=f"replays/{index}",
+                ))
         rows.sort(key=lambda row: (row["timestamp_ist"] or "", row["phase"], row["entrant"]))
         tracks[track] = {
             "status": status, "recorded_attempt_count": len(rows),
             "evaluation_count": sum(row["status"] != "failed" for row in rows), "evaluations": rows,
         }
-    return {"$comment": "SPDX-License-Identifier: GPL-3.0-only", "schema_version": "1.0.0", "tracks": tracks}
+    return {
+        "$comment": "SPDX-License-Identifier: GPL-3.0-only", "schema_version": "1.0.0", "tracks": tracks,
+        "v2_1_qualification": {
+            "errata": "tracks/V2_1_ERRATA.md#emeraldbay-qualification",
+            "previous": evidence["v2_0_0_qualification"],
+            "emeraldbay-chem": {row["entrant"]: row["qualification_status"] for row in emerald["sealed"]},
+            "combined": {row["model"]: row["qualification_status"]
+                         for row in combined["eligible"] + combined["unqualified"]},
+        },
+    }
 
 
 def render(payload):
@@ -229,7 +250,11 @@ def render(payload):
         "the historical post-hoc overall figure are in the JSON. The EmeraldBay promotion ledger "
         "records two superseded hashes whose original bytes are unavailable. Its final confirmation "
         "and 12 baseline receipts remain available. Legacy archive member paths use `::`.", "",
-        "[Machine-readable ledger](SPENT_HOLDOUT_LEDGER.json) · [Release policy](../VERSIONING.md)", "",
+        "The v2.1 monitoring replays are additional attempts. Their scores and resources are linked by "
+        "record selector in the JSON. DEV replays are in the evidence and are outside the holdout counts. "
+        "The qualification review uses frozen scores and adds no evaluations.", "",
+        "[Machine-readable ledger](SPENT_HOLDOUT_LEDGER.json) · [Replay evidence](v2_1_replays.json) · "
+        "[v2.1 errata](V2_1_ERRATA.md) · [Release policy](../VERSIONING.md)", "",
     ]
     for track, data in payload["tracks"].items():
         lines.extend([

@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 import pytest
 
 from submissions.validate_submission import check_training, validate, validate_schema
+from tools import audit_benchmark
 from tools.audit_benchmark import audit, audit_receipts, audit_splits, verify_hash
 from tracks.governance import ROOT, SPLITS, TRACKS, frozen_footprint, read_json, sha256
 
@@ -35,6 +36,74 @@ def update_file(directory, manifest, name):
 
 def test_benchmark_audit():
     audit()
+
+
+def test_benchmark_audit_escapes_status_keys(monkeypatch, capsys):
+    result = {"mechanical_status": "passed", "external_asset_provenance": "not_applicable"}
+    monkeypatch.setattr(sys, "argv", ["audit_benchmark"])
+    monkeypatch.setattr(audit_benchmark, "audit", lambda *, assets: {
+        "submissions/caf\u00e9": result,
+        "submissions/control\n\t\u001b\u2028": result,
+    })
+
+    assert audit_benchmark.main() == 0
+    output = capsys.readouterr()
+    assert not output.err
+    assert output.out.splitlines()[:2] == [
+        f"submissions/caf\u00e9 {json.dumps(result)}",
+        rf"submissions/control\n\t\x1b\u2028 {json.dumps(result)}",
+    ]
+
+
+def test_audit_log_labels_escape_only_runner_commands():
+    assert audit_benchmark.log_label("submissions/entry #2") == "submissions/entry #2"
+    assert audit_benchmark.log_label("submissions/a##[error]b") == r"submissions/a##\[error]b"
+    assert audit_benchmark.log_label("::warning::x") == r"\::warning::x"
+    for name in ("submissions/a##[group]b", "::error::x", "submissions/caf\u00e9"):
+        label = audit_benchmark.log_label(name)
+        assert "##[" not in label and not label.lstrip().startswith("::")
+
+
+def test_audit_prints_a_visible_status_for_command_like_folders(monkeypatch, capsys):
+    result = {"mechanical_status": "passed", "external_asset_provenance": "not_applicable"}
+    monkeypatch.setattr(sys, "argv", ["audit_benchmark"])
+    monkeypatch.setattr(audit_benchmark, "audit", lambda *, assets: {
+        "submissions/entry #2": result,
+        "submissions/x##[endgroup]": result,
+    })
+    assert audit_benchmark.main() == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[:2] == [
+        f"submissions/entry #2 {json.dumps(result)}",
+        rf"submissions/x##\[endgroup] {json.dumps(result)}",
+    ]
+
+
+def test_audit_rejects_replay_latency_that_disagrees_with_cpu_time(monkeypatch):
+    evidence_path = ROOT / audit_benchmark.V21_REPLAYS
+    evidence = read_json(evidence_path)
+    replay = next(row for row in evidence["replays"] if row["track"] == "emeraldbay-chem"
+                  and row["entrant"] == "SINGLES_RIDGE" and row["split"] == "sealed")
+    replay["footprint_after"]["infer_ms_per_pair"] = 1000000
+    monkeypatch.setattr(audit_benchmark, "read_json", lambda path: evidence if path == evidence_path else read_json(path))
+    with pytest.raises(ValueError, match="Replay latency disagrees"):
+        audit_benchmark.audit_replays(ROOT)
+
+
+@pytest.mark.parametrize(("entrant", "field", "value", "message"), [
+    ("ADD", "score_after", "bad score", "Invalid replay score"),
+    ("ADD", "score_after", 101.0, "Replay headline delta mismatch"),
+    ("MAX_ABS", "prediction_hashes_after", {"A_k0": "0" * 64}, "MAX_ABS replay predictions mismatch"),
+])
+def test_audit_rejects_inconsistent_replays(monkeypatch, entrant, field, value, message):
+    evidence_path = ROOT / audit_benchmark.V21_REPLAYS
+    evidence = read_json(evidence_path)
+    replay = next(row for row in evidence["replays"] if row["track"] == "emeraldbay-chem"
+                  and row["entrant"] == entrant)
+    replay[field] = value
+    monkeypatch.setattr(audit_benchmark, "read_json", lambda path: evidence if path == evidence_path else read_json(path))
+    with pytest.raises(ValueError, match=message):
+        audit_benchmark.audit_replays(ROOT)
 
 
 def test_schemas_and_receipt_backed_summary():
@@ -131,7 +200,9 @@ def test_assets_cannot_be_bundled_and_hashes_must_match(submission, tmp_path):
         dict(name=asset.name, source="test fixture", license="CC-BY-4.0", sha256=sha256(asset))
     ]
     write_json(directory / "submission.json", manifest)
-    validate(directory, assets=tmp_path, smoke=False)
+    assert validate(directory, assets=tmp_path, smoke=False) == {
+        "mechanical_status": "passed", "external_asset_provenance": "pending_review",
+    }
     with pytest.raises(ValueError, match="Provide --assets"):
         validate(directory, smoke=False)
     asset.write_text("source,value\nclean,2\n", encoding="utf-8")
@@ -140,6 +211,20 @@ def test_assets_cannot_be_bundled_and_hashes_must_match(submission, tmp_path):
     shutil.copyfile(asset, directory / asset.name)
     with pytest.raises(ValueError, match="Only code"):
         validate(directory, assets=tmp_path, smoke=False)
+
+
+def test_asset_provenance_requires_review_even_for_a_mechanical_pass(submission, tmp_path):
+    directory, manifest = submission
+    assert validate(directory, smoke=False)["external_asset_provenance"] == "not_applicable"
+    asset = tmp_path / "weights.bin"
+    asset.write_bytes(b"\x00\xff")
+    manifest["external_assets"] = [
+        dict(name=asset.name, source="test fixture", license="CC-BY-4.0", sha256=sha256(asset))
+    ]
+    write_json(directory / "submission.json", manifest)
+    assert validate(directory, assets=tmp_path, smoke=False) == {
+        "mechanical_status": "passed", "external_asset_provenance": "pending_review",
+    }
 
 
 def test_tampered_sha_and_invalid_spdx(submission):
@@ -305,7 +390,8 @@ def test_spent_ledger_exposes_missing_receipts():
     missing = [r for r in chem if r["status"] == "superseded-receipt-unavailable"]
     assert len(missing) == 14 and all(r["receipt_path"] is None for r in missing)
     assert sum(1 for r in missing if r["receipt_sha256"] is not None) == 2
-    assert len(chem) == 27
+    assert len(chem) == 40
+    assert sum(row["phase"] == "v2.1 monitoring replay" for row in chem) == 13
 
 
 @pytest.mark.parametrize("script", ["build_spent_ledger.py", "build_benchmark_report.py"])

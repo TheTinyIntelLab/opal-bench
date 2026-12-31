@@ -22,18 +22,13 @@ Published splits, preregistrations, data hashes, released scores and receipt byt
 | `growth` | retired-spent | Published historical registered, supplemental, corrected and post-hoc evaluation rounds have reused its holdouts. |
 | `growth-blind` | monitoring | Four open-licence screens and outcomes are public. The stage preserves the original one-pass receipts and records prior architecture exposure. |
 | `norman-expression` | monitoring | The GEO outcome source and the locked split are public. Its one-context transfer breakdown remains useful for replication. |
-| `emeraldbay-chem` | retired-threshold-reached | 27 recorded sealed evaluations, including the 12 historical baseline evaluations overwritten after the seeding correction, exceed the 20-evaluation threshold. Frozen results remain available for historical replay. |
+| `emeraldbay-chem` | retired-threshold-reached | The 27 original sealed evaluations, including 12 baseline evaluations overwritten after the seeding correction, exceeded the 20-evaluation threshold. v2.1 adds 13 sealed monitoring replays. |
 
 The [public ledger](tracks/SPENT_HOLDOUT_LEDGER.md) records known attempts, missing original receipt bytes and available hash links. Historical tables stay at their released tag or recorded Git object. Reproduce public tables from the archived receipts. Replaying model inference also requires the exact dependency set and any separately supplied data and weights. Keep box-only historical inputs local.
 
-## Deferred to v2.1
+## v2.1 protocol amendments
 
-None of the following changes is included in Opal-Bench v2.0.0. They remain deferred to v2.1 because applying them could change published scores, resource measurements, or eligibility. Published results and frozen receipts remain unchanged.
-
-- **EmeraldBay qualification floor:** `ZERO` scores 208.31 against the weak `ADD = 100` anchor, so a model with no predictive signal can pass the numerical floor. In v2.1, future entrants should have to beat `ZERO` (`> 208.31`) with positive Pearson delta correlation. Changing the anchor or the floor now would alter the published EmeraldBay scoring basis.
-- **EmeraldBay resource measurements:** Inference timing covers only Track A zero-shot predictions, the overall CPU cap uses elapsed wall time, and the footprint is measured on the first fitted model before adaptation. v2.1 should record separate CPU times for construction, fitting, adaptation, and inference, include adaptation-specific state in the footprint, and enforce CPU caps using process CPU accounting. The limited scope of existing measurements is documented; recomputing them would require new evaluation runs and could change published resource comparisons.
-- **External-asset provenance:** Automated validation is mechanical. Unsupported external asset formats and unrecognized licence terms still require manual provenance and licence review. v2.1 should represent unresolved provenance as a separate qualification state and prevent a static validation pass from being treated as licence approval. Applying a new qualification rule could change the eligibility of published entries.
-- **MAX_ABS tie-breaking:** Growth and Norman choose the first input when opposite-signed values have equal magnitude, while EmeraldBay breaks these ties symmetrically. A single symmetric rule is deferred to v2.1 because applying it now could change published `MAX_ABS` scores.
+The [v2.1 errata](tracks/V2_1_ERRATA.md) records the EmeraldBay listing floor, shared MAX_ABS tie rule, EmeraldBay resource measurement changes, separate external-asset provenance status, numerical-thread pinning, additive receipt environment records, and the EmeraldBay replay-drift findings. Two score-moving EmeraldBay corrections remain pending a future release with a full re-score. The published version and all frozen scores and receipts remain accessible at [v2.0.0](https://github.com/TheTinyIntelLab/opal-bench/tree/v2.0.0). Replays are recorded in the public ledger under their own phases.
 
 ## Proposed future protocol work
 

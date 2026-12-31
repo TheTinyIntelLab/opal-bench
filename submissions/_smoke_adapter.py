@@ -7,6 +7,10 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 
+from opal_bench.numerical_env import pin_threads
+
+pin_threads()
+
 import numpy as np
 import pandas as pd
 
