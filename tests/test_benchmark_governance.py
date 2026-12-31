@@ -38,6 +38,23 @@ def test_benchmark_audit():
     audit()
 
 
+def test_benchmark_audit_escapes_status_keys(monkeypatch, capsys):
+    result = {"mechanical_status": "passed", "external_asset_provenance": "not_applicable"}
+    monkeypatch.setattr(sys, "argv", ["audit_benchmark"])
+    monkeypatch.setattr(audit_benchmark, "audit", lambda *, assets: {
+        "submissions/caf\u00e9": result,
+        "submissions/control\n\t\u001b\u2028": result,
+    })
+
+    assert audit_benchmark.main() == 0
+    output = capsys.readouterr()
+    assert not output.err
+    assert output.out.splitlines()[:2] == [
+        f"submissions/caf\u00e9 {json.dumps(result)}",
+        rf"submissions/control\n\t\x1b\u2028 {json.dumps(result)}",
+    ]
+
+
 @pytest.mark.parametrize(("entrant", "field", "value", "message"), [
     ("ADD", "score_after", "bad score", "Invalid replay score"),
     ("ADD", "score_after", 101.0, "Replay headline delta mismatch"),

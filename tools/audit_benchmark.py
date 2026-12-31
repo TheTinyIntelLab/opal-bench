@@ -320,7 +320,8 @@ def main():
         print(f"Benchmark audit failed: {exc}", file=sys.stderr)
         return 1
     for directory, result in results.items():
-        print(f"{directory} {json.dumps(result)}")
+        label = "".join(char if char.isprintable() else repr(char)[1:-1] for char in directory)
+        print(f"{label} {json.dumps(result)}")
     print("Benchmark mechanical audit passed. Historical exceptions are documented in BENCHMARK_SPEC.md.")
     return 0
 
