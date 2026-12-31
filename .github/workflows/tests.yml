@@ -22,6 +22,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Fetch historical growth receipts
+        run: git fetch --no-tags origin 89583b1149e4258bdab9894bb2144e1d645e98e6
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
