@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 import pytest
 
 from submissions.validate_submission import check_training, validate, validate_schema
+from tools import audit_benchmark
 from tools.audit_benchmark import audit, audit_receipts, audit_splits, verify_hash
 from tracks.governance import ROOT, SPLITS, TRACKS, frozen_footprint, read_json, sha256
 
@@ -35,6 +36,22 @@ def update_file(directory, manifest, name):
 
 def test_benchmark_audit():
     audit()
+
+
+@pytest.mark.parametrize(("entrant", "field", "value", "message"), [
+    ("ADD", "score_after", "bad score", "Invalid replay score"),
+    ("ADD", "score_after", 101.0, "Replay headline delta mismatch"),
+    ("MAX_ABS", "prediction_hashes_after", {"A_k0": "0" * 64}, "MAX_ABS replay predictions mismatch"),
+])
+def test_audit_rejects_inconsistent_replays(monkeypatch, entrant, field, value, message):
+    evidence_path = ROOT / audit_benchmark.V21_REPLAYS
+    evidence = read_json(evidence_path)
+    replay = next(row for row in evidence["replays"] if row["track"] == "emeraldbay-chem"
+                  and row["entrant"] == entrant)
+    replay[field] = value
+    monkeypatch.setattr(audit_benchmark, "read_json", lambda path: evidence if path == evidence_path else read_json(path))
+    with pytest.raises(ValueError, match=message):
+        audit_benchmark.audit_replays(ROOT)
 
 
 def test_schemas_and_receipt_backed_summary():

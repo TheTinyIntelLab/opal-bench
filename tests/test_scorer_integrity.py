@@ -135,9 +135,10 @@ def test_emeraldbay_outcome_isolation_and_calibration_deepcopy():
 def test_max_abs_opposite_ties_average_and_do_not_depend_on_input_order():
     from opal_bench.pair_rules import max_abs
 
-    a = np.array([-3.0, 4.0, -6.0, 2.0, 0.0, -5.0])
-    b = np.array([3.0, -4.0, -2.0, 5.0, 0.0, -5.0])
-    expected = np.array([0.0, 0.0, -6.0, 5.0, 0.0, -5.0])
+    tiny = np.nextafter(0.0, 1.0)
+    a = np.array([-3.0, 4.0, -6.0, 2.0, 0.0, -5.0, tiny, -tiny, tiny])
+    b = np.array([3.0, -4.0, -2.0, 5.0, 0.0, -5.0, tiny, -tiny, -tiny])
+    expected = np.array([0.0, 0.0, -6.0, 5.0, 0.0, -5.0, tiny, -tiny, 0.0])
     np.testing.assert_array_equal(max_abs(a, b), expected)
     np.testing.assert_array_equal(max_abs(b, a), expected)
 

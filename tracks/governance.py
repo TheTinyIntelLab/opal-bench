@@ -102,6 +102,18 @@ def frozen_footprint(track, receipt):
     return {**dict.fromkeys(FOOTPRINT_FIELDS), **result}
 
 
+def verified_replay_score(replay):
+    score = replay.get("score_after")
+    require(type(score) in (float, int) and 0 < score and math.isfinite(score),
+            f"Invalid replay score: {replay['frozen_receipt']}")
+    if replay["track"] == "emeraldbay-chem":
+        before = replay["score_before"]
+        reported = [change for change in replay["metric_changes"] if change[0] == "/emeraldbay_chem_score"]
+        expected = [] if score == before else [["/emeraldbay_chem_score", before, score]]
+        require(reported == expected, f"Replay headline delta mismatch: {replay['frozen_receipt']}")
+    return score
+
+
 def published_score(track, receipt):
     if track == "growth-blind":
         return receipt["growth_blind_score"]

@@ -15,7 +15,7 @@ from submissions.validate_submission import check_restricted, is_link, validate
 from tracks.build_spent_ledger import legacy_events
 from tracks.governance import (
     LEGACY_HOLDOUT_LABS, PREREG, ROOT, SPLITS, V21_REPLAYS, frozen_footprint, published_score,
-    read_json, receipt_paths, require, sha256, verify_measurements,
+    read_json, receipt_paths, require, sha256, verified_replay_score, verify_measurements,
 )
 
 # The handoff records original hashes. Pin the corresponding checkout files, including the v2.1 scorer amendments.
@@ -255,6 +255,7 @@ def audit_replays(root):
         before_score = (frozen["dev_fewshot"]["norman_score"] if track == "norman-expression"
                         and replay["split"] == "dev" else published_score(track, frozen))
         require(replay["score_before"] == before_score, f"Replay source score mismatch: {path}")
+        verified_replay_score(replay)
         if track == "emeraldbay-chem":
             measures = replay["footprint_after"]
             require(replay["footprint_before"] == frozen["footprint"]
@@ -274,6 +275,9 @@ def audit_replays(root):
                     f"Replay scope or scorer mismatch: {path}")
             require(replay["prediction_hashes_before"] == frozen["receipt_hashes"]["predictions_sha256"],
                     f"Replay source predictions mismatch: {path}")
+            if replay["entrant"] == "MAX_ABS":
+                require(replay["prediction_hashes_after"] == replay["prediction_hashes_before"],
+                        f"MAX_ABS replay predictions mismatch: {path}")
         if replay["entrant"] == "MAX_ABS":
             require(replay["score_before"] == replay["score_after"] and not replay["metric_changes"],
                     f"Unexpected MAX_ABS replay change: {path}")

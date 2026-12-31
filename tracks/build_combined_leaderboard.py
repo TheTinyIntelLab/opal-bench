@@ -93,7 +93,8 @@ def build_leaderboard():
 
     gb_rows = {row["name"]: row for row in growth_blind["sealed"]}
     gb_scores = {k: r["growth_blind_score"] for k, r in gb_rows.items()}
-    norman_scores = {row["name"]: row["holdout_fewshot"]["norman_score"] for row in norman["holdout"]}
+    norman_rows = {row["name"]: row["holdout_fewshot"] for row in norman["holdout"]}
+    norman_scores = {name: metrics["norman_score"] for name, metrics in norman_rows.items()}
     eb_rows = {row["entrant"]: row for row in emeraldbay["sealed"]}
     eb_scores = {name: row["sealed_score"] for name, row in eb_rows.items()}
 
@@ -146,7 +147,10 @@ def build_leaderboard():
             row["qualification_status"] = "below_emeraldbay_floor"
         elif row["model"] in grandfathered:
             row["qualification_status"] = "grandfathered_baseline"
-        elif k0 is not None and k0 <= 1.0 and n > 100.0:
+        elif k0 is not None and k0 <= 1.0 and all(
+            norman_rows[row["entrant_ids"]["norman-expression"]][metric] >= 100.0
+            for metric in ("norman_score", "score_all", "score_de20")
+        ):
             row["qualification_status"] = "qualified_legacy_symmetry" if (row["growth_symmetry_max_diff"] or 0.0) > 1e-10 else "qualified"
         else:
             row["qualification_status"] = "below_prospective_floor"

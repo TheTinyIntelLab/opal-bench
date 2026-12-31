@@ -16,7 +16,7 @@ if not __package__:
 
 from tracks.governance import (
     ROOT, STATUSES, TRACKS, V21_REPLAYS, check_or_write, published_score, read_json, receipt_paths,
-    require, sha256,
+    require, sha256, verified_replay_score,
 )
 
 ARCHIVE = "leaderboard/external-receipts.zip"
@@ -220,7 +220,7 @@ def build(root=ROOT):
                 rows.append(event(
                     replay["entrant"], "v2.1 monitoring replay", V21_REPLAYS, replay_digest,
                     timestamp=replay["timestamp_ist"], evaluator=replay["purpose"],
-                    score=replay["score_after"], metric=SCORE_FIELDS[track], selector=f"replays/{index}",
+                    score=verified_replay_score(replay), metric=SCORE_FIELDS[track], selector=f"replays/{index}",
                 ))
         rows.sort(key=lambda row: (row["timestamp_ist"] or "", row["phase"], row["entrant"]))
         tracks[track] = {

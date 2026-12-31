@@ -6,4 +6,5 @@ import numpy as np
 def max_abs(a, b):
     """Pick the larger magnitude, averaging exact ties elementwise."""
     abs_a, abs_b = np.abs(a), np.abs(b)
-    return np.where(abs_a == abs_b, 0.5 * a + 0.5 * b, np.where(abs_a > abs_b, a, b))
+    tied = np.where((a == b) & (np.signbit(a) == np.signbit(b)), a, 0.0)
+    return np.where(abs_a == abs_b, tied, np.where(abs_a > abs_b, a, b))
