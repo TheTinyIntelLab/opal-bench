@@ -154,21 +154,6 @@ def legacy_events(root):
                             evaluator="Historical post-hoc frontier round (provenance manifest fallback)")
                 row["published_overall_score"] = overall
                 rows.append(row)
-    if track == "emeraldbay-chem":
-        # RESEARCH_RECORD.md documents that all 12 baselines were originally scored before the SHA-256 seeding fix
-        # and then rescored, overwriting the original receipt files. Record those 12 historical attempts explicitly.
-        pre_fix_baselines = sorted(
-            read_json(p)["entrant"] for p in receipt_paths(root, track) if p not in linked
-        )
-        for bname in pre_fix_baselines:
-            rows.append(event(
-                bname, "sealed-pre-seeding-fix", None, None,
-                timestamp=None,
-                evaluator="emeraldbay-chem pre-seeding-fix run (documented in RESEARCH_RECORD.md; receipt overwritten)",
-                score=None, metric=SCORE_FIELDS[track],
-                status="superseded-receipt-unavailable",
-                selector="tracks/emeraldbay-chem/records/RESEARCH_RECORD.md",
-            ))
     return rows
 
 
@@ -203,6 +188,21 @@ def standalone_events(root, track):
                                   timestamp=receipt.get("timestamp_ist"), evaluator=attribution,
                                   score=published_score(track, receipt),
                                   metric=SCORE_FIELDS[track]))
+    if track == "emeraldbay-chem":
+        # RESEARCH_RECORD.md documents that all 12 baselines were originally scored before the SHA-256 seeding fix
+        # and then rescored, overwriting the original receipt files. Record those 12 historical attempts explicitly.
+        pre_fix_baselines = sorted(
+            read_json(p)["entrant"] for p in receipt_paths(root, track) if p not in linked
+        )
+        for bname in pre_fix_baselines:
+            rows.append(event(
+                bname, "sealed-pre-seeding-fix", None, None,
+                timestamp=None,
+                evaluator="emeraldbay-chem pre-seeding-fix run (documented in RESEARCH_RECORD.md; receipt overwritten)",
+                score=None, metric=SCORE_FIELDS[track],
+                status="superseded-receipt-unavailable",
+                selector="tracks/emeraldbay-chem/records/RESEARCH_RECORD.md",
+            ))
     return rows
 
 

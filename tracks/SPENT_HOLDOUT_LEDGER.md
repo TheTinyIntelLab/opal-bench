@@ -203,10 +203,22 @@ Status **monitoring**. 12 completed evaluations from 12 recorded attempts.
 
 ## emeraldbay-chem
 
-Status **retired-threshold-reached**. 15 completed evaluations from 15 recorded attempts.
+Status **retired-threshold-reached**. 27 completed evaluations from 27 recorded attempts.
 
 | Entrant | Phase | Attempt status | Timestamp (IST) | Evaluator or attribution | Score or ratio | Receipt | SHA-256 |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
+| ADD | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 100 | `tracks/emeraldbay-chem/receipts/ADD__sealed.json` | `452432d50454d95e5af05f45af73f27f5b7b5e828858862deffd7e20573beb32` |
+| BLISS_EXPR | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 101.132 | `tracks/emeraldbay-chem/receipts/BLISS_EXPR__sealed.json` | `c071bf8c0119c3450eb241fb6d5b41b1409b6d8549655a184dd5bc02637c6780` |
+| CHEMCPA_STYLE | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 244.089 | `tracks/emeraldbay-chem/receipts/CHEMCPA_STYLE__sealed.json` | `0d7afa12f5986d69414f5c1ba7162ecffc46a5f8597f531ea7e9292b7c59f9be` |
+| COMBOSC_STYLE | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 236.577 | `tracks/emeraldbay-chem/receipts/COMBOSC_STYLE__sealed.json` | `bf397126b5447eab6b0ded9ae3e4ebde0cb4828e989d8e60574fe101f71c40b9` |
+| CPA_STYLE | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 361.877 | `tracks/emeraldbay-chem/receipts/CPA_STYLE__sealed.json` | `336cab74e94045da30ecb27759d94bdef66dba0595499499f4cb58df5a3d8e0d` |
+| DEEPCE_MULTIDCP_STYLE | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 247.082 | `tracks/emeraldbay-chem/receipts/DEEPCE_MULTIDCP_STYLE__sealed.json` | `045ff763dd8f5922450d6aaa9a96f05686aa4662f9f1fe9dc51cb6e69e6ebb52` |
+| LOEWE_EXPR | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 232.985 | `tracks/emeraldbay-chem/receipts/LOEWE_EXPR__sealed.json` | `6092cc4edc92dd742ba10ecabe9419fd8ff49df1b46340edbca7e4dcc0ca7e41` |
+| MAX_ABS | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 124.399 | `tracks/emeraldbay-chem/receipts/MAX_ABS__sealed.json` | `8d7772c0e22d7d8558cebf29baf71c510e1ac5eb7e2c4d5d51749016f59391cf` |
+| MID | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 200.141 | `tracks/emeraldbay-chem/receipts/MID__sealed.json` | `d1161174bc31503766b8915bba71e5b7ac271e2cdbb43dc7f070019f162e5f7a` |
+| OPAL_V1_EMERALDBAY | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 231.138 | `tracks/emeraldbay-chem/receipts/OPAL_V1_EMERALDBAY__sealed.json` | `c2ac432ad96a000ee49667e9eec48d9ff8a4eacaa7b3f43abb2b5a54fcc45b59` |
+| SINGLES_RIDGE | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 251.036 | `tracks/emeraldbay-chem/receipts/SINGLES_RIDGE__sealed.json` | `c51452313a7361d021cc272196d4a63324be22e7f89a696076d3c22f96a2f881` |
+| ZERO | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 208.307 | `tracks/emeraldbay-chem/receipts/ZERO__sealed.json` | `5a7a7483c6372f065d3634d14977f12123e253515b94beacd151e34b96de6b81` |
 | ADD | sealed-pre-seeding-fix | superseded-receipt-unavailable | — | emeraldbay-chem pre-seeding-fix run (documented in RESEARCH_RECORD.md; receipt overwritten) | — | — | `None` |
 | BLISS_EXPR | sealed-pre-seeding-fix | superseded-receipt-unavailable | — | emeraldbay-chem pre-seeding-fix run (documented in RESEARCH_RECORD.md; receipt overwritten) | — | — | `None` |
 | CHEMCPA_STYLE | sealed-pre-seeding-fix | superseded-receipt-unavailable | — | emeraldbay-chem pre-seeding-fix run (documented in RESEARCH_RECORD.md; receipt overwritten) | — | — | `None` |
