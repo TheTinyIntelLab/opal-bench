@@ -46,3 +46,10 @@ The original root growth code and `src/` use Apache-2.0 under the [root licence]
 - **EmeraldBay v2.0.0 qualification floor:** Because `ZERO` scores 208.31 against the weak `ADD = 100` anchor, v2.0.0 will require prospective entrants to beat `ZERO` (`> 208.31`) with positive Pearson delta correlation, and will standardize `MAX_ABS` opposite-sign tie-breaking across all tracks without altering frozen v1.x receipts.
 - **EmeraldBay holdout retirement:** Including the 12 historical pre-seeding-fix baseline evaluations documented in `tracks/emeraldbay-chem/records/RESEARCH_RECORD.md`, EmeraldBay has 27 recorded sealed evaluations and has reached the 20-evaluation retirement threshold (`retired-threshold-reached`).
 - **Reproducibility scope:** Leaderboard reconstruction, checksum verification, split verification, and governance audits are self-contained in this repository. End-to-end model training and scoring of external winners require their external model repositories and derived expression datasets.
+
+## Code licence map
+
+- Apache-2.0: the root growth benchmark, `src/`, and the legacy submission template, under the root [LICENSE](LICENSE).
+- GPL-3.0-only: `BENCHMARK_SPEC.md`, `SUBMISSIONS.md`, `VERSIONING.md`, `schemas/`, `submissions/validate_submission.py`, `submissions/_smoke_adapter.py`, `submissions/examples/`, `tools/audit_benchmark.py`, `tools/check_checksums.py`, `tests/test_benchmark_governance.py`, `tests/test_combined_leaderboard.py`, `tests/test_scorer_integrity.py`, `tests/test_standalone_tracks.py`, and the standalone track code under `tracks/`.
+- The repository ships the Apache-2.0 text only. The GPL-3.0 text is available at https://www.gnu.org/licenses/gpl-3.0.txt; file-level SPDX identifiers record the GPL-3.0-only scope.
+- `tracks/norman-expression/DATA_LICENSES.md` says reproduction scripts and fitted weights are shipped. In this repository they are not: the Norman preprocessing scripts, the Opal v1 checkpoint and the Opal v2 weights are external release assets. The EmeraldBay v1 entry is a blind refit, not the original v1 checkpoint.
