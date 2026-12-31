@@ -1,6 +1,6 @@
 # growth-blind track
 
-Fresh, blind, 3-way disjoint sealed holdout for the Opal-Bench double-CRISPR growth track.
+Architecture-exposed, gene-disjoint sealed refit holdout for the Opal-Bench double-CRISPR growth track. See the caveats below.
 
 - **Pre-registration:** [`PREREGISTRATION.md`](PREREGISTRATION.md) · [`PREREGISTRATION.sha256.json`](PREREGISTRATION.sha256.json)
 - **Sealed split & disjointness proof:** [`splits.json`](splits.json) (built by [`build_splits.py`](build_splits.py))

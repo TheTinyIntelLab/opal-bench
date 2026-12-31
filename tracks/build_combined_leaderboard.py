@@ -195,8 +195,9 @@ def render_table(rows, *, historical=False):
         "historical_post_hoc": "historical post-hoc",
     }
     extra = " Historical comparison |" if historical else ""
+    g_col = "Growth score" if historical else "growth-blind"
     lines = [
-        f"| Rank | Entrant | growth-blind | norman-expression | emeraldbay-chem | Combined |{extra} Growth protocol |",
+        f"| Rank | Entrant | {g_col} | norman-expression | emeraldbay-chem | Combined |{extra} Growth protocol |",
         "| ---: | --- | ---: | ---: | ---: | ---: |" + (" ---: |" if historical else "") + " --- |",
     ]
     for row in rows:

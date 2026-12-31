@@ -1,6 +1,6 @@
 # growth-blind sealed holdout leaderboard
 
-Fresh, blind, 3-way disjoint sealed holdout for the Opal-Bench growth track (0 lab overlap, 0 gene overlap, 0 pair-key overlap, 0 spent/restricted lab overlap). All 10 entrants are refitted from scratch on the 96,978-pair gene-purged training set (12 open-licence screens) and scored once on the 184,951-pair sealed holdout (`SPIDR25`, `CHYMERA20`, `SLC25`, `TANG22`; 2,135 held-out genes).
+Architecture-exposed, gene-disjoint sealed refit holdout for the Opal-Bench growth track (0 lab overlap, 0 gene overlap, 0 pair-key overlap, 0 spent/restricted lab overlap). The four held-out screens belonged to the historical clean16 pool used during architecture design, so the fitted weights are blind but the architecture choice was not. All 10 entrants are refitted from scratch on the 96,978-pair gene-purged training set (12 open-licence screens) and scored once on the 184,951-pair sealed holdout (`SPIDR25`, `CHYMERA20`, `SLC25`, `TANG22`; 2,135 held-out genes).
 
 `Growth-Blind Score = 100 / geometric_mean(MSE / MSE_MID_uncalibrated at k = 5, 10, 20, 50)` (equal weight per screen, 20 SHA-256-seeded draws per budget). Higher is better; uncalibrated `MID` = 100.00. `k = 0` is reported separately as a zero-shot safety check.
 

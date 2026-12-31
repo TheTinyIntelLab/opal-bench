@@ -20,7 +20,7 @@ Growth uses `tracks/growth-blind`, an architecture-exposed, gene-disjoint refit 
 
 **Historical post-hoc growth reference (unranked)**
 
-| Rank | Entrant | growth-blind | norman-expression | emeraldbay-chem | Combined | Historical comparison | Growth protocol |
+| Rank | Entrant | Growth score | norman-expression | emeraldbay-chem | Combined | Historical comparison | Growth protocol |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | — | Opal v2 (historical post-hoc growth) | 157.446 | 138.564 | 458.637 | — | 215.485 | historical post-hoc |
 

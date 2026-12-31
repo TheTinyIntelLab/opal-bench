@@ -37,7 +37,7 @@ The growth benchmark, scorer and release below retain their Apache-2.0 licence. 
 
 ## Main Opal-Bench score
 
-[Full combined leaderboard](tracks/combined_leaderboard.md) · [Preregistered score specification](tracks/COMBINED_SCORE_SPEC.md)
+[Full combined leaderboard](tracks/combined_leaderboard.md) · [Combined score specification (retrospective for v1.x)](tracks/COMBINED_SCORE_SPEC.md)
 
 Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.
 
@@ -57,7 +57,7 @@ Growth uses `tracks/growth-blind`, an architecture-exposed, gene-disjoint refit 
 
 **Historical post-hoc growth reference (unranked)**
 
-| Rank | Entrant | growth-blind | norman-expression | emeraldbay-chem | Combined | Historical comparison | Growth protocol |
+| Rank | Entrant | Growth score | norman-expression | emeraldbay-chem | Combined | Historical comparison | Growth protocol |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | — | Opal v2 (historical post-hoc growth) | 157.446 | 138.564 | 458.637 | — | 215.485 | historical post-hoc |
 

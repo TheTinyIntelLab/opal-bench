@@ -6,14 +6,14 @@ Each standalone track has its own splits, metrics, and leaderboard.
 
 | Track | What it measures | Results and protocol |
 | --- | --- | --- |
-| `growth-blind` | Fresh 3-way disjoint sealed holdout for double-CRISPR pair growth (0 lab/gene/pair overlap) | [Leaderboard](growth-blind/leaderboard.md), [JSON](growth-blind/leaderboard.json), [track guide](growth-blind/README.md) |
+| `growth-blind` | Architecture-exposed, gene-disjoint sealed refit holdout for double-CRISPR pair growth (0 lab/gene/pair overlap) | [Leaderboard](growth-blind/leaderboard.md), [JSON](growth-blind/leaderboard.json), [track guide](growth-blind/README.md) |
 | `growth` (legacy registered) | Historical 26-method registered growth leaderboard on locked test + SHEN26 | [Registered leaderboard](../leaderboard/LEADERBOARD.md#leaderboard-views), [protocol](../README.md#how-it-works) |
 | `norman-expression` | Pair expression on the Norman sealed holdout, including unseen genes | [Leaderboard](norman-expression/leaderboard.md), [JSON](norman-expression/leaderboard.json), [track guide](norman-expression/README.md) |
 | `emeraldbay-chem` | Drug-pair expression in unseen cell lines, with separate combination, drug, and dose evaluations | [Leaderboard](emeraldbay-chem/leaderboard.md), [JSON](emeraldbay-chem/leaderboard.json), [track guide](emeraldbay-chem/README.md) |
 
 ## Main Opal-Bench score
 
-[Full combined leaderboard](combined_leaderboard.md) · [Preregistered score specification](COMBINED_SCORE_SPEC.md)
+[Full combined leaderboard](combined_leaderboard.md) · [Combined score specification (retrospective for v1.x)](COMBINED_SCORE_SPEC.md)
 
 Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.
 
@@ -33,7 +33,7 @@ Growth uses `tracks/growth-blind`, an architecture-exposed, gene-disjoint refit 
 
 **Historical post-hoc growth reference (unranked)**
 
-| Rank | Entrant | growth-blind | norman-expression | emeraldbay-chem | Combined | Historical comparison | Growth protocol |
+| Rank | Entrant | Growth score | norman-expression | emeraldbay-chem | Combined | Historical comparison | Growth protocol |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | — | Opal v2 (historical post-hoc growth) | 157.446 | 138.564 | 458.637 | — | 215.485 | historical post-hoc |
 
