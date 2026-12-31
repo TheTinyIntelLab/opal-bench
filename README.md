@@ -6,7 +6,7 @@
 
 <div align="center">
   <a href="https://thetinyintelligencelab.vercel.app/"><img src="images/lab_badge.svg" alt="The Tiny Intelligence Lab" /></a>
-  <a href="https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/release-v2.0.0-blue" alt="Release v2.0.0" /></a>
+  <a href="https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.1.0"><img src="https://img.shields.io/badge/release-v2.1.0-blue" alt="Release v2.1.0" /></a>
   <a href="LICENSE"><img src="images/license_badge.svg" alt="Growth benchmark code license: Apache-2.0" /></a>
   <a href="DATA_LICENSES.md"><img src="images/data_badge.svg" alt="Data: per-source licenses" /></a>
 </div>
@@ -100,7 +100,7 @@ Supplemental metrics average draws within cell lines, then cell lines within lab
 
 ## Install
 
-Download the wheel, source distribution, and SHA-256 checksums from the [Opal-Bench v2.0.0 release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.0.0). To reproduce the published environment from source, create and activate a virtual environment with Python 3.14.0, then run:
+Download the wheel, source distribution, and SHA-256 checksums from the [Opal-Bench v2.1.0 release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.1.0). To reproduce the published environment from source, create and activate a virtual environment with Python 3.14.0, then run:
 
 ```bash
 git clone https://github.com/TheTinyIntelLab/opal-bench.git  # or --branch v1.6.0 for legacy growth-only replay

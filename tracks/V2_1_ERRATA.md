@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Opal-Bench v2.1 errata
 
-The [published v2.0.0 tree](https://github.com/TheTinyIntelLab/opal-bench/tree/v2.0.0) preserves the prior boards, receipts, licence records and preregistrations. This amendment applies qualification to those sealed scores and records separate monitoring replays. The release version is still v2.0.0.
+The [published v2.0.0 tree](https://github.com/TheTinyIntelLab/opal-bench/tree/v2.0.0) preserves the prior boards, receipts, licence records and preregistrations. This amendment applies qualification to those sealed scores and records separate monitoring replays. The current release is v2.1.0.
 
 ## EmeraldBay qualification
 

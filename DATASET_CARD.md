@@ -49,10 +49,10 @@ The v1.5.0 registered comparison covers 26 methods on 17 rebuilt development lab
 
 ## Install the scorer
 
-Install Opal-Bench v2.0.0 from the [GitHub release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.0.0). The growth scorer is licensed under [Apache License 2.0](https://github.com/TheTinyIntelLab/opal-bench/blob/v2.0.0/LICENSE). Benchmark data retain their per-source terms.
+Install Opal-Bench v2.1.0 from the [GitHub release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.1.0). The growth scorer is licensed under [Apache License 2.0](https://github.com/TheTinyIntelLab/opal-bench/blob/v2.1.0/LICENSE). Benchmark data retain their per-source terms.
 
 ```bash
-python -m pip install https://github.com/TheTinyIntelLab/opal-bench/releases/download/v2.0.0/opal_bench-2.0.0-py3-none-any.whl
+python -m pip install https://github.com/TheTinyIntelLab/opal-bench/releases/download/v2.1.0/opal_bench-2.1.0-py3-none-any.whl
 opal-bench-score --version
 ```
 
