@@ -22,7 +22,7 @@ Published splits, preregistrations, data hashes, released scores and receipt byt
 | `growth` | retired-spent | Published historical registered, supplemental, corrected and post-hoc evaluation rounds have reused its holdouts. |
 | `growth-blind` | monitoring | Four open-licence screens and outcomes are public. The stage preserves the original one-pass receipts and records prior architecture exposure. |
 | `norman-expression` | monitoring | The GEO outcome source and the locked split are public. Its one-context transfer breakdown remains useful for replication. |
-| `emeraldbay-chem` | monitoring | Public upstream outcomes and locked contexts, with historical deterministic reruns of the same frozen candidate after a seeding defect. |
+| `emeraldbay-chem` | retired-threshold-reached | 27 recorded sealed evaluations, including the 12 historical baseline evaluations overwritten after the seeding correction, exceed the 20-evaluation threshold. Frozen results remain available for historical replay. |
 
 The [public ledger](tracks/SPENT_HOLDOUT_LEDGER.md) records known attempts, missing original receipt bytes and available hash links. Historical tables stay at their released tag or recorded Git object. Reproduce public tables from the archived receipts. Replaying model inference also requires the exact dependency set and any separately supplied data and weights. Keep box-only historical inputs local.
 
