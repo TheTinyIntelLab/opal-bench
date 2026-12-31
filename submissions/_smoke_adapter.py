@@ -72,8 +72,13 @@ def main(path, entrypoint, track):
         ]
         train = [{**row, "context": "TRAIN", "y": row["y_a"] + row["y_b"]} for row in records]
         ds = SimpleNamespace(
+            n_genes=3, genes=["G0", "G1", "G2"],
             dev_contexts=["TRAIN"], sealed_contexts=["SYNTHETIC"],
             all_contexts=["TRAIN", "SYNTHETIC"], controls={"SYNTHETIC": np.zeros(3), "TRAIN": np.zeros(3)},
+            singles={"SYNTHETIC": {("A", 0.2): np.array([1., -2., 0.]), ("B", 0.8): np.array([2., 3., -1.])},
+                     "TRAIN": {("A", 0.2): np.array([1., -2., 0.]), ("B", 0.8): np.array([2., 3., -1.])}},
+            singles_by_drug={"SYNTHETIC": {"A": [(0.2, np.array([1., -2., 0.]))], "B": [(0.8, np.array([2., 3., -1.]))]},
+                             "TRAIN": {"A": [(0.2, np.array([1., -2., 0.]))], "B": [(0.8, np.array([2., 3., -1.]))]}},
             estimate_single=lambda cl, drug, dose, **kwargs: records[0][f"y_{drug.lower()}"],
         )
         query = records[-2:]

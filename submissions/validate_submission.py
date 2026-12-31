@@ -98,8 +98,16 @@ def check_training(manifest, root):
             require(any(dataset[key] for key in sealed), "Enumerated training scope needs identifiers")
         if track == "norman-expression" and benchmark_source:
             require(dataset["pair_indices"], "Norman-source training requires frozen pair indices")
+            norman_split = read_json(root / "tracks/norman-expression" / SPLITS["norman-expression"])
+            valid_norman_idx = set(norman_split["dev_idx"]) | set(norman_split["holdout_idx"])
+            unknown_idx = set(dataset["pair_indices"]) - valid_norman_idx
+            require(not unknown_idx, f"Unknown Norman pair_indices outside registered universe: {sorted(unknown_idx)[:5]}")
         if track == "emeraldbay-chem" and benchmark_source:
             require(dataset["cell_lines"], "EmeraldBay-source training requires Cellosaurus IDs")
+            eb_split = read_json(root / "tracks/emeraldbay-chem" / SPLITS["emeraldbay-chem"])
+            valid_eb_ctx = {c.upper() for c in eb_split.get("dev_contexts", [])} | {c.upper() for c in eb_split["sealed_contexts"]}
+            unknown_ctx = {c.strip().upper() for c in dataset["cell_lines"]} - valid_eb_ctx
+            require(not unknown_ctx, f"Unknown EmeraldBay cell_lines outside registered universe: {sorted(unknown_ctx)[:5]}")
         normalized = {key: {item.strip().upper() for item in dataset[key]}
                       for key in ("labs", "genes", "cell_lines")}
         normalized["pairs"] = {tuple(sorted(item.strip().upper() for item in pair))
