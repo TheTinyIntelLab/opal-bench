@@ -26,6 +26,15 @@ Published splits, preregistrations, data hashes, released scores and receipt byt
 
 The [public ledger](tracks/SPENT_HOLDOUT_LEDGER.md) records known attempts, missing original receipt bytes and available hash links. Historical tables stay at their released tag or recorded Git object. Reproduce public tables from the archived receipts. Replaying model inference also requires the exact dependency set and any separately supplied data and weights. Keep box-only historical inputs local.
 
-## Proposed v2.0.0 protocol work
+## Deferred to a future release
+
+None of the following changes is included in Opal-Bench v2.0.0. They remain deferred to a future release because applying them could change published scores, resource measurements, or eligibility. Published results and frozen receipts remain unchanged.
+
+- **EmeraldBay qualification floor:** `ZERO` scores 208.31 against the weak `ADD = 100` anchor, so a model with no predictive signal can pass the numerical floor. Future entrants should have to beat `ZERO` (`> 208.31`) with positive Pearson delta correlation. Changing the anchor or the floor now would alter the published EmeraldBay scoring basis.
+- **EmeraldBay resource measurements:** Inference timing covers only Track A zero-shot predictions, the overall CPU cap uses elapsed wall time, and the footprint is measured on the first fitted model before adaptation. A future release should record separate CPU times for construction, fitting, adaptation, and inference, include adaptation-specific state in the footprint, and enforce CPU caps using process CPU accounting. The limited scope of existing measurements is documented; recomputing them would require new evaluation runs and could change published resource comparisons.
+- **External-asset provenance:** Automated validation is mechanical. Unsupported external asset formats and unrecognized licence terms still require manual provenance and licence review. A future release should represent unresolved provenance as a separate qualification state and prevent a static validation pass from being treated as licence approval. Applying a new qualification rule could change the eligibility of published entries.
+- **MAX_ABS tie-breaking:** Growth and Norman choose the first input when opposite-signed values have equal magnitude, while EmeraldBay breaks these ties symmetrically. A single symmetric rule is deferred because applying it now could change published `MAX_ABS` scores.
+
+## Proposed future protocol work
 
 Reserve new cohorts selected after entrant freeze. Use source-aware, stable IDs with sealed outcome manifests and a scorer-owned label boundary. Require append-only receipts with split, preregistration, sanitized scorer, dependency and prediction hashes plus separately measured CPU and RSS. Record all baseline confirmations across reruns. Store paired residuals or sufficient statistics for clustered comparisons, including joint multi-budget draws. Preregister shared reference methods and aggregation sensitivity before considering a new combined-score anchor. Revisit the EmeraldBay ADD denominator against stronger references and set a uniform pair-order gate. Existing scores and protocol records remain historical evidence.
