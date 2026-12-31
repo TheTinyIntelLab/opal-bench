@@ -23,7 +23,9 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Fetch historical growth receipts
-        run: git fetch --no-tags origin 89583b1149e4258bdab9894bb2144e1d645e98e6
+        run: |
+          git fetch --no-tags origin refs/heads/archive/growth-receipts
+          test "$(git rev-parse FETCH_HEAD)" = 89583b1149e4258bdab9894bb2144e1d645e98e6
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
@@ -36,4 +38,5 @@ jobs:
       - run: python -m tools.audit_benchmark
       - run: python tracks/build_spent_ledger.py --check
       - run: python tracks/build_benchmark_report.py --check
+      - run: python tracks/build_combined_leaderboard.py --check
       - run: python -m tools.check_checksums
