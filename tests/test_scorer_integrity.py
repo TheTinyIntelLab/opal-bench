@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from submissions.validate_submission import check_training, validate_schema
+from submissions.validate_submission import check_training, validate_numerical_environment, validate_schema
 
 
 def _load_module(name: str, path: Path):
@@ -64,6 +64,7 @@ def test_growth_scorer_strips_outcomes_and_validates_zeroshot():
     )
     assert rec["data_sha256"] == "a" * 64
     assert rec["symmetry_max_diff"] == 0.0
+    validate_numerical_environment(rec["numerical_environment"])
 
     # Bad zero-shot shape or NaN must raise ValueError even under -O
     def bad_k0_factory(lab, D_screen):
@@ -203,7 +204,9 @@ def test_emeraldbay_full_resource_scope(tmp_path, monkeypatch):
             return {"n_params": self.n, "raw_bytes": 8 * self.n, "gzip_bytes": 8 * self.n}
 
     monkeypatch.setattr(harness.time, "process_time", lambda: tick)
-    fp = harness.evaluate_entrant("FIXTURE", Model, Dataset(), split="sealed")["footprint"]
+    result = harness.evaluate_entrant("FIXTURE", Model, Dataset(), split="sealed")
+    validate_numerical_environment(result["numerical_environment"])
+    fp = result["footprint"]
     assert fp["construct_cpu_s"] == 8.0
     assert fp["fit_cpu_s"] == 16.0
     assert fp["adapt_cpu_s"] == 3.0
