@@ -20,9 +20,9 @@
     "cell_line_metadata.parquet": "8cd0e9198b2ea94c2e11cc6a5fbe1e6fb9681905bf489566c18ee29373f40cd2",
     "norman_log2.npz": "f67eee81f4cbc58b5f1f7cde68e24e6616c6b54e1b064315ab47ed378ba44c61"
   },
-  "growth_blind_input_sha256": "2328c2efd9be4c4a01fa7946f9616a4201865b63113c735517f7a3f57c017d0c",
+  "growth_input_sha256": "2328c2efd9be4c4a01fa7946f9616a4201865b63113c735517f7a3f57c017d0c",
   "opposite_sign_ties": {
-    "growth-blind": 0,
+    "growth": 0,
     "norman-expression": 0
   },
   "v2_0_0_qualification": {
@@ -53,12 +53,12 @@
   },
   "replays": [
     {
-      "track": "growth-blind",
+      "track": "growth",
       "entrant": "MAX_ABS",
       "split": "sealed",
       "timestamp_ist": "2026-12-31T17:09:32+05:30",
       "purpose": "MAX_ABS tie-rule replay",
-      "frozen_receipt": "tracks/growth-blind/receipts/MAX_ABS_sealed.json",
+      "frozen_receipt": "tracks/growth/receipts/MAX_ABS_sealed.json",
       "frozen_receipt_sha256": "97c583c8b67e379dfe4455f9ab907d0ccf7adf1de3d7aee9cc07a7901c3b735a",
       "score_before": 111.12828596174708,
       "score_after": 111.12828596174708,

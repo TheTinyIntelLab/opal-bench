@@ -41,7 +41,7 @@ configs:
 ---
 # Opal-Bench
 
-This dataset card covers the `growth` track and its published data configurations. The standalone expression tracks have separate data provenance and leaderboards. [Track index](tracks/README.md)
+This dataset card covers the `growth-legacy` track, published as `growth` through v2.1.0, and its data configurations. The standalone expression tracks have separate data provenance and leaderboards. [Track index](tracks/README.md)
 
 Predict combinatorial CRISPR pair growth from single-gene scores and a small set of measured pairs in a new screen. Opal-Bench is a benchmark from The Tiny Intelligence Lab. The [GitHub repository](https://github.com/TheTinyIntelLab/opal-bench) contains the scorer, tests and full leaderboard.
 

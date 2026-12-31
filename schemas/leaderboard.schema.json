@@ -13,7 +13,7 @@
     "tracks": {
       "type": "object",
       "properties": {
-        "growth-blind": {
+        "growth": {
           "type": "object",
           "properties": {
             "meaningful_difference": {
@@ -78,7 +78,7 @@
         }
       },
       "required": [
-        "growth-blind",
+        "growth",
         "norman-expression",
         "emeraldbay-chem"
       ],

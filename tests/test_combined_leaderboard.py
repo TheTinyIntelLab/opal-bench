@@ -14,7 +14,7 @@ from tracks import build_combined_leaderboard as combined
 
 ROOT = Path(__file__).resolve().parents[1]
 TRACKS = ROOT / "tracks"
-GROWTH_BLIND = TRACKS / "growth-blind"
+GROWTH = TRACKS / "growth"
 
 
 def read_json(path):
@@ -33,15 +33,15 @@ def test_combined_spec_hash_and_timestamp():
     assert datetime.fromisoformat(receipt["timestamp_ist"]).utcoffset() == timedelta(hours=5, minutes=30)
 
 
-def test_growth_blind_prereg_disjointness_and_receipts(tmp_path):
-    prereg = read_json(GROWTH_BLIND / "PREREGISTRATION.sha256.json")
+def test_growth_prereg_disjointness_and_receipts(tmp_path):
+    prereg = read_json(GROWTH / "PREREGISTRATION.sha256.json")
     assert prereg["timezone"] == "Asia/Kolkata"
     assert datetime.fromisoformat(prereg["timestamp_ist"]).utcoffset() == timedelta(hours=5, minutes=30)
     for fname in ("PREREGISTRATION.md", "splits.json", "DATA_LICENSES.md"):
-        assert sha256(GROWTH_BLIND / fname) == prereg["files"][fname]
+        assert sha256(GROWTH / fname) == prereg["files"][fname]
     assert sha256(ROOT / "data/redistributable/bench_pairs.csv.gz") == prereg["files"]["bench_pairs.csv.gz"]
 
-    splits = read_json(GROWTH_BLIND / "splits.json")
+    splits = read_json(GROWTH / "splits.json")
     assert splits["disjointness_verified"] == {
         "lab_overlap": 0,
         "gene_overlap": 0,
@@ -50,22 +50,22 @@ def test_growth_blind_prereg_disjointness_and_receipts(tmp_path):
     }
 
     subprocess.run(
-        [sys.executable, str(GROWTH_BLIND / "build_leaderboard.py"), "--check"],
+        [sys.executable, str(GROWTH / "build_leaderboard.py"), "--check"],
         cwd=tmp_path,
         check=True,
     )
-    board = read_json(GROWTH_BLIND / "leaderboard.json")
-    ledger = {e["name"]: e for e in read_json(GROWTH_BLIND / "SPENT_HOLDOUT_LEDGER.json")}
+    board = read_json(GROWTH / "leaderboard.json")
+    ledger = {e["name"]: e for e in read_json(GROWTH / "SPENT_HOLDOUT_LEDGER.json")}
     assert len(board["sealed"]) == 10
     assert board["sealed"][0]["name"] == "OPAL_V2_GROWTH"
     for row in board["sealed"]:
-        rec_path = GROWTH_BLIND / "receipts" / f"{row['name']}_sealed.json"
+        rec_path = GROWTH / "receipts" / f"{row['name']}_sealed.json"
         assert sha256(rec_path) == ledger[row["name"]]["receipt_sha256"]
 
 
 def test_eligible_combined_scores_recompute_from_track_leaderboards():
     board = read_json(TRACKS / "combined_leaderboard.json")
-    growth = read_json(GROWTH_BLIND / "leaderboard.json")["sealed"]
+    growth = read_json(GROWTH / "leaderboard.json")["sealed"]
     norman = read_json(TRACKS / "norman-expression/leaderboard.json")["holdout"]
     emeraldbay = read_json(TRACKS / "emeraldbay-chem/leaderboard.json")["sealed"]
     growth_scores = {row["name"]: row["growth_blind_score"] for row in growth}
@@ -125,7 +125,7 @@ def test_combined_norman_floor(monkeypatch, norman_score, score_all, expected):
     def with_candidate(path):
         board = read_json(path)
         track = path.parent.name
-        if track == "growth-blind":
+        if track == "growth":
             board["sealed"].append({
                 "name": "candidate", "growth_blind_score": 110.0, "zeroshot_k0_ratio": 1.0,
             })

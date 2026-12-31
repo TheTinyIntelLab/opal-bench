@@ -1,4 +1,6 @@
-# growth-blind track
+# growth track
+
+Published as `growth-blind` through v2.1.0. [Rename note](../TRACK_RENAME.md)
 
 Architecture-exposed, gene-disjoint sealed refit holdout for the Opal-Bench double-CRISPR growth track. See the caveats below.
 
@@ -10,7 +12,7 @@ Architecture-exposed, gene-disjoint sealed refit holdout for the Opal-Bench doub
 
 Verify the frozen leaderboard against receipts:
 
-    python tracks/growth-blind/build_leaderboard.py --check
+    python tracks/growth/build_leaderboard.py --check
 
 ## Scientific caveats and errata
 

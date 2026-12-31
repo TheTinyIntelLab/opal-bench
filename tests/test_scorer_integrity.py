@@ -27,7 +27,7 @@ def _load_module(name: str, path: Path):
 
 
 def test_growth_scorer_strips_outcomes_and_validates_zeroshot():
-    sb = _load_module("gb_score_blind", ROOT / "tracks/growth-blind/score_blind.py")
+    sb = _load_module("gb_score_blind", ROOT / "tracks/growth/score_blind.py")
     df = pd.DataFrame({
         "lab": ["L1"] * 12,
         "a": [f"G{i}" for i in range(12)],
@@ -220,7 +220,7 @@ def test_emeraldbay_full_resource_scope(tmp_path, monkeypatch):
 
 
 def test_dataset_hash_mismatch_rejected(tmp_path):
-    sb = _load_module("gb_score_blind_hash", ROOT / "tracks/growth-blind/score_blind.py")
+    sb = _load_module("gb_score_blind_hash", ROOT / "tracks/growth/score_blind.py")
     ns = _load_module("nm_scorer_hash", ROOT / "tracks/norman-expression/scorer.py")
 
     fake_csv = tmp_path / "bench_pairs.csv"

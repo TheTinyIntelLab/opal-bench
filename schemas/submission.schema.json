@@ -19,7 +19,7 @@
     "track": {
       "enum": [
         "growth",
-        "growth-blind",
+        "growth-legacy",
         "norman-expression",
         "emeraldbay-chem"
       ]

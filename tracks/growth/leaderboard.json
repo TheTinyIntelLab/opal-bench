@@ -1,5 +1,5 @@
 {
-  "track": "growth-blind",
+  "track": "growth",
   "anchor": "MID_uncalibrated = 100.00",
   "score_formula": "100 / geometric_mean(MSE / MSE_MID_uncalibrated across k = 5, 10, 20, 50; equal weight per screen)",
   "preregistration_sha256": "a343fa6b16d14eb4e0a075c459e7ce18297a608a308def0f898f4a2b0e903524",

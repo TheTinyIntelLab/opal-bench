@@ -1,8 +1,169 @@
 {
   "$comment": "SPDX-License-Identifier: GPL-3.0-only",
   "schema_version": "1.0.0",
+  "track_rename": {
+    "date_ist": "2026-12-31",
+    "note": "tracks/TRACK_RENAME.md",
+    "renamed": {
+      "growth-blind": "growth",
+      "growth": "growth-legacy"
+    },
+    "scores_changed": false,
+    "frozen_names_retained": [
+      "tracks/growth/PREREGISTRATION.md",
+      "tracks/growth/splits.json",
+      "tracks/growth/DATA_LICENSES.md",
+      "tracks/growth/receipts/*_sealed.json",
+      "tracks/COMBINED_SCORE_SPEC.md",
+      "tracks/norman-expression/PREREGISTRATION.md",
+      "tracks/emeraldbay-chem/PREREGISTRATION_BENCH.json",
+      "PREREG_EXTERNAL.md",
+      "leaderboard/external-results.json",
+      "leaderboard/external-receipts.zip",
+      "leaderboard/supplemental-results.json"
+    ]
+  },
   "tracks": {
     "growth": {
+      "status": "monitoring",
+      "recorded_attempt_count": 11,
+      "evaluation_count": 11,
+      "evaluations": [
+        {
+          "entrant": "OPAL_V2_GROWTH",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2026-12-31T13:09:53+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/OPAL_V2_GROWTH_sealed.json",
+          "receipt_sha256": "093d052735b26969bc7716ba2a12ae5ca719b10e90541eb44ef7f3c95f33466f",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 146.75159330958465,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "OPAL_V1_GROWTH",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2026-12-31T13:10:05+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/OPAL_V1_GROWTH_sealed.json",
+          "receipt_sha256": "4271d3d9ce1b6b29c069e70adda8b68ee518da570fa59a857a4602dd27c523c9",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 127.80295906874801,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "SINGLES_RIDGE",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2026-12-31T13:10:21+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/SINGLES_RIDGE_sealed.json",
+          "receipt_sha256": "5ae26ab1134dd73ec5d597d29a798243fcadbabc8d4c5d35bae771d3ce1a8c66",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 127.59251237592396,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "FS_LIN5_LAM",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2026-12-31T13:10:32+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/FS_LIN5_LAM_sealed.json",
+          "receipt_sha256": "010e99c9f216fd58684243aa9d62212a417805b28026e55037be192822752061",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 113.8220395178229,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "ADD",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2026-12-31T13:10:38+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/ADD_sealed.json",
+          "receipt_sha256": "dde0f1ceecb90db2484dd3de543d2fabf28b7204395eb4fba3c36302ec1efdca",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 132.7156057528722,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "MID",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2026-12-31T13:10:47+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/MID_sealed.json",
+          "receipt_sha256": "3b46f35da94aa374e102360447a62d6df4516362eaf3f0dda4b3738b531d5955",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 136.04029401929708,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "MIN",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2026-12-31T13:10:59+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/MIN_sealed.json",
+          "receipt_sha256": "85bdb727d38022bb343773ef1da6a68ca619f145593331d1c750611a3db99361",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 124.4157429667039,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "MAX_ABS",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2026-12-31T13:11:09+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/MAX_ABS_sealed.json",
+          "receipt_sha256": "97c583c8b67e379dfe4455f9ab907d0ccf7adf1de3d7aee9cc07a7901c3b735a",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 111.12828596174708,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "ZERO",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2026-12-31T13:11:17+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/ZERO_sealed.json",
+          "receipt_sha256": "77df6f06831a90ff88f77b89ad84d244b8cf16147fb75a9e628b0805fc918819",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 7.2881015546950945,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "TRAIN_MEAN",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2026-12-31T13:11:23+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/TRAIN_MEAN_sealed.json",
+          "receipt_sha256": "0a684d847150b22aeac34cfbe6d558a3fdde9a2835a0be36925ca7c5d759663e",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 13.585948278416955,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "MAX_ABS",
+          "phase": "v2.1 monitoring replay",
+          "status": "completed",
+          "timestamp_ist": "2026-12-31T17:09:32+05:30",
+          "evaluator_attribution": "MAX_ABS tie-rule replay",
+          "receipt_path": "tracks/v2_1_replays.json",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "source_selector": "replays/0",
+          "score": 111.12828596174708,
+          "score_metric": "growth_blind_score"
+        }
+      ]
+    },
+    "growth-legacy": {
       "status": "retired-spent",
       "recorded_attempt_count": 151,
       "evaluation_count": 140,
@@ -1892,145 +2053,6 @@
         }
       ]
     },
-    "growth-blind": {
-      "status": "monitoring",
-      "recorded_attempt_count": 11,
-      "evaluation_count": 11,
-      "evaluations": [
-        {
-          "entrant": "OPAL_V2_GROWTH",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T13:09:53+05:30",
-          "evaluator_attribution": "growth-blind frozen benchmark handoff",
-          "receipt_path": "tracks/growth-blind/receipts/OPAL_V2_GROWTH_sealed.json",
-          "receipt_sha256": "093d052735b26969bc7716ba2a12ae5ca719b10e90541eb44ef7f3c95f33466f",
-          "source_selector": "tracks/growth-blind/SPENT_HOLDOUT_LEDGER.json",
-          "score": 146.75159330958465,
-          "score_metric": "growth_blind_score"
-        },
-        {
-          "entrant": "OPAL_V1_GROWTH",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T13:10:05+05:30",
-          "evaluator_attribution": "growth-blind frozen benchmark handoff",
-          "receipt_path": "tracks/growth-blind/receipts/OPAL_V1_GROWTH_sealed.json",
-          "receipt_sha256": "4271d3d9ce1b6b29c069e70adda8b68ee518da570fa59a857a4602dd27c523c9",
-          "source_selector": "tracks/growth-blind/SPENT_HOLDOUT_LEDGER.json",
-          "score": 127.80295906874801,
-          "score_metric": "growth_blind_score"
-        },
-        {
-          "entrant": "SINGLES_RIDGE",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T13:10:21+05:30",
-          "evaluator_attribution": "growth-blind frozen benchmark handoff",
-          "receipt_path": "tracks/growth-blind/receipts/SINGLES_RIDGE_sealed.json",
-          "receipt_sha256": "5ae26ab1134dd73ec5d597d29a798243fcadbabc8d4c5d35bae771d3ce1a8c66",
-          "source_selector": "tracks/growth-blind/SPENT_HOLDOUT_LEDGER.json",
-          "score": 127.59251237592396,
-          "score_metric": "growth_blind_score"
-        },
-        {
-          "entrant": "FS_LIN5_LAM",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T13:10:32+05:30",
-          "evaluator_attribution": "growth-blind frozen benchmark handoff",
-          "receipt_path": "tracks/growth-blind/receipts/FS_LIN5_LAM_sealed.json",
-          "receipt_sha256": "010e99c9f216fd58684243aa9d62212a417805b28026e55037be192822752061",
-          "source_selector": "tracks/growth-blind/SPENT_HOLDOUT_LEDGER.json",
-          "score": 113.8220395178229,
-          "score_metric": "growth_blind_score"
-        },
-        {
-          "entrant": "ADD",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T13:10:38+05:30",
-          "evaluator_attribution": "growth-blind frozen benchmark handoff",
-          "receipt_path": "tracks/growth-blind/receipts/ADD_sealed.json",
-          "receipt_sha256": "dde0f1ceecb90db2484dd3de543d2fabf28b7204395eb4fba3c36302ec1efdca",
-          "source_selector": "tracks/growth-blind/SPENT_HOLDOUT_LEDGER.json",
-          "score": 132.7156057528722,
-          "score_metric": "growth_blind_score"
-        },
-        {
-          "entrant": "MID",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T13:10:47+05:30",
-          "evaluator_attribution": "growth-blind frozen benchmark handoff",
-          "receipt_path": "tracks/growth-blind/receipts/MID_sealed.json",
-          "receipt_sha256": "3b46f35da94aa374e102360447a62d6df4516362eaf3f0dda4b3738b531d5955",
-          "source_selector": "tracks/growth-blind/SPENT_HOLDOUT_LEDGER.json",
-          "score": 136.04029401929708,
-          "score_metric": "growth_blind_score"
-        },
-        {
-          "entrant": "MIN",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T13:10:59+05:30",
-          "evaluator_attribution": "growth-blind frozen benchmark handoff",
-          "receipt_path": "tracks/growth-blind/receipts/MIN_sealed.json",
-          "receipt_sha256": "85bdb727d38022bb343773ef1da6a68ca619f145593331d1c750611a3db99361",
-          "source_selector": "tracks/growth-blind/SPENT_HOLDOUT_LEDGER.json",
-          "score": 124.4157429667039,
-          "score_metric": "growth_blind_score"
-        },
-        {
-          "entrant": "MAX_ABS",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T13:11:09+05:30",
-          "evaluator_attribution": "growth-blind frozen benchmark handoff",
-          "receipt_path": "tracks/growth-blind/receipts/MAX_ABS_sealed.json",
-          "receipt_sha256": "97c583c8b67e379dfe4455f9ab907d0ccf7adf1de3d7aee9cc07a7901c3b735a",
-          "source_selector": "tracks/growth-blind/SPENT_HOLDOUT_LEDGER.json",
-          "score": 111.12828596174708,
-          "score_metric": "growth_blind_score"
-        },
-        {
-          "entrant": "ZERO",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T13:11:17+05:30",
-          "evaluator_attribution": "growth-blind frozen benchmark handoff",
-          "receipt_path": "tracks/growth-blind/receipts/ZERO_sealed.json",
-          "receipt_sha256": "77df6f06831a90ff88f77b89ad84d244b8cf16147fb75a9e628b0805fc918819",
-          "source_selector": "tracks/growth-blind/SPENT_HOLDOUT_LEDGER.json",
-          "score": 7.2881015546950945,
-          "score_metric": "growth_blind_score"
-        },
-        {
-          "entrant": "TRAIN_MEAN",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T13:11:23+05:30",
-          "evaluator_attribution": "growth-blind frozen benchmark handoff",
-          "receipt_path": "tracks/growth-blind/receipts/TRAIN_MEAN_sealed.json",
-          "receipt_sha256": "0a684d847150b22aeac34cfbe6d558a3fdde9a2835a0be36925ca7c5d759663e",
-          "source_selector": "tracks/growth-blind/SPENT_HOLDOUT_LEDGER.json",
-          "score": 13.585948278416955,
-          "score_metric": "growth_blind_score"
-        },
-        {
-          "entrant": "MAX_ABS",
-          "phase": "v2.1 monitoring replay",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T17:09:32+05:30",
-          "evaluator_attribution": "MAX_ABS tie-rule replay",
-          "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
-          "source_selector": "replays/0",
-          "score": 111.12828596174708,
-          "score_metric": "growth_blind_score"
-        }
-      ]
-    },
     "norman-expression": {
       "status": "monitoring",
       "recorded_attempt_count": 13,
@@ -2187,7 +2209,7 @@
           "timestamp_ist": "2026-12-31T17:09:28+05:30",
           "evaluator_attribution": "MAX_ABS tie-rule replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/2",
           "score": 98.5580952006534,
           "score_metric": "norman_score"
@@ -2530,7 +2552,7 @@
           "timestamp_ist": "2026-12-31T17:10:58+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/3",
           "score": 100.0,
           "score_metric": "emeraldbay_chem_score"
@@ -2542,7 +2564,7 @@
           "timestamp_ist": "2026-12-31T17:11:04+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/4",
           "score": 101.13200680809864,
           "score_metric": "emeraldbay_chem_score"
@@ -2554,7 +2576,7 @@
           "timestamp_ist": "2026-12-31T17:11:14+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/5",
           "score": 244.08879559059858,
           "score_metric": "emeraldbay_chem_score"
@@ -2566,7 +2588,7 @@
           "timestamp_ist": "2026-12-31T17:11:36+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/6",
           "score": 236.57672282496978,
           "score_metric": "emeraldbay_chem_score"
@@ -2578,7 +2600,7 @@
           "timestamp_ist": "2026-12-31T17:11:48+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/7",
           "score": 361.8765930943767,
           "score_metric": "emeraldbay_chem_score"
@@ -2590,7 +2612,7 @@
           "timestamp_ist": "2026-12-31T17:12:00+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/8",
           "score": 247.10747092835527,
           "score_metric": "emeraldbay_chem_score"
@@ -2602,7 +2624,7 @@
           "timestamp_ist": "2026-12-31T17:12:06+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/9",
           "score": 232.98453467265858,
           "score_metric": "emeraldbay_chem_score"
@@ -2614,7 +2636,7 @@
           "timestamp_ist": "2026-12-31T17:12:10+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/10",
           "score": 124.39887074672811,
           "score_metric": "emeraldbay_chem_score"
@@ -2626,7 +2648,7 @@
           "timestamp_ist": "2026-12-31T17:12:16+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/11",
           "score": 200.14113024794386,
           "score_metric": "emeraldbay_chem_score"
@@ -2638,7 +2660,7 @@
           "timestamp_ist": "2026-12-31T17:13:16+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/12",
           "score": 231.14987151176248,
           "score_metric": "emeraldbay_chem_score"
@@ -2650,7 +2672,7 @@
           "timestamp_ist": "2026-12-31T17:13:28+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/13",
           "score": 458.6372105805932,
           "score_metric": "emeraldbay_chem_score"
@@ -2662,7 +2684,7 @@
           "timestamp_ist": "2026-12-31T17:13:34+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/14",
           "score": 251.03595450464488,
           "score_metric": "emeraldbay_chem_score"
@@ -2674,7 +2696,7 @@
           "timestamp_ist": "2026-12-31T17:13:40+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "f5b4ec4fb1057f9dcfd313da642d9a7137794a7c1f435b1367bcd6dcf572cabf",
+          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
           "source_selector": "replays/15",
           "score": 208.30669452440466,
           "score_metric": "emeraldbay_chem_score"

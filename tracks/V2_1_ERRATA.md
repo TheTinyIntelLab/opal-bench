@@ -39,17 +39,17 @@ The [v2.0.0 combined ranking](https://github.com/TheTinyIntelLab/opal-bench/blob
 
 Use the single with larger absolute magnitude. For exact equal magnitudes use their arithmetic mean, so opposite-signed ties produce zero and same-sign ties retain the shared value. The rule applies before any few-shot calibration.
 
-Growth-blind used the shipped pairs and scored every frozen screen and budget. Norman used the exact registered `norman_log2.npz` and replayed DEV and holdout with the full LOCO calculations. Neither input had an opposite-signed, nonzero magnitude tie in its evaluated pairs. Both tracks reproduced all recorded numeric score metrics exactly. EmeraldBay already used the symmetric rule. Its DEV and sealed reruns reproduced all seven prediction hashes in each receipt and all score metrics.
+The growth track used the shipped pairs and scored every frozen screen and budget. Norman used the exact registered `norman_log2.npz` and replayed DEV and holdout with the full LOCO calculations. Neither input had an opposite-signed, nonzero magnitude tie in its evaluated pairs. Both tracks reproduced all recorded numeric score metrics exactly. EmeraldBay already used the symmetric rule. Its DEV and sealed reruns reproduced all seven prediction hashes in each receipt and all score metrics.
 
 | Track | Split | Frozen MAX_ABS score | Replay MAX_ABS score |
 | --- | --- | --- | --- |
-| growth-blind | sealed | 111.12828596174708 | 111.12828596174708 |
+| growth | sealed | 111.12828596174708 | 111.12828596174708 |
 | norman-expression | dev | 82.56899009434595 | 82.56899009434595 |
 | norman-expression | holdout | 98.5580952006534 | 98.5580952006534 |
 | emeraldbay-chem | sealed | 124.39887074672811 | 124.39887074672811 |
 | emeraldbay-chem | dev | 126.1130600645544 | 126.1130600645544 |
 
-Growth-blind uses uncalibrated MID as its index denominator. Norman and EmeraldBay use ADD. The MAX_ABS combined comparison remains 110.86074303620792.
+The growth track uses uncalibrated MID as its index denominator. Norman and EmeraldBay use ADD. The MAX_ABS combined comparison remains 110.86074303620792.
 
 ## EmeraldBay resource measurements
 

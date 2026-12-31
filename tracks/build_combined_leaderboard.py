@@ -29,7 +29,7 @@ CAVEAT = (
     "across heterogeneous track protocols; the three per-track scores remain the primary result."
 )
 BLIND_GROWTH_NOTE = (
-    "Growth uses `tracks/growth-blind`, an architecture-exposed, gene-disjoint refit evaluation "
+    "Growth uses `tracks/growth`, an architecture-exposed, gene-disjoint refit evaluation "
     "(0 lab overlap, 0 gene overlap, 0 pair-key overlap; all weights refitted from scratch on 96,978 "
     "gene-purged pairs, while the four held-out screens belonged to the `clean16` architecture-design pool). "
     "Opal v2 uses its 17 bundled open-licence built-in features and carries a legacy growth symmetry discrepancy "
@@ -86,19 +86,20 @@ def build_leaderboard():
     if hashlib.sha256((TRACKS / "COMBINED_SCORE_SPEC.md").read_bytes()).hexdigest() != spec["sha256"]:
         raise ValueError("Combined score preregistration SHA-256 mismatch")
 
-    growth_blind = read_json(TRACKS / "growth-blind/leaderboard.json")
+    growth_board = read_json(TRACKS / "growth/leaderboard.json")
     norman = read_json(TRACKS / "norman-expression/leaderboard.json")
     emeraldbay = read_json(TRACKS / "emeraldbay-chem/leaderboard.json")
     provenance = read_json(TRACKS / "historical_growth_provenance.json")
 
-    gb_rows = {row["name"]: row for row in growth_blind["sealed"]}
-    gb_scores = {k: r["growth_blind_score"] for k, r in gb_rows.items()}
+    growth_rows = {row["name"]: row for row in growth_board["sealed"]}
+    # Frozen sealed receipts keep the pre-rename score field. See TRACK_RENAME.md.
+    growth_scores = {k: r["growth_blind_score"] for k, r in growth_rows.items()}
     norman_rows = {row["name"]: row["holdout_fewshot"] for row in norman["holdout"]}
     norman_scores = {name: metrics["norman_score"] for name, metrics in norman_rows.items()}
     eb_rows = {row["entrant"]: row for row in emeraldbay["sealed"]}
     eb_scores = {name: row["sealed_score"] for name, row in eb_rows.items()}
 
-    indices = (gb_scores, norman_scores, eb_scores)
+    indices = (growth_scores, norman_scores, eb_scores)
     aliases = tuple(
         {ids[i]: model for model, ids in ENTRANT_IDS.items() if ids[i] is not None}
         for i in range(len(TRACK_NAMES))
@@ -130,8 +131,8 @@ def build_leaderboard():
                 row["emeraldbay_qualification_status"] = eb_rows[source_id]["qualification_status"]
             if track == "growth":
                 row["growth_protocol"] = "sealed_blind"
-                row["growth_zeroshot_geom_ratio"] = gb_rows[source_id].get("zeroshot_k0_ratio")
-                row["growth_symmetry_max_diff"] = gb_rows[source_id].get("symmetry_max_diff")
+                row["growth_zeroshot_geom_ratio"] = growth_rows[source_id].get("zeroshot_k0_ratio")
+                row["growth_symmetry_max_diff"] = growth_rows[source_id].get("symmetry_max_diff")
 
     grandfathered = {"ADD", "MID", "MAX_ABS", "ZERO", "Singles-ridge", "Opal v1"}
     eligible, unqualified, incomplete = [], [], []
@@ -193,8 +194,8 @@ def build_leaderboard():
         "benchmark": "Opal-Bench",
         "spec_sha256": spec["sha256"],
         "qualification_amendment": "V2_1_ERRATA.md#emeraldbay-qualification",
-        "growth_source": "tracks/growth-blind/leaderboard.json",
-        "growth_preregistration_sha256": growth_blind["preregistration_sha256"],
+        "growth_source": "tracks/growth/leaderboard.json",
+        "growth_preregistration_sha256": growth_board["preregistration_sha256"],
         "caveat": CAVEAT,
         "historical_growth_provenance": provenance,
         "eligible": eligible,
@@ -217,7 +218,7 @@ def render_table(rows, *, historical=False, unqualified=False):
     }
     extra = " Historical comparison |" if historical else (" Unranked comparison |" if unqualified else "")
     status_col = "" if historical else " Qualification |"
-    g_col = "Growth score" if historical else "growth-blind"
+    g_col = "Growth score" if historical else "growth"
     lines = [
         f"| Rank | Entrant | {g_col} | norman-expression | emeraldbay-chem | Combined |{extra} Growth protocol |{status_col}",
         "| ---: | --- | ---: | ---: | ---: | ---: |" + (" ---: |" if extra else "") + " --- |" + (" --- |" if status_col else ""),
@@ -264,7 +265,7 @@ def main():
         "[Combined score specification (retrospective)](COMBINED_SCORE_SPEC.md) · [Machine-readable leaderboard](combined_leaderboard.json)",
         render_summary(board),
         "## Entrants without an eligible combined score",
-        "An em dash marks a missing track. Growth uses `tracks/growth-blind`; Norman and EmeraldBay use their sealed headline scores.",
+        "An em dash marks a missing track. Growth uses `tracks/growth`; Norman and EmeraldBay use their sealed headline scores.",
         render_table(board["ineligible"]),
     ))
     outputs = {

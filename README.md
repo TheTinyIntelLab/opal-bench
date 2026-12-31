@@ -26,10 +26,12 @@
 
 The three current standalone tracks have their own protocols and leaderboards. The legacy growth benchmark remains available for historical comparison.
 
+`growth-blind` was renamed `growth`, and the retired post-hoc growth track was renamed `growth-legacy`, on 31 December 2026. Scores are unchanged. [Rename note](tracks/TRACK_RENAME.md)
+
 | Track | Endpoint | Leaderboard |
 | --- | --- | --- |
-| [`growth-blind`](tracks/growth-blind/README.md) | Pair growth in lab-, gene-, and pair-disjoint CRISPR screens | [Growth-blind](tracks/growth-blind/leaderboard.md) |
-| `growth` (legacy) | Pair growth in held-out CRISPR screens | [Growth](leaderboard/LEADERBOARD.md#leaderboard-views) |
+| [`growth`](tracks/growth/README.md) | Pair growth in lab-, gene-, and pair-disjoint CRISPR screens | [Growth](tracks/growth/leaderboard.md) |
+| `growth-legacy` | Pair growth in held-out CRISPR screens | [Growth legacy](leaderboard/LEADERBOARD.md#leaderboard-views) |
 | [`norman-expression`](tracks/norman-expression/README.md) | Gene expression after paired perturbations | [Norman expression](tracks/norman-expression/leaderboard.md) |
 | [`emeraldbay-chem`](tracks/emeraldbay-chem/README.md) | Gene expression under drug combinations in held-out cell lines | [EmeraldBay chemistry](tracks/emeraldbay-chem/leaderboard.md) |
 
@@ -43,19 +45,19 @@ Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after al
 
 **Retrospective suite-level leaderboard (descriptive point ranks; architecture-exposed growth refit)**
 
-| Rank | Entrant | growth-blind | norman-expression | emeraldbay-chem | Combined | Growth protocol | Qualification |
+| Rank | Entrant | growth | norman-expression | emeraldbay-chem | Combined | Growth protocol | Qualification |
 | ---: | --- | ---: | ---: | ---: | ---: | --- | --- |
 | 1 | Opal v2 | 146.752 | 138.564 | 458.637 | 210.492 | sealed blind | qualified_legacy_symmetry |
 | 2 | Singles-ridge | 127.593 | 112.943 | 251.036 | 153.511 | sealed blind | grandfathered_baseline |
 | 3 | Opal v1 | 127.803 | 116.434 | 231.138 | 150.949 | sealed blind | grandfathered_baseline |
 
-Growth uses `tracks/growth-blind`, an architecture-exposed, gene-disjoint refit evaluation (0 lab overlap, 0 gene overlap, 0 pair-key overlap; all weights refitted from scratch on 96,978 gene-purged pairs, while the four held-out screens belonged to the `clean16` architecture-design pool). Opal v2 uses its 17 bundled open-licence built-in features and carries a legacy growth symmetry discrepancy of 0.0235561 (pre-threshold run vs 1e-10 prospective requirement). Opal v1 uses blind sealed-split refits on all three tracks.
+Growth uses `tracks/growth`, an architecture-exposed, gene-disjoint refit evaluation (0 lab overlap, 0 gene overlap, 0 pair-key overlap; all weights refitted from scratch on 96,978 gene-purged pairs, while the four held-out screens belonged to the `clean16` architecture-design pool). Opal v2 uses its 17 bundled open-licence built-in features and carries a legacy growth symmetry discrepancy of 0.0235561 (pre-threshold run vs 1e-10 prospective requirement). Opal v1 uses blind sealed-split refits on all three tracks.
 
 **Complete entries below the qualification floor**
 
 v2.1 requires the EmeraldBay component to beat ZERO with positive Track A k = 0 Pearson delta correlation. The unranked comparisons retain the same geometric mean. [v2.0.0 combined board](https://github.com/TheTinyIntelLab/opal-bench/blob/v2.0.0/tracks/combined_leaderboard.md)
 
-| Rank | Entrant | growth-blind | norman-expression | emeraldbay-chem | Combined | Unranked comparison | Growth protocol | Qualification |
+| Rank | Entrant | growth | norman-expression | emeraldbay-chem | Combined | Unranked comparison | Growth protocol | Qualification |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | — | MID | 136.040 | 67.039 | 200.141 | — | 122.211 | sealed blind | below_emeraldbay_floor |
 | — | MAX_ABS | 111.128 | 98.558 | 124.399 | — | 110.861 | sealed blind | below_emeraldbay_floor |
@@ -72,7 +74,7 @@ Historical reference only: Opal v2 (2.0.0) previously scored 157.446 on post-hoc
 
 ## How it works
 
-The rest of this README covers `growth`. The corrected comparison covers 17 rebuilt development labs, a four-lab locked test and retrospective SHEN26. All three growth evaluations use k = 0, 5, 10, 20, 50.
+The rest of this README covers `growth-legacy`. The corrected comparison covers 17 rebuilt development labs, a four-lab locked test and retrospective SHEN26. All three growth evaluations use k = 0, 5, 10, 20, 50.
 
 <img src="images/benchmark_overview.svg" width="100%" alt="Train on allowed labs, calibrate on k measured target pairs, and score the remaining pairs against MID." />
 

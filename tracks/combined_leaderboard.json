@@ -2,7 +2,7 @@
   "benchmark": "Opal-Bench",
   "spec_sha256": "5edf1ab296c66e9ccdcae336c6a60c969e5c59f4957ad69fce18d068ffdc2449",
   "qualification_amendment": "V2_1_ERRATA.md#emeraldbay-qualification",
-  "growth_source": "tracks/growth-blind/leaderboard.json",
+  "growth_source": "tracks/growth/leaderboard.json",
   "growth_preregistration_sha256": "a343fa6b16d14eb4e0a075c459e7ce18297a608a308def0f898f4a2b0e903524",
   "caveat": "Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.",
   "historical_growth_provenance": {

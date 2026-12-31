@@ -16,7 +16,7 @@ from tracks.governance import (
 )
 
 MEANINGFUL = {
-    "growth-blind": "Call a gain screen-robust only if its adapted ratio is lower in every paired "
+    "growth": "Call a gain screen-robust only if its adapted ratio is lower in every paired "
     "leave-one-screen-out comparison and its aggregate k=0 ratio is at most 1. "
     "These four omissions measure sensitivity. They do not give a population confidence interval.",
     "norman-expression": "Use the registered ADD reference for practical improvement: "
@@ -45,7 +45,7 @@ def chem_metrics(block, *, score_interval=False):
 
 def build(root=ROOT):
     tracks = {}
-    screens = read_json(root / "tracks/growth-blind/splits.json")["held_labs"]
+    screens = read_json(root / "tracks/growth/splits.json")["held_labs"]
     for track in SPLITS:
         rows = []
         for path in receipt_paths(root, track):
@@ -55,7 +55,7 @@ def build(root=ROOT):
                 "receipt_path": path.relative_to(root).as_posix(), "receipt_sha256": sha256(path),
                 "footprint": frozen_footprint(track, rec),
             }
-            if track == "growth-blind":
+            if track == "growth":
                 per_screen = {}
                 for screen in screens:
                     ratios = {k: rec["per_screen"][screen][k]["ratio"] for k in GROWTH_KS}
@@ -102,9 +102,9 @@ def render(payload):
     ]
     for track, block in payload["tracks"].items():
         lines.extend([f"## {track}", "", block["meaningful_difference"], ""])
-        if track == "growth-blind":
+        if track == "growth":
             lines.extend([
-                "Growth-blind uses Python `tracemalloc` and reports peak traced MiB in its own column. "
+                "The growth track uses Python `tracemalloc` and reports peak traced MiB in its own column. "
                 "`OPAL_V2_GROWTH` recorded a pair-order discrepancy of 0.0236.",
                 "",
             ])
@@ -128,7 +128,7 @@ def render(payload):
                 f"{fmt(fp.get('peak_traced_mib'), 2)} | {fmt(fp.get('infer_ms_per_pair'))} |"
             )
         lines.append("")
-        if track == "growth-blind":
+        if track == "growth":
             lines.extend([
                 "### Screen and leave-one-screen-out sensitivity", "",
                 "Each screen value uses the adapted budgets 5, 10, 20 and 50. LOSO columns "

@@ -1,6 +1,6 @@
 # Copyright (c) 2026 The Tiny Intelligence Lab
 # SPDX-License-Identifier: GPL-3.0-only
-"""Confirm-only blind scorer for tracks/growth-blind.
+"""Confirm-only blind scorer for tracks/growth (named growth-blind through v2.1.0).
 
 Refits all 10 pre-registered entrants from scratch on the 96,978-pair gene-purged
 training set (12 open-licence screens) and scores the 4 sealed holdout screens
@@ -320,6 +320,8 @@ def train_opal_v2_from_scratch(train_df: pd.DataFrame, opal_repo: Path, out_weig
 
     artifact = dict(
         format=ref_art["format"],
+        # Frozen model id: it is serialised into the weights whose raw and gzip byte counts
+        # are recorded in the sealed receipt footprint. Never rename.
         model_id="Opal-v2-growth-blind-17builtin",
         license="GPL-3.0-only",
         training_labs=train_labs,
@@ -507,6 +509,7 @@ def score_entrant(name: str, spec: str, predict_for_screen, screens: dict[str, p
     return {
         "name": name,
         "spec": spec,
+        # Frozen receipt bytes keep the pre-rename identifier and score field.
         "track": "growth-blind",
         "mode": "sealed",
         "timestamp_ist": datetime.now(IST).isoformat(timespec="seconds"),

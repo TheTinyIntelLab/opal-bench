@@ -2,13 +2,13 @@
   "$comment": "SPDX-License-Identifier: GPL-3.0-only",
   "schema_version": "1.0.0",
   "tracks": {
-    "growth-blind": {
+    "growth": {
       "meaningful_difference": "Call a gain screen-robust only if its adapted ratio is lower in every paired leave-one-screen-out comparison and its aggregate k=0 ratio is at most 1. These four omissions measure sensitivity. They do not give a population confidence interval.",
       "sealed": [
         {
           "entrant": "ADD",
           "score": 132.7156057528722,
-          "receipt_path": "tracks/growth-blind/receipts/ADD_sealed.json",
+          "receipt_path": "tracks/growth/receipts/ADD_sealed.json",
           "receipt_sha256": "dde0f1ceecb90db2484dd3de543d2fabf28b7204395eb4fba3c36302ec1efdca",
           "footprint": {
             "n_params": 6,
@@ -83,7 +83,7 @@
         {
           "entrant": "FS_LIN5_LAM",
           "score": 113.8220395178229,
-          "receipt_path": "tracks/growth-blind/receipts/FS_LIN5_LAM_sealed.json",
+          "receipt_path": "tracks/growth/receipts/FS_LIN5_LAM_sealed.json",
           "receipt_sha256": "010e99c9f216fd58684243aa9d62212a417805b28026e55037be192822752061",
           "footprint": {
             "n_params": 6,
@@ -158,7 +158,7 @@
         {
           "entrant": "MAX_ABS",
           "score": 111.12828596174708,
-          "receipt_path": "tracks/growth-blind/receipts/MAX_ABS_sealed.json",
+          "receipt_path": "tracks/growth/receipts/MAX_ABS_sealed.json",
           "receipt_sha256": "97c583c8b67e379dfe4455f9ab907d0ccf7adf1de3d7aee9cc07a7901c3b735a",
           "footprint": {
             "n_params": 6,
@@ -233,7 +233,7 @@
         {
           "entrant": "MID",
           "score": 136.04029401929708,
-          "receipt_path": "tracks/growth-blind/receipts/MID_sealed.json",
+          "receipt_path": "tracks/growth/receipts/MID_sealed.json",
           "receipt_sha256": "3b46f35da94aa374e102360447a62d6df4516362eaf3f0dda4b3738b531d5955",
           "footprint": {
             "n_params": 6,
@@ -308,7 +308,7 @@
         {
           "entrant": "MIN",
           "score": 124.4157429667039,
-          "receipt_path": "tracks/growth-blind/receipts/MIN_sealed.json",
+          "receipt_path": "tracks/growth/receipts/MIN_sealed.json",
           "receipt_sha256": "85bdb727d38022bb343773ef1da6a68ca619f145593331d1c750611a3db99361",
           "footprint": {
             "n_params": 6,
@@ -383,7 +383,7 @@
         {
           "entrant": "OPAL_V1_GROWTH",
           "score": 127.80295906874801,
-          "receipt_path": "tracks/growth-blind/receipts/OPAL_V1_GROWTH_sealed.json",
+          "receipt_path": "tracks/growth/receipts/OPAL_V1_GROWTH_sealed.json",
           "receipt_sha256": "4271d3d9ce1b6b29c069e70adda8b68ee518da570fa59a857a4602dd27c523c9",
           "footprint": {
             "n_params": 16,
@@ -458,7 +458,7 @@
         {
           "entrant": "OPAL_V2_GROWTH",
           "score": 146.75159330958465,
-          "receipt_path": "tracks/growth-blind/receipts/OPAL_V2_GROWTH_sealed.json",
+          "receipt_path": "tracks/growth/receipts/OPAL_V2_GROWTH_sealed.json",
           "receipt_sha256": "093d052735b26969bc7716ba2a12ae5ca719b10e90541eb44ef7f3c95f33466f",
           "footprint": {
             "n_params": 36269,
@@ -533,7 +533,7 @@
         {
           "entrant": "SINGLES_RIDGE",
           "score": 127.59251237592396,
-          "receipt_path": "tracks/growth-blind/receipts/SINGLES_RIDGE_sealed.json",
+          "receipt_path": "tracks/growth/receipts/SINGLES_RIDGE_sealed.json",
           "receipt_sha256": "5ae26ab1134dd73ec5d597d29a798243fcadbabc8d4c5d35bae771d3ce1a8c66",
           "footprint": {
             "n_params": 12,
@@ -608,7 +608,7 @@
         {
           "entrant": "TRAIN_MEAN",
           "score": 13.585948278416955,
-          "receipt_path": "tracks/growth-blind/receipts/TRAIN_MEAN_sealed.json",
+          "receipt_path": "tracks/growth/receipts/TRAIN_MEAN_sealed.json",
           "receipt_sha256": "0a684d847150b22aeac34cfbe6d558a3fdde9a2835a0be36925ca7c5d759663e",
           "footprint": {
             "n_params": 1,
@@ -683,7 +683,7 @@
         {
           "entrant": "ZERO",
           "score": 7.2881015546950945,
-          "receipt_path": "tracks/growth-blind/receipts/ZERO_sealed.json",
+          "receipt_path": "tracks/growth/receipts/ZERO_sealed.json",
           "receipt_sha256": "77df6f06831a90ff88f77b89ad84d244b8cf16147fb75a9e628b0805fc918819",
           "footprint": {
             "n_params": 0,

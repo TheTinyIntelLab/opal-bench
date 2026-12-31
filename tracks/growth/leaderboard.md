@@ -1,13 +1,13 @@
-# growth-blind sealed holdout leaderboard
+# growth sealed holdout leaderboard
 
-Architecture-exposed, gene-disjoint sealed refit holdout for the Opal-Bench growth track (0 lab overlap, 0 gene overlap, 0 pair-key overlap, 0 spent/restricted lab overlap). The four held-out screens belonged to the historical clean16 pool used during architecture design, so the fitted weights are blind but the architecture choice was not. All 10 entrants are refitted from scratch on the 96,978-pair gene-purged training set (12 open-licence screens) and scored once on the 184,951-pair sealed holdout (`SPIDR25`, `CHYMERA20`, `SLC25`, `TANG22`; 2,135 held-out genes).
+Architecture-exposed, gene-disjoint sealed refit holdout for the Opal-Bench growth track, named `growth-blind` through v2.1.0 (0 lab overlap, 0 gene overlap, 0 pair-key overlap, 0 spent/restricted lab overlap). The four held-out screens belonged to the historical clean16 pool used during architecture design, so the fitted weights are blind but the architecture choice was not. All 10 entrants are refitted from scratch on the 96,978-pair gene-purged training set (12 open-licence screens) and scored once on the 184,951-pair sealed holdout (`SPIDR25`, `CHYMERA20`, `SLC25`, `TANG22`; 2,135 held-out genes).
 
-`Growth-Blind Score = 100 / geometric_mean(MSE / MSE_MID_uncalibrated at k = 5, 10, 20, 50)` (equal weight per screen, 20 SHA-256-seeded draws per budget). Higher is better; uncalibrated `MID` = 100.00. `k = 0` is reported separately as a zero-shot safety check.
+`Growth Score = 100 / geometric_mean(MSE / MSE_MID_uncalibrated at k = 5, 10, 20, 50)` (equal weight per screen, 20 SHA-256-seeded draws per budget). Higher is better; uncalibrated `MID` = 100.00. `k = 0` is reported separately as a zero-shot safety check.
 
 - **Pre-registration SHA-256:** `a343fa6b16d14eb4e0a075c459e7ce18297a608a308def0f898f4a2b0e903524` (`2026-12-31T12:35:17+05:30`)
 - **Splits SHA-256:** `b9dbb21281c8c4a05b49ca5f6bf9fc96aaac8719a04dc04db41e926f70b8e2cd`
 
-| Rank | Entrant | Growth-Blind Score ↑ | Adapted GM ↓ | k=0 ↓ | k=5 ↓ | k=10 ↓ | k=20 ↓ | k=50 ↓ | Params | Gzip KB | Train CPU s | Score CPU s | Peak RAM (MiB) |
+| Rank | Entrant | Growth Score ↑ | Adapted GM ↓ | k=0 ↓ | k=5 ↓ | k=10 ↓ | k=20 ↓ | k=50 ↓ | Params | Gzip KB | Train CPU s | Score CPU s | Peak RAM (MiB) |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | OPAL_V2_GROWTH | 146.752 | 0.6814 | 0.9987 | 0.8217 | 0.7186 | 0.6428 | 0.5682 | 36,269 | 169.5 | 41.20 | 198.17 | 917.6 |
 | 2 | MID | 136.040 | 0.7351 | 1.0000 | 0.9467 | 0.8074 | 0.6602 | 0.5785 | 6 | 0.0 | 0.00 | 2.53 | 37.9 |
@@ -75,4 +75,4 @@ Ratios are against uncalibrated MID. The per-screen adapted score is 100 divided
 - `OPAL_V2_GROWTH` is trained from scratch here using only its **17 bundled open-licence built-in features** (DepMap 24Q4 + STRING v12 / Ensembl Compara bundled priors + target `lo`/`hi`; 67 optional external features zero-filled) for 100% self-contained reproducibility.
 - The 4 held-out screens were part of the historical `clean16` pool during Opal v2's architecture design, so while every weight, tree, and prior is 100% blind and 3-way disjoint, the architecture family `C8_HYB15_CANON10_B5X8_SAFEK0_CLEAN16` was fixed prior to this split.
 - On `TANG22`, `OPAL_V2_GROWTH` slightly trails uncalibrated `MID` at `k = 0` (`1.0176`) and `k = 5` (`1.0364`) before beating it at `k = 10, 20, 50`.
-- Regenerate and verify with `python tracks/growth-blind/build_leaderboard.py --check`.
+- Regenerate and verify with `python tracks/growth/build_leaderboard.py --check`.

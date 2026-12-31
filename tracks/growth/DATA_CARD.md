@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
-# Data card for growth-blind
+# Data card for growth
 
 The locked input is [bench_pairs.csv.gz](../../data/redistributable/bench_pairs.csv.gz), SHA-256 `2328c2efd9be4c4a01fa7946f9616a4201865b63113c735517f7a3f57c017d0c`. Its [locked split](splits.json) has SHA-256 `b9dbb21281c8c4a05b49ca5f6bf9fc96aaac8719a04dc04db41e926f70b8e2cd`. The [preregistration lock](PREREGISTRATION.sha256.json) binds those files and the [track's licence inventory](DATA_LICENSES.md). The repository records the following study or deposit identifiers. It does not supply upstream per-file digests or Git revisions for these screen publications. The shipped single-source fixture hashes are in the [checksum inventory](../../SHA256SUMS.txt).
 
@@ -17,7 +17,7 @@ The [root source audit](../../DATA_LICENSES.md) records the two comparisons verb
 
 > article **CC BY-NC-ND 4.0**; figshare item says CC BY → conflict, stricter applied
 
-This is the root audit's licence field for KLINGBEIL24, attributed to the Cancer Discovery article (PMC11609825) and AACR figshare `27938723`. Opal-Bench applies CC BY-NC-ND 4.0. The dataset is never shipped and the growth-blind split excludes it.
+This is the root audit's licence field for KLINGBEIL24, attributed to the Cancer Discovery article (PMC11609825) and AACR figshare `27938723`. Opal-Bench applies CC BY-NC-ND 4.0. The dataset is never shipped and the growth split excludes it.
 
 > CC BY 4.0 (article); CC BY + CC0 (deposit)
 

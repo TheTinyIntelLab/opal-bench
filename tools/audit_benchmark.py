@@ -53,7 +53,7 @@ def audit_locks(root):
         verify_hash(directory / data["file"], data["sha256"])
 
     for track, local_input, supplied_path in (
-        ("growth-blind", "bench_pairs.csv.gz", root / "data/redistributable/bench_pairs.csv.gz"),
+        ("growth", "bench_pairs.csv.gz", root / "data/redistributable/bench_pairs.csv.gz"),
         ("norman-expression", "norman_log2.npz", None),
     ):
         directory = tracks / track
@@ -66,9 +66,9 @@ def audit_locks(root):
                 verify_hash(path, digest)
         split = read_json(directory / SPLITS[track])
         require(split["data_sha256"] == lock["files"][local_input], f"Data lock mismatch: {track}")
-        if track == "growth-blind":
+        if track == "growth":
             require(lock["preregistration_sha256"] == lock["files"][PREREG[track]],
-                    "Growth-blind preregistration hash fields disagree")
+                    "Growth preregistration hash fields disagree")
 
     chem = tracks / "emeraldbay-chem"
     digest, name = (chem / "PREREGISTRATION_BENCH.sha256").read_text(encoding="ascii").split()
@@ -132,25 +132,25 @@ def audit_splits(root):
         active = {k: v for k, v in split.items() if k != "excluded_spent_or_restricted"}
         check_restricted(json.dumps(active), f"{track} active split")
 
-        if track == "growth-blind":
+        if track == "growth":
             train, held = set(split["train_labs"]), set(split["held_labs"])
-            require(not (train & held), "Growth-blind lab overlap")
+            require(not (train & held), "Growth lab overlap")
             require(not ((train | held) & LEGACY_HOLDOUT_LABS),
-                    "Historical or restricted screen in growth-blind split")
+                    "Historical or restricted screen in the growth split")
             pairs = pd.read_csv(root / "data/redistributable/bench_pairs.csv.gz", usecols=["lab", "key", "a", "b"])
             held_rows = pairs[pairs.lab.isin(held)]
             train_rows = pairs[pairs.lab.isin(train)]
             held_genes = set(held_rows.a) | set(held_rows.b)
             train_rows = train_rows[~(train_rows.a.isin(held_genes) | train_rows.b.isin(held_genes))]
             train_genes = set(train_rows.a) | set(train_rows.b)
-            require(not (train_genes & held_genes), "Growth-blind gene overlap")
-            require(not (set(train_rows.key) & set(held_rows.key)), "Growth-blind pair overlap")
+            require(not (train_genes & held_genes), "Growth gene overlap")
+            require(not (set(train_rows.key) & set(held_rows.key)), "Growth pair overlap")
             for key, rows, genes in (("held", held_rows, held_genes), ("train", train_rows, train_genes)):
                 digest = hashlib.sha256("\n".join(sorted(genes)).encode()).hexdigest()
-                require(digest == split[f"{key}_genes_sha256"], f"Growth-blind {key} gene-set digest mismatch")
+                require(digest == split[f"{key}_genes_sha256"], f"Growth {key} gene-set digest mismatch")
                 counts = split["held_pair_counts" if key == "held" else "train_pair_counts_purged"]
-                require(rows.lab.value_counts().to_dict() == counts, f"Growth-blind {key} lab counts mismatch")
-            require(not any(split["disjointness_verified"].values()), "Growth-blind frozen split reports overlap")
+                require(rows.lab.value_counts().to_dict() == counts, f"Growth {key} lab counts mismatch")
+            require(not any(split["disjointness_verified"].values()), "Growth frozen split reports overlap")
         elif track == "norman-expression":
             dev, held = set(split["dev_idx"]), set(split["holdout_idx"])
             require(not (dev & held) and dev | held == set(range(split["n_pairs"])),
@@ -198,13 +198,13 @@ def audit_receipts(root):
         by_name = {path.name: path for path in receipt_paths(root, track)}
         # Receipts frozen before the numerical-environment record keep their exact bytes.
         frozen_bytes = {row["receipt_sha256"] for row in ledger}
-        if track != "growth-blind":
+        if track != "growth":
             frozen_bytes |= {record["handoff_sha256"] for name, record in
                              read_json(directory / "PROVENANCE.json")["files"].items()
                              if name.startswith("receipts/") and "path_edit" not in record}
         verified = set()
         for row in ledger:
-            recorded = row["receipt_file"] if track == "growth-blind" else row["receipt_path"]
+            recorded = row["receipt_file"] if track == "growth" else row["receipt_path"]
             name = Path(recorded).name
             require(recorded.endswith(f"receipts/{name}") and name in by_name,
                     f"Missing sealed ledger receipt: {recorded}")
@@ -214,7 +214,7 @@ def audit_receipts(root):
                 continue
             verify_hash(by_name[name], expected)
             rec = read_json(by_name[name])
-            score_field = {"growth-blind": "growth_blind_score", "norman-expression": "norman_score",
+            score_field = {"growth": "growth_blind_score", "norman-expression": "norman_score",
                            "emeraldbay-chem": "emeraldbay_chem_score"}[track]
             entrant = "entrant" if chem else "name"
             require(name not in verified and rec[entrant] == row[entrant]

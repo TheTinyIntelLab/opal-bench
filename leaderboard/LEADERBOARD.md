@@ -2,6 +2,8 @@
 
 [Leaderboard views](#leaderboard-views) · [Machine-readable results](external-results.json) · [Audit](external-audit.json)
 
+This is the board of the `growth-legacy` track, named `growth` through v2.1.0. The current `growth` track is the sealed refit holdout at [`tracks/growth`](../tracks/growth/leaderboard.md). Scores and rankings here are unchanged by the rename. [Rename note](../tracks/TRACK_RENAME.md)
+
 CellGemma was built to predict gene expression. Its registered ridge adaptation predicts growth. [Registration and SHA-256](../PREREG_EXTERNAL.sha256.json)
 
 **BURGOLD25 erratum, 2 December 2026 IST.** The registered locked test run on 28 November used three Cas9-negative parental endpoints for HT-29. The corrected Cas9-positive endpoints preserve all 16,940 pair keys and correlate 0.9953 for pair growth and 0.9980 for 444 single-gene growth effects against the historical table. The correction changes BURGOLD25 errors and noise, locked-test scores, and both holdout rankings. The BURGOLD25 noise-to-MID ratio changed from 0.057 to 0.053, and the adapted Overall leader ADD changed from 123.215 to 126.757 points. [Preregistration](../PREREG_EXTERNAL.sha256.json)

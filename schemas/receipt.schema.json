@@ -20,8 +20,10 @@
       "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
     },
     "track": {
+      "$comment": "growth-blind is the pre-rename identifier of the growth track, retained so receipts frozen through v2.1.0 stay valid byte-for-byte. See tracks/TRACK_RENAME.md.",
       "enum": [
         "growth",
+        "growth-legacy",
         "growth-blind",
         "norman-expression",
         "emeraldbay-chem"

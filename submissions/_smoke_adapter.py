@@ -42,7 +42,7 @@ def main(path, entrypoint, track):
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     factory = getattr(module, entrypoint)
-    if track in ("growth", "growth-blind"):
+    if track in ("growth", "growth-legacy"):
         screen = pd.DataFrame([
             {"lab": "SYNTHETIC", "unit": "SYNTHETIC", "key": f"A|B{i:03d}", "a": "A", "b": f"B{i:03d}",
              "sa": -i / 10, "sb": -1.7, "lo": min(-i / 10, -1.7), "hi": max(-i / 10, -1.7),

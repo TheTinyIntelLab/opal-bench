@@ -1,0 +1,13 @@
+{
+  "track": "growth",
+  "timestamp_ist": "2026-12-31T12:35:17+05:30",
+  "timezone": "Asia/Kolkata",
+  "preregistration_file": "PREREGISTRATION.md",
+  "preregistration_sha256": "a343fa6b16d14eb4e0a075c459e7ce18297a608a308def0f898f4a2b0e903524",
+  "files": {
+    "PREREGISTRATION.md": "a343fa6b16d14eb4e0a075c459e7ce18297a608a308def0f898f4a2b0e903524",
+    "splits.json": "b9dbb21281c8c4a05b49ca5f6bf9fc96aaac8719a04dc04db41e926f70b8e2cd",
+    "DATA_LICENSES.md": "49d050347c5d935ade51e862bf52bf7c6862c475a0d0ebc6397004621d50ad98",
+    "bench_pairs.csv.gz": "2328c2efd9be4c4a01fa7946f9616a4201865b63113c735517f7a3f57c017d0c"
+  }
+}

@@ -5,11 +5,11 @@ Headline scores are copied from the frozen receipts. The diagnostics describe se
 
 Raw and gzip KB are bytes divided by 1,024. The RAM heading retains the standard receipt field name; the frozen Norman and EmeraldBay worker measurements use binary MiB. A dash means the standardized measurement was unavailable.
 
-## growth-blind
+## growth
 
 Call a gain screen-robust only if its adapted ratio is lower in every paired leave-one-screen-out comparison and its aggregate k=0 ratio is at most 1. These four omissions measure sensitivity. They do not give a population confidence interval.
 
-Growth-blind uses Python `tracemalloc` and reports peak traced MiB in its own column. `OPAL_V2_GROWTH` recorded a pair-order discrepancy of 0.0236.
+The growth track uses Python `tracemalloc` and reports peak traced MiB in its own column. `OPAL_V2_GROWTH` recorded a pair-order discrepancy of 0.0236.
 
 | Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

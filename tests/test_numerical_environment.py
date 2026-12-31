@@ -22,7 +22,7 @@ from tracks.governance import ROOT, TRACKS, read_json
 NUMERICAL = {"numpy", "scipy", "pandas", "sklearn", "torch", "lightgbm", "numexpr", "rdkit", "threadpoolctl"}
 # Every scoring entry point and the worker processes they launch.
 ENTRY_POINTS = (
-    "tracks/growth-blind/score_blind.py",
+    "tracks/growth/score_blind.py",
     "tracks/norman-expression/scorer.py",
     "tracks/norman-expression/audit_v1_frozen.py",
     "tracks/emeraldbay-chem/harness.py",

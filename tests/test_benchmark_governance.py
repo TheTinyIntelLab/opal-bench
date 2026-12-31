@@ -121,9 +121,9 @@ def test_schemas_and_receipt_backed_summary():
             if track == "norman-expression":
                 assert row["score"] == receipt["holdout_fewshot"]["norman_score"]
             else:
-                field = "growth_blind_score" if track == "growth-blind" else "emeraldbay_chem_score"
+                field = "growth_blind_score" if track == "growth" else "emeraldbay_chem_score"
                 assert row["score"] == receipt[field]
-    row = next(r for r in summary["tracks"]["growth-blind"]["sealed"] if r["entrant"] == "OPAL_V2_GROWTH")
+    row = next(r for r in summary["tracks"]["growth"]["sealed"] if r["entrant"] == "OPAL_V2_GROWTH")
     assert row["footprint"]["symmetry_max_abs_diff"] == pytest.approx(0.023556121962767573)
     row = summary["tracks"]["emeraldbay-chem"]["sealed"][0]
     limits = row["track_a"]["k=0"]
@@ -132,12 +132,12 @@ def test_schemas_and_receipt_backed_summary():
 
 
 @pytest.mark.parametrize("track,field,value", [
-    ("growth-blind", "labs", ["spidr25"]),
+    ("growth", "labs", ["spidr25"]),
     ("norman-expression", "pair_indices", [1]),
     ("norman-expression", "genes", ["cbL"]),
     ("norman-expression", "cell_lines", ["K562"]),
     ("emeraldbay-chem", "cell_lines", ["cvcl_0028"]),
-    ("growth", "labs", ["BURGOLD25"]),
+    ("growth-legacy", "labs", ["BURGOLD25"]),
 ])
 def test_training_overlap(track, field, value):
     declaration = dict(name="training fixture", source="synthetic test", license="CC-BY-4.0",
@@ -282,8 +282,8 @@ def test_asymmetric_adapter(submission):
 
 
 @pytest.mark.parametrize("track,adapter", [
+    ("growth-legacy", "def make_model(train):\n    return lambda cal, ev: ev['ADD'].to_numpy()\n"),
     ("growth", "def make_model(train):\n    return lambda cal, ev: ev['ADD'].to_numpy()\n"),
-    ("growth-blind", "def make_model(train):\n    return lambda cal, ev: ev['ADD'].to_numpy()\n"),
     ("emeraldbay-chem", """import numpy as np
 
 class Adapter:
@@ -348,8 +348,8 @@ def test_hash_lock_rejects_changed_bytes(tmp_path):
 
 
 @pytest.mark.parametrize("track,field,message", [
-    ("growth-blind", "train_labs", "Growth-blind lab overlap"),
-    ("growth-blind", "restricted", "Restricted dataset"),
+    ("growth", "train_labs", "Growth lab overlap"),
+    ("growth", "restricted", "Restricted dataset"),
     ("norman-expression", "dev_idx", "Norman development/holdout overlap"),
     ("norman-expression", "dev_pair_folds", "Norman CV fold leakage"),
     ("emeraldbay-chem", "dev_contexts", "EmeraldBay development/sealed cell-line overlap"),
@@ -366,7 +366,7 @@ def test_active_split_audit_rejects_overlap(tmp_path, track, field, message):
         shutil.copyfile(source, dest)
     path = tmp_path / "tracks" / track / SPLITS[track]
     data = read_json(path)
-    sealed_field = {"growth-blind": "held_labs", "norman-expression": "holdout_idx",
+    sealed_field = {"growth": "held_labs", "norman-expression": "holdout_idx",
                     "emeraldbay-chem": "sealed_contexts"}[track]
     if field == "dev_cv_folds":
         data[field][data[sealed_field][0]] = 0
@@ -383,8 +383,9 @@ def test_active_split_audit_rejects_overlap(tmp_path, track, field, message):
 
 def test_spent_ledger_exposes_missing_receipts():
     ledger = read_json(TRACKS / "SPENT_HOLDOUT_LEDGER.json")["tracks"]
-    assert set(ledger) == {"growth", "growth-blind", "norman-expression", "emeraldbay-chem"}
-    assert ledger["growth"]["status"] == "retired-spent"
+    assert set(ledger) == {"growth", "growth-legacy", "norman-expression", "emeraldbay-chem"}
+    assert ledger["growth-legacy"]["status"] == "retired-spent"
+    assert ledger["growth"]["status"] == "monitoring"
     chem = ledger["emeraldbay-chem"]["evaluations"]
     assert ledger["emeraldbay-chem"]["status"] == "retired-threshold-reached"
     missing = [r for r in chem if r["status"] == "superseded-receipt-unavailable"]

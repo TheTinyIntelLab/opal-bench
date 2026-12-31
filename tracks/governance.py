@@ -14,26 +14,27 @@ RESTRICTED = re.compile(
     r"(?<![A-Z0-9])(?:ABBVIE25|KLINGBEIL24|SCHEMATIC25|DU17|HAN17|PARPI25|RAS\+|CHEMOGENIX)(?![A-Z0-9])",
     re.IGNORECASE | re.ASCII,
 )
-# Legacy growth used restricted screens on the scorer's machine. Its split is retired.
+# The growth-legacy track (published as "growth" through v2.1.0) used restricted screens on the
+# scorer's machine. Its split is retired. See tracks/TRACK_RENAME.md.
 LEGACY_HOLDOUT_LABS = {"BURGOLD25", "SHEN26", "HAN17", "KLINGBEIL24", "SCHEMATIC25", "ABBVIE25"}
 SPLITS = {
-    "growth-blind": "splits.json",
+    "growth": "splits.json",
     "norman-expression": "splits.json",
     "emeraldbay-chem": "data/splits_locked.json",
 }
 PREREG = {
-    "growth-blind": "PREREGISTRATION.md",
+    "growth": "PREREGISTRATION.md",
     "norman-expression": "PREREGISTRATION.md",
     "emeraldbay-chem": "PREREGISTRATION_BENCH.json",
 }
 RECEIPT_GLOBS = {
-    "growth-blind": "*_sealed.json",
+    "growth": "*_sealed.json",
     "norman-expression": "*_holdout.json",
     "emeraldbay-chem": "*__sealed.json",
 }
 STATUSES = {
-    "growth": "retired-spent",
-    "growth-blind": "monitoring",
+    "growth": "monitoring",
+    "growth-legacy": "retired-spent",
     "norman-expression": "monitoring",
     "emeraldbay-chem": "retired-threshold-reached",
 }
@@ -87,7 +88,7 @@ def verify_measurements(values):
 def frozen_footprint(track, receipt):
     fp = receipt["footprint"]
     result = {k: fp[k] for k in FOOTPRINT_FIELDS[:3]}
-    if track == "growth-blind":
+    if track == "growth":
         result.update(fit_cpu_s=fp["train_cpu_s"], infer_cpu_s=fp["score_cpu_s"],
                       peak_traced_mib=fp["peak_traced_mib"],
                       symmetry_max_abs_diff=receipt["symmetry_max_diff"])
@@ -115,7 +116,8 @@ def verified_replay_score(replay):
 
 
 def published_score(track, receipt):
-    if track == "growth-blind":
+    if track == "growth":
+        # Frozen sealed receipts keep the pre-rename field name. See tracks/TRACK_RENAME.md.
         return receipt["growth_blind_score"]
     if track == "norman-expression":
         return receipt["holdout_fewshot"]["norman_score"]

@@ -28,8 +28,9 @@ LEGACY_SHA256 = {
     SUPPLEMENTAL: "83dc5a1f78e90cd1e33e045c3a83d642aab99a6e437663dd93765f3fa9648b0e",
 }
 REPORT = re.compile(r"(registered|frontier)/(test|fresh)\.(.+)\.report\.\d+\.json")
+# The growth entry keeps the pre-rename receipt field name. See tracks/TRACK_RENAME.md.
 SCORE_FIELDS = {
-    "growth-blind": "growth_blind_score",
+    "growth": "growth_blind_score",
     "norman-expression": "norman_score",
     "emeraldbay-chem": "emeraldbay_chem_score",
 }
@@ -50,7 +51,7 @@ def event(entrant, phase, path, sha, *, timestamp=None, evaluator=None, score=No
 
 def legacy_events(root):
     for name, expected in LEGACY_SHA256.items():
-        require(sha256(root / name) == expected, f"Frozen legacy growth SHA-256 mismatch: {name}")
+        require(sha256(root / name) == expected, f"Frozen growth-legacy SHA-256 mismatch: {name}")
 
     results = read_json(root / RESULTS)
     correction = results["burgold_correction"]
@@ -214,7 +215,7 @@ def build(root=ROOT):
     emerald = read_json(root / "tracks/emeraldbay-chem/leaderboard.json")
     tracks = {}
     for track, status in STATUSES.items():
-        rows = legacy_events(root) if track == "growth" else standalone_events(root, track)
+        rows = legacy_events(root) if track == "growth-legacy" else standalone_events(root, track)
         for index, replay in enumerate(evidence["replays"]):
             if replay["track"] == track and replay["split"] != "dev":
                 rows.append(event(
@@ -228,7 +229,22 @@ def build(root=ROOT):
             "evaluation_count": sum(row["status"] != "failed" for row in rows), "evaluations": rows,
         }
     return {
-        "$comment": "SPDX-License-Identifier: GPL-3.0-only", "schema_version": "1.0.0", "tracks": tracks,
+        "$comment": "SPDX-License-Identifier: GPL-3.0-only", "schema_version": "1.0.0",
+        "track_rename": {
+            "date_ist": "2026-12-31",
+            "note": "tracks/TRACK_RENAME.md",
+            "renamed": {"growth-blind": "growth", "growth": "growth-legacy"},
+            "scores_changed": False,
+            "frozen_names_retained": [
+                "tracks/growth/PREREGISTRATION.md", "tracks/growth/splits.json",
+                "tracks/growth/DATA_LICENSES.md", "tracks/growth/receipts/*_sealed.json",
+                "tracks/COMBINED_SCORE_SPEC.md", "tracks/norman-expression/PREREGISTRATION.md",
+                "tracks/emeraldbay-chem/PREREGISTRATION_BENCH.json", "PREREG_EXTERNAL.md",
+                "leaderboard/external-results.json", "leaderboard/external-receipts.zip",
+                "leaderboard/supplemental-results.json",
+            ],
+        },
+        "tracks": tracks,
         "v2_1_qualification": {
             "errata": "tracks/V2_1_ERRATA.md#emeraldbay-qualification",
             "previous": evidence["v2_0_0_qualification"],
@@ -253,7 +269,15 @@ def render(payload):
         "The v2.1 monitoring replays are additional attempts. Their scores and resources are linked by "
         "record selector in the JSON. DEV replays are in the evidence and are outside the holdout counts. "
         "The qualification review uses frozen scores and adds no evaluations.", "",
+        "**Track rename, 31 December 2026.** `growth-blind` is now `growth`, and the retired "
+        "post-hoc growth track whose board is `leaderboard/LEADERBOARD.md` is now `growth-legacy`. "
+        "This is a naming change only: no score, receipt, split or ranking moved, and nothing was rerun. "
+        "Hash-locked preregistrations, splits and sealed receipts keep their original bytes, so they "
+        "still read `growth-blind` and `growth_blind_score`. v2.0.0 and v2.1.0 are published with the "
+        "old names, and links into those tags keep the names those tags use. "
+        "[Rename note](TRACK_RENAME.md)", "",
         "[Machine-readable ledger](SPENT_HOLDOUT_LEDGER.json) · [Replay evidence](v2_1_replays.json) · "
+        "[Track rename](TRACK_RENAME.md) · "
         "[v2.1 errata](V2_1_ERRATA.md) · [Release policy](../VERSIONING.md)", "",
     ]
     for track, data in payload["tracks"].items():

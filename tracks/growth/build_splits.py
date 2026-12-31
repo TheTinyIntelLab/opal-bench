@@ -1,6 +1,11 @@
 # Copyright (c) 2026 The Tiny Intelligence Lab
 # SPDX-License-Identifier: GPL-3.0-only
-"""Build the deterministic, 3-way disjoint sealed holdout for tracks/growth-blind."""
+"""Build the deterministic, 3-way disjoint sealed holdout for tracks/growth.
+
+The track was named ``growth-blind`` through v2.1.0. ``splits.json`` is hashed in the
+preregistration lock and in every sealed receipt, so the salt, the rule strings and the
+recorded ``track`` value keep their original bytes. See ``tracks/TRACK_RENAME.md``.
+"""
 
 from __future__ import annotations
 
@@ -14,6 +19,7 @@ ROOT = TRACK_DIR.parents[1]
 PAIRS_PATH = ROOT / "data" / "redistributable" / "bench_pairs.csv.gz"
 SPLITS_PATH = TRACK_DIR / "splits.json"
 
+# Frozen seeding salt: changing it would change the split and every draw. Never rename.
 SPLIT_SALT = "opal-growth-blind-v1"
 SPENT_OR_RESTRICTED = frozenset({
     "BURGOLD25", "HAN17", "KLINGBEIL24", "SCHEMATIC25", "SHEN26",
@@ -75,6 +81,7 @@ def build_splits() -> dict:
     assert (set(train_labs) | set(held_labs)).isdisjoint(SPENT_OR_RESTRICTED), "Spent/restricted lab detected"
 
     return {
+        # Frozen split bytes keep the pre-rename identifier.
         "track": "growth-blind",
         "split_salt": SPLIT_SALT,
         "data_file": "data/redistributable/bench_pairs.csv.gz",

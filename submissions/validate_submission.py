@@ -23,7 +23,7 @@ from tracks.governance import (
 
 SYMMETRY_TOL = 1e-10
 TRACK_ASSETS = {
-    "growth": ("leaderboard/external-audit.json", "PREREG_EXTERNAL.md"),
+    "growth-legacy": ("leaderboard/external-audit.json", "PREREG_EXTERNAL.md"),
     **{track: (f"tracks/{track}/{split}", f"tracks/{track}/{PREREG[track]}")
        for track, split in SPLITS.items()},
 }
@@ -68,9 +68,9 @@ def check_restricted(text, where):
 
 def sealed_identifiers(track, root):
     result = {key: set() for key in ("labs", "genes", "pairs", "cell_lines", "pair_indices")}
-    if track in ("growth", "growth-blind"):
+    if track in ("growth", "growth-legacy"):
         pairs_path = root / "data/redistributable/bench_pairs.csv.gz"
-        if track == "growth":
+        if track == "growth-legacy":
             result["labs"] = LEGACY_HOLDOUT_LABS
             held = pd.concat(pd.read_csv(root / path, usecols=["a", "b"])
                              for path in ("data/redistributable/test_units.csv.gz", "data/fresh/SHEN26.csv.gz"))
@@ -98,8 +98,8 @@ def check_training(manifest, root):
     track = manifest["track"]
     sealed = sealed_identifiers(track, root)
     own_source = {
-        "growth": ("bench_pairs", "test_units", "opal-bench", "SHEN26"),
-        "growth-blind": ("bench_pairs", "opal-bench", *sealed["labs"]),
+        "growth-legacy": ("bench_pairs", "test_units", "opal-bench", "SHEN26"),
+        "growth": ("bench_pairs", "opal-bench", *sealed["labs"]),
         "norman-expression": ("GSE133344", "Norman", "7278143", "K562"),
         "emeraldbay-chem": ("EmeraldBay",),
     }[track]
