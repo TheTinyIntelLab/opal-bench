@@ -39,9 +39,9 @@ The growth benchmark, scorer and release below retain their Apache-2.0 licence. 
 
 [Full combined leaderboard](tracks/combined_leaderboard.md) · [Preregistered score specification](tracks/COMBINED_SCORE_SPEC.md)
 
-A blended number can hide a weak track. The three per-track scores remain the primary result.
+Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.
 
-**Official eligible leaderboard (all three tracks sealed blind)**
+**Retrospective suite-level leaderboard (descriptive point ranks; architecture-exposed growth refit)**
 
 | Rank | Entrant | growth-blind | norman-expression | emeraldbay-chem | Combined | Growth protocol |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
@@ -53,7 +53,7 @@ A blended number can hide a weak track. The three per-track scores remain the pr
 | 6 | ADD | 132.716 | 100.000 | 100.000 | 109.894 | sealed blind |
 | 7 | ZERO | 7.288 | 21.613 | 208.307 | 32.014 | sealed blind |
 
-All eligible rows use the fresh 3-way disjoint sealed growth holdout (`tracks/growth-blind`: 0 lab overlap, 0 gene overlap, 0 pair-key overlap; all entrants refitted from scratch on the 96,978-pair gene-purged training set). Opal v2 uses its 17 bundled open-licence built-in features. Opal v1 uses blind sealed-split refits on all three tracks.
+Growth uses `tracks/growth-blind`, an architecture-exposed, gene-disjoint refit evaluation (0 lab overlap, 0 gene overlap, 0 pair-key overlap; all weights refitted from scratch on 96,978 gene-purged pairs, while the four held-out screens belonged to the `clean16` architecture-design pool). Opal v2 uses its 17 bundled open-licence built-in features and carries a legacy growth symmetry discrepancy of 0.0235561 (pre-threshold run vs 1e-10 prospective requirement). Opal v1 uses blind sealed-split refits on all three tracks.
 
 **Historical post-hoc growth reference (unranked)**
 
@@ -96,7 +96,7 @@ Supplemental metrics average draws within cell lines, then cell lines within lab
 Download the wheel, source distribution, and SHA-256 checksums from the [Opal-Bench v1.6.0 release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.6.0). To reproduce the published environment from source, create and activate a virtual environment with Python 3.14.0, then run:
 
 ```bash
-git clone --branch v1.6.0 https://github.com/TheTinyIntelLab/opal-bench.git
+git clone https://github.com/TheTinyIntelLab/opal-bench.git  # or --branch v1.6.0 for legacy growth-only replay
 cd opal-bench
 python -m pip install -r requirements.lock
 python -m pip install --no-build-isolation --no-deps -e .

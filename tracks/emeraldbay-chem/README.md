@@ -23,3 +23,11 @@ python tracks/emeraldbay-chem/build_leaderboard.py --check
 Local scoring additionally needs NumPy, SciPy, pandas, RDKit, and a parquet reader such as PyArrow. Set `OPAL_EMERALDBAY_DATA` to the directory containing `emeraldbay_full_2048.npz` and `group_counts.parquet`, and `OPAL_EMERALDBAY_RAW` to the directory with the upstream `metadata/` files. In a separate copy, run `python tracks/emeraldbay-chem/run_worker.py SINGLES_RIDGE dev` to reproduce a development baseline. The worker writes a receipt, so use the checked-in receipts when inspecting sealed results.
 
 Opal v2 model code and weights are GPL-3.0-only. Tahoe Therapeutics / Tahoe Bio's pinned EmeraldBay revision contains conflicting licence statements, and the track follows CC BY 4.0 attribution terms. [Data licences](DATA_LICENSES.md) · [Preregistration](PREREGISTRATION_BENCH.json) · [Handoff provenance](PROVENANCE.json)
+
+## Review notes, harness amendment, and scope
+
+- **Holdout retirement:** Counting the 12 pre-seeding-fix baseline evaluations documented in `records/RESEARCH_RECORD.md`, the 12 rescored baselines, and 3 winner evaluations, this cohort has 27 recorded sealed evaluations and has reached the 20-evaluation retirement threshold (`retired-threshold-reached`).
+- **Harness amendment:** Three harness SHA-256 digests exist across the protocol lifecycle (preregistered `fb227f768482...`, handoff SHA-256 seeding fix `fb18cf69f9a1...`, and hardened checkout in `PROVENANCE.json`); historical receipts were produced by the handoff harness and are preserved unchanged.
+- **Track C sample count:** Track C reports 402 directional unseen-drug evaluations across **201 unique drug-pair conditions** (each pair evaluated once with drug A held out and once with drug B held out).
+- **Resource measurement scope:** `infer_ms_per_pair` measures Track A zero-shot inference; `total_wall_s` measures wall-clock time; footprint is measured on the first fitted fold before few-shot adaptation.
+- **Reproduction scope:** Leaderboard and checksum verification are self-contained here; raw aggregation and external winner checkpoints live outside this repository.

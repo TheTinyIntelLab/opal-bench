@@ -2,7 +2,7 @@
 
 Opal v2 Norman scored **138.564** on the sealed holdout, first of 12, with **123.885** across all genes and **154.983** on the top 20 differentially expressed genes. The score rises from **117.99** at k = 0 to **165.65** at k = 50, and the full-development fit beats ADD in all three seen-gene regimes, including 0-seen. ADD anchors this standalone leaderboard at 100.000. [Leaderboard](leaderboard.md) · [Sealed receipt](receipts/OPAL_V2_NORMAN_holdout.json)
 
-The handoff records **PROMOTE** after one sealed evaluation and reports all six preregistered gates passed. The sealed receipt records 23,560 parameters, 44.0 KB gzipped, and a maximum pair-order difference of 4.44e-16. The handoff reports no FP16 loss in development (127.468 versus 127.467 in its storage comparison). The footprint is about 39× fewer parameters and 157× smaller gzipped than the blind v1 refit. The sealed sweep used 20.79 CPU seconds versus 14.50 for that refit, so the published sweep timings don't establish the speed comparison in the footprint gate. [Preregistration](PREREGISTRATION.md) · [Holdout ledger](SPENT_HOLDOUT_LEDGER.json)
+The handoff recorded **PROMOTE** after one sealed evaluation, but Gate 6 (speed versus Opal v1: 20.79 CPU s vs 14.50 CPU s in the sealed sweep) is **unverified / not established** by the timing records in this repository; the unconditional all-gates-passed promotion verdict is withdrawn pending controlled timing verification while the 138.564 score is preserved. The sealed receipt records 23,560 parameters, 44.0 KB gzipped, and a maximum pair-order difference of 4.44e-16. The handoff reports no FP16 loss in development (127.468 versus 127.467 in its storage comparison). The footprint is about 39× fewer parameters and 157× smaller gzipped than the blind v1 refit. The sealed sweep used 20.79 CPU seconds versus 14.50 for that refit, so the published sweep timings don't establish the speed comparison in the footprint gate. [Preregistration](PREREGISTRATION.md) · [Holdout ledger](SPENT_HOLDOUT_LEDGER.json)
 
 ## Opal v1 audit
 
@@ -17,3 +17,10 @@ python tracks/norman-expression/scorer.py --spec baselines:make_singles_ridge --
 ```
 
 `build_splits.py` writes its rebuild under `build/norman-expression/` for comparison with the sealed split. `run_baselines.py` writes receipts and touches the holdout ledger, so use an isolated copy for historical replay. The Opal v2 model code and weights are GPL-3.0-only. This checkout contains the scoring harness and receipts, with model weights and derived data supplied separately. [Data licences](DATA_LICENSES.md) · [Registered hashes](PREREGISTRATION.sha256.json) · [Handoff provenance](PROVENANCE.json)
+
+## Review notes and errata
+
+- **Gate 6 speed status:** Sealed sweep timing was 20.79 CPU s for Opal v2 versus 14.50 CPU s for the blind v1 refit; Gate 6 speed superiority is marked **unverified** in this checkout.
+- **Preregistration erratum (score 103):** The frozen `PREREGISTRATION.md` (preserved byte-identical) describes a score of 103 as ">3% MSE reduction"; mathematically `1 - 100/103 = 2.9126%`.
+- **Development folds:** Development pair/gene CV folds are diagnostic only; only the sealed 40-pair holdout enforces hard seen-gene regime assertions.
+- **Reproduction scope:** Leaderboard verification and audit checks are self-contained here; raw GSE133344 preprocessing and external winner code live outside this repository.

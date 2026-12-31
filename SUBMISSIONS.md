@@ -32,3 +32,8 @@ python -m submissions.validate_submission path/to/submission --assets path/to/lo
 ```
 
 The full check runs reviewed Python in a timed subprocess on synthetic inputs. Treat that subprocess as trusted execution. Keep unreviewed submissions in static mode, then smoke-test reviewed code in a disposable offline environment without credentials or holdout files. The [worked example](submissions/examples/norman_additive_example/README.md) has no external assets and its receipt records a synthetic run.
+
+## Scorer isolation and provenance clearance
+
+- Both `tracks/growth-blind/score_blind.py` and `tracks/emeraldbay-chem/harness.py` strip ground-truth outcomes (`y`) from evaluation inputs before calling entrant prediction functions, and EmeraldBay deep-copies the fitted model before each few-shot draw to prevent calibration state carryover.
+- `submissions/validate_submission.py` performs mechanical validation (schema, SPDX syntax, restricted-lab denylist, registered identifier universe, and synthetic smoke checks). It does not constitute manual legal or data-lineage clearance for external binary assets.
