@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Shared identifiers and frozen receipt readers for the governance tools."""
+
+import hashlib
+import json
+import math
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TRACKS = ROOT / "tracks"
+RESTRICTED = re.compile(
+    r"(?<![A-Z0-9])(?:ABBVIE25|KLINGBEIL24|SCHEMATIC25|DU17|HAN17|PARPI25|RAS\+|CHEMOGENIX)(?![A-Z0-9])",
+    re.IGNORECASE | re.ASCII,
+)
+# Legacy growth used restricted screens on the scorer's machine. Its split is retired.
+LEGACY_HOLDOUT_LABS = {"BURGOLD25", "SHEN26", "HAN17", "KLINGBEIL24", "SCHEMATIC25", "ABBVIE25"}
+SPLITS = {
+    "growth-blind": "splits.json",
+    "norman-expression": "splits.json",
+    "emeraldbay-chem": "data/splits_locked.json",
+}
+PREREG = {
+    "growth-blind": "PREREGISTRATION.md",
+    "norman-expression": "PREREGISTRATION.md",
+    "emeraldbay-chem": "PREREGISTRATION_BENCH.json",
+}
+RECEIPT_GLOBS = {
+    "growth-blind": "*_sealed.json",
+    "norman-expression": "*_holdout.json",
+    "emeraldbay-chem": "*__sealed.json",
+}
+STATUSES = {
+    "growth": "retired-spent",
+    "growth-blind": "monitoring",
+    "norman-expression": "monitoring",
+    "emeraldbay-chem": "monitoring",
+}
+FOOTPRINT_FIELDS = (
+    "n_params", "raw_bytes", "gzip_bytes", "fit_cpu_s", "infer_cpu_s",
+    "peak_ram_mb", "symmetry_max_abs_diff",
+)
+
+
+def read_json(path):
+    def unique_object(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError(f"{path}: duplicate JSON key {key}")
+            result[key] = value
+        return result
+
+    def invalid_constant(value):
+        raise ValueError(f"{path}: invalid JSON constant {value}")
+
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object,
+                      parse_constant=invalid_constant)
+
+
+def sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def receipt_paths(root, track):
+    return sorted((root / "tracks" / track / "receipts").glob(RECEIPT_GLOBS[track]))
+
+
+def verify_measurements(values):
+    for key, value in values.items():
+        require(type(value) in (int, float) and math.isfinite(value) and value >= 0,
+                f"Invalid footprint field: {key}")
+        if key in FOOTPRINT_FIELDS[:3]:
+            require(type(value) is int, f"Expected an integer footprint field: {key}")
+
+
+def frozen_footprint(track, receipt):
+    fp = receipt["footprint"]
+    result = {k: fp[k] for k in FOOTPRINT_FIELDS[:3]}
+    if track == "growth-blind":
+        result.update(fit_cpu_s=fp["train_cpu_s"], infer_cpu_s=fp["score_cpu_s"],
+                      peak_traced_mib=fp["peak_traced_mib"],
+                      symmetry_max_abs_diff=receipt["symmetry_max_diff"])
+    elif track == "norman-expression":
+        runtime = receipt["runtime"]
+        result.update(combined_cpu_s=runtime["cpu_time_s"], peak_ram_mb=runtime["peak_ram_mb"],
+                      symmetry_max_abs_diff=receipt["symmetry_max_diff"])
+    else:
+        result.update(fit_cpu_s=fp["fit_cpu_s_trackA"], infer_ms_per_pair=fp["infer_ms_per_pair"],
+                      peak_ram_mb=fp["peak_ram_mb"], symmetry_max_abs_diff=fp["symmetry_max_abs_diff"])
+    verify_measurements(result)
+    return {**dict.fromkeys(FOOTPRINT_FIELDS), **result}
+
+
+def published_score(track, receipt):
+    if track == "growth-blind":
+        return receipt["growth_blind_score"]
+    if track == "norman-expression":
+        return receipt["holdout_fewshot"]["norman_score"]
+    return receipt["emeraldbay_chem_score"]
+
+
+def check_or_write(outputs, check):
+    for path, body in outputs.items():
+        data = body.encode("utf-8")
+        if check:
+            require(path.is_file() and path.read_bytes() == data, f"Stale generated file: {path}")
+        else:
+            path.write_bytes(data)
