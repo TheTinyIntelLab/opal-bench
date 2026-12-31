@@ -234,6 +234,8 @@ class DatasetPublicView:
         self.controls = ds.controls
         self.dev_folds = getattr(ds, "dev_folds", {})
         self.sealed_cell_lines = getattr(ds, "sealed_cell_lines", set())
+        self.drug_feats = getattr(ds, "drug_feats", None)
+        self.drug_feat_dim = getattr(ds, "drug_feat_dim", None)
 
     def estimate_single(self, cl: str, drug: str, dose: float, mode: str = "hill", hill_n: float = 1.0, ec50_scale: float = 1.0) -> np.ndarray:
         return self._ds.estimate_single(cl, drug, dose, mode=mode, hill_n=hill_n, ec50_scale=ec50_scale)
