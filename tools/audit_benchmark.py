@@ -19,13 +19,14 @@ from tracks.governance import (
 
 # The handoff records original hashes for scripts whose checkout paths were adapted.
 CHECKOUT_HASHES = {
-    "emeraldbay-chem/eb_data.py": "76908fdacf7ab2ccf58f6e05e01ef7aadcc8b1005b37f6a24b8ed7d581e0a657",
+    "emeraldbay-chem/baselines.py": "ad71d8465f2bb2bb958163a51fcbc5dd3b7312e49b3ecc838fae6a1f8bfb42c0",
+    "emeraldbay-chem/eb_data.py": "72a0e47312b1107ce7c4f69a0e36d59cdeb9012ac7e576a3fd43826778ee6f91",
     "emeraldbay-chem/harness.py": "1c456c2c26205967a5abcde3309d8b98fedb8c5be97e60b859344375f76b8c21",
-    "emeraldbay-chem/run_worker.py": "2e105e58ee8dea82fd5e1b80ca7e879ba1822550ffd5c1912d739365f0fcb18c",
-    "norman-expression/audit_v1_frozen.py": "8f7901dfed981618a9c2dc23d3a5f70da99eaf89b9f85489480333e6fc3873d9",
-    "norman-expression/baselines.py": "5c1f447d60f58fbb500c80290b4fc9e194de7e8f9141eedc32f17273554e1d02",
+    "emeraldbay-chem/run_worker.py": "35783431f9b114ddb2af434542374a8c70e24cda9c9875cd7d0c70435cc4d934",
+    "norman-expression/audit_v1_frozen.py": "69b1527665353e999e8c007485db1b96ae7a2816312572266f1ea6e59b645f1d",
+    "norman-expression/baselines.py": "932dbce2607088d2a6a1c4658bf84df9993cf0bff1dafb50f22b3bdec1bc52cc",
     "norman-expression/build_splits.py": "41616c5da001073b11e63cd8c4a407b88d4ac83b7218673db5fbb4e665c44bc5",
-    "norman-expression/run_baselines.py": "dc25cc0577d45d6deecefaba4e0a294708d1b7dc223f3e7603835b74df883858",
+    "norman-expression/run_baselines.py": "9f338eff19d1ec04f0f07caa263979e1194ce7d795478469d66329a42aeb8fb8",
     "norman-expression/scorer.py": "47589ce0e3264ecb2befb06acd94c0cc4a559460be12bed3f281c9e961ce5cf0",
 }
 # Both ledger entries point to the overwritten filename. See the frozen research record.

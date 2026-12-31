@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Single-threaded isolated subprocess worker for scoring one emeraldbay-chem entrant."""
 import json
 import os

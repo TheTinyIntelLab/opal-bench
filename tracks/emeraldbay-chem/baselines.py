@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """First-class registered baselines and CPU-feasible frontier reimplementations
 for the emeraldbay-chem Opal-Bench track.
 

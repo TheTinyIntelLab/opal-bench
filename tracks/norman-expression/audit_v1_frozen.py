@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Audit the frozen shipped HF opal-norman v1 checkpoint on its 38 benchmark_pairs and our sealed holdout."""
 import importlib.util
 import json

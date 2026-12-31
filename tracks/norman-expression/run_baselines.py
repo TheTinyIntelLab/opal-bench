@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Run all 11 registered baselines on DEV and SEALED HOLDOUT to seal the norman-expression track."""
 import json
 import sys

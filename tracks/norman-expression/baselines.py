@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """First-class registered baselines and CPU-feasible frontier entrants for norman-expression.
 
 Every entrant exposes:

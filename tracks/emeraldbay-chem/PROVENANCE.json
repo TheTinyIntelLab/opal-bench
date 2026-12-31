@@ -17,7 +17,8 @@
     },
     "baselines.py": {
       "handoff_path": "opal_emeraldbay_v2_handoff/bench/baselines.py",
-      "handoff_sha256": "d6ec0c646a40fe574039f97cb391960ee109fa4e7c4ee1f631f9f7d0649bf288"
+      "handoff_sha256": "d6ec0c646a40fe574039f97cb391960ee109fa4e7c4ee1f631f9f7d0649bf288",
+      "path_edit": "Added the file-level SPDX-License-Identifier: GPL-3.0-only header during review follow-up; no code change."
     },
     "data/provenance_shards.json": {
       "handoff_path": "opal_emeraldbay_v2_handoff/data/provenance_shards.json",
