@@ -1,0 +1,156 @@
+{
+  "track": "norman-expression",
+  "source": "Staged handoff folder opal_norman_v2_handoff, 2026-12-31 IST",
+  "policy": "Every file is byte-identical to the handoff except those with path_edit. Path edits replace hardcoded /workspace paths and make the scripts run on Windows; they do not change benchmark math, splits, seeds or hashes. Hashed records (receipts, ledgers, splits, preregistrations) keep the original /workspace strings they recorded.",
+  "files": {
+    "DATA_LICENSES.md": {
+      "handoff_path": "opal_norman_v2_handoff/bench/DATA_LICENSES.md",
+      "handoff_sha256": "3daea28b0992cfb4b596b1cc741aa714eb5e0e7b621561452e46dee2e29ac1b2"
+    },
+    "PREREGISTRATION.md": {
+      "handoff_path": "opal_norman_v2_handoff/bench/PREREGISTRATION.md",
+      "handoff_sha256": "eacb15dada6a7cdfc135c1aa20d54f22950766057da3204f3ee5c6af4c99954b"
+    },
+    "PREREGISTRATION.sha256.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/PREREGISTRATION.sha256.json",
+      "handoff_sha256": "df4b3df4797c43f957ba724ec241f4346ef8572be81838cc5cfb0d4e95f1cab4"
+    },
+    "SPENT_HOLDOUT_LEDGER.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/SPENT_HOLDOUT_LEDGER.json",
+      "handoff_sha256": "2f85b97baa423a60e5e353a96ebc1b339ee71406b3aa82aa784f13fd624a12c3"
+    },
+    "audit_v1_frozen.py": {
+      "handoff_path": "opal_norman_v2_handoff/bench/audit_v1_frozen.py",
+      "handoff_sha256": "0784f20d8b6bf30e284d26fd815afe07655bf642a32a1084ac990d32a1f19c46",
+      "path_edit": "Paths resolve from this file or OPAL_V1_NORMAN_CHECKPOINT, OPAL_V1_SRC and OPAL_NORMAN_DATA."
+    },
+    "baselines.py": {
+      "handoff_path": "opal_norman_v2_handoff/bench/baselines.py",
+      "handoff_sha256": "f39d1bf80b6e56df6a555f7bb80bfae51ac04e92e75506ff5a1972ee0f76d269",
+      "path_edit": "Opal v1 KernelResidual is loaded on first use from OPAL_V1_SRC instead of a fixed path at import."
+    },
+    "build_splits.py": {
+      "handoff_path": "opal_norman_v2_handoff/bench/build_splits.py",
+      "handoff_sha256": "96b9443f05324d04558b248e19eeaac85a030d55fae1bdbed75b80f56723e392",
+      "path_edit": "Paths resolve from this file (data via OPAL_NORMAN_DATA); writes to build/norman-expression/splits.json (or --out) instead of overwriting the sealed splits.json, then compares the rebuild with it."
+    },
+    "leaderboard.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/leaderboard.json",
+      "handoff_sha256": "daa4a3c8bc34e0cc4fcb4c2ec0a673c87f3e3e53da3e6f2a89c04f9de5bfce22"
+    },
+    "leaderboard.md": {
+      "handoff_path": "opal_norman_v2_handoff/bench/leaderboard.md",
+      "handoff_sha256": "09cf5b4b23a33f6dc6906dbe02ec98995942f8b23143bd182619e10446343998"
+    },
+    "receipts/ADD_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/ADD_dev.json",
+      "handoff_sha256": "83a8460fac6b9326bf7699528c9bbe74d2b4b337e852898dbd849a910f98bbd4"
+    },
+    "receipts/ADD_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/ADD_holdout.json",
+      "handoff_sha256": "e581f841f381e7d28534a483b2c0b7985d0ce341d87f852af2b3adfdf7a8224b"
+    },
+    "receipts/CPA_BIOLORD_CPU_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/CPA_BIOLORD_CPU_dev.json",
+      "handoff_sha256": "f8ac29bba0fa80ae778a5908f189ee3d0d976e7a70fd55665991d224b55db4b9"
+    },
+    "receipts/CPA_BIOLORD_CPU_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/CPA_BIOLORD_CPU_holdout.json",
+      "handoff_sha256": "9b3807ca62f026ac243f3e07c0c022104490f52d466ea627432f5f1909b95d46"
+    },
+    "receipts/GEARS_LITE_CPU_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/GEARS_LITE_CPU_dev.json",
+      "handoff_sha256": "437c80956c7ee7d63a0921fb5d21c2876bb6bee6760de5a7012dd77a8a3a1ceb"
+    },
+    "receipts/GEARS_LITE_CPU_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/GEARS_LITE_CPU_holdout.json",
+      "handoff_sha256": "07999a27877866555f0624bf845514a411bc98a1a347b9b438cb659bcce120e0"
+    },
+    "receipts/MAX_ABS_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/MAX_ABS_dev.json",
+      "handoff_sha256": "4727307c296c78f3b1f3eec11a8f9fa14e5c61a0b4d77e633d7cfb1c42eb1808"
+    },
+    "receipts/MAX_ABS_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/MAX_ABS_holdout.json",
+      "handoff_sha256": "10216df4ce07d1bd027cfb3cb856627174686e2fe1303adef19d237360dd2077"
+    },
+    "receipts/MID_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/MID_dev.json",
+      "handoff_sha256": "be521ad1ce3dca7ee81cec3824f453cd2518fa529b449ab1b28f77434a4124f0"
+    },
+    "receipts/MID_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/MID_holdout.json",
+      "handoff_sha256": "786f2ac732cf515560e0fad0661a00faae4d1ecce7fbfe93430edc7943fc0825"
+    },
+    "receipts/OPAL_V1_KERNEL_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/OPAL_V1_KERNEL_dev.json",
+      "handoff_sha256": "82f929d39848712b93d662802d6754e927c38453e0a60ab6afbf12b865054040"
+    },
+    "receipts/OPAL_V1_KERNEL_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/OPAL_V1_KERNEL_holdout.json",
+      "handoff_sha256": "dbb8a21295f3710a1065f8dd03c1f18997190d140a797c8086ee60c4d71dd527"
+    },
+    "receipts/OPAL_V2_NORMAN_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/OPAL_V2_NORMAN_dev.json",
+      "handoff_sha256": "bade46c34bfa00154545ce1b8fbd216965cf0e42b79cc7b0fc54869462eb8269"
+    },
+    "receipts/OPAL_V2_NORMAN_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/OPAL_V2_NORMAN_holdout.json",
+      "handoff_sha256": "a7629c4c54b85e0bf45cce887e97decaee0902c91e5e71d9ee67d74dee4cea5e"
+    },
+    "receipts/PCA_LINEAR_RIDGE_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/PCA_LINEAR_RIDGE_dev.json",
+      "handoff_sha256": "6bcfb1e88a9dd95116e02bb96ee33c4bc1ae31ae29670ca4faf92369974ce630"
+    },
+    "receipts/PCA_LINEAR_RIDGE_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/PCA_LINEAR_RIDGE_holdout.json",
+      "handoff_sha256": "d20bd5c010acb61bb58550920063d555990fe973dc8b246d99cf1a66c0ada59f"
+    },
+    "receipts/SCLAMBDA_LATENT_CPU_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/SCLAMBDA_LATENT_CPU_dev.json",
+      "handoff_sha256": "8e206c62ef350e461506c6ffc3a2d202388a5c0f76b4d7f47ad2ddeffbf78705"
+    },
+    "receipts/SCLAMBDA_LATENT_CPU_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/SCLAMBDA_LATENT_CPU_holdout.json",
+      "handoff_sha256": "cdf9579073d066c1bc1be19e0050ffb62b8e909775d5867ead8b3e4a05a640ca"
+    },
+    "receipts/SINGLES_RIDGE_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/SINGLES_RIDGE_dev.json",
+      "handoff_sha256": "f881ae8c1328dd1e7b5d493aa8814ffae250e13b16ce5ccacd820d73c3a551f0"
+    },
+    "receipts/SINGLES_RIDGE_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/SINGLES_RIDGE_holdout.json",
+      "handoff_sha256": "7ebf2b6545f5e38030d72e31cdf24f596f9c9fea1d1fd3961d91cdd0a4cec6f8"
+    },
+    "receipts/TRAIN_MEAN_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/TRAIN_MEAN_dev.json",
+      "handoff_sha256": "ea0aef87c6f2c04c1736f6a3dccce74d7233dc1f391cc4a3fc0a0a33b33a45e8"
+    },
+    "receipts/TRAIN_MEAN_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/TRAIN_MEAN_holdout.json",
+      "handoff_sha256": "497e4e81f09c49725d018041cf29770074eb49445043b20a229003d8aacbadd7"
+    },
+    "receipts/ZERO_dev.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/ZERO_dev.json",
+      "handoff_sha256": "7559ca39e040d2fbc83ed1983a51cb4481b942a9a911b4f26ddad351d6eb9069"
+    },
+    "receipts/ZERO_holdout.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/receipts/ZERO_holdout.json",
+      "handoff_sha256": "f40609fbcef0971391a0ecb14e5e31406a3a394916d16ce0007db9d2fa357634"
+    },
+    "run_baselines.py": {
+      "handoff_path": "opal_norman_v2_handoff/bench/run_baselines.py",
+      "handoff_sha256": "68df748e6308c35a232bc87f317d411ac58b25b5ac5edeca3307b1bc617a06c0",
+      "path_edit": "sys.path resolves from this file; outputs written as UTF-8 with LF."
+    },
+    "scorer.py": {
+      "handoff_path": "opal_norman_v2_handoff/bench/scorer.py",
+      "handoff_sha256": "a20b0007a13a0e31ff2b15315cbc4c916eafebf330012fe8389a4f6e7bcc86e3",
+      "path_edit": "Paths resolve from this file (data via OPAL_NORMAN_DATA); os.pathsep PYTHONPATH; optional resource import with psutil peak-RAM fallback on Windows; receipts and ledger written as UTF-8 with LF."
+    },
+    "splits.json": {
+      "handoff_path": "opal_norman_v2_handoff/bench/splits.json",
+      "handoff_sha256": "b710cd2376b939903d5172c9f1381439368b67887465c8fe66334f28117477d8"
+    }
+  }
+}
