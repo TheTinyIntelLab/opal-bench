@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "SPDX-License-Identifier: GPL-3.0-only",
+  "title": "Opal-Bench submission",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "entrant_name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "track": {
+      "enum": [
+        "growth",
+        "growth-blind",
+        "norman-expression",
+        "emeraldbay-chem"
+      ]
+    },
+    "adapter": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "entrypoint": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+    },
+    "code_license": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "restricted_data_included": {
+      "const": false
+    },
+    "training_data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "labs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "genes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "pairs": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "uniqueItems": true
+          },
+          "cell_lines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "pair_indices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "uniqueItems": true
+          },
+          "scope": {
+            "enum": [
+              "whole-dataset",
+              "enumerated"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "source",
+          "license",
+          "labs",
+          "genes",
+          "pairs",
+          "cell_lines",
+          "pair_indices",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "external_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "name",
+          "source",
+          "license",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "receipt": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "$comment": {
+      "const": "SPDX-License-Identifier: GPL-3.0-only"
+    }
+  },
+  "required": [
+    "schema_version",
+    "entrant_name",
+    "version",
+    "track",
+    "adapter",
+    "entrypoint",
+    "code_license",
+    "restricted_data_included",
+    "training_data",
+    "external_assets",
+    "files"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "SPDX-License-Identifier: GPL-3.0-only",
+  "title": "Opal-Bench submission receipt",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "entrant_name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "track": {
+      "enum": [
+        "growth",
+        "growth-blind",
+        "norman-expression",
+        "emeraldbay-chem"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "synthetic",
+        "dev",
+        "sealed"
+      ]
+    },
+    "adapter_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "splits_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "preregistration_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "footprint": {
+      "type": "object",
+      "properties": {
+        "n_params": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "raw_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gzip_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fit_cpu_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "infer_cpu_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "peak_ram_mb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "symmetry_max_abs_diff": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "n_params",
+        "raw_bytes",
+        "gzip_bytes",
+        "fit_cpu_s",
+        "infer_cpu_s",
+        "peak_ram_mb",
+        "symmetry_max_abs_diff"
+      ],
+      "additionalProperties": false
+    },
+    "$comment": {
+      "const": "SPDX-License-Identifier: GPL-3.0-only"
+    },
+    "submission_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "scorer_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "prediction_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "metrics": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "entrant_name",
+    "version",
+    "track",
+    "kind",
+    "adapter_sha256",
+    "splits_sha256",
+    "preregistration_sha256",
+    "footprint"
+  ],
+  "additionalProperties": false
+}

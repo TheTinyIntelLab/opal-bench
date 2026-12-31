@@ -1,0 +1,86 @@
+{
+  "track": "growth-blind",
+  "split_salt": "opal-growth-blind-v1",
+  "data_file": "data/redistributable/bench_pairs.csv.gz",
+  "data_sha256": "2328c2efd9be4c4a01fa7946f9616a4201865b63113c735517f7a3f57c017d0c",
+  "excluded_spent_or_restricted": [
+    "ABBVIE25",
+    "BURGOLD25",
+    "ChemoGenix",
+    "DU17",
+    "HAN17",
+    "KLINGBEIL24",
+    "PARPI25",
+    "RAS+",
+    "SCHEMATIC25",
+    "SHEN26"
+  ],
+  "selection_rule": "Stratified deterministic SHA-256 selection from clean16 open-licence screens: 1 CRISPRi (HORLBECK18/SPIDR25), 1 Cas12a-or-hybrid (CHYMERA20/DEDE20/IN4MER24), and 2 Cas9 screens with >=1000 pairs, sorted by sha256('opal-growth-blind-v1:' + lab). All training pairs sharing any gene with any held-out screen are purged.",
+  "draw_seed_rule": "int.from_bytes(sha256(f'opal-growth-blind-v1|{lab}|{k}|{r}').digest()[:8], 'little')",
+  "budgets_headline": [
+    5,
+    10,
+    20,
+    50
+  ],
+  "budget_zeroshot": 0,
+  "draws_per_budget": 20,
+  "held_labs": [
+    "SPIDR25",
+    "CHYMERA20",
+    "SLC25",
+    "TANG22"
+  ],
+  "train_labs": [
+    "DEDE20",
+    "DIEHL21",
+    "HARLE25",
+    "HORLBECK18",
+    "IN4MER24",
+    "ITO21",
+    "NAJM18",
+    "PARRISH21",
+    "SHEN17",
+    "THOMPSON21",
+    "WONG16",
+    "ZHAO18"
+  ],
+  "held_pair_counts": {
+    "SPIDR25": 149878,
+    "CHYMERA20": 686,
+    "SLC25": 33162,
+    "TANG22": 1225
+  },
+  "train_pair_counts_purged": {
+    "DEDE20": 261,
+    "DIEHL21": 5784,
+    "HARLE25": 292,
+    "HORLBECK18": 79240,
+    "IN4MER24": 3637,
+    "ITO21": 4042,
+    "NAJM18": 15,
+    "PARRISH21": 715,
+    "SHEN17": 780,
+    "THOMPSON21": 694,
+    "WONG16": 528,
+    "ZHAO18": 990
+  },
+  "totals": {
+    "held_pairs": 184951,
+    "held_unique_keys": 184919,
+    "held_unique_genes": 2135,
+    "train_pairs_raw": 132778,
+    "train_pairs_purged": 96978,
+    "train_pairs_removed_by_gene_purge": 35800,
+    "train_unique_keys": 95251,
+    "train_unique_genes": 6250
+  },
+  "disjointness_verified": {
+    "lab_overlap": 0,
+    "gene_overlap": 0,
+    "pair_key_overlap": 0,
+    "spent_or_restricted_overlap": 0
+  },
+  "held_genes_sha256": "1597e97b7d1b4f7d06a8addc1a33204daa97e77cb8224745ebf721a1d28e4983",
+  "train_genes_sha256": "7082c690acba7636b607efe3ddf948b21f801bedec3199a6a156ee303b83320b"
+}

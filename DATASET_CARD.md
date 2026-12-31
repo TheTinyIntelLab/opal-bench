@@ -41,13 +41,15 @@ configs:
 ---
 # Opal-Bench
 
+This dataset card covers the `growth` track and its published data configurations. The standalone expression tracks have separate data provenance and leaderboards. [Track index](tracks/README.md)
+
 Predict combinatorial CRISPR pair growth from single-gene scores and a small set of measured pairs in a new screen. Opal-Bench is a benchmark from The Tiny Intelligence Lab. The [GitHub repository](https://github.com/TheTinyIntelLab/opal-bench) contains the scorer, tests and full leaderboard.
 
 The v1.5.0 registered comparison covers 26 methods on 17 rebuilt development labs, four locked-test labs and retrospective SHEN26, with k = 0, 5, 10, 20, 50 on each track. The leaderboard reports Holm-adjusted comparisons. [Registered results](leaderboard/LEADERBOARD.md#leaderboard-views)
 
 ## Install the scorer
 
-Install Opal-Bench v1.6.0 from the [GitHub release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.6.0). Opal-Bench software is licensed under [Apache License 2.0](https://github.com/TheTinyIntelLab/opal-bench/blob/v1.6.0/LICENSE). Benchmark data retain their per-source terms.
+Install Opal-Bench v1.6.0 from the [GitHub release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.6.0). The growth scorer is licensed under [Apache License 2.0](https://github.com/TheTinyIntelLab/opal-bench/blob/v1.6.0/LICENSE). Benchmark data retain their per-source terms.
 
 ```bash
 python -m pip install https://github.com/TheTinyIntelLab/opal-bench/releases/download/v1.6.0/opal_bench-1.6.0-py3-none-any.whl

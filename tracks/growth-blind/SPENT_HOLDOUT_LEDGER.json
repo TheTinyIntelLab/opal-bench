@@ -1,0 +1,82 @@
+[
+  {
+    "name": "OPAL_V2_GROWTH",
+    "timestamp_ist": "2026-12-31T13:09:53+05:30",
+    "growth_blind_score": 146.75159330958465,
+    "zeroshot_k0_ratio": 0.9986802215508528,
+    "receipt_file": "receipts/OPAL_V2_GROWTH_sealed.json",
+    "receipt_sha256": "093d052735b26969bc7716ba2a12ae5ca719b10e90541eb44ef7f3c95f33466f"
+  },
+  {
+    "name": "OPAL_V1_GROWTH",
+    "timestamp_ist": "2026-12-31T13:10:05+05:30",
+    "growth_blind_score": 127.80295906874801,
+    "zeroshot_k0_ratio": 2.7786317470957482,
+    "receipt_file": "receipts/OPAL_V1_GROWTH_sealed.json",
+    "receipt_sha256": "4271d3d9ce1b6b29c069e70adda8b68ee518da570fa59a857a4602dd27c523c9"
+  },
+  {
+    "name": "SINGLES_RIDGE",
+    "timestamp_ist": "2026-12-31T13:10:21+05:30",
+    "growth_blind_score": 127.59251237592396,
+    "zeroshot_k0_ratio": 2.807677697268015,
+    "receipt_file": "receipts/SINGLES_RIDGE_sealed.json",
+    "receipt_sha256": "5ae26ab1134dd73ec5d597d29a798243fcadbabc8d4c5d35bae771d3ce1a8c66"
+  },
+  {
+    "name": "FS_LIN5_LAM",
+    "timestamp_ist": "2026-12-31T13:10:32+05:30",
+    "growth_blind_score": 113.8220395178229,
+    "zeroshot_k0_ratio": 1.0,
+    "receipt_file": "receipts/FS_LIN5_LAM_sealed.json",
+    "receipt_sha256": "010e99c9f216fd58684243aa9d62212a417805b28026e55037be192822752061"
+  },
+  {
+    "name": "ADD",
+    "timestamp_ist": "2026-12-31T13:10:38+05:30",
+    "growth_blind_score": 132.7156057528722,
+    "zeroshot_k0_ratio": 1.3654350865571814,
+    "receipt_file": "receipts/ADD_sealed.json",
+    "receipt_sha256": "dde0f1ceecb90db2484dd3de543d2fabf28b7204395eb4fba3c36302ec1efdca"
+  },
+  {
+    "name": "MID",
+    "timestamp_ist": "2026-12-31T13:10:47+05:30",
+    "growth_blind_score": 136.04029401929708,
+    "zeroshot_k0_ratio": 1.0,
+    "receipt_file": "receipts/MID_sealed.json",
+    "receipt_sha256": "3b46f35da94aa374e102360447a62d6df4516362eaf3f0dda4b3738b531d5955"
+  },
+  {
+    "name": "MIN",
+    "timestamp_ist": "2026-12-31T13:10:59+05:30",
+    "growth_blind_score": 124.4157429667039,
+    "zeroshot_k0_ratio": 1.5801525669876686,
+    "receipt_file": "receipts/MIN_sealed.json",
+    "receipt_sha256": "85bdb727d38022bb343773ef1da6a68ca619f145593331d1c750611a3db99361"
+  },
+  {
+    "name": "MAX_ABS",
+    "timestamp_ist": "2026-12-31T13:11:09+05:30",
+    "growth_blind_score": 111.12828596174708,
+    "zeroshot_k0_ratio": 1.3716576355862018,
+    "receipt_file": "receipts/MAX_ABS_sealed.json",
+    "receipt_sha256": "97c583c8b67e379dfe4455f9ab907d0ccf7adf1de3d7aee9cc07a7901c3b735a"
+  },
+  {
+    "name": "ZERO",
+    "timestamp_ist": "2026-12-31T13:11:17+05:30",
+    "growth_blind_score": 7.2881015546950945,
+    "zeroshot_k0_ratio": 13.722684186656213,
+    "receipt_file": "receipts/ZERO_sealed.json",
+    "receipt_sha256": "77df6f06831a90ff88f77b89ad84d244b8cf16147fb75a9e628b0805fc918819"
+  },
+  {
+    "name": "TRAIN_MEAN",
+    "timestamp_ist": "2026-12-31T13:11:23+05:30",
+    "growth_blind_score": 13.585948278416955,
+    "zeroshot_k0_ratio": 30.763617320893715,
+    "receipt_file": "receipts/TRAIN_MEAN_sealed.json",
+    "receipt_sha256": "0a684d847150b22aeac34cfbe6d558a3fdde9a2835a0be36925ca7c5d759663e"
+  }
+]

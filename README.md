@@ -1,18 +1,19 @@
 <div align="center">
   <img src="images/logo.png" width="160" alt="Opal logo" />
   <h1>Opal-Bench</h1>
-  <p>Predict combinatorial CRISPR growth in a lab you have never seen.</p>
+  <p>Standalone benchmarks for predicting growth and gene expression under paired perturbations.</p>
 </div>
 
 <div align="center">
   <a href="https://thetinyintelligencelab.vercel.app/"><img src="images/lab_badge.svg" alt="The Tiny Intelligence Lab" /></a>
   <a href="https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.6.0"><img src="https://img.shields.io/badge/release-v1.6.0-blue" alt="Release v1.6.0" /></a>
-  <a href="LICENSE"><img src="images/license_badge.svg" alt="Code license: Apache-2.0" /></a>
+  <a href="LICENSE"><img src="images/license_badge.svg" alt="Growth benchmark code license: Apache-2.0" /></a>
   <a href="DATA_LICENSES.md"><img src="images/data_badge.svg" alt="Data: per-source licenses" /></a>
 </div>
 
 <p align="center">
-  <a href="#how-it-works">Benchmark</a> &middot;
+  <a href="tracks/README.md">Tracks and leaderboards</a> &middot;
+  <a href="#how-it-works">Growth benchmark</a> &middot;
   <a href="#install">Quick start</a> &middot;
   <a href="#results">Results</a> &middot;
   <a href="#submit-a-method">Submit a method</a> &middot;
@@ -21,13 +22,54 @@
   <a href="#citation">Citation</a>
 </p>
 
-Opal-Bench tests whether a method can predict pair growth in a held-out CRISPR screen from single-gene scores and up to k measured pairs. The corrected comparison covers 17 rebuilt development labs, a four-lab locked test and retrospective SHEN26. All three tracks use k = 0, 5, 10, 20, 50. [Registered leaderboard](leaderboard/LEADERBOARD.md#leaderboard-views)
+[Benchmark spec](BENCHMARK_SPEC.md) ? [Submissions](SUBMISSIONS.md) ? [Release policy](VERSIONING.md) ? [Data cards](tracks/DATA_CARDS.md) ? [Spent-holdout ledger](tracks/SPENT_HOLDOUT_LEDGER.md) ? [Benchmark report](tracks/BENCHMARK_REPORT.md)
+
+The three current standalone tracks have their own protocols and leaderboards. The legacy growth benchmark remains available for historical comparison.
+
+| Track | Endpoint | Leaderboard |
+| --- | --- | --- |
+| [`growth-blind`](tracks/growth-blind/README.md) | Pair growth in lab-, gene-, and pair-disjoint CRISPR screens | [Growth-blind](tracks/growth-blind/leaderboard.md) |
+| `growth` (legacy) | Pair growth in held-out CRISPR screens | [Growth](leaderboard/LEADERBOARD.md#leaderboard-views) |
+| [`norman-expression`](tracks/norman-expression/README.md) | Gene expression after paired perturbations | [Norman expression](tracks/norman-expression/leaderboard.md) |
+| [`emeraldbay-chem`](tracks/emeraldbay-chem/README.md) | Gene expression under drug combinations in held-out cell lines | [EmeraldBay chemistry](tracks/emeraldbay-chem/leaderboard.md) |
+
+The growth benchmark, scorer and release below retain their Apache-2.0 licence. Opal v2 model code and weights for the expression tracks are GPL-3.0-only. See the [track index](tracks/README.md) for each track's data licences and reproduction instructions.
+
+## Main Opal-Bench score
+
+[Full combined leaderboard](tracks/combined_leaderboard.md) · [Combined score specification (retrospective for v1.x)](tracks/COMBINED_SCORE_SPEC.md)
+
+Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.
+
+**Retrospective suite-level leaderboard (descriptive point ranks; architecture-exposed growth refit)**
+
+| Rank | Entrant | growth-blind | norman-expression | emeraldbay-chem | Combined | Growth protocol |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 1 | Opal v2 | 146.752 | 138.564 | 458.637 | 210.492 | sealed blind |
+| 2 | Singles-ridge | 127.593 | 112.943 | 251.036 | 153.511 | sealed blind |
+| 3 | Opal v1 | 127.803 | 116.434 | 231.138 | 150.949 | sealed blind |
+| 4 | MID | 136.040 | 67.039 | 200.141 | 122.211 | sealed blind |
+| 5 | MAX_ABS | 111.128 | 98.558 | 124.399 | 110.861 | sealed blind |
+| 6 | ADD | 132.716 | 100.000 | 100.000 | 109.894 | sealed blind |
+| 7 | ZERO | 7.288 | 21.613 | 208.307 | 32.014 | sealed blind |
+
+Growth uses `tracks/growth-blind`, an architecture-exposed, gene-disjoint refit evaluation (0 lab overlap, 0 gene overlap, 0 pair-key overlap; all weights refitted from scratch on 96,978 gene-purged pairs, while the four held-out screens belonged to the `clean16` architecture-design pool). Opal v2 uses its 17 bundled open-licence built-in features and carries a legacy growth symmetry discrepancy of 0.0235561 (pre-threshold run vs 1e-10 prospective requirement). Opal v1 uses blind sealed-split refits on all three tracks.
+
+**Historical post-hoc growth reference (unranked)**
+
+| Rank | Entrant | Growth score | norman-expression | emeraldbay-chem | Combined | Historical comparison | Growth protocol |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| — | Opal v2 (historical post-hoc growth) | 157.446 | 138.564 | 458.637 | — | 215.485 | historical post-hoc |
+
+Historical reference only: Opal v2 (2.0.0) previously scored 157.446 on post-hoc growth in [89583b1](https://github.com/TheTinyIntelLab/opal-bench/blob/89583b1149e4258bdab9894bb2144e1d645e98e6/leaderboard/LEADERBOARD.md#post-hoc-frontier-round) (removed in [fa6cddc](https://github.com/TheTinyIntelLab/opal-bench/commit/fa6cddc071183d552b891adac506d8ed0f9b8504)), giving a historical comparison of 215.485. That row carries no official combined score or rank.
 
 ## How it works
 
+The rest of this README covers `growth`. The corrected comparison covers 17 rebuilt development labs, a four-lab locked test and retrospective SHEN26. All three growth evaluations use k = 0, 5, 10, 20, 50.
+
 <img src="images/benchmark_overview.svg" width="100%" alt="Train on allowed labs, calibrate on k measured target pairs, and score the remaining pairs against MID." />
 
-| Track | Evaluation units | Allowed training | k | Draws |
+| Growth evaluation | Evaluation units | Allowed training | k | Draws |
 | --- | --- | --- | --- | --- |
 | Development | 17 rebuilt labs | Other rebuilt development labs | 0, 5, 10, 20, 50 | 20 |
 | Locked test | 4 labs, 31 cell lines | 17 rebuilt development labs | 0, 5, 10, 20, 50 | 20 |
@@ -54,7 +96,7 @@ Supplemental metrics average draws within cell lines, then cell lines within lab
 Download the wheel, source distribution, and SHA-256 checksums from the [Opal-Bench v1.6.0 release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.6.0). To reproduce the published environment from source, create and activate a virtual environment with Python 3.14.0, then run:
 
 ```bash
-git clone --branch v1.6.0 https://github.com/TheTinyIntelLab/opal-bench.git
+git clone https://github.com/TheTinyIntelLab/opal-bench.git  # or --branch v1.6.0 for legacy growth-only replay
 cd opal-bench
 python -m pip install -r requirements.lock
 python -m pip install --no-build-isolation --no-deps -e .
@@ -184,7 +226,7 @@ Planned extensions cover CRISPRa/i by intervention direction, drug–gene pairs 
 
 ## License
 
-Opal-Bench software is licensed under [Apache License 2.0](LICENSE). Benchmark data retain their [per-source terms](DATA_LICENSES.md), including GPL-3.0-or-later terms for SLKB-derived labs.
+The growth scorer is licensed under [Apache License 2.0](LICENSE). Growth benchmark data retain their [per-source terms](DATA_LICENSES.md), including GPL-3.0-or-later terms for SLKB-derived labs.
 
 ## Citation
 
