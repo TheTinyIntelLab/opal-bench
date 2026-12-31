@@ -377,7 +377,10 @@
           "type": "object",
           "properties": {
             "numpy": {
-              "type": "object",
+              "type": [
+                "object",
+                "null"
+              ],
               "properties": {
                 "compilers": {
                   "type": "object"
@@ -485,7 +488,8 @@
           "required": [
             "numpy",
             "scipy"
-          ]
+          ],
+          "$comment": "null means the build is unavailable: the library was not loaded, or its show_config() cannot return a dictionary (NumPy before 1.26, SciPy before 1.11). effective_threads.threadpools still records the BLAS backend, version and CPU architecture."
         },
         "platform": {
           "type": "object",

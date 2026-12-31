@@ -114,6 +114,19 @@ def test_late_pin_caps_loaded_pools_and_is_reported():
     assert all(pool["num_threads"] == 1 for pool in record["effective_threads"]["threadpools"])
 
 
+def test_record_marks_builds_unavailable_when_show_config_cannot_return_a_dictionary(monkeypatch):
+    import numpy
+
+    def printing_show_config():  # NumPy before 1.26 accepts no mode argument.
+        print("build information")
+
+    monkeypatch.setattr(numpy, "show_config", printing_show_config)
+    record = numerical_env.record()
+    assert record["builds"]["numpy"] is None
+    validate_numerical_environment(record)
+    assert record["effective_threads"]["threadpools"]
+
+
 def test_child_environment_pins_every_thread_variable():
     child = numerical_env.child_environment({"OMP_NUM_THREADS": "8", "KEEP": "value"})
     assert child["KEEP"] == "value"

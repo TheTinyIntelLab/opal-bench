@@ -79,12 +79,17 @@ def _threadpools():
 
 
 def _build(module):
-    """Return the curated build configuration of a loaded NumPy or SciPy, without build paths."""
+    """Return the curated build configuration of a loaded NumPy or SciPy, without build paths.
+
+    Return None when the module is not loaded, or when its show_config() cannot return a dictionary
+    (NumPy before 1.26, SciPy before 1.11). The receipt schema defines None as "build unavailable";
+    the threadpool entries still record the BLAS backend, version and CPU architecture.
+    """
     if module not in sys.modules:
         return None
     try:
         config = sys.modules[module].show_config(mode="dicts")
-    except Exception:  # Older releases print instead of returning a dictionary.
+    except TypeError:  # Older releases have no mode argument and only print.
         return None
     compilers = {name: {key: value for key, value in info.items() if key in ("name", "version")}
                  for name, info in config.get("Compilers", {}).items()}
