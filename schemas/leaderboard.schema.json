@@ -1,0 +1,749 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "SPDX-License-Identifier: GPL-3.0-only",
+  "title": "Opal-Bench receipt-backed benchmark summary",
+  "type": "object",
+  "properties": {
+    "$comment": {
+      "const": "SPDX-License-Identifier: GPL-3.0-only"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "tracks": {
+      "type": "object",
+      "properties": {
+        "growth-blind": {
+          "type": "object",
+          "properties": {
+            "meaningful_difference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sealed": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/growth"
+              }
+            }
+          },
+          "required": [
+            "meaningful_difference",
+            "sealed"
+          ],
+          "additionalProperties": false
+        },
+        "norman-expression": {
+          "type": "object",
+          "properties": {
+            "meaningful_difference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sealed": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/norman"
+              }
+            }
+          },
+          "required": [
+            "meaningful_difference",
+            "sealed"
+          ],
+          "additionalProperties": false
+        },
+        "emeraldbay-chem": {
+          "type": "object",
+          "properties": {
+            "meaningful_difference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sealed": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/emerald"
+              }
+            }
+          },
+          "required": [
+            "meaningful_difference",
+            "sealed"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "growth-blind",
+        "norman-expression",
+        "emeraldbay-chem"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "$comment",
+    "schema_version",
+    "tracks"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "interval": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "growthRatios": {
+      "type": "object",
+      "properties": {
+        "0": {
+          "type": "number",
+          "minimum": 0
+        },
+        "5": {
+          "type": "number",
+          "minimum": 0
+        },
+        "10": {
+          "type": "number",
+          "minimum": 0
+        },
+        "20": {
+          "type": "number",
+          "minimum": 0
+        },
+        "50": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "0",
+        "5",
+        "10",
+        "20",
+        "50"
+      ],
+      "additionalProperties": false
+    },
+    "growth": {
+      "type": "object",
+      "properties": {
+        "entrant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "receipt_path": {
+          "type": "string",
+          "pattern": "^tracks/[^/]+/receipts/[^/]+\\.json$"
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "footprint": {
+          "type": "object",
+          "properties": {
+            "n_params": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "raw_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gzip_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fit_cpu_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "infer_cpu_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "peak_ram_mb": {
+              "type": "null"
+            },
+            "symmetry_max_abs_diff": {
+              "type": "number",
+              "minimum": 0
+            },
+            "peak_traced_mib": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "n_params",
+            "raw_bytes",
+            "gzip_bytes",
+            "fit_cpu_s",
+            "infer_cpu_s",
+            "peak_ram_mb",
+            "symmetry_max_abs_diff",
+            "peak_traced_mib"
+          ],
+          "additionalProperties": false
+        },
+        "per_k": {
+          "$ref": "#/$defs/growthRatios"
+        },
+        "per_screen": {
+          "type": "object",
+          "properties": {
+            "SPIDR25": {
+              "type": "object",
+              "properties": {
+                "ratios": {
+                  "$ref": "#/$defs/growthRatios"
+                },
+                "adapted_screen_score": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "ratios",
+                "adapted_screen_score"
+              ],
+              "additionalProperties": false
+            },
+            "CHYMERA20": {
+              "type": "object",
+              "properties": {
+                "ratios": {
+                  "$ref": "#/$defs/growthRatios"
+                },
+                "adapted_screen_score": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "ratios",
+                "adapted_screen_score"
+              ],
+              "additionalProperties": false
+            },
+            "SLC25": {
+              "type": "object",
+              "properties": {
+                "ratios": {
+                  "$ref": "#/$defs/growthRatios"
+                },
+                "adapted_screen_score": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "ratios",
+                "adapted_screen_score"
+              ],
+              "additionalProperties": false
+            },
+            "TANG22": {
+              "type": "object",
+              "properties": {
+                "ratios": {
+                  "$ref": "#/$defs/growthRatios"
+                },
+                "adapted_screen_score": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "ratios",
+                "adapted_screen_score"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "SPIDR25",
+            "CHYMERA20",
+            "SLC25",
+            "TANG22"
+          ],
+          "additionalProperties": false
+        },
+        "leave_one_screen_out": {
+          "type": "object",
+          "properties": {
+            "SPIDR25": {
+              "type": "number",
+              "minimum": 0
+            },
+            "CHYMERA20": {
+              "type": "number",
+              "minimum": 0
+            },
+            "SLC25": {
+              "type": "number",
+              "minimum": 0
+            },
+            "TANG22": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "SPIDR25",
+            "CHYMERA20",
+            "SLC25",
+            "TANG22"
+          ],
+          "additionalProperties": false
+        },
+        "leave_one_screen_out_range": {
+          "$ref": "#/$defs/interval"
+        }
+      },
+      "required": [
+        "entrant",
+        "score",
+        "receipt_path",
+        "receipt_sha256",
+        "footprint",
+        "per_k",
+        "per_screen",
+        "leave_one_screen_out",
+        "leave_one_screen_out_range"
+      ],
+      "additionalProperties": false
+    },
+    "normanPairMetrics": {
+      "type": "object",
+      "properties": {
+        "ratio_all": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ratio_de20": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mse_all": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mse_de20": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mse_all_add": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mse_de20_add": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pearson_delta_all": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "pearson_delta_de20": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "ratio_all",
+        "ratio_de20",
+        "mse_all",
+        "mse_de20",
+        "mse_all_add",
+        "mse_de20_add",
+        "pearson_delta_all",
+        "pearson_delta_de20"
+      ],
+      "additionalProperties": false
+    },
+    "normanBudgetMetrics": {
+      "type": "object",
+      "properties": {
+        "ratio_all": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ratio_de20": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mse_all": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mse_de20": {
+          "type": "number",
+          "minimum": 0
+        },
+        "score_all": {
+          "type": "number",
+          "minimum": 0
+        },
+        "score_de20": {
+          "type": "number",
+          "minimum": 0
+        },
+        "norman_score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pearson_delta_all": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "pearson_delta_de20": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "ratio_all",
+        "ratio_de20",
+        "mse_all",
+        "mse_de20",
+        "score_all",
+        "score_de20",
+        "norman_score",
+        "pearson_delta_all",
+        "pearson_delta_de20"
+      ],
+      "additionalProperties": false
+    },
+    "norman": {
+      "type": "object",
+      "properties": {
+        "entrant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "receipt_path": {
+          "type": "string",
+          "pattern": "^tracks/[^/]+/receipts/[^/]+\\.json$"
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "footprint": {
+          "type": "object",
+          "properties": {
+            "n_params": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "raw_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gzip_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fit_cpu_s": {
+              "type": "null"
+            },
+            "infer_cpu_s": {
+              "type": "null"
+            },
+            "peak_ram_mb": {
+              "type": "number",
+              "minimum": 0
+            },
+            "symmetry_max_abs_diff": {
+              "type": "number",
+              "minimum": 0
+            },
+            "combined_cpu_s": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "n_params",
+            "raw_bytes",
+            "gzip_bytes",
+            "fit_cpu_s",
+            "infer_cpu_s",
+            "peak_ram_mb",
+            "symmetry_max_abs_diff",
+            "combined_cpu_s"
+          ],
+          "additionalProperties": false
+        },
+        "per_k": {
+          "type": "object",
+          "properties": {
+            "0": {
+              "$ref": "#/$defs/normanBudgetMetrics"
+            },
+            "5": {
+              "$ref": "#/$defs/normanBudgetMetrics"
+            },
+            "10": {
+              "$ref": "#/$defs/normanBudgetMetrics"
+            },
+            "20": {
+              "$ref": "#/$defs/normanBudgetMetrics"
+            },
+            "50": {
+              "$ref": "#/$defs/normanBudgetMetrics"
+            }
+          },
+          "required": [
+            "0",
+            "5",
+            "10",
+            "20",
+            "50"
+          ],
+          "additionalProperties": false
+        },
+        "per_regime": {
+          "type": "object",
+          "properties": {
+            "all": {
+              "$ref": "#/$defs/normanPairMetrics"
+            },
+            "0-seen": {
+              "$ref": "#/$defs/normanPairMetrics"
+            },
+            "1-seen": {
+              "$ref": "#/$defs/normanPairMetrics"
+            },
+            "2-seen": {
+              "$ref": "#/$defs/normanPairMetrics"
+            },
+            "Full LOCO": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/normanPairMetrics"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "all",
+            "0-seen",
+            "1-seen",
+            "2-seen",
+            "Full LOCO"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "entrant",
+        "score",
+        "receipt_path",
+        "receipt_sha256",
+        "footprint",
+        "per_k",
+        "per_regime"
+      ],
+      "additionalProperties": false
+    },
+    "emeraldMetrics": {
+      "type": "object",
+      "properties": {
+        "ratio_vs_add": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ratio_ci95": {
+          "$ref": "#/$defs/interval"
+        },
+        "budget_score_ci95": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/interval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cell_line_win_rate_vs_add": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cell_lines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "top50_de_mse": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pearson_delta": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "ratio_vs_add",
+        "ratio_ci95",
+        "budget_score_ci95",
+        "cell_line_win_rate_vs_add",
+        "cell_lines",
+        "top50_de_mse",
+        "pearson_delta"
+      ],
+      "additionalProperties": false
+    },
+    "emerald": {
+      "type": "object",
+      "properties": {
+        "entrant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "receipt_path": {
+          "type": "string",
+          "pattern": "^tracks/[^/]+/receipts/[^/]+\\.json$"
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "footprint": {
+          "type": "object",
+          "properties": {
+            "n_params": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "raw_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gzip_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fit_cpu_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "infer_cpu_s": {
+              "type": "null"
+            },
+            "peak_ram_mb": {
+              "type": "number",
+              "minimum": 0
+            },
+            "symmetry_max_abs_diff": {
+              "type": "number",
+              "minimum": 0
+            },
+            "infer_ms_per_pair": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "n_params",
+            "raw_bytes",
+            "gzip_bytes",
+            "fit_cpu_s",
+            "infer_cpu_s",
+            "peak_ram_mb",
+            "symmetry_max_abs_diff",
+            "infer_ms_per_pair"
+          ],
+          "additionalProperties": false
+        },
+        "track_a": {
+          "type": "object",
+          "properties": {
+            "k=0": {
+              "$ref": "#/$defs/emeraldMetrics"
+            },
+            "k=2": {
+              "$ref": "#/$defs/emeraldMetrics"
+            },
+            "k=5": {
+              "$ref": "#/$defs/emeraldMetrics"
+            },
+            "k=10": {
+              "$ref": "#/$defs/emeraldMetrics"
+            }
+          },
+          "required": [
+            "k=0",
+            "k=2",
+            "k=5",
+            "k=10"
+          ],
+          "additionalProperties": false
+        },
+        "tracks_bcd": {
+          "type": "object",
+          "properties": {
+            "track_B_unseen_combination": {
+              "$ref": "#/$defs/emeraldMetrics"
+            },
+            "track_C_unseen_drug": {
+              "$ref": "#/$defs/emeraldMetrics"
+            },
+            "track_D_unseen_dose": {
+              "$ref": "#/$defs/emeraldMetrics"
+            }
+          },
+          "required": [
+            "track_B_unseen_combination",
+            "track_C_unseen_drug",
+            "track_D_unseen_dose"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "entrant",
+        "score",
+        "receipt_path",
+        "receipt_sha256",
+        "footprint",
+        "track_a",
+        "tracks_bcd"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

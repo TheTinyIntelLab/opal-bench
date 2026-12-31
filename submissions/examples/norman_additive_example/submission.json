@@ -1,0 +1,19 @@
+{
+  "$comment": "SPDX-License-Identifier: GPL-3.0-only",
+  "schema_version": "1.0.0",
+  "entrant_name": "Norman additive example",
+  "version": "1.0.0",
+  "track": "norman-expression",
+  "adapter": "adapter.py",
+  "entrypoint": "make_model",
+  "code_license": "GPL-3.0-only",
+  "restricted_data_included": false,
+  "training_data": [],
+  "external_assets": [],
+  "files": {
+    "adapter.py": "c460b60bebe42b9aba8daf75198774106d957331ce430afbaa3b546870bd6936",
+    "receipt_example.json": "367ca87356cade9ab9be85513feff463fe055d9462ec0e1d202575ecf89a769a",
+    "README.md": "45ec6a4ca7b447a38ad986c11f7d50f8e07e9d23c90cfebceea85d53fd0e0efe"
+  },
+  "receipt": "receipt_example.json"
+}

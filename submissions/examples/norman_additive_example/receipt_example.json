@@ -1,0 +1,20 @@
+{
+  "$comment": "SPDX-License-Identifier: GPL-3.0-only",
+  "schema_version": "1.0.0",
+  "entrant_name": "Norman additive example",
+  "version": "1.0.0",
+  "track": "norman-expression",
+  "kind": "synthetic",
+  "adapter_sha256": "c460b60bebe42b9aba8daf75198774106d957331ce430afbaa3b546870bd6936",
+  "splits_sha256": "b710cd2376b939903d5172c9f1381439368b67887465c8fe66334f28117477d8",
+  "preregistration_sha256": "eacb15dada6a7cdfc135c1aa20d54f22950766057da3204f3ee5c6af4c99954b",
+  "footprint": {
+    "n_params": 0,
+    "raw_bytes": 0,
+    "gzip_bytes": 0,
+    "fit_cpu_s": 0.0,
+    "infer_cpu_s": 0.0,
+    "peak_ram_mb": 30.296875,
+    "symmetry_max_abs_diff": 0.0
+  }
+}
