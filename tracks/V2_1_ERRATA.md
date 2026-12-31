@@ -135,7 +135,7 @@ Resource comparisons below read frozen → replay where both measurements exist,
 
 ### Replay scores and prediction checks
 
-The following EmeraldBay replays differed in headline score, prediction bytes, or both. The original receipt and replay values are both retained. The cause of the differences is unresolved. The frozen receipts lack a full lock of the original fit environment, and the replays ran with the Windows numerical stack recorded in the evidence. The qualification and combined tables continue to use the frozen scores. The full-scope replays are monitoring measurements on a retired cohort.
+The following EmeraldBay replays differed in headline score, prediction bytes, or both. The original receipt and replay values are both retained. The frozen receipts lack a full lock of the original fit environment, and the replays ran with the Windows numerical stack recorded in the evidence. The [numerical drift findings](#numerical-drift-findings) describe the mechanisms identified for the replay differences, and the DeepCE frozen-versus-replay gap remains unexplained. The qualification and combined tables continue to use the frozen scores. The full-scope replays are monitoring measurements on a retired cohort.
 
 | Entrant | Split | Frozen score | Replay score | Prediction hashes matched |
 | --- | --- | --- | --- | --- |
@@ -155,6 +155,40 @@ The following EmeraldBay replays differed in headline score, prediction bytes, o
 | `OPAL_V1_EMERALDBAY` | dev | 207.02883663506873 | 207.0391169160996 | 0/7 |
 | `OPAL_V2_EMERALDBAY` | dev | 430.6277942445805 | 430.6277942445806 | 0/7 |
 | `SINGLES_RIDGE` | dev | 243.4822902399112 | 243.48229023991126 | 0/7 |
+
+## Numerical drift findings
+
+Follow-up runs compared fits across BLAS kernels and platforms to explain the replay differences above. No finding changes a published score, frozen receipt or leaderboard value.
+
+| Entrant | Split | Frozen score | Replay score |
+| --- | --- | --- | --- |
+| `DEEPCE_MULTIDCP_STYLE` | sealed | 247.08152789669734 | 247.10747092835527 |
+| `DEEPCE_MULTIDCP_STYLE` | dev | 220.86210158392782 | 221.14315660860663 |
+| `OPAL_V1_EMERALDBAY` | sealed | 231.13824577837173 | 231.14987151176248 |
+| `OPAL_V1_EMERALDBAY` | dev | 207.02883663506873 | 207.0391169160996 |
+
+**Opal v1.** The kernel bandwidth is the median of pairwise distances, taken over the computed distances above zero. Distances between identical contexts are mathematically zero, but roundoff can leave some of them small and positive, and different BLAS kernels count different numbers of these roundoff-sized distances, which moves the median. Switching BLAS changed the number of positive roundoff distances on the first sealed fit from 3,179 to 3,755. Restoring only the Windows bandwidths restored the Windows replay within 7e-12 on both splits. Bandwidths inferred from the frozen sealed zero-shot MSE and Pearson correlation recovered the other frozen zero-shot metrics and all three few-shot budgets within 4.1e-14, and those inferred bandwidths matched candidate medians. The frozen receipts did not record the bandwidths, so this evidence comes from the bandwidths inferred on the sealed split.
+
+**DeepCE.** SVD coordinates feed a fixed random layer. An SVD is defined only up to the sign of each singular vector pair, so equivalent sign choices produce a different model. Copying only the Linux SVD signs into the Windows fit reproduced the Linux headline scores within 1.2e-13 on both splits.
+
+**The DeepCE frozen-versus-replay gap is unexplained.** The receipts never stored the fitted bases or the numerical environment. No tested environment reproduced the frozen DeepCE scores or matched their prediction hashes. The sign mechanism explains the difference between the Linux and Windows replays. It is not proven to be the cause of the historical gap between the frozen scores and the replays.
+
+**Small drift.** The remaining replay differences are ordinary numerical variation. ChemCPA's chemical SVD precision and Opal v2's float32 similarity reduction account for the larger differences in that group: ChemCPA differed by 1.25e-6 on sealed and 9.23e-7 on DEV, and Opal v2 by at most 2.84e-13. The `COMBOSC_STYLE`, `CPA_STYLE`, `LOEWE_EXPR` and `SINGLES_RIDGE` headline differences were 8.6e-14 or less.
+
+### Prevention in v2.1
+
+These changes do not move any score.
+
+- Every scorer pins all BLAS and OpenMP thread variables to one thread before NumPy, SciPy or pandas load, in the scoring process and in each worker it launches.
+- New receipts add a `numerical_environment` record of the requested and effective thread counts, Python and dependency versions and builds, BLAS/LAPACK backend, CPU dispatch and platform. The [receipt schema](../schemas/receipt.schema.json) defines it. It is optional for schema `1.0.0`, so frozen receipts remain valid and byte-identical, and required from schema `1.1.0`. The benchmark audit rejects any track receipt that lacks the record unless the ledger or handoff manifest verifies its bytes as a frozen receipt.
+- The [benchmark specification](../BENCHMARK_SPEC.md#numerical-reproduction) keeps exact hashes as the requirement in the reference environment and states a separate, provisional cross-platform tolerance.
+
+### Pending score-moving fixes
+
+The following fixes would remove these sources of drift. They change scores, so v2.1 does not implement them. They are pending a future release with a full re-score of the affected tracks under a new protocol revision.
+
+- **DeepCE sign invariance.** Fix the sign of each SVD component before the coordinates reach the fixed random layer, so equivalent decompositions give the same model.
+- **Opal v1 bandwidth.** Exclude the mathematically zero distances between identical contexts from the median used as the kernel bandwidth by identifying those pairs directly, instead of keeping every computed distance above zero, so roundoff-sized distances no longer move it.
 
 ## External-asset provenance
 
