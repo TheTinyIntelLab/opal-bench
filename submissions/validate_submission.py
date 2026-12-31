@@ -10,6 +10,7 @@ from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from typing import Literal, TypedDict
 
 from jsonschema import Draft202012Validator
 import pandas as pd
@@ -27,6 +28,11 @@ TRACK_ASSETS = {
        for track, split in SPLITS.items()},
 }
 RESTRICTIVE_LICENCE = {"CC-BY-NC", "CC-BY-ND", "LicenseRef-", "PolyForm-Noncommercial"}
+
+
+class ValidationResult(TypedDict):
+    mechanical_status: Literal["passed"]
+    external_asset_provenance: Literal["not_applicable", "pending_review"]
 
 
 def validate_schema(name, instance, root=ROOT):
@@ -125,7 +131,7 @@ def is_link(path):
     return path.is_symlink() or getattr(path, "is_junction", lambda: False)()
 
 
-def validate(directory, *, root=ROOT, assets=None, smoke=True):
+def validate(directory, *, root=ROOT, assets=None, smoke=True) -> ValidationResult:
     directory = directory.absolute()
     require(directory.is_dir() and not is_link(directory), f"Invalid submission directory: {directory}")
     manifest_path = directory / "submission.json"
@@ -218,6 +224,11 @@ def validate(directory, *, root=ROOT, assets=None, smoke=True):
             )
         require(result.returncode == 0, f"Synthetic adapter failed: {result.stderr.strip()}")
 
+    return {
+        "mechanical_status": "passed",
+        "external_asset_provenance": "pending_review" if asset_names else "not_applicable",
+    }
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -226,10 +237,10 @@ def main():
     parser.add_argument("--static-only", action="store_true", help="validate without loading adapter code")
     args = parser.parse_args()
     try:
-        validate(args.directory, assets=args.assets, smoke=not args.static_only)
+        result = validate(args.directory, assets=args.assets, smoke=not args.static_only)
     except (ValueError, OSError, SyntaxError, subprocess.TimeoutExpired) as exc:
         parser.exit(1, f"{exc}\n")
-    print("Submission validation passed.")
+    print(json.dumps(result))
 
 
 if __name__ == "__main__":

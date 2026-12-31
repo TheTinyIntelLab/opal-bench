@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Audit shipped data, registered splits, immutable receipts and submissions."""
 
+import argparse
 import gzip
 import hashlib
 import json
@@ -13,18 +14,18 @@ import pandas as pd
 from submissions.validate_submission import check_restricted, is_link, validate
 from tracks.build_spent_ledger import legacy_events
 from tracks.governance import (
-    LEGACY_HOLDOUT_LABS, PREREG, ROOT, SPLITS, frozen_footprint, published_score,
-    read_json, receipt_paths, require, sha256,
+    LEGACY_HOLDOUT_LABS, PREREG, ROOT, SPLITS, V21_REPLAYS, frozen_footprint, published_score,
+    read_json, receipt_paths, require, sha256, verify_measurements,
 )
 
-# The handoff records original hashes for scripts whose checkout paths were adapted.
+# The handoff records original hashes. Pin the corresponding checkout files, including the v2.1 scorer amendments.
 CHECKOUT_HASHES = {
-    "emeraldbay-chem/baselines.py": "ad71d8465f2bb2bb958163a51fcbc5dd3b7312e49b3ecc838fae6a1f8bfb42c0",
+    "emeraldbay-chem/baselines.py": "119dd7144bcc0ada885f2286b91850ddd16f13968f6eee7ee5a79895a78c3858",
     "emeraldbay-chem/eb_data.py": "72a0e47312b1107ce7c4f69a0e36d59cdeb9012ac7e576a3fd43826778ee6f91",
-    "emeraldbay-chem/harness.py": "1c456c2c26205967a5abcde3309d8b98fedb8c5be97e60b859344375f76b8c21",
-    "emeraldbay-chem/run_worker.py": "35783431f9b114ddb2af434542374a8c70e24cda9c9875cd7d0c70435cc4d934",
+    "emeraldbay-chem/harness.py": "58f5bb0359b68728616ecce96d8e1da1d52db8172048019bc214485898d8fef9",
+    "emeraldbay-chem/run_worker.py": "c4ba0a8b16d5a52186af2389ed3528ef070c520389c17fe920fe58d94f9f4d0b",
     "norman-expression/audit_v1_frozen.py": "69b1527665353e999e8c007485db1b96ae7a2816312572266f1ea6e59b645f1d",
-    "norman-expression/baselines.py": "932dbce2607088d2a6a1c4658bf84df9993cf0bff1dafb50f22b3bdec1bc52cc",
+    "norman-expression/baselines.py": "417635ac88555718c76436aa2c77229a69c6af749ab3d6276b1bf68168d4b6c4",
     "norman-expression/build_splits.py": "41616c5da001073b11e63cd8c4a407b88d4ac83b7218673db5fbb4e665c44bc5",
     "norman-expression/run_baselines.py": "9f338eff19d1ec04f0f07caa263979e1194ce7d795478469d66329a42aeb8fb8",
     "norman-expression/scorer.py": "47589ce0e3264ecb2befb06acd94c0cc4a559460be12bed3f281c9e961ce5cf0",
@@ -230,34 +231,93 @@ def audit_receipts(root):
                 frozen_footprint(track, rec)
 
 
-def audit(root=ROOT):
+def audit_replays(root):
+    replays = read_json(root / V21_REPLAYS)["replays"]
+    expected = {
+        (track, path.name) for track in SPLITS
+        for path in (root / "tracks" / track / "receipts").glob("*.json")
+        if track == "emeraldbay-chem" or path.name.startswith("MAX_ABS_")
+    }
+    seen = set()
+    for replay in replays:
+        track = replay["track"]
+        path = root / replay["frozen_receipt"]
+        key = track, path.name
+        require(key in expected and key not in seen
+                and path.parent == root / "tracks" / track / "receipts",
+                f"Unexpected replay source: {path}")
+        seen.add(key)
+        verify_hash(path, replay["frozen_receipt_sha256"])
+        frozen = read_json(path)
+        require(replay["entrant"] == frozen.get("entrant", frozen.get("name"))
+                and replay["split"] == frozen.get("split", frozen.get("mode")),
+                f"Replay identity mismatch: {path}")
+        before_score = (frozen["dev_fewshot"]["norman_score"] if track == "norman-expression"
+                        and replay["split"] == "dev" else published_score(track, frozen))
+        require(replay["score_before"] == before_score, f"Replay source score mismatch: {path}")
+        if track == "emeraldbay-chem":
+            measures = replay["footprint_after"]
+            require(replay["footprint_before"] == frozen["footprint"]
+                    and measures["measurement_scope"] == "full-a-d-process-cpu-v1"
+                    and measures["within_caps"]
+                    and measures["total_cpu_s"] <= 600 and measures["peak_ram_mb"] <= 8192,
+                    f"Replay measurement mismatch: {path}")
+            verify_measurements({key: measures[key] for key in (
+                "n_params", "raw_bytes", "gzip_bytes", "construct_cpu_s", "fit_cpu_s", "adapt_cpu_s",
+                "infer_cpu_s", "total_cpu_s", "infer_ms_per_pair", "peak_ram_mb", "total_wall_s",
+                "symmetry_max_abs_diff", "infer_pairs",
+            )})
+            require(measures["infer_pairs"] > 0
+                    and sum(measures[f"{stage}_cpu_s"] for stage in ("construct", "fit", "adapt", "infer"))
+                    <= measures["total_cpu_s"] + 0.000003
+                    and replay["scorer_sha256"] == CHECKOUT_HASHES["emeraldbay-chem/harness.py"],
+                    f"Replay scope or scorer mismatch: {path}")
+            require(replay["prediction_hashes_before"] == frozen["receipt_hashes"]["predictions_sha256"],
+                    f"Replay source predictions mismatch: {path}")
+        if replay["entrant"] == "MAX_ABS":
+            require(replay["score_before"] == replay["score_after"] and not replay["metric_changes"],
+                    f"Unexpected MAX_ABS replay change: {path}")
+    require(seen == expected, "v2.1 replay evidence is incomplete")
+
+
+def audit(root=ROOT, *, assets=None):
     audit_data(root)
     audit_splits(root)
     audit_locks(root)
     audit_receipts(root)
+    audit_replays(root)
     legacy_events(root)
     submissions = root / "submissions"
     example_dirs = sorted((submissions / "examples").iterdir())
     require(example_dirs, "No worked examples")
+    results = {}
     for example in example_dirs:
         require(example.is_dir() and not is_link(example), f"Unexpected examples entry: {example}")
-        validate(example, root=root)
+        results[example.relative_to(root).as_posix()] = validate(example, root=root, assets=assets)
     for manifest in sorted(submissions.rglob("submission.json")):
         if manifest.parent == submissions / "template":
             for path in manifest.parent.iterdir():
                 require(path.is_file() and not is_link(path), f"Invalid legacy template file: {path}")
                 check_restricted(path.read_text(encoding="utf-8"), path)
         elif manifest.parent not in example_dirs:
-            validate(manifest.parent, root=root, smoke=False)
+            results[manifest.parent.relative_to(root).as_posix()] = validate(
+                manifest.parent, root=root, assets=assets, smoke=False
+            )
+    return results
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--assets", type=Path, help="local directory for mechanical external asset checks")
+    args = parser.parse_args()
     try:
-        audit()
+        results = audit(assets=args.assets)
     except (ValueError, KeyError, OSError, SyntaxError, subprocess.SubprocessError) as exc:
         print(f"Benchmark audit failed: {exc}", file=sys.stderr)
         return 1
-    print("Benchmark audit passed. Historical exceptions are documented in BENCHMARK_SPEC.md.")
+    for directory, result in results.items():
+        print(f"{directory} {json.dumps(result)}")
+    print("Benchmark mechanical audit passed. Historical exceptions are documented in BENCHMARK_SPEC.md.")
     return 0
 
 

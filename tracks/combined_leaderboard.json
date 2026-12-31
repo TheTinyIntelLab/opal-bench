@@ -1,6 +1,7 @@
 {
   "benchmark": "Opal-Bench",
   "spec_sha256": "5edf1ab296c66e9ccdcae336c6a60c969e5c59f4957ad69fce18d068ffdc2449",
+  "qualification_amendment": "V2_1_ERRATA.md#emeraldbay-qualification",
   "growth_source": "tracks/growth-blind/leaderboard.json",
   "growth_preregistration_sha256": "a343fa6b16d14eb4e0a075c459e7ce18297a608a308def0f898f4a2b0e903524",
   "caveat": "Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.",
@@ -44,7 +45,9 @@
       "growth_zeroshot_geom_ratio": 0.9986802215508528,
       "growth_symmetry_max_diff": 0.023556121962767573,
       "qualification_status": "qualified_legacy_symmetry",
-      "combined_score": 210.49154875865835
+      "combined_score": 210.49154875865835,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": "qualified"
     },
     {
       "model": "Singles-ridge",
@@ -63,7 +66,9 @@
       "growth_zeroshot_geom_ratio": 2.807677697268015,
       "growth_symmetry_max_diff": 0.0,
       "qualification_status": "grandfathered_baseline",
-      "combined_score": 153.51141957962008
+      "combined_score": 153.51141957962008,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": "qualified"
     },
     {
       "model": "Opal v1",
@@ -82,11 +87,15 @@
       "growth_zeroshot_geom_ratio": 2.7786317470957482,
       "growth_symmetry_max_diff": 0.0,
       "qualification_status": "grandfathered_baseline",
-      "combined_score": 150.9492064185611
-    },
+      "combined_score": 150.9492064185611,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": "qualified"
+    }
+  ],
+  "unqualified": [
     {
       "model": "MID",
-      "rank": 4,
+      "rank": null,
       "entrant_ids": {
         "growth": "MID",
         "norman-expression": "MID",
@@ -100,12 +109,14 @@
       "growth_protocol": "sealed_blind",
       "growth_zeroshot_geom_ratio": 1.0,
       "growth_symmetry_max_diff": 0.0,
-      "qualification_status": "grandfathered_baseline",
-      "combined_score": 122.21095830746971
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": null,
+      "comparison_score": 122.21095830746971,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor"
     },
     {
       "model": "MAX_ABS",
-      "rank": 5,
+      "rank": null,
       "entrant_ids": {
         "growth": "MAX_ABS",
         "norman-expression": "MAX_ABS",
@@ -119,12 +130,14 @@
       "growth_protocol": "sealed_blind",
       "growth_zeroshot_geom_ratio": 1.3716576355862018,
       "growth_symmetry_max_diff": 0.0,
-      "qualification_status": "grandfathered_baseline",
-      "combined_score": 110.86074303620792
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": null,
+      "comparison_score": 110.86074303620792,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor"
     },
     {
       "model": "ADD",
-      "rank": 6,
+      "rank": null,
       "entrant_ids": {
         "growth": "ADD",
         "norman-expression": "ADD",
@@ -138,12 +151,14 @@
       "growth_protocol": "sealed_blind",
       "growth_zeroshot_geom_ratio": 1.3654350865571814,
       "growth_symmetry_max_diff": 0.0,
-      "qualification_status": "grandfathered_baseline",
-      "combined_score": 109.89400416338461
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": null,
+      "comparison_score": 109.89400416338461,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor"
     },
     {
       "model": "ZERO",
-      "rank": 7,
+      "rank": null,
       "entrant_ids": {
         "growth": "ZERO",
         "norman-expression": "ZERO",
@@ -157,8 +172,10 @@
       "growth_protocol": "sealed_blind",
       "growth_zeroshot_geom_ratio": 13.722684186656213,
       "growth_symmetry_max_diff": 0.0,
-      "qualification_status": "grandfathered_baseline",
-      "combined_score": 32.01423826848589
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": null,
+      "comparison_score": 32.01423826848589,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor"
     }
   ],
   "historical": [
@@ -198,7 +215,9 @@
       "growth_zeroshot_geom_ratio": null,
       "growth_symmetry_max_diff": null,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor"
     },
     {
       "model": "CHEMCPA_STYLE",
@@ -217,7 +236,9 @@
       "growth_zeroshot_geom_ratio": null,
       "growth_symmetry_max_diff": null,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": "qualified"
     },
     {
       "model": "COMBOSC_STYLE",
@@ -236,7 +257,9 @@
       "growth_zeroshot_geom_ratio": null,
       "growth_symmetry_max_diff": null,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": "qualified"
     },
     {
       "model": "CPA_BIOLORD_CPU",
@@ -255,7 +278,9 @@
       "growth_zeroshot_geom_ratio": null,
       "growth_symmetry_max_diff": null,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": null
     },
     {
       "model": "CPA_STYLE",
@@ -274,7 +299,9 @@
       "growth_zeroshot_geom_ratio": null,
       "growth_symmetry_max_diff": null,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": "qualified"
     },
     {
       "model": "DEEPCE_MULTIDCP_STYLE",
@@ -293,7 +320,9 @@
       "growth_zeroshot_geom_ratio": null,
       "growth_symmetry_max_diff": null,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": "qualified"
     },
     {
       "model": "FS_LIN5_LAM",
@@ -312,7 +341,9 @@
       "growth_zeroshot_geom_ratio": 1.0,
       "growth_symmetry_max_diff": 0.0,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": null
     },
     {
       "model": "GEARS_LITE_CPU",
@@ -331,7 +362,9 @@
       "growth_zeroshot_geom_ratio": null,
       "growth_symmetry_max_diff": null,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": null
     },
     {
       "model": "LOEWE_EXPR",
@@ -350,7 +383,9 @@
       "growth_zeroshot_geom_ratio": null,
       "growth_symmetry_max_diff": null,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": "qualified"
     },
     {
       "model": "MIN",
@@ -369,7 +404,9 @@
       "growth_zeroshot_geom_ratio": 1.5801525669876686,
       "growth_symmetry_max_diff": 0.0,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": null
     },
     {
       "model": "PCA_LINEAR_RIDGE",
@@ -388,7 +425,9 @@
       "growth_zeroshot_geom_ratio": null,
       "growth_symmetry_max_diff": null,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": null
     },
     {
       "model": "SCLAMBDA_LATENT_CPU",
@@ -407,7 +446,9 @@
       "growth_zeroshot_geom_ratio": null,
       "growth_symmetry_max_diff": null,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": null
     },
     {
       "model": "TRAIN_MEAN",
@@ -426,7 +467,9 @@
       "growth_zeroshot_geom_ratio": 30.763617320893715,
       "growth_symmetry_max_diff": 0.0,
       "qualification_status": "incomplete",
-      "combined_score": null
+      "combined_score": null,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": null
     }
   ]
 }

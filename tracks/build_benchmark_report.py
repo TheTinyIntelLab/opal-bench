@@ -111,8 +111,9 @@ def render(payload):
         elif track == "norman-expression":
             lines.extend(["Norman's worker records combined CPU time, including fit and inference, in one field.", ""])
         else:
-            lines.extend(["EmeraldBay records Track A fit CPU and an inference latency in ms/pair. "
-                          "The receipt has no total inference CPU time.", ""])
+            lines.extend(["The table below uses frozen v2.0.0 resources: Track A fit, Track A k=0 inference, "
+                          "and first fitted state before adaptation. See [v2.1 errata](V2_1_ERRATA.md#emeraldbay-resource-measurements) "
+                          "for both scopes and all measured values.", ""])
         lines.extend([
             "| Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",

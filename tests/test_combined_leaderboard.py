@@ -76,7 +76,14 @@ def test_eligible_combined_scores_recompute_from_track_leaderboards():
         "ADD": ("ADD", "ADD", "ADD"),
         "ZERO": ("ZERO", "ZERO", "ZERO"),
     }
-    assert {row["model"] for row in board["eligible"]} == expected_ids.keys()
+    assert {row["model"] for row in board["eligible"]} == {"Opal v2", "Opal v1", "Singles-ridge"}
+    assert {row["model"] for row in board["unqualified"]} == {"MID", "MAX_ABS", "ADD", "ZERO"}
+    for row in board["unqualified"]:
+        g, n, e = row["track_scores"].values()
+        assert tuple(row["entrant_ids"].values()) == expected_ids[row["model"]]
+        assert row["comparison_score"] == (g * n * e) ** (1 / 3)
+        assert row["combined_score"] is None and row["rank"] is None
+        assert row["qualification_status"] == "below_emeraldbay_floor"
     assert board["eligible"][0]["model"] == "Opal v2"
     for rank, row in enumerate(board["eligible"], start=1):
         growth_id, norman_id, emeraldbay_id = expected_ids[row["model"]]

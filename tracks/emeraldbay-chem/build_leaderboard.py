@@ -24,6 +24,10 @@ HEADER = """# emeraldbay-chem leaderboard
 
 The standalone sealed score is the EmeraldBay component of the [combined leaderboard](../combined_leaderboard.md).
 
+The v2.1 qualification floor requires a sealed score strictly above the unrounded `ZERO` score and positive Track A k = 0 Pearson delta correlation. The table retains descriptive score ranks for all rows. See the [v2.0.0 board](https://github.com/TheTinyIntelLab/opal-bench/blob/v2.0.0/tracks/emeraldbay-chem/leaderboard.md) and [errata](../V2_1_ERRATA.md).
+
+The resource columns below are frozen v2.0.0 measurements. Fit covers Track A, inference covers Track A k = 0, and parameters and gzip bytes describe the first fitted model before adaptation. See the errata for the full-scope replay measurements.
+
 `EmeraldBay-Chem Score = 100 / geom_mean(Track A MSE / ADD at k = 0, 2, 5, 10)` on the 12 sealed cell lines (1,024 vehicle-selected genes). Higher is better and `ADD` = 100.00.
 
 **ADD is a weak anchor on this track.** Adding two single-drug effects also adds their vehicle noise, so the predict-nothing `ZERO` baseline scores {zero:.2f}. Read every score against `ZERO` ({zero:.2f}) and the strongest frontier baseline `CPA_STYLE` ({cpa:.2f}), not against `ADD` alone. Opal v2 EmeraldBay scores {opal:.2f}.
@@ -37,8 +41,8 @@ All scores come from the SHA-256-seeded harness (see [the reproducibility fix](r
 COLUMNS = (
     "| Rank | Entrant | Sealed score ↑ | DEV score ↑ | A k=0 [95% CI] ↓ | A k=2 ↓ | A k=5 ↓ | A k=10 ↓ "
     "| B combo ↓ | C drug ↓ | D dose ↓ | Top-50 DE MSE ↓ | Pearson Δ r ↑ | Cell lines beating ADD (k=0) "
-    "| Params | Gzip KB | Fit CPU s | Infer ms/pair | Peak RAM MB |\n"
-    "| ---: | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n"
+    "| Params | Gzip KB | Fit CPU s | Infer ms/pair | Peak RAM MB | v2.1 floor |\n"
+    "| ---: | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |\n"
 )
 
 
@@ -79,6 +83,12 @@ def load_rows() -> list[dict]:
             "dev_receipt": f"receipts/{dev_path.name}",
             "dev_receipt_sha256": _sha256(dev_path),
         })
+    zero = next(row["sealed_score"] for row in rows if row["entrant"] == "ZERO")
+    for row in rows:
+        row["qualification_status"] = (
+            "qualified" if row["sealed_score"] > zero and row["track_A_k0_pearson_delta"] > 0
+            else "below_emeraldbay_floor"
+        )
     rows.sort(key=lambda r: -r["sealed_score"])
     for rank, row in enumerate(rows, 1):
         row["rank"] = rank
@@ -102,7 +112,7 @@ def render(rows: list[dict]) -> tuple[str, str]:
             f"| {r['track_B_ratio']:.4f} | {r['track_C_ratio']:.4f} | {r['track_D_ratio']:.4f} "
             f"| {r['track_A_k0_top50_de_mse']:.4f} | {r['track_A_k0_pearson_delta']:.4f} "
             f"| {r['track_A_k0_contexts_beating_add']}/{r['track_A_k0_contexts']} "
-            f"| {r['n_params']:,} | {r['gzip_bytes'] / 1024:.1f} | {r['fit_cpu_s']:.4f} | {r['infer_ms_per_pair']:.3f} | {r['peak_ram_mb']:.2f} |\n"
+            f"| {r['n_params']:,} | {r['gzip_bytes'] / 1024:.1f} | {r['fit_cpu_s']:.4f} | {r['infer_ms_per_pair']:.3f} | {r['peak_ram_mb']:.2f} | {r['qualification_status']} |\n"
         )
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     payload = {
@@ -110,6 +120,11 @@ def render(rows: list[dict]) -> tuple[str, str]:
         "standalone": "The sealed score contributes to the combined Opal-Bench leaderboard (../combined_leaderboard.md).",
         "score": "100 / geom_mean(Track A MSE / ADD at k = 0, 2, 5, 10), sealed cell lines, 1,024 genes",
         "anchor": "ADD = 100.00 (weak anchor; compare with ZERO and CPA_STYLE)",
+        "qualification_floor": {
+            "sealed_score_strictly_above": by_name["ZERO"]["sealed_score"],
+            "track_A_k0_pearson_delta_strictly_above": 0,
+        },
+        "resource_measurement_scope": "v2.0.0: Track A fit, Track A k=0 inference, first fit before adaptation",
         "splits_sha256": ledger["splits_sha256"],
         "bench_preregistration_sha256": ledger["bench_preregistration_sha256"],
         "sealed": rows,

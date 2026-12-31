@@ -12,6 +12,7 @@ and guarantee exact pair-order symmetry f(A, B) == f(B, A).
 from __future__ import annotations
 import numpy as np
 from harness import serialize_footprint
+from opal_bench.pair_rules import max_abs
 
 
 def _get_singles(ds, r: dict, dose_mode: str = "nearest") -> tuple[np.ndarray, np.ndarray]:
@@ -36,21 +37,24 @@ class BaseEntrant:
     def __init__(self, ds):
         self.ds = ds
         self._adapt_shift = None
-        self._adapt_scale = None
 
     def fit(self, train_records: list[dict]):
         pass
 
     def reset_adapt(self):
         self._adapt_shift = None
-        self._adapt_scale = None
 
     def adapt(self, support_records: list[dict]):
         # Default: non-adaptive baselines ignore support_records
         pass
 
     def footprint(self) -> dict:
-        return {"n_params": 0, "raw_bytes": 0, "gzip_bytes": 0}
+        return self._footprint({})
+
+    def _footprint(self, arrays):
+        if self._adapt_shift is not None:
+            arrays = {**arrays, "adapt_shift": self._adapt_shift}
+        return serialize_footprint(arrays, sum(array.size for array in arrays.values()))
 
 
 # 1. ZERO
@@ -77,11 +81,7 @@ class MidBaseline(BaseEntrant):
 class MaxAbsBaseline(BaseEntrant):
     def predict(self, records: list[dict]) -> np.ndarray:
         YA, YB = _get_pair_singles_matrix(self.ds, records, dose_mode="nearest")
-        mask = np.abs(YA) >= np.abs(YB)
-        # Tie-break symmetrically when |YA| == |YB|
-        eq = np.abs(YA) == np.abs(YB)
-        out = np.where(mask, YA, YB)
-        return np.where(eq, 0.5 * (YA + YB), out)
+        return max_abs(YA, YB)
 
 
 # 5. BLISS_EXPR (saturating Bliss-independence expression reference)
@@ -108,7 +108,7 @@ class BlissExprBaseline(BaseEntrant):
 
     def footprint(self) -> dict:
         arr = np.array([self.c], dtype=np.float32)
-        return serialize_footprint({"c": arr}, 1)
+        return self._footprint({"c": arr})
 
 
 # 6. LOEWE_EXPR (dose/potency-weighted Loewe-style isobole reference)
@@ -141,7 +141,7 @@ class LoeweExprBaseline(BaseEntrant):
         return self.w[0] * (wa * YA + wb * YB) + self.w[1] * (YA + YB)
 
     def footprint(self) -> dict:
-        return serialize_footprint({"w": self.w.astype(np.float32)}, 2)
+        return self._footprint({"w": self.w.astype(np.float32)})
 
 
 # 7. SINGLES_RIDGE (per-gene symmetric ridge on [yA+yB, |yA-yB|, 1] + few-shot adaptation)
@@ -193,7 +193,7 @@ class SinglesRidgeBaseline(BaseEntrant):
 
     def footprint(self) -> dict:
         w32 = self.W.astype(np.float32)
-        return serialize_footprint({"W": w32}, int(w32.size))
+        return self._footprint({"W": w32})
 
 
 # 8. OPAL_V1_EMERALDBAY (exact v1.0.0 ContextualKernel pooled_sum config)
@@ -259,7 +259,7 @@ class OpalV1KernelBaseline(BaseEntrant):
             "Zp": self.Zp_tr.astype(np.float32),
             "Zc": self.Zc_tr.astype(np.float32),
         }
-        return serialize_footprint(arrs, int(self.coef.size + self.Zp_tr.size + self.Zc_tr.size))
+        return self._footprint(arrs)
 
 
 # 9. CPA_STYLE (Compositional Perturbation Autoencoder style in SVD latent space)
@@ -317,7 +317,7 @@ class CPAStyleBaseline(BaseEntrant):
 
     def footprint(self) -> dict:
         arrs = {"U": self.U.astype(np.float32), "Uc": self.Uc.astype(np.float32), "W": self.W.astype(np.float32)}
-        return serialize_footprint(arrs, int(self.U.size + self.Uc.size + self.W.size))
+        return self._footprint(arrs)
 
 
 # 10. CHEMCPA_STYLE (RDKit ECFP4 + physchem + Hill dose + latent decoder)
@@ -379,7 +379,7 @@ class ChemCPAStyleBaseline(BaseEntrant):
 
     def footprint(self) -> dict:
         arrs = {"U": self.U.astype(np.float32), "Uf": self.Uf.astype(np.float32), "W": self.W.astype(np.float32)}
-        return serialize_footprint(arrs, int(self.U.size + self.Uf.size + self.W.size))
+        return self._footprint(arrs)
 
 
 # 11. DEEPCE_MULTIDCP_STYLE (drug-structure x context-expression gated interaction network)
@@ -454,8 +454,7 @@ class DeepCEMultiDCPBaseline(BaseEntrant):
             "Uf": self.Uf.astype(np.float32), "W1": self.W1.astype(np.float32),
             "b1": self.b1.astype(np.float32), "W2": self.W2.astype(np.float32),
         }
-        n = sum(a.size for a in arrs.values())
-        return serialize_footprint(arrs, int(n))
+        return self._footprint(arrs)
 
 
 # 12. COMBOSC_STYLE (additive single-effect + low-rank bilinear synergy residual)
@@ -500,7 +499,7 @@ class ComboSCStyleBaseline(BaseEntrant):
 
     def footprint(self) -> dict:
         arrs = {"U": self.U.astype(np.float32), "W": self.W.astype(np.float32)}
-        return serialize_footprint(arrs, int(self.U.size + self.W.size))
+        return self._footprint(arrs)
 
 
 REGISTRY = {

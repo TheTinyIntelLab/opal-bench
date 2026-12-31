@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Single-threaded isolated subprocess worker for scoring one emeraldbay-chem entrant."""
-import json
+import argparse
 import os
 import sys
 from pathlib import Path
@@ -17,8 +17,12 @@ from harness import evaluate_entrant, save_receipt
 from baselines import REGISTRY
 
 def main():
-    name = sys.argv[1]
-    split = sys.argv[2]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("name", choices=REGISTRY)
+    parser.add_argument("split", choices=("dev", "sealed"))
+    parser.add_argument("--output-dir", required=True, type=Path)
+    args = parser.parse_args()
+    name, split = args.name, args.split
     ds = EmeraldBayDataset(use_2048=False)
     cls = REGISTRY[name]
     res = evaluate_entrant(
@@ -30,7 +34,7 @@ def main():
         run_fewshot=True,
         run_tracks_bcd=True,
     )
-    path = save_receipt(res)
+    save_receipt(res, output_dir=args.output_dir)
     ta0 = res["track_A_unseen_context"]["k=0"]
     ta10 = res["track_A_unseen_context"]["k=10"]
     tb = res["track_B_unseen_combination"]

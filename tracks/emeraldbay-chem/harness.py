@@ -7,7 +7,7 @@ Enforces:
 - Tracks A (unseen_context + fewshot k in {0,2,5,10}), B (unseen_combination),
   C (unseen_drug), D (unseen_dose)
 - Exact pair-order symmetry check ||f(A,B) - f(B,A)||_inf
-- Full footprint: n_params, raw_bytes, gzip_bytes, peak_ram_mb, fit_cpu_s, infer_ms_per_pair
+- Full A–D CPU accounting and peak fitted/adapted inference footprint
 - Frozen receipts with SHA-256 hashes of data, splits, prereg, code, and predictions
 """
 from __future__ import annotations
@@ -19,8 +19,6 @@ import os
 import sys
 import time
 from pathlib import Path
-import numpy as np
-
 try:
     import resource
 except ImportError:  # Windows: peak RAM falls back to psutil when available
@@ -30,6 +28,8 @@ os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["NUMEXPR_NUM_THREADS"] = "1"
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eb_data import DatasetPublicView, EmeraldBayDataset, score_predictions, strip_outcome_records, DATA_DIR, SPLITS_JSON
@@ -44,6 +44,7 @@ CAP_CPU_S = 600.0
 CAP_RAM_MB = 8192.0
 FEWSHOT_KS = [0, 2, 5, 10]
 FEWSHOT_DRAWS = 5
+RESOURCE_SCOPE = "full-a-d-process-cpu-v1"
 
 
 def sha256_file(path: Path) -> str:
@@ -125,10 +126,50 @@ def evaluate_entrant(
       - fit(train_records: list[dict]) -> None
       - adapt(support_records: list[dict]) -> None  (optional; no-op if absent)
       - predict(records: list[dict]) -> np.ndarray  (shape (N, G))
-      - footprint() -> dict with keys n_params, raw_bytes, gzip_bytes
+      - footprint() -> current inference state (including adaptation), with keys
+        n_params, raw_bytes, gzip_bytes
     """
     assert split in ("dev", "sealed")
+    data_sha256 = sha256_file(DATA_NPZ)
+    prereg = json.loads(PREREG_JSON.read_bytes())
+    if data_sha256 != prereg["data_npz_sha256"] or sha256_file(SPLITS_JSON) != prereg["splits_sha256"]:
+        raise ValueError("EmeraldBay dataset or split differs from the preregistration")
     t_all0 = time.perf_counter()
+    cpu_start = time.process_time()
+    cpu = dict.fromkeys(("construct", "fit", "adapt", "infer"), 0.0)
+    peak_state = dict.fromkeys(("n_params", "raw_bytes", "gzip_bytes"), 0)
+    infer_count = 0
+
+    def check_caps():
+        elapsed_cpu = time.process_time() - cpu_start
+        peak_ram = get_peak_ram_mb()
+        if not (elapsed_cpu <= CAP_CPU_S and peak_ram <= CAP_RAM_MB):
+            raise RuntimeError(f"EmeraldBay compute cap exceeded or unavailable: {elapsed_cpu:.2f}s CPU, {peak_ram:.2f} MiB")
+        return elapsed_cpu, peak_ram
+
+    def measure(stage, call, *args):
+        start = time.process_time()
+        result = call(*args)
+        cpu[stage] += time.process_time() - start
+        check_caps()
+        return result
+
+    def record_footprint(model):
+        footprint = model.footprint()
+        for key, previous in peak_state.items():
+            peak_state[key] = max(previous, footprint[key])
+
+    def fit_model(records):
+        model = measure("construct", make_model, ds_view)
+        measure("fit", model.fit, records)
+        record_footprint(model)
+        return model
+
+    def predict(model, unlabeled):
+        nonlocal infer_count
+        prediction = measure("infer", model.predict, unlabeled)
+        infer_count += len(unlabeled)
+        return prediction
 
     dev_matched = [r for r in ds.matched if r["is_dev"]]
     sealed_matched = [r for r in ds.matched if not r["is_dev"]]
@@ -136,11 +177,7 @@ def evaluate_entrant(
     sealed_unmatched = [r for r in ds.unmatched_dose if not r["is_dev"]]
 
     # --- Track A: Unseen Context (k=0) + Few-Shot (k in {2, 5, 10}) ---
-    fit_cpu_s = 0.0
-    infer_times = []
-    infer_counts = 0
     sym_max_diff = 0.0
-    fp_info = None
 
     k_preds = {k: [] for k in (FEWSHOT_KS if run_fewshot else [0])}
     k_recs = {k: [] for k in (FEWSHOT_KS if run_fewshot else [0])}
@@ -156,13 +193,7 @@ def evaluate_entrant(
 
     ds_view = DatasetPublicView(ds)
     for fold_idx, (tr_recs, te_recs) in enumerate(fold_splits):
-        m = make_model(ds_view)
-        tc0 = time.process_time()
-        m.fit(tr_recs)
-        fit_cpu_s += time.process_time() - tc0
-
-        if fp_info is None:
-            fp_info = m.footprint()
+        m = fit_model(tr_recs)
 
         te_unlabeled = strip_outcome_records(te_recs)
 
@@ -174,10 +205,7 @@ def evaluate_entrant(
             sym_max_diff = float(np.max(np.abs(p1 - p2)))
 
         # k=0 prediction (truth-stripped)
-        ti0 = time.process_time()
-        p0 = m.predict(te_unlabeled)
-        infer_times.append(time.process_time() - ti0)
-        infer_counts += len(te_unlabeled)
+        p0 = predict(m, te_unlabeled)
         k_preds[0].append(p0)
         k_recs[0].extend(te_recs)
 
@@ -191,10 +219,11 @@ def evaluate_entrant(
                     continue
                 for cl, cl_recs in sorted(by_ctx.items()):
                     for sup, qry in _deterministic_fewshot_splits(cl_recs, k):
-                        m_draw = copy.deepcopy(m)
+                        m_draw = measure("adapt", copy.deepcopy, m)
                         if hasattr(m_draw, "adapt"):
-                            m_draw.adapt(sup)
-                        pk = m_draw.predict(strip_outcome_records(qry))
+                            measure("adapt", m_draw.adapt, sup)
+                            record_footprint(m_draw)
+                        pk = predict(m_draw, strip_outcome_records(qry))
                         k_preds[k].append(pk)
                         k_recs[k].extend(qry)
 
@@ -233,9 +262,8 @@ def evaluate_entrant(
                 for f in sorted(set(r["fold"] for r in te)):
                     tr_f = [r for r in tr if r["fold"] != f]
                     te_f = [r for r in te if r["fold"] == f]
-                    m = make_model(ds_view)
-                    m.fit(tr_f)
-                    tb_preds.append(m.predict(strip_outcome_records(te_f)))
+                    m = fit_model(tr_f)
+                    tb_preds.append(predict(m, strip_outcome_records(te_f)))
                     tb_recs.extend(te_f)
         else:
             for fam in families:
@@ -243,9 +271,8 @@ def evaluate_entrant(
                 te = [r for r in sealed_matched if r["family"] == fam]
                 if not te:
                     continue
-                m = make_model(ds_view)
-                m.fit(tr)
-                tb_preds.append(m.predict(strip_outcome_records(te)))
+                m = fit_model(tr)
+                tb_preds.append(predict(m, strip_outcome_records(te)))
                 tb_recs.extend(te)
         PB = np.vstack(tb_preds)
         results["track_B_unseen_combination"] = score_predictions(tb_recs, PB, add_preds=_add_anchor_preds(ds, tb_recs, "B"))
@@ -263,9 +290,8 @@ def evaluate_entrant(
                     te_f = [r for r in te if r["fold"] == f]
                     if not te_f:
                         continue
-                    m = make_model(ds_view)
-                    m.fit(tr_f)
-                    tc_preds.append(m.predict(strip_outcome_records(te_f)))
+                    m = fit_model(tr_f)
+                    tc_preds.append(predict(m, strip_outcome_records(te_f)))
                     tc_recs.extend(te_f)
         else:
             for dr in drugs:
@@ -273,9 +299,8 @@ def evaluate_entrant(
                 te = [r for r in sealed_matched if r["drug_a"] == dr or r["drug_b"] == dr]
                 if not te:
                     continue
-                m = make_model(ds_view)
-                m.fit(tr)
-                tc_preds.append(m.predict(strip_outcome_records(te)))
+                m = fit_model(tr)
+                tc_preds.append(predict(m, strip_outcome_records(te)))
                 tc_recs.extend(te)
         PC = np.vstack(tc_preds)
         results["track_C_unseen_drug"] = score_predictions(tc_recs, PC, add_preds=_add_anchor_preds(ds, tc_recs, "C"))
@@ -289,52 +314,48 @@ def evaluate_entrant(
                 te_f = [r for r in dev_unmatched if r["fold"] == f]
                 if not te_f:
                     continue
-                m = make_model(ds_view)
-                m.fit(tr_f)
-                td_preds.append(m.predict(strip_outcome_records(te_f)))
+                m = fit_model(tr_f)
+                td_preds.append(predict(m, strip_outcome_records(te_f)))
                 td_recs.extend(te_f)
         else:
-            m = make_model(ds_view)
-            m.fit(dev_matched)
-            td_preds.append(m.predict(strip_outcome_records(sealed_unmatched)))
+            m = fit_model(dev_matched)
+            td_preds.append(predict(m, strip_outcome_records(sealed_unmatched)))
             td_recs.extend(sealed_unmatched)
         PD = np.vstack(td_preds)
         results["track_D_unseen_dose"] = score_predictions(td_recs, PD, add_preds=_add_anchor_preds(ds, td_recs, "D"))
         pred_hashes["D"] = sha256_array(PD)
 
-    peak_ram_mb = get_peak_ram_mb()
-    wall_s = time.perf_counter() - t_all0
-    infer_ms_per_pair = 1000.0 * sum(infer_times) / max(infer_counts, 1)
-
+    total_cpu_s, peak_ram_mb = check_caps()
     results["footprint"] = {
-        "n_params": int(fp_info.get("n_params", 0)),
-        "raw_bytes": int(fp_info.get("raw_bytes", 0)),
-        "gzip_bytes": int(fp_info.get("gzip_bytes", 0)),
+        "measurement_scope": RESOURCE_SCOPE,
+        **peak_state,
+        **{f"{stage}_cpu_s": round(seconds, 6) for stage, seconds in cpu.items()},
+        "infer_pairs": infer_count,
+        "infer_ms_per_pair": round(1000.0 * cpu["infer"] / max(infer_count, 1), 6),
+        "total_cpu_s": round(total_cpu_s, 6),
+        "total_wall_s": round(time.perf_counter() - t_all0, 6),
         "peak_ram_mb": round(peak_ram_mb, 2),
-        "fit_cpu_s_trackA": round(fit_cpu_s, 4),
-        "infer_ms_per_pair": round(infer_ms_per_pair, 4),
-        "total_wall_s": round(wall_s, 3),
         "symmetry_max_abs_diff": sym_max_diff,
-        "within_caps": bool(wall_s <= CAP_CPU_S and peak_ram_mb <= CAP_RAM_MB),
+        "within_caps": True,
     }
 
     results["receipt_hashes"] = {
-        "data_npz_sha256": sha256_file(DATA_NPZ),
+        "data_npz_sha256": data_sha256,
+        "scorer_sha256": sha256_file(Path(__file__)),
         "splits_sha256": sha256_file(SPLITS_JSON),
-        "prereg_sha256": sha256_file(PREREG_JSON) if PREREG_JSON.exists() else None,
+        "prereg_sha256": sha256_file(PREREG_JSON),
         "code_sha256": sha256_file(code_path) if code_path and code_path.exists() else None,
         "predictions_sha256": pred_hashes,
     }
     return results
 
 
-def save_receipt(res: dict, overwrite: bool = False) -> Path:
-    RECEIPT_DIR.mkdir(parents=True, exist_ok=True)
+def save_receipt(res: dict, *, output_dir: Path = RECEIPT_DIR) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
     fname = f"{res['entrant']}__{res['split']}.json"
-    p = RECEIPT_DIR / fname
-    if p.exists() and not overwrite:
-        raise FileExistsError(f"Refusing to overwrite existing receipt {p}; pass overwrite=True for an audited replay")
-    p.write_text(json.dumps(res, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    p = output_dir / fname
+    with p.open("x", encoding="utf-8", newline="\n") as stream:
+        stream.write(json.dumps(res, indent=2, sort_keys=True) + "\n")
     return p
 
 

@@ -25,6 +25,8 @@ import tracemalloc
 import numpy as np
 import pandas as pd
 
+from opal_bench.pair_rules import max_abs
+
 TRACK_DIR = Path(__file__).resolve().parent
 ROOT = TRACK_DIR.parents[1]
 RECEIPT_DIR = TRACK_DIR / "receipts"
@@ -651,9 +653,8 @@ def main() -> None:
         ("ADD", "sa + sb (+ k-shot ridge)", lambda d: d["ADD"].to_numpy(dtype=np.float64)),
         ("MID", "lo + 0.5*hi (+ k-shot ridge)", lambda d: d["MID"].to_numpy(dtype=np.float64)),
         ("MIN", "min(sa, sb) (+ k-shot ridge)", lambda d: d["MIN"].to_numpy(dtype=np.float64)),
-        ("MAX_ABS", "sa if |sa|>=|sb| else sb (+ k-shot ridge)",
-         lambda d: np.where(np.abs(d["sa"].to_numpy(dtype=np.float64)) >= np.abs(d["sb"].to_numpy(dtype=np.float64)),
-                            d["sa"].to_numpy(dtype=np.float64), d["sb"].to_numpy(dtype=np.float64))),
+        ("MAX_ABS", "larger absolute single, average exact ties (+ k-shot ridge)",
+         lambda d: max_abs(d["sa"].to_numpy(dtype=np.float64), d["sb"].to_numpy(dtype=np.float64))),
     ]
     for rname, rspec, rfn in rule_specs:
         save_receipt(score_entrant(

@@ -131,7 +131,9 @@ def test_assets_cannot_be_bundled_and_hashes_must_match(submission, tmp_path):
         dict(name=asset.name, source="test fixture", license="CC-BY-4.0", sha256=sha256(asset))
     ]
     write_json(directory / "submission.json", manifest)
-    validate(directory, assets=tmp_path, smoke=False)
+    assert validate(directory, assets=tmp_path, smoke=False) == {
+        "mechanical_status": "passed", "external_asset_provenance": "pending_review",
+    }
     with pytest.raises(ValueError, match="Provide --assets"):
         validate(directory, smoke=False)
     asset.write_text("source,value\nclean,2\n", encoding="utf-8")
@@ -140,6 +142,20 @@ def test_assets_cannot_be_bundled_and_hashes_must_match(submission, tmp_path):
     shutil.copyfile(asset, directory / asset.name)
     with pytest.raises(ValueError, match="Only code"):
         validate(directory, assets=tmp_path, smoke=False)
+
+
+def test_asset_provenance_requires_review_even_for_a_mechanical_pass(submission, tmp_path):
+    directory, manifest = submission
+    assert validate(directory, smoke=False)["external_asset_provenance"] == "not_applicable"
+    asset = tmp_path / "weights.bin"
+    asset.write_bytes(b"\x00\xff")
+    manifest["external_assets"] = [
+        dict(name=asset.name, source="test fixture", license="CC-BY-4.0", sha256=sha256(asset))
+    ]
+    write_json(directory / "submission.json", manifest)
+    assert validate(directory, assets=tmp_path, smoke=False) == {
+        "mechanical_status": "passed", "external_asset_provenance": "pending_review",
+    }
 
 
 def test_tampered_sha_and_invalid_spdx(submission):
@@ -305,7 +321,8 @@ def test_spent_ledger_exposes_missing_receipts():
     missing = [r for r in chem if r["status"] == "superseded-receipt-unavailable"]
     assert len(missing) == 14 and all(r["receipt_path"] is None for r in missing)
     assert sum(1 for r in missing if r["receipt_sha256"] is not None) == 2
-    assert len(chem) == 27
+    assert len(chem) == 40
+    assert sum(row["phase"] == "v2.1 monitoring replay" for row in chem) == 13
 
 
 @pytest.mark.parametrize("script", ["build_spent_ledger.py", "build_benchmark_report.py"])
