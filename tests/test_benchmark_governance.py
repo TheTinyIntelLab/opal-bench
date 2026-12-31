@@ -1,0 +1,313 @@
+# SPDX-License-Identifier: GPL-3.0-only
+
+from copy import deepcopy
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+from jsonschema import Draft202012Validator
+import pytest
+
+from submissions.validate_submission import check_training, validate, validate_schema
+from tools.audit_benchmark import audit, audit_receipts, audit_splits, verify_hash
+from tracks.governance import ROOT, SPLITS, TRACKS, frozen_footprint, read_json, sha256
+
+EXAMPLE = ROOT / "submissions/examples/norman_additive_example"
+
+
+def write_json(path, payload):
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+@pytest.fixture
+def submission(tmp_path):
+    directory = tmp_path / "submission"
+    shutil.copytree(EXAMPLE, directory)
+    return directory, read_json(directory / "submission.json")
+
+
+def update_file(directory, manifest, name):
+    manifest["files"][name] = sha256(directory / name)
+    write_json(directory / "submission.json", manifest)
+
+
+def test_benchmark_audit():
+    audit()
+
+
+def test_schemas_and_receipt_backed_summary():
+    for name in ("submission", "receipt", "leaderboard"):
+        Draft202012Validator.check_schema(read_json(ROOT / "schemas" / f"{name}.schema.json"))
+    validate_schema("submission", read_json(EXAMPLE / "submission.json"))
+    validate_schema("receipt", read_json(EXAMPLE / "receipt_example.json"))
+    summary = read_json(TRACKS / "benchmark_summary.json")
+    validate_schema("leaderboard", summary)
+    for track, block in summary["tracks"].items():
+        for row in block["sealed"]:
+            source = ROOT / row["receipt_path"]
+            assert row["receipt_sha256"] == sha256(source)
+            receipt = read_json(source)
+            if track == "norman-expression":
+                assert row["score"] == receipt["holdout_fewshot"]["norman_score"]
+            else:
+                field = "growth_blind_score" if track == "growth-blind" else "emeraldbay_chem_score"
+                assert row["score"] == receipt[field]
+    row = next(r for r in summary["tracks"]["growth-blind"]["sealed"] if r["entrant"] == "OPAL_V2_GROWTH")
+    assert row["footprint"]["symmetry_max_abs_diff"] == pytest.approx(0.023556121962767573)
+    row = summary["tracks"]["emeraldbay-chem"]["sealed"][0]
+    limits = row["track_a"]["k=0"]
+    lo, hi = limits["ratio_ci95"]
+    assert limits["budget_score_ci95"] == [100 / hi, 100 / lo]
+
+
+@pytest.mark.parametrize("track,field,value", [
+    ("growth-blind", "labs", ["spidr25"]),
+    ("norman-expression", "pair_indices", [1]),
+    ("norman-expression", "genes", ["cbL"]),
+    ("norman-expression", "cell_lines", ["K562"]),
+    ("emeraldbay-chem", "cell_lines", ["cvcl_0028"]),
+    ("growth", "labs", ["BURGOLD25"]),
+])
+def test_training_overlap(track, field, value):
+    declaration = dict(name="training fixture", source="synthetic test", license="CC-BY-4.0",
+                       scope="enumerated", labs=[], genes=[], pairs=[], cell_lines=[], pair_indices=[])
+    declaration[field] = value
+    with pytest.raises(ValueError, match=f"Sealed-split overlap \\({field}\\)"):
+        check_training({"track": track, "training_data": [declaration]}, ROOT)
+
+
+def test_whole_norman_train_source_is_rejected(submission):
+    directory, manifest = submission
+    manifest["training_data"] = [
+        dict(name="GSE133344", source="GEO", license="CC-BY-4.0", scope="whole-dataset",
+             labs=[], genes=[], pairs=[], cell_lines=[], pair_indices=[])
+    ]
+    write_json(directory / "submission.json", manifest)
+    with pytest.raises(ValueError, match="Whole-dataset declaration overlaps"):
+        validate(directory, smoke=False)
+
+
+@pytest.mark.parametrize("dataset", ["ABBVIE25", "KLINGBEIL24", "SCHEMATIC25", "DU17", "HAN17",
+                                     "PARPI25", "RAS+", "ChemoGenix"])
+def test_restricted_training_sources(submission, dataset):
+    directory, manifest = submission
+    manifest["training_data"] = [
+        dict(name=dataset, source="test fixture", license="CC-BY-4.0", scope="whole-dataset",
+             labs=[], genes=[], pairs=[], cell_lines=[], pair_indices=[])
+    ]
+    write_json(directory / "submission.json", manifest)
+    with pytest.raises(ValueError, match="Restricted dataset"):
+        validate(directory, smoke=False)
+
+
+def test_restricted_code_and_external_assets(submission, tmp_path):
+    directory, manifest = submission
+    code = directory / "adapter.py"
+    original = code.read_text(encoding="utf-8")
+    # The source escapes a character, but the Python constant contains the restricted ID.
+    code.write_text(original + '\nSOURCE = "DU\\x317"\n', encoding="utf-8")
+    update_file(directory, manifest, "adapter.py")
+    with pytest.raises(ValueError, match="Restricted dataset"):
+        validate(directory, smoke=False)
+    shutil.copyfile(EXAMPLE / "adapter.py", code)
+    manifest = read_json(EXAMPLE / "submission.json")
+    asset = tmp_path / "source.csv"
+    asset.write_text("lab,value\nchemoGENIX,1\n", encoding="utf-8")
+    manifest["external_assets"] = [
+        dict(name=asset.name, source="test fixture", license="CC-BY-4.0", sha256=sha256(asset))
+    ]
+    write_json(directory / "submission.json", manifest)
+    with pytest.raises(ValueError, match="Restricted dataset"):
+        validate(directory, assets=tmp_path, smoke=False)
+
+
+def test_assets_cannot_be_bundled_and_hashes_must_match(submission, tmp_path):
+    directory, manifest = submission
+    asset = tmp_path / "source.csv"
+    asset.write_text("source,value\nclean,1\n", encoding="utf-8")
+    manifest["external_assets"] = [
+        dict(name=asset.name, source="test fixture", license="CC-BY-4.0", sha256=sha256(asset))
+    ]
+    write_json(directory / "submission.json", manifest)
+    validate(directory, assets=tmp_path, smoke=False)
+    with pytest.raises(ValueError, match="Provide --assets"):
+        validate(directory, smoke=False)
+    asset.write_text("source,value\nclean,2\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="Incorrect SHA-256 for external asset"):
+        validate(directory, assets=tmp_path, smoke=False)
+    shutil.copyfile(asset, directory / asset.name)
+    with pytest.raises(ValueError, match="Only code"):
+        validate(directory, assets=tmp_path, smoke=False)
+
+
+def test_tampered_sha_and_invalid_spdx(submission):
+    directory, manifest = submission
+    manifest["files"]["adapter.py"] = "0" * 64
+    write_json(directory / "submission.json", manifest)
+    with pytest.raises(ValueError, match="incorrect SHA-256"):
+        validate(directory, smoke=False)
+    manifest["code_license"] = "not-a-license"
+    write_json(directory / "submission.json", manifest)
+    with pytest.raises(ValueError, match="Invalid SPDX"):
+        validate(directory, smoke=False)
+
+
+@pytest.mark.parametrize("field,message", [
+    ("missing_footprint", "peak_ram_mb"),
+    ("over_cpu", "compute caps"),
+    ("over_ram", "compute caps"),
+    ("wrong_split", "receipt splits_sha256"),
+    ("wrong_preregistration", "receipt preregistration_sha256"),
+])
+def test_bad_receipt(submission, field, message):
+    directory, manifest = submission
+    path = directory / "receipt_example.json"
+    rec = read_json(path)
+    if field == "missing_footprint":
+        del rec["footprint"]["peak_ram_mb"]
+    elif field == "over_cpu":
+        rec["footprint"]["fit_cpu_s"] = 601
+    elif field == "over_ram":
+        rec["footprint"]["peak_ram_mb"] = 8193
+    elif field == "wrong_split":
+        rec["splits_sha256"] = "0" * 64
+    else:
+        rec["preregistration_sha256"] = "0" * 64
+    write_json(path, rec)
+    update_file(directory, manifest, path.name)
+    with pytest.raises(ValueError, match=message):
+        validate(directory, smoke=False)
+
+
+def test_asymmetric_adapter(submission):
+    directory, manifest = submission
+    adapter = directory / "adapter.py"
+    text = adapter.read_text(encoding="utf-8").replace("self.singles[pairs].sum(axis=1)", "self.singles[pairs[:, 0]]")
+    adapter.write_text(text, encoding="utf-8")
+    manifest["files"]["adapter.py"] = sha256(adapter)
+    receipt = directory / "receipt_example.json"
+    rec = read_json(receipt)
+    rec["adapter_sha256"] = sha256(adapter)
+    write_json(receipt, rec)
+    update_file(directory, manifest, receipt.name)
+    with pytest.raises(ValueError, match="Asymmetric adapter predictions"):
+        validate(directory)
+
+
+@pytest.mark.parametrize("track,adapter", [
+    ("growth", "def make_model(train):\n    return lambda cal, ev: ev['ADD'].to_numpy()\n"),
+    ("growth-blind", "def make_model(train):\n    return lambda cal, ev: ev['ADD'].to_numpy()\n"),
+    ("emeraldbay-chem", """import numpy as np
+
+class Adapter:
+    def __init__(self, ds):
+        self.ds = ds
+
+    def fit(self, records):
+        pass
+
+    def predict(self, records):
+        return np.stack([
+            r["y_a"] + r["y_b"] if "y_a" in r else
+            self.ds.estimate_single(r["context"], r["drug_a"], r["dose_a"]) +
+            self.ds.estimate_single(r["context"], r["drug_b"], r["dose_b"])
+            for r in records
+        ])
+
+    def footprint(self):
+        return dict(n_params=0, raw_bytes=0, gzip_bytes=0)
+
+def make_model(ds):
+    return Adapter(ds)
+"""),
+])
+def test_other_synthetic_interfaces(submission, track, adapter):
+    directory, manifest = submission
+    manifest["track"] = track
+    (directory / manifest.pop("receipt")).unlink()
+    del manifest["files"]["receipt_example.json"]
+    (directory / "adapter.py").write_text(adapter, encoding="utf-8")
+    update_file(directory, manifest, "adapter.py")
+    validate(directory)
+
+
+def test_frozen_audit_rejects_modified_receipts_and_missing_footprint(tmp_path):
+    shutil.copytree(TRACKS, tmp_path / "tracks")
+    path = tmp_path / "tracks/norman-expression/receipts/ADD_holdout.json"
+    rec = read_json(path)
+    original = deepcopy(rec)
+    del rec["runtime"]["peak_ram_mb"]
+    with pytest.raises(KeyError, match="peak_ram_mb"):
+        frozen_footprint("norman-expression", rec)
+    write_json(path, rec)
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        audit_receipts(tmp_path)
+    shutil.copyfile(TRACKS / "norman-expression/receipts/ADD_holdout.json", path)
+    dev = path.with_name("ADD_dev.json")
+    original["splits_sha256"] = "0" * 64
+    write_json(dev, original)
+    with pytest.raises(ValueError, match="Receipt split hash mismatch"):
+        audit_receipts(tmp_path)
+
+
+def test_hash_lock_rejects_changed_bytes(tmp_path):
+    target = tmp_path / "lock-target"
+    target.write_bytes(b"original")
+    expected = sha256(target)
+    verify_hash(target, expected)
+    target.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        verify_hash(target, expected)
+
+
+@pytest.mark.parametrize("track,field,message", [
+    ("growth-blind", "train_labs", "Growth-blind lab overlap"),
+    ("growth-blind", "restricted", "Restricted dataset"),
+    ("norman-expression", "dev_idx", "Norman development/holdout overlap"),
+    ("norman-expression", "dev_pair_folds", "Norman CV fold leakage"),
+    ("emeraldbay-chem", "dev_contexts", "EmeraldBay development/sealed cell-line overlap"),
+    ("emeraldbay-chem", "dev_cv_folds", "EmeraldBay CV folds"),
+])
+def test_active_split_audit_rejects_overlap(tmp_path, track, field, message):
+    pairs = Path("data/redistributable/bench_pairs.csv.gz")
+    (tmp_path / pairs.parent).mkdir(parents=True)
+    shutil.copyfile(ROOT / pairs, tmp_path / pairs)
+    for name, relative in SPLITS.items():
+        source = TRACKS / name / relative
+        dest = tmp_path / "tracks" / name / relative
+        dest.parent.mkdir(parents=True)
+        shutil.copyfile(source, dest)
+    path = tmp_path / "tracks" / track / SPLITS[track]
+    data = read_json(path)
+    sealed_field = {"growth-blind": "held_labs", "norman-expression": "holdout_idx",
+                    "emeraldbay-chem": "sealed_contexts"}[track]
+    if field == "dev_cv_folds":
+        data[field][data[sealed_field][0]] = 0
+    elif field == "dev_pair_folds":
+        data[field][0]["eval_idx"].append(data[sealed_field][0])
+    elif field == "restricted":
+        data["train_labs"].append("PARPI25")
+    else:
+        data[field].append(data[sealed_field][0])
+    write_json(path, data)
+    with pytest.raises(ValueError, match=message):
+        audit_splits(tmp_path)
+
+
+def test_spent_ledger_exposes_missing_receipts():
+    ledger = read_json(TRACKS / "SPENT_HOLDOUT_LEDGER.json")["tracks"]
+    assert set(ledger) == {"growth", "growth-blind", "norman-expression", "emeraldbay-chem"}
+    assert ledger["growth"]["status"] == "retired-spent"
+    chem = ledger["emeraldbay-chem"]["evaluations"]
+    missing = [r for r in chem if r["status"] == "superseded-receipt-unavailable"]
+    assert len(missing) == 2 and all(r["receipt_path"] is None and r["receipt_sha256"] for r in missing)
+    assert len(chem) == 15
+
+
+@pytest.mark.parametrize("script", ["build_spent_ledger.py", "build_benchmark_report.py"])
+def test_generated_report_check(script):
+    result = subprocess.run([sys.executable, str(TRACKS / script), "--check"], cwd=ROOT,
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
