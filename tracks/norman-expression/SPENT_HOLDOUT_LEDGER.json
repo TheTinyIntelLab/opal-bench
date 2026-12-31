@@ -108,15 +108,5 @@
     "score_de20": 109.77859374575057,
     "receipt_path": "/workspace/opal_norman_v2/bench/receipts/CPA_BIOLORD_CPU_holdout.json",
     "receipt_sha256": "9b3807ca62f026ac243f3e07c0c022104490f52d466ea627432f5f1909b95d46"
-  },
-  {
-    "timestamp_ist": "2026-12-31T09:52:24+05:30",
-    "name": "OPAL_V2_NORMAN",
-    "spec": "opal_v2_norman:make_opal_v2_norman",
-    "norman_score": 138.56446784094973,
-    "score_all": 123.88494116034279,
-    "score_de20": 154.98341903553168,
-    "receipt_path": "/workspace/opal_norman_v2/bench/receipts/OPAL_V2_NORMAN_holdout.json",
-    "receipt_sha256": "a7629c4c54b85e0bf45cce887e97decaee0902c91e5e71d9ee67d74dee4cea5e"
   }
 ]

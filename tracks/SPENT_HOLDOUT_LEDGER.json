@@ -26,21 +26,9 @@
   "tracks": {
     "growth": {
       "status": "monitoring",
-      "recorded_attempt_count": 11,
-      "evaluation_count": 11,
+      "recorded_attempt_count": 10,
+      "evaluation_count": 10,
       "evaluations": [
-        {
-          "entrant": "OPAL_V2_GROWTH",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T13:09:53+05:30",
-          "evaluator_attribution": "growth frozen benchmark handoff",
-          "receipt_path": "tracks/growth/receipts/OPAL_V2_GROWTH_sealed.json",
-          "receipt_sha256": "093d052735b26969bc7716ba2a12ae5ca719b10e90541eb44ef7f3c95f33466f",
-          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
-          "score": 146.75159330958465,
-          "score_metric": "growth_blind_score"
-        },
         {
           "entrant": "OPAL_V1_GROWTH",
           "phase": "sealed",
@@ -156,7 +144,7 @@
           "timestamp_ist": "2026-12-31T17:09:32+05:30",
           "evaluator_attribution": "MAX_ABS tie-rule replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/0",
           "score": 111.12828596174708,
           "score_metric": "growth_blind_score"
@@ -165,35 +153,9 @@
     },
     "growth-legacy": {
       "status": "retired-spent",
-      "recorded_attempt_count": 151,
-      "evaluation_count": 140,
+      "recorded_attempt_count": 149,
+      "evaluation_count": 138,
       "evaluations": [
-        {
-          "entrant": "Opal v2",
-          "phase": "Historical post-hoc/fresh",
-          "status": "completed",
-          "timestamp_ist": null,
-          "evaluator_attribution": "Historical post-hoc frontier round",
-          "receipt_path": "89583b1149e4258bdab9894bb2144e1d645e98e6:leaderboard/external-receipts.zip::frontier/fresh.Opal-v2-C8.report.0.json",
-          "receipt_sha256": "a7c11989ee4213e2ad5ebb9b3b620d206e6f12325e53d7a73b28b244487cc28e",
-          "source_selector": null,
-          "score": null,
-          "score_metric": null,
-          "published_overall_score": 157.44640629391114
-        },
-        {
-          "entrant": "Opal v2",
-          "phase": "Historical post-hoc/test",
-          "status": "completed",
-          "timestamp_ist": null,
-          "evaluator_attribution": "Historical post-hoc frontier round",
-          "receipt_path": "89583b1149e4258bdab9894bb2144e1d645e98e6:leaderboard/external-receipts.zip::frontier/test.Opal-v2-C8.report.0.json",
-          "receipt_sha256": "1e1ef34008cd77c1088b1eaeb32cd7dc9a9858a192bf96ecff7bfe29610aec27",
-          "source_selector": null,
-          "score": null,
-          "score_metric": null,
-          "published_overall_score": 157.44640629391114
-        },
         {
           "entrant": "AE-MultiFM-Ridge",
           "phase": "frontier/fresh",
@@ -2055,8 +2017,8 @@
     },
     "norman-expression": {
       "status": "monitoring",
-      "recorded_attempt_count": 13,
-      "evaluation_count": 13,
+      "recorded_attempt_count": 12,
+      "evaluation_count": 12,
       "evaluations": [
         {
           "entrant": "ADD",
@@ -2191,25 +2153,13 @@
           "score_metric": "norman_score"
         },
         {
-          "entrant": "OPAL_V2_NORMAN",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T09:52:24+05:30",
-          "evaluator_attribution": "norman-expression frozen benchmark handoff",
-          "receipt_path": "tracks/norman-expression/receipts/OPAL_V2_NORMAN_holdout.json",
-          "receipt_sha256": "a7629c4c54b85e0bf45cce887e97decaee0902c91e5e71d9ee67d74dee4cea5e",
-          "source_selector": "tracks/norman-expression/SPENT_HOLDOUT_LEDGER.json",
-          "score": 138.56446784094973,
-          "score_metric": "norman_score"
-        },
-        {
           "entrant": "MAX_ABS",
           "phase": "v2.1 monitoring replay",
           "status": "completed",
           "timestamp_ist": "2026-12-31T17:09:28+05:30",
           "evaluator_attribution": "MAX_ABS tie-rule replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/2",
           "score": 98.5580952006534,
           "score_metric": "norman_score"
@@ -2218,8 +2168,8 @@
     },
     "emeraldbay-chem": {
       "status": "retired-threshold-reached",
-      "recorded_attempt_count": 40,
-      "evaluation_count": 40,
+      "recorded_attempt_count": 36,
+      "evaluation_count": 36,
       "evaluations": [
         {
           "entrant": "ADD",
@@ -2510,49 +2460,13 @@
           "score_metric": "emeraldbay_chem_score"
         },
         {
-          "entrant": "OPAL_V2_EMERALDBAY",
-          "phase": "sealed",
-          "status": "superseded-receipt-unavailable",
-          "timestamp_ist": "2026-12-31T09:59:58+05:30",
-          "evaluator_attribution": "emeraldbay-chem frozen benchmark handoff",
-          "receipt_path": null,
-          "receipt_sha256": "61c78f255fccbff5024e16a61101c87c2ce1e9ef64239e50e1b5e6646a803217",
-          "source_selector": "tracks/emeraldbay-chem/records/SPENT_HOLDOUT_LEDGER.json",
-          "score": 460.4476979790871,
-          "score_metric": "emeraldbay_chem_score"
-        },
-        {
-          "entrant": "OPAL_V2_EMERALDBAY",
-          "phase": "sealed",
-          "status": "superseded-receipt-unavailable",
-          "timestamp_ist": "2026-12-31T10:12:46+05:30",
-          "evaluator_attribution": "emeraldbay-chem frozen benchmark handoff",
-          "receipt_path": null,
-          "receipt_sha256": "2199f1a5aedd5ed88121c5a8cdb7c78a6aed859c607453a90c32f44e5f08b475",
-          "source_selector": "tracks/emeraldbay-chem/records/SPENT_HOLDOUT_LEDGER.json",
-          "score": 458.6372105805936,
-          "score_metric": "emeraldbay_chem_score"
-        },
-        {
-          "entrant": "OPAL_V2_EMERALDBAY",
-          "phase": "sealed",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T10:14:16+05:30",
-          "evaluator_attribution": "emeraldbay-chem frozen benchmark handoff",
-          "receipt_path": "tracks/emeraldbay-chem/receipts/OPAL_V2_EMERALDBAY__sealed.json",
-          "receipt_sha256": "5bd8370479f744734d1f0ebcd8af4def555047a7f6647a51e387c950ab76ea1f",
-          "source_selector": "tracks/emeraldbay-chem/records/SPENT_HOLDOUT_LEDGER.json",
-          "score": 458.6372105805935,
-          "score_metric": "emeraldbay_chem_score"
-        },
-        {
           "entrant": "ADD",
           "phase": "v2.1 monitoring replay",
           "status": "completed",
           "timestamp_ist": "2026-12-31T17:10:58+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/3",
           "score": 100.0,
           "score_metric": "emeraldbay_chem_score"
@@ -2564,7 +2478,7 @@
           "timestamp_ist": "2026-12-31T17:11:04+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/4",
           "score": 101.13200680809864,
           "score_metric": "emeraldbay_chem_score"
@@ -2576,7 +2490,7 @@
           "timestamp_ist": "2026-12-31T17:11:14+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/5",
           "score": 244.08879559059858,
           "score_metric": "emeraldbay_chem_score"
@@ -2588,7 +2502,7 @@
           "timestamp_ist": "2026-12-31T17:11:36+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/6",
           "score": 236.57672282496978,
           "score_metric": "emeraldbay_chem_score"
@@ -2600,7 +2514,7 @@
           "timestamp_ist": "2026-12-31T17:11:48+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/7",
           "score": 361.8765930943767,
           "score_metric": "emeraldbay_chem_score"
@@ -2612,7 +2526,7 @@
           "timestamp_ist": "2026-12-31T17:12:00+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/8",
           "score": 247.10747092835527,
           "score_metric": "emeraldbay_chem_score"
@@ -2624,7 +2538,7 @@
           "timestamp_ist": "2026-12-31T17:12:06+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/9",
           "score": 232.98453467265858,
           "score_metric": "emeraldbay_chem_score"
@@ -2636,7 +2550,7 @@
           "timestamp_ist": "2026-12-31T17:12:10+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/10",
           "score": 124.39887074672811,
           "score_metric": "emeraldbay_chem_score"
@@ -2648,7 +2562,7 @@
           "timestamp_ist": "2026-12-31T17:12:16+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/11",
           "score": 200.14113024794386,
           "score_metric": "emeraldbay_chem_score"
@@ -2660,21 +2574,9 @@
           "timestamp_ist": "2026-12-31T17:13:16+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/12",
           "score": 231.14987151176248,
-          "score_metric": "emeraldbay_chem_score"
-        },
-        {
-          "entrant": "OPAL_V2_EMERALDBAY",
-          "phase": "v2.1 monitoring replay",
-          "status": "completed",
-          "timestamp_ist": "2026-12-31T17:13:28+05:30",
-          "evaluator_attribution": "EmeraldBay resource measurement replay",
-          "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
-          "source_selector": "replays/13",
-          "score": 458.6372105805932,
           "score_metric": "emeraldbay_chem_score"
         },
         {
@@ -2684,8 +2586,8 @@
           "timestamp_ist": "2026-12-31T17:13:34+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
-          "source_selector": "replays/14",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
+          "source_selector": "replays/13",
           "score": 251.03595450464488,
           "score_metric": "emeraldbay_chem_score"
         },
@@ -2696,8 +2598,8 @@
           "timestamp_ist": "2026-12-31T17:13:40+05:30",
           "evaluator_attribution": "EmeraldBay resource measurement replay",
           "receipt_path": "tracks/v2_1_replays.json",
-          "receipt_sha256": "3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a",
-          "source_selector": "replays/15",
+          "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
+          "source_selector": "replays/14",
           "score": 208.30669452440466,
           "score_metric": "emeraldbay_chem_score"
         }
@@ -2708,7 +2610,6 @@
     "errata": "tracks/V2_1_ERRATA.md#emeraldbay-qualification",
     "previous": {
       "emeraldbay_prospective_numeric_floor": {
-        "OPAL_V2_EMERALDBAY": "passed",
         "CPA_STYLE": "passed",
         "SINGLES_RIDGE": "passed",
         "DEEPCE_MULTIDCP_STYLE": "passed",
@@ -2723,7 +2624,6 @@
         "ADD": "below floor"
       },
       "combined": {
-        "Opal v2": "qualified_legacy_symmetry",
         "Singles-ridge": "grandfathered_baseline",
         "Opal v1": "grandfathered_baseline",
         "MID": "grandfathered_baseline",
@@ -2733,7 +2633,6 @@
       }
     },
     "emeraldbay-chem": {
-      "OPAL_V2_EMERALDBAY": "qualified",
       "CPA_STYLE": "qualified",
       "SINGLES_RIDGE": "qualified",
       "DEEPCE_MULTIDCP_STYLE": "qualified",
@@ -2748,7 +2647,6 @@
       "ADD": "below_emeraldbay_floor"
     },
     "combined": {
-      "Opal v2": "qualified_legacy_symmetry",
       "Singles-ridge": "grandfathered_baseline",
       "Opal v1": "grandfathered_baseline",
       "MID": "below_emeraldbay_floor",

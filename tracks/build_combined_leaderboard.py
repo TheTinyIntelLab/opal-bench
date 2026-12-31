@@ -3,19 +3,14 @@
 
 import argparse
 import hashlib
-import io
 import json
 import math
 from pathlib import Path
-import subprocess
-import zipfile
 
 
 TRACKS = Path(__file__).resolve().parent
-ROOT = TRACKS.parent
 TRACK_NAMES = ("growth", "norman-expression", "emeraldbay-chem")
 ENTRANT_IDS = {
-    "Opal v2": ("OPAL_V2_GROWTH", "OPAL_V2_NORMAN", "OPAL_V2_EMERALDBAY"),
     "Singles-ridge": ("SINGLES_RIDGE", "SINGLES_RIDGE", "SINGLES_RIDGE"),
     "Opal v1": ("OPAL_V1_GROWTH", "OPAL_V1_KERNEL", "OPAL_V1_EMERALDBAY"),
     "MID": ("MID", "MID", "MID"),
@@ -32,53 +27,12 @@ BLIND_GROWTH_NOTE = (
     "Growth uses `tracks/growth`, an architecture-exposed, gene-disjoint refit evaluation "
     "(0 lab overlap, 0 gene overlap, 0 pair-key overlap; all weights refitted from scratch on 96,978 "
     "gene-purged pairs, while the four held-out screens belonged to the `clean16` architecture-design pool). "
-    "Opal v2 uses its 17 bundled open-licence built-in features and carries a legacy growth symmetry discrepancy "
-    "of 0.0235561 (pre-threshold run vs 1e-10 prospective requirement). Opal v1 uses blind sealed-split refits on all three tracks."
-)
-V2_HIST_NOTE = (
-    "Historical reference only: Opal v2 (2.0.0) previously scored 157.446 on post-hoc growth in "
-    "[89583b1](https://github.com/TheTinyIntelLab/opal-bench/blob/"
-    "89583b1149e4258bdab9894bb2144e1d645e98e6/leaderboard/LEADERBOARD.md#post-hoc-frontier-round) "
-    "(removed in [fa6cddc](https://github.com/TheTinyIntelLab/opal-bench/commit/"
-    "fa6cddc071183d552b891adac506d8ed0f9b8504)), giving a historical comparison of 215.485. "
-    "That row carries no official combined score or rank."
+    "Opal v1 uses blind sealed-split refits on all three tracks."
 )
 
 
 def read_json(path):
     return json.loads(path.read_bytes())
-
-
-def historical_growth(provenance):
-    commit = provenance["commit"]
-    blobs = {}
-    for source in (provenance["results"], provenance["receipt_archive"]):
-        ref = f"{commit}:{source['path']}"
-        resolved = subprocess.run(
-            ["git", "rev-parse", "--verify", ref], cwd=ROOT, capture_output=True, text=True
-        )
-        if resolved.returncode:
-            if "published_overall_score" in provenance:
-                return float(provenance["published_overall_score"])
-            raise ValueError(f"Historical growth requires local Git objects for {commit}. Fetch the repository history.")
-        if resolved.stdout.strip() != source["git_blob"]:
-            raise ValueError(f"Historical growth Git blob mismatch for {ref}")
-        data = subprocess.check_output(["git", "cat-file", "blob", source["git_blob"]], cwd=ROOT)
-        if hashlib.sha256(data).hexdigest() != source["sha256"]:
-            raise ValueError(f"Historical growth SHA-256 mismatch for {ref}")
-        blobs[source["path"]] = data
-
-    archive = provenance["receipt_archive"]
-    with zipfile.ZipFile(io.BytesIO(blobs[archive["path"]])) as receipts:
-        for member, digest in archive["reports"].items():
-            if hashlib.sha256(receipts.read(member)).hexdigest() != digest:
-                raise ValueError(f"Historical growth report SHA-256 mismatch for {member}")
-
-    results = json.loads(blobs[provenance["results"]["path"]])
-    return next(
-        row["score"] for row in results["post_hoc_frontier"]["overall"]["scores"]
-        if row["model"] == provenance["entrant"] and row["post_hoc"] and row["registered_rank"] is None
-    )
 
 
 def build_leaderboard():
@@ -89,7 +43,6 @@ def build_leaderboard():
     growth_board = read_json(TRACKS / "growth/leaderboard.json")
     norman = read_json(TRACKS / "norman-expression/leaderboard.json")
     emeraldbay = read_json(TRACKS / "emeraldbay-chem/leaderboard.json")
-    provenance = read_json(TRACKS / "historical_growth_provenance.json")
 
     growth_rows = {row["name"]: row for row in growth_board["sealed"]}
     # Frozen sealed receipts keep the pre-rename score field. See TRACK_RENAME.md.
@@ -169,27 +122,6 @@ def build_leaderboard():
     unqualified.sort(key=lambda row: (-row["comparison_score"], row["model"]))
     incomplete.sort(key=lambda row: row["model"])
 
-    hist_g = historical_growth(provenance)
-    hist_n = norman_scores["OPAL_V2_NORMAN"]
-    hist_e = eb_scores["OPAL_V2_EMERALDBAY"]
-    historical = [{
-        "model": "Opal v2 (historical post-hoc growth)",
-        "rank": None,
-        "entrant_ids": {
-            "growth": provenance["entrant"],
-            "norman-expression": "OPAL_V2_NORMAN",
-            "emeraldbay-chem": "OPAL_V2_EMERALDBAY",
-        },
-        "track_scores": {
-            "growth": hist_g,
-            "norman-expression": hist_n,
-            "emeraldbay-chem": hist_e,
-        },
-        "growth_protocol": "historical_post_hoc",
-        "combined_score": None,
-        "historical_combined_score": (hist_g * hist_n * hist_e) ** (1 / 3),
-    }]
-
     return {
         "benchmark": "Opal-Bench",
         "spec_sha256": spec["sha256"],
@@ -197,10 +129,8 @@ def build_leaderboard():
         "growth_source": "tracks/growth/leaderboard.json",
         "growth_preregistration_sha256": growth_board["preregistration_sha256"],
         "caveat": CAVEAT,
-        "historical_growth_provenance": provenance,
         "eligible": eligible,
         "unqualified": unqualified,
-        "historical": historical,
         "ineligible": incomplete,
     }
 
@@ -209,31 +139,25 @@ def format_score(score):
     return "—" if score is None else f"{score:.3f}"
 
 
-def render_table(rows, *, historical=False, unqualified=False):
+def render_table(rows, *, unqualified=False):
     names = {
         "sealed_blind": "sealed blind",
         "registered": "registered",
         "post_hoc": "post-hoc",
-        "historical_post_hoc": "historical post-hoc",
     }
-    extra = " Historical comparison |" if historical else (" Unranked comparison |" if unqualified else "")
-    status_col = "" if historical else " Qualification |"
-    g_col = "Growth score" if historical else "growth"
+    extra = " Unranked comparison |" if unqualified else ""
     lines = [
-        f"| Rank | Entrant | {g_col} | norman-expression | emeraldbay-chem | Combined |{extra} Growth protocol |{status_col}",
-        "| ---: | --- | ---: | ---: | ---: | ---: |" + (" ---: |" if extra else "") + " --- |" + (" --- |" if status_col else ""),
+        f"| Rank | Entrant | growth | norman-expression | emeraldbay-chem | Combined |{extra} Growth protocol | Qualification |",
+        "| ---: | --- | ---: | ---: | ---: | ---: |" + (" ---: |" if extra else "") + " --- | --- |",
     ]
     for row in rows:
         cells = [str(row["rank"] or "—"), row["model"]]
         cells.extend(format_score(row["track_scores"][track]) for track in TRACK_NAMES)
         cells.append(format_score(row["combined_score"]))
-        if historical:
-            cells.append(format_score(row["historical_combined_score"]))
         if unqualified:
             cells.append(format_score(row["comparison_score"]))
         cells.append(names.get(row["growth_protocol"], "—"))
-        if not historical:
-            cells.append(row["qualification_status"])
+        cells.append(row["qualification_status"])
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -249,9 +173,6 @@ def render_summary(board):
         "The unranked comparisons retain the same geometric mean. "
         "[v2.0.0 combined board](https://github.com/TheTinyIntelLab/opal-bench/blob/v2.0.0/tracks/combined_leaderboard.md)",
         render_table(board["unqualified"], unqualified=True),
-        "**Historical post-hoc growth reference (unranked)**",
-        render_table(board["historical"], historical=True),
-        V2_HIST_NOTE,
     ))
 
 

@@ -9,7 +9,7 @@ Raw and gzip KB are bytes divided by 1,024. The RAM heading retains the standard
 
 Call a gain screen-robust only if its adapted ratio is lower in every paired leave-one-screen-out comparison and its aggregate k=0 ratio is at most 1. These four omissions measure sensitivity. They do not give a population confidence interval.
 
-The growth track uses Python `tracemalloc` and reports peak traced MiB in its own column. `OPAL_V2_GROWTH` recorded a pair-order discrepancy of 0.0236.
+The growth track uses Python `tracemalloc` and reports peak traced MiB in its own column.
 
 | Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -19,7 +19,6 @@ The growth track uses Python `tracemalloc` and reports peak traced MiB in its ow
 | MID | 136.04 | 6 | 0.000 | 0.000 | 0.0000 | 2.5312 | — | 0 | — | 37.90 | — |
 | MIN | 124.416 | 6 | 0.000 | 0.000 | 0.0000 | 2.2656 | — | 0 | — | 37.90 | — |
 | OPAL_V1_GROWTH | 127.803 | 16 | 0.237 | 0.180 | 0.0156 | 3.0156 | — | 0 | — | 40.19 | — |
-| OPAL_V2_GROWTH | 146.752 | 36,269 | 567.776 | 169.524 | 41.2031 | 198.1719 | — | 0.02356 | — | 917.59 | — |
 | SINGLES_RIDGE | 127.593 | 12 | 0.135 | 0.115 | 0.0156 | 3.2500 | — | 0 | — | 40.19 | — |
 | TRAIN_MEAN | 13.5859 | 1 | 0.000 | 0.000 | 0.0000 | 1.5938 | — | 0 | — | 35.76 | — |
 | ZERO | 7.2881 | 0 | 0.000 | 0.000 | 0.0000 | 1.4688 | — | 0 | — | 35.75 | — |
@@ -54,10 +53,6 @@ Each screen value uses the adapted budgets 5, 10, 20 and 50. LOSO columns show t
 | OPAL_V1_GROWTH | CHYMERA20 | 84.3284 | 0.9966 | 1.4819 | 1.3465 | 1.0563 | 0.9382 | 146.8013 | 101.1507–146.8013 |
 | OPAL_V1_GROWTH | SLC25 | 101.9886 | 10.8138 | 1.2576 | 0.9990 | 0.8930 | 0.8238 | 137.7857 | 101.1507–146.8013 |
 | OPAL_V1_GROWTH | TANG22 | 120.3320 | 3.9085 | 1.4305 | 0.7651 | 0.7029 | 0.6200 | 130.3950 | 101.1507–146.8013 |
-| OPAL_V2_GROWTH | SPIDR25 | 281.0870 | 0.9949 | 0.5054 | 0.4077 | 0.3183 | 0.2442 | 118.1672 | 118.1672–161.8527 |
-| OPAL_V2_GROWTH | CHYMERA20 | 109.3884 | 0.9825 | 0.9516 | 0.9284 | 0.8973 | 0.8810 | 161.8527 | 118.1672–161.8527 |
-| OPAL_V2_GROWTH | SLC25 | 115.3646 | 1.0000 | 0.9144 | 0.8894 | 0.8473 | 0.8193 | 159.0082 | 118.1672–161.8527 |
-| OPAL_V2_GROWTH | TANG22 | 130.7515 | 1.0176 | 1.0364 | 0.7920 | 0.7053 | 0.5910 | 152.5088 | 118.1672–161.8527 |
 | SINGLES_RIDGE | SPIDR25 | 257.6862 | 1.4055 | 0.7746 | 0.4300 | 0.2900 | 0.2348 | 100.9415 | 100.9415–146.4893 |
 | SINGLES_RIDGE | CHYMERA20 | 84.3108 | 0.9960 | 1.4832 | 1.3465 | 1.0562 | 0.9382 | 146.4893 | 100.9415–146.4893 |
 | SINGLES_RIDGE | SLC25 | 101.6008 | 11.0545 | 1.2708 | 1.0028 | 0.8938 | 0.8239 | 137.6579 | 100.9415–146.4893 |
@@ -85,7 +80,6 @@ Norman's worker records combined CPU time, including fit and inference, in one f
 | MAX_ABS | 98.5581 | 0 | 0.000 | 0.000 | — | — | 152.18 | 0 | 0.7657 | — | — |
 | MID | 67.0388 | 0 | 0.000 | 0.000 | — | — | 146.14 | 0 | 0.5789 | — | — |
 | OPAL_V1_KERNEL | 116.434 | 924,287 | 7223.338 | 6920.425 | — | — | 189.56 | 4.441e-16 | 14.5014 | — | — |
-| OPAL_V2_NORMAN | 138.564 | 23,560 | 48.436 | 44.003 | — | — | 292.28 | 4.441e-16 | 20.7885 | — | — |
 | PCA_LINEAR_RIDGE | 98.5391 | 350,559 | 1369.621 | 1275.481 | — | — | 173.12 | 0 | 31.8865 | — | — |
 | SCLAMBDA_LATENT_CPU | 88.1125 | 256,704 | 1003.238 | 936.026 | — | — | 154.39 | 0 | 29.0496 | — | — |
 | SINGLES_RIDGE | 112.943 | 21,246 | 83.471 | 76.810 | — | — | 157.94 | 0 | 3.7189 | — | — |
@@ -126,11 +120,6 @@ Norman's worker records combined CPU time, including fit and inference, in one f
 | OPAL_V1_KERNEL | 10 | 0.9951 | 0.7614 | 114.8831 |
 | OPAL_V1_KERNEL | 20 | 0.9286 | 0.6972 | 124.2750 |
 | OPAL_V1_KERNEL | 50 | 0.8453 | 0.5666 | 144.4937 |
-| OPAL_V2_NORMAN | 0 | 0.8713 | 0.8244 | 117.9883 |
-| OPAL_V2_NORMAN | 5 | 0.8327 | 0.7043 | 130.5822 |
-| OPAL_V2_NORMAN | 10 | 0.8142 | 0.6562 | 136.8056 |
-| OPAL_V2_NORMAN | 20 | 0.7866 | 0.5940 | 146.2969 |
-| OPAL_V2_NORMAN | 50 | 0.7375 | 0.4941 | 165.6522 |
 | PCA_LINEAR_RIDGE | 0 | 1.0000 | 1.0000 | 100.0000 |
 | PCA_LINEAR_RIDGE | 5 | 1.2020 | 0.9419 | 93.9832 |
 | PCA_LINEAR_RIDGE | 10 | 1.2106 | 0.9019 | 95.7018 |
@@ -193,11 +182,6 @@ The seen-gene regimes use the full DEV fit. Full LOCO is the separate leave-one-
 | OPAL_V1_KERNEL | 1-seen | 0.7840 | 0.5187 |
 | OPAL_V1_KERNEL | 2-seen | 0.7463 | 0.4152 |
 | OPAL_V1_KERNEL | Full LOCO | 0.6827 | 0.4908 |
-| OPAL_V2_NORMAN | all | 0.7128 | 0.4622 |
-| OPAL_V2_NORMAN | 0-seen | 0.7786 | 0.5780 |
-| OPAL_V2_NORMAN | 1-seen | 0.7003 | 0.4704 |
-| OPAL_V2_NORMAN | 2-seen | 0.6864 | 0.3589 |
-| OPAL_V2_NORMAN | Full LOCO | 0.6541 | 0.5132 |
 | PCA_LINEAR_RIDGE | all | 1.0408 | 0.8386 |
 | PCA_LINEAR_RIDGE | 0-seen | 1.0993 | 0.7302 |
 | PCA_LINEAR_RIDGE | 1-seen | 1.0857 | 0.9231 |
@@ -242,7 +226,6 @@ The table below uses frozen v2.0.0 resources: Track A fit, Track A k=0 inference
 | MAX_ABS | 124.399 | 0 | 0.000 | 0.000 | 0.0000 | — | 304.77 | 0 | — | — | 0.0346 |
 | MID | 200.141 | 0 | 0.000 | 0.000 | 0.0000 | — | 294.18 | 0 | — | — | 0.0179 |
 | OPAL_V1_EMERALDBAY | 231.138 | 1,864,704 | 7284.000 | 6755.984 | 0.1282 | — | 336.82 | 0 | — | — | 0.0988 |
-| OPAL_V2_EMERALDBAY | 458.637 | 70,140 | 136.992 | 125.209 | 0.2672 | — | 459.46 | 1.11e-16 | — | — | 0.1180 |
 | SINGLES_RIDGE | 251.036 | 3,072 | 12.000 | 11.209 | 0.0504 | — | 305.57 | 0 | — | — | 0.0114 |
 | ZERO | 208.307 | 0 | 0.000 | 0.000 | 0.0000 | — | 298.53 | 0 | — | — | 0.0004 |
 
@@ -322,13 +305,6 @@ The receipt stores marginal 95% intervals from 1,000 cell-line block draws. The 
 | OPAL_V1_EMERALDBAY | B combo | 0.7328 | 0.6935–0.7705 | — | 100% of 12 | 0.2783 | 0.2815 |
 | OPAL_V1_EMERALDBAY | C drug | 0.7981 | 0.7643–0.8293 | — | 100% of 12 | 0.3308 | 0.2584 |
 | OPAL_V1_EMERALDBAY | D dose | 0.7227 | 0.6841–0.7560 | — | 100% of 12 | 0.3119 | 0.2483 |
-| OPAL_V2_EMERALDBAY | A k=0 | 0.2278 | 0.1811–0.2728 | 366.5315–552.1424 | 100% of 12 | 0.0807 | 0.7267 |
-| OPAL_V2_EMERALDBAY | A k=2 | 0.2242 | 0.1798–0.2658 | 376.2689–556.2053 | 100% of 12 | 0.0754 | 0.7319 |
-| OPAL_V2_EMERALDBAY | A k=5 | 0.2160 | 0.1734–0.2583 | 387.2174–576.7060 | 100% of 12 | 0.0706 | 0.7396 |
-| OPAL_V2_EMERALDBAY | A k=10 | 0.2049 | 0.1691–0.2435 | 410.7066–591.2620 | 100% of 12 | 0.0676 | 0.7491 |
-| OPAL_V2_EMERALDBAY | B combo | 0.4202 | 0.3866–0.4557 | — | 100% of 12 | 0.2520 | 0.2977 |
-| OPAL_V2_EMERALDBAY | C drug | 0.4300 | 0.3959–0.4664 | — | 100% of 12 | 0.2589 | 0.2702 |
-| OPAL_V2_EMERALDBAY | D dose | 0.4096 | 0.3756–0.4465 | — | 100% of 12 | 0.2563 | 0.3318 |
 | SINGLES_RIDGE | A k=0 | 0.3942 | 0.3681–0.4216 | 237.1787–271.6297 | 100% of 12 | 0.1978 | 0.4025 |
 | SINGLES_RIDGE | A k=2 | 0.4058 | 0.3859–0.4275 | 233.9260–259.1400 | 100% of 12 | 0.1962 | 0.3923 |
 | SINGLES_RIDGE | A k=5 | 0.3988 | 0.3808–0.4205 | 237.8340–262.5732 | 100% of 12 | 0.1919 | 0.3861 |

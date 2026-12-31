@@ -12,13 +12,13 @@ Opal-Bench measures pair-perturbation predictions with limited labeled combinati
 
 ## Combined score and anchor limits
 
-The [hash-locked combined specification](tracks/COMBINED_SCORE_SPEC.md) takes the geometric mean of the three current tracks' sealed scores for entrants eligible on all three. The `growth` track supplies the growth component. Missing track values are unranked and historical post-hoc comparisons are shown separately. Always show the three component scores. The frozen Norman and EmeraldBay preregistrations describe standalone scoring and predate the combined comparison.
+The [hash-locked combined specification](tracks/COMBINED_SCORE_SPEC.md) takes the geometric mean of the three current tracks' sealed scores for entrants eligible on all three. The `growth` track supplies the growth component. Entries with missing track scores are unranked. The locked specification also describes a historical comparison withdrawn from the current board. Always show the three component scores. The frozen Norman and EmeraldBay preregistrations describe standalone scoring and predate the combined comparison.
 
 Uncalibrated MID anchors both growth views at 100. ADD anchors Norman and EmeraldBay at 100. EmeraldBay's ZERO scores 208.31 because ADD combines noisy single-drug effects. The [v2.1 qualification amendment](tracks/V2_1_ERRATA.md#emeraldbay-qualification) applies the EmeraldBay floor to the standalone listing and combined rank, including previously grandfathered baselines. The combined value describes performance on the published anchor scales, so use the track breakdown and compare EmeraldBay with ZERO and the other named baselines before making effect-size claims across tracks.
 
 ## Listing floors for future external entrants
 
-These governance floors apply to new comparative listings after source, licence, symmetry and footprint checks. They are prospective policy choices. Frozen ranking and Opal v2 promotion gates remain as recorded. Use the ledger and [version policy](VERSIONING.md) to establish whether a new evaluation can qualify as a blind confirmation.
+These governance floors apply to new comparative listings after source, licence, symmetry and footprint checks. They are prospective policy choices. Frozen rankings and the pre-registered promotion gates remain as recorded. Use the ledger and [version policy](VERSIONING.md) to establish whether a new evaluation can qualify as a blind confirmation.
 
 | Track | Listing floor |
 | --- | --- |
@@ -31,7 +31,7 @@ Publish valid below-floor outcomes in the evaluation ledger with the relevant di
 
 ## Audit and licensing
 
-New work uses the [submission contract](SUBMISSIONS.md) and records parameter count, raw and gzip bytes, fit and inference CPU seconds, peak RSS, and pair-order discrepancy. The new symmetry tolerance is `1e-10`. The frozen Opal v2 growth receipt records a maximum difference of about 0.0236. Its original score and ranking stay in the frozen series. Legacy measurements use different units and scopes. The report leaves unavailable standardized measurements blank.
+New work uses the [submission contract](SUBMISSIONS.md) and records parameter count, raw and gzip bytes, fit and inference CPU seconds, peak RSS, and pair-order discrepancy. The new symmetry tolerance is `1e-10`. Legacy measurements use different units and scopes. The report leaves unavailable standardized measurements blank.
 
 The restricted IDs are `ABBVIE25`, `KLINGBEIL24`, `SCHEMATIC25`, `DU17`, `HAN17`, `PARPI25`, `RAS+` and `ChemoGenix`. Exclude these data from active splits, submitted assets, and all training and selection. The `growth-legacy` protocol has box-only restricted evaluations and aggregate errors that remain in its immutable record. Check licences and dataset identity from upstream evidence even when a submitted artifact has a matching hash. The static audit verifies public IDs, supported shipped data files and declarations. Any declared external asset stays pending manual provenance and licence review after mechanical validation passes.
 
@@ -54,7 +54,7 @@ Frozen receipts that predate the record have no recorded reference environment, 
 - **Growth zero-shot floor formula:** `growth` evaluates the zero-shot safety check using the geometric mean of screen-level `MSE / MID` ratios (`zeroshot_k0_ratio <= 1.000`). Pooled MSE across screens can diverge materially on unbalanced screens (for example, `MAX_ABS` and `MIN` have pooled ratios below 1.0 despite geometric ratios of 1.3717 and 1.5802).
 - **MAX_ABS tie-breaking.** Use the single with larger absolute magnitude. Average exact ties elementwise, so opposite-signed equal magnitudes produce zero and same-signed ties retain the shared value.
 - **EmeraldBay resource scope.** Separate construction, fit, adaptation and inference process CPU totals across A–D, count peak serialized fitted and adapted state, and enforce the total process CPU and peak RSS caps. The [errata](tracks/V2_1_ERRATA.md) links the original and replay measurements.
-- **EmeraldBay holdout retirement:** Including the 12 historical pre-seeding-fix baseline evaluations documented in `tracks/emeraldbay-chem/records/RESEARCH_RECORD.md`, the 27 original EmeraldBay sealed evaluations exceeded the 20-evaluation retirement threshold (`retired-threshold-reached`). The 13 v2.1 sealed replays are monitoring attempts.
+- **EmeraldBay holdout retirement:** Including the 12 historical pre-seeding-fix baseline evaluations documented in `tracks/emeraldbay-chem/records/RESEARCH_RECORD.md`, the 24 original baseline evaluations shown in the current ledger exceeded the 20-evaluation retirement threshold (`retired-threshold-reached`). The 12 v2.1 sealed baseline replays are monitoring attempts.
 - **Reproducibility scope:** Leaderboard reconstruction, checksum verification, split verification, and governance audits are self-contained in this repository. End-to-end model training and scoring of external winners require their external model repositories and derived expression datasets.
 
 ## Code licence map
@@ -62,4 +62,4 @@ Frozen receipts that predate the record have no recorded reference environment, 
 - Apache-2.0: the root growth benchmark, `src/`, and the legacy submission template, under the root [LICENSE](LICENSE).
 - GPL-3.0-only: `BENCHMARK_SPEC.md`, `SUBMISSIONS.md`, `VERSIONING.md`, `schemas/`, `submissions/validate_submission.py`, `submissions/_smoke_adapter.py`, `submissions/examples/`, `tools/audit_benchmark.py`, `tools/check_checksums.py`, `tests/test_benchmark_governance.py`, `tests/test_combined_leaderboard.py`, `tests/test_numerical_environment.py`, `tests/test_scorer_integrity.py`, `tests/test_standalone_tracks.py`, and the standalone track code under `tracks/`.
 - The repository ships the Apache-2.0 text only. The GPL-3.0 text is available at https://www.gnu.org/licenses/gpl-3.0.txt; file-level SPDX identifiers record the GPL-3.0-only scope.
-- `tracks/norman-expression/DATA_LICENSES.md` says reproduction scripts and fitted weights are shipped. In this repository they are not: the Norman preprocessing scripts, the Opal v1 checkpoint and the Opal v2 weights are external release assets. The EmeraldBay v1 entry is a blind refit, not the original v1 checkpoint.
+- `tracks/norman-expression/DATA_LICENSES.md` says reproduction scripts and fitted weights are shipped. In this repository they are not: the Norman preprocessing scripts and the Opal v1 checkpoint are external release assets. The EmeraldBay v1 entry is a blind refit, not the original v1 checkpoint.

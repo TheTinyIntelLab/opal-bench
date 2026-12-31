@@ -43,7 +43,7 @@ def test_norman_leaderboard_and_ledger_match_frozen_receipts():
     expected = set()
     for mode in ("dev", "holdout"):
         rows = leaderboard[mode]
-        assert len(rows) == 12
+        assert len(rows) == 11
         for row in rows:
             name = row["name"]
             receipt = NORMAN / "receipts" / f"{name}_{mode}.json"
@@ -58,9 +58,9 @@ def test_norman_leaderboard_and_ledger_match_frozen_receipts():
             if mode == "holdout":
                 assert sha256(receipt) == ledger[name]["receipt_sha256"]
                 assert score == ledger[name]["norman_score"]
-    assert len(expected) == 24
+    assert len(expected) == 22
     assert {p.name for p in (NORMAN / "receipts").glob("*.json")} == expected
-    assert leaderboard["holdout"][0]["name"] == "OPAL_V2_NORMAN"
+    assert leaderboard["holdout"][0]["name"] == "OPAL_V1_KERNEL"
 
 
 def test_emeraldbay_floor_uses_unrounded_zero_and_positive_correlation(tmp_path, monkeypatch):
@@ -95,7 +95,7 @@ def test_emeraldbay_leaderboard_and_ledger_match_frozen_receipts(tmp_path):
     assert ledger["splits_sha256"] == split_hash
 
     rows = read_json(EMERALDBAY / "leaderboard.json")["sealed"]
-    assert len(rows) == 13
+    assert len(rows) == 12
     names = set()
     zero = next(row["sealed_score"] for row in rows if row["entrant"] == "ZERO")
     assert {row["entrant"] for row in rows if row["qualification_status"] == "below_emeraldbay_floor"} == {
@@ -113,15 +113,13 @@ def test_emeraldbay_leaderboard_and_ledger_match_frozen_receipts(tmp_path):
             assert receipt["split"] == mode
             assert receipt["receipt_hashes"]["splits_sha256"] == split_hash
             assert receipt["receipt_hashes"]["prereg_sha256"] == prereg_hash
-    assert len(names) == 26
+    assert len(names) == 24
     assert {p.name for p in (EMERALDBAY / "receipts").glob("*.json")} == names
 
-    winner = rows[0]
-    final = ledger["sealed_evaluations"][-1]
-    assert winner["entrant"] == final["entrant"] == "OPAL_V2_EMERALDBAY"
-    assert winner["sealed_receipt_sha256"] == final["receipt_sha256"]
-    assert winner["sealed_score"] == final["emeraldbay_chem_score"]
+    # The promotion ledger's only candidate was an unreleased model that has been withdrawn.
+    assert ledger["sealed_evaluations"] == []
+    assert rows[0]["entrant"] == "CPA_STYLE"
     scores = {row["entrant"]: round(row["sealed_score"], 2) for row in rows}
-    assert [scores[name] for name in ("OPAL_V2_EMERALDBAY", "ZERO", "CPA_STYLE")] == [
-        458.64, 208.31, 361.88,
+    assert [scores[name] for name in ("OPAL_V1_EMERALDBAY", "ZERO", "CPA_STYLE")] == [
+        231.14, 208.31, 361.88,
     ]

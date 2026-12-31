@@ -2,7 +2,7 @@
 
 **Track ID:** `emeraldbay-chem` (standalone; never averaged with `growth` or `norman-expression`)
 **Lab:** The Tiny Intelligence Lab (https://thetinyintelligencelab.vercel.app/)
-**Status:** Sealed pre-registration (benchmark built and sealed before any Opal v2 model is scored)
+**Status:** Standalone scoring protocol with a sealed preregistration
 
 ## 1. Source Dataset & Live-Verified Provenance
 
@@ -58,10 +58,3 @@ Every entrant runs in an isolated single-threaded subprocess (`OMP_NUM_THREADS=1
 - `CAP_RAM = 8 GB`
 - Recorded footprint: `n_params`, `raw_bytes`, `gzip_bytes`, `peak_ram_mb`, `fit_cpu_s`, `infer_ms_per_pair`, `symmetry_max_abs_diff`.
 - Frozen receipts in `bench/receipts/<entrant>.json` with SHA-256 hashes of data, splits, pre-registration, code, and predictions.
-
-## 5. Promotion Gates for Opal v2 EmeraldBay
-
-- **G1 (Primary Unseen Context, `k=0`):** On Track A SEALED_CTX (1,024 genes): `MSE_ratio_vs_ADD <= 0.900` with 95% bootstrap CI upper bound `< 1.000`, and strictly lower `all_gene_mse` than `MID`, `BLISS_EXPR`, `LOEWE_EXPR`, `SINGLES_RIDGE`, and `OPAL_V1_EMERALDBAY`.
-- **G2 (Biological Signal):** On Track A SEALED_CTX (`k=0`): `top50_de_mse` ratio vs ADD `< 0.950` and strictly `< MID`, and `pearson_delta` strictly higher than `ADD`, `MID`, and `OPAL_V1_EMERALDBAY`.
-- **G3 (Generalization Breadth):** `MSE_ratio_vs_ADD < 1.000` AND strictly beats `OPAL_V1_EMERALDBAY` on Track B (unseen combination), Track C (unseen drug), and Track D (unseen dose) on SEALED_CTX, AND beats `ADD` across the few-shot curve `k in {0, 2, 5, 10}`.
-- **G4 (Opal Footprint & Licence Contract):** Exact pair-order symmetry (`max_abs_diff <= 1e-10`), `< 250,000` learned parameters, `< 2 MB` gzipped weights, `< 500 MB` peak RAM, `< 50 ms` single-thread CPU inference per pair, GPL-3.0-only code, full licence clearance.

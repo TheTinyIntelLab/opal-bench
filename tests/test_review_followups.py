@@ -49,8 +49,9 @@ def test_emeraldbay_public_view_keeps_model_features_but_hides_outcomes():
         assert not hasattr(view, hidden)
 
 
-def test_historical_growth_column_heading_is_neutral():
+def test_combined_board_omits_historical_comparison():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     text = (root / 'tracks/combined_leaderboard.md').read_text(encoding='utf-8')
-    assert '| Growth score | norman-expression | emeraldbay-chem | Combined | Historical comparison |' in text
+    assert 'Historical comparison' not in text
+    assert '| growth | norman-expression | emeraldbay-chem | Combined |' in text

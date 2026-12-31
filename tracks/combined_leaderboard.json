@@ -5,53 +5,10 @@
   "growth_source": "tracks/growth/leaderboard.json",
   "growth_preregistration_sha256": "a343fa6b16d14eb4e0a075c459e7ce18297a608a308def0f898f4a2b0e903524",
   "caveat": "Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.",
-  "historical_growth_provenance": {
-    "commit": "89583b1149e4258bdab9894bb2144e1d645e98e6",
-    "removed_in_commit": "fa6cddc071183d552b891adac506d8ed0f9b8504",
-    "entrant": "Opal-v2",
-    "version": "2.0.0",
-    "results": {
-      "path": "leaderboard/external-results.json",
-      "git_blob": "1b7172be8b3bc339c6560337e6498f323b6fb507",
-      "sha256": "5ee2b482aac3e576ce7dc583e3c1d9732bae360513c2e3cecd565f2e36cc800d"
-    },
-    "receipt_archive": {
-      "path": "leaderboard/external-receipts.zip",
-      "git_blob": "e032a828c5aa498963aeaa53bfee3cbe08b87fd8",
-      "sha256": "e5b1a9995a16643ac3766eaef4c306ec824ba1af1f3383149ac6eb5d6246bf52",
-      "reports": {
-        "frontier/dev.Opal-v2-C8.report.0.json": "7ed0ebf78b552ee37c8eb3b15f96c1d67e9d4ff2017dccbf6ff253a4197c82b4",
-        "frontier/test.Opal-v2-C8.report.0.json": "1e1ef34008cd77c1088b1eaeb32cd7dc9a9858a192bf96ecff7bfe29610aec27",
-        "frontier/fresh.Opal-v2-C8.report.0.json": "a7c11989ee4213e2ad5ebb9b3b620d206e6f12325e53d7a73b28b244487cc28e"
-      }
-    },
-    "published_overall_score": 157.44640629391114
-  },
   "eligible": [
     {
-      "model": "Opal v2",
-      "rank": 1,
-      "entrant_ids": {
-        "growth": "OPAL_V2_GROWTH",
-        "norman-expression": "OPAL_V2_NORMAN",
-        "emeraldbay-chem": "OPAL_V2_EMERALDBAY"
-      },
-      "track_scores": {
-        "growth": 146.75159330958465,
-        "norman-expression": 138.56446784094973,
-        "emeraldbay-chem": 458.6372105805935
-      },
-      "growth_protocol": "sealed_blind",
-      "growth_zeroshot_geom_ratio": 0.9986802215508528,
-      "growth_symmetry_max_diff": 0.023556121962767573,
-      "qualification_status": "qualified_legacy_symmetry",
-      "combined_score": 210.49154875865835,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": "qualified"
-    },
-    {
       "model": "Singles-ridge",
-      "rank": 2,
+      "rank": 1,
       "entrant_ids": {
         "growth": "SINGLES_RIDGE",
         "norman-expression": "SINGLES_RIDGE",
@@ -72,7 +29,7 @@
     },
     {
       "model": "Opal v1",
-      "rank": 3,
+      "rank": 2,
       "entrant_ids": {
         "growth": "OPAL_V1_GROWTH",
         "norman-expression": "OPAL_V1_KERNEL",
@@ -176,25 +133,6 @@
       "combined_score": null,
       "comparison_score": 32.01423826848589,
       "emeraldbay_qualification_status": "below_emeraldbay_floor"
-    }
-  ],
-  "historical": [
-    {
-      "model": "Opal v2 (historical post-hoc growth)",
-      "rank": null,
-      "entrant_ids": {
-        "growth": "Opal-v2",
-        "norman-expression": "OPAL_V2_NORMAN",
-        "emeraldbay-chem": "OPAL_V2_EMERALDBAY"
-      },
-      "track_scores": {
-        "growth": 157.44640629391114,
-        "norman-expression": 138.56446784094973,
-        "emeraldbay-chem": 458.6372105805935
-      },
-      "growth_protocol": "historical_post_hoc",
-      "combined_score": null,
-      "historical_combined_score": 215.48546070388124
     }
   ],
   "ineligible": [

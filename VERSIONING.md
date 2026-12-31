@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Opal-Bench versioning and release policy
 
-Opal-Bench versions denote the benchmark protocol and publication. An entrant's model version is separate. The current multi-track benchmark release is v2.1.0. The legacy growth-only benchmark remains available at v1.6.0. The `growth-blind` track was renamed `growth` and the retired `growth` track renamed `growth-legacy` on 31 December 2026, after v2.1.0; see the [rename note](tracks/TRACK_RENAME.md). Opal v2 is a separate model, also numbered 2.0.0.
+Opal-Bench versions denote the benchmark protocol and publication. An entrant's model version is separate. The current multi-track benchmark release is v2.1.0. The legacy growth-only benchmark remains available at v1.6.0. The `growth-blind` track was renamed `growth` and the retired `growth` track renamed `growth-legacy` on 31 December 2026, after v2.1.0; see the [rename note](tracks/TRACK_RENAME.md). An entrant's model version never tracks the benchmark version.
 
 | Release | Changes allowed |
 | --- | --- |

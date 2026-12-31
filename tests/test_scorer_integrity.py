@@ -278,8 +278,8 @@ def test_norman_rejects_impossible_pair_indices_and_bad_semver():
 def test_combined_qualification_fields_and_counterexamples():
     board = json.loads((ROOT / "tracks/combined_leaderboard.json").read_text(encoding="utf-8"))
     by_name = {r["model"]: r for r in board["eligible"] + board["unqualified"]}
-    assert by_name["Opal v2"]["qualification_status"] == "qualified_legacy_symmetry"
-    assert by_name["Opal v2"]["growth_zeroshot_geom_ratio"] < 1.0
+    assert by_name["Opal v1"]["qualification_status"] == "grandfathered_baseline"
+    assert by_name["MID"]["growth_zeroshot_geom_ratio"] <= 1.0
     assert by_name["MAX_ABS"]["growth_zeroshot_geom_ratio"] > 1.0
     assert by_name["ADD"]["qualification_status"] == "below_emeraldbay_floor"
 

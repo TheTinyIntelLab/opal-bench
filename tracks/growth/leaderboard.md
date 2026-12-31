@@ -1,6 +1,6 @@
 # growth sealed holdout leaderboard
 
-Architecture-exposed, gene-disjoint sealed refit holdout for the Opal-Bench growth track, named `growth-blind` through v2.1.0 (0 lab overlap, 0 gene overlap, 0 pair-key overlap, 0 spent/restricted lab overlap). The four held-out screens belonged to the historical clean16 pool used during architecture design, so the fitted weights are blind but the architecture choice was not. All 10 entrants are refitted from scratch on the 96,978-pair gene-purged training set (12 open-licence screens) and scored once on the 184,951-pair sealed holdout (`SPIDR25`, `CHYMERA20`, `SLC25`, `TANG22`; 2,135 held-out genes).
+Architecture-exposed, gene-disjoint sealed refit holdout for the Opal-Bench growth track, named `growth-blind` through v2.1.0 (0 lab overlap, 0 gene overlap, 0 pair-key overlap, 0 spent/restricted lab overlap). The four held-out screens belonged to the historical clean16 pool used during architecture design, so the fitted weights are blind but the architecture choice was not. All 9 entrants are refitted from scratch on the 96,978-pair gene-purged training set (12 open-licence screens) and scored once on the 184,951-pair sealed holdout (`SPIDR25`, `CHYMERA20`, `SLC25`, `TANG22`; 2,135 held-out genes).
 
 `Growth Score = 100 / geometric_mean(MSE / MSE_MID_uncalibrated at k = 5, 10, 20, 50)` (equal weight per screen, 20 SHA-256-seeded draws per budget). Higher is better; uncalibrated `MID` = 100.00. `k = 0` is reported separately as a zero-shot safety check.
 
@@ -9,16 +9,15 @@ Architecture-exposed, gene-disjoint sealed refit holdout for the Opal-Bench grow
 
 | Rank | Entrant | Growth Score ↑ | Adapted GM ↓ | k=0 ↓ | k=5 ↓ | k=10 ↓ | k=20 ↓ | k=50 ↓ | Params | Gzip KB | Train CPU s | Score CPU s | Peak RAM (MiB) |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | OPAL_V2_GROWTH | 146.752 | 0.6814 | 0.9987 | 0.8217 | 0.7186 | 0.6428 | 0.5682 | 36,269 | 169.5 | 41.20 | 198.17 | 917.6 |
-| 2 | MID | 136.040 | 0.7351 | 1.0000 | 0.9467 | 0.8074 | 0.6602 | 0.5785 | 6 | 0.0 | 0.00 | 2.53 | 37.9 |
-| 3 | ADD | 132.716 | 0.7535 | 1.3654 | 1.0644 | 0.7935 | 0.6602 | 0.5781 | 6 | 0.0 | 0.00 | 2.36 | 37.9 |
-| 4 | OPAL_V1_GROWTH | 127.803 | 0.7825 | 2.7786 | 1.1983 | 0.8156 | 0.6622 | 0.5792 | 16 | 0.2 | 0.02 | 3.02 | 40.2 |
-| 5 | SINGLES_RIDGE | 127.593 | 0.7837 | 2.8077 | 1.2044 | 0.8166 | 0.6623 | 0.5792 | 12 | 0.1 | 0.02 | 3.25 | 40.2 |
-| 6 | MIN | 124.416 | 0.8038 | 1.5802 | 1.1354 | 0.9041 | 0.6938 | 0.5860 | 6 | 0.0 | 0.00 | 2.27 | 37.9 |
-| 7 | FS_LIN5_LAM | 113.822 | 0.8786 | 1.0000 | 1.5778 | 0.9295 | 0.6949 | 0.5846 | 6 | 0.0 | 0.00 | 2.17 | 37.9 |
-| 8 | MAX_ABS | 111.128 | 0.8999 | 1.3717 | 1.1913 | 0.9975 | 0.7839 | 0.7039 | 6 | 0.0 | 0.00 | 2.48 | 40.2 |
-| 9 | TRAIN_MEAN | 13.586 | 7.3605 | 30.7636 | 7.8657 | 7.4878 | 7.1877 | 6.9336 | 1 | 0.0 | 0.00 | 1.59 | 35.8 |
-| 10 | ZERO | 7.288 | 13.7210 | 13.7227 | 13.7233 | 13.7194 | 13.7228 | 13.7184 | 0 | 0.0 | 0.00 | 1.47 | 35.8 |
+| 1 | MID | 136.040 | 0.7351 | 1.0000 | 0.9467 | 0.8074 | 0.6602 | 0.5785 | 6 | 0.0 | 0.00 | 2.53 | 37.9 |
+| 2 | ADD | 132.716 | 0.7535 | 1.3654 | 1.0644 | 0.7935 | 0.6602 | 0.5781 | 6 | 0.0 | 0.00 | 2.36 | 37.9 |
+| 3 | OPAL_V1_GROWTH | 127.803 | 0.7825 | 2.7786 | 1.1983 | 0.8156 | 0.6622 | 0.5792 | 16 | 0.2 | 0.02 | 3.02 | 40.2 |
+| 4 | SINGLES_RIDGE | 127.593 | 0.7837 | 2.8077 | 1.2044 | 0.8166 | 0.6623 | 0.5792 | 12 | 0.1 | 0.02 | 3.25 | 40.2 |
+| 5 | MIN | 124.416 | 0.8038 | 1.5802 | 1.1354 | 0.9041 | 0.6938 | 0.5860 | 6 | 0.0 | 0.00 | 2.27 | 37.9 |
+| 6 | FS_LIN5_LAM | 113.822 | 0.8786 | 1.0000 | 1.5778 | 0.9295 | 0.6949 | 0.5846 | 6 | 0.0 | 0.00 | 2.17 | 37.9 |
+| 7 | MAX_ABS | 111.128 | 0.8999 | 1.3717 | 1.1913 | 0.9975 | 0.7839 | 0.7039 | 6 | 0.0 | 0.00 | 2.48 | 40.2 |
+| 8 | TRAIN_MEAN | 13.586 | 7.3605 | 30.7636 | 7.8657 | 7.4878 | 7.1877 | 6.9336 | 1 | 0.0 | 0.00 | 1.59 | 35.8 |
+| 9 | ZERO | 7.288 | 13.7210 | 13.7227 | 13.7233 | 13.7194 | 13.7228 | 13.7184 | 0 | 0.0 | 0.00 | 1.47 | 35.8 |
 
 Peak RAM here is Python allocation tracing (tracemalloc), with narrower coverage than process RSS.
 
@@ -28,10 +27,6 @@ Ratios are against uncalibrated MID. The per-screen adapted score is 100 divided
 
 | Entrant | Screen | Adapted screen score | k=0 | k=5 | k=10 | k=20 | k=50 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| OPAL_V2_GROWTH | SPIDR25 | 281.087 | 0.9949 | 0.5054 | 0.4077 | 0.3183 | 0.2442 |
-| OPAL_V2_GROWTH | CHYMERA20 | 109.388 | 0.9825 | 0.9516 | 0.9284 | 0.8973 | 0.8810 |
-| OPAL_V2_GROWTH | SLC25 | 115.365 | 1.0000 | 0.9144 | 0.8894 | 0.8473 | 0.8193 |
-| OPAL_V2_GROWTH | TANG22 | 130.752 | 1.0176 | 1.0364 | 0.7920 | 0.7053 | 0.5910 |
 | MID | SPIDR25 | 294.765 | 1.0000 | 0.4908 | 0.3943 | 0.2888 | 0.2370 |
 | MID | CHYMERA20 | 85.572 | 1.0000 | 1.3802 | 1.3500 | 1.0656 | 0.9393 |
 | MID | SLC25 | 107.878 | 1.0000 | 1.0690 | 0.9699 | 0.8832 | 0.8063 |
@@ -71,8 +66,5 @@ Ratios are against uncalibrated MID. The per-screen adapted score is 100 divided
 
 ## Honest provenance notes
 
-- `OPAL_V2_GROWTH` scores **146.752** on this blind 3-way disjoint holdout, **-10.694 points** below the historical post-hoc growth figure (`157.446`, commit `89583b1`), while ranking **#1 of 10** (+10.71 over calibrated `MID`, +14.04 over calibrated `ADD`, +18.95 over `OPAL_V1_GROWTH`, +19.16 over `SINGLES_RIDGE`) and preserving `k = 0` safety (`0.9987`).
-- `OPAL_V2_GROWTH` is trained from scratch here using only its **17 bundled open-licence built-in features** (DepMap 24Q4 + STRING v12 / Ensembl Compara bundled priors + target `lo`/`hi`; 67 optional external features zero-filled) for 100% self-contained reproducibility.
-- The 4 held-out screens were part of the historical `clean16` pool during Opal v2's architecture design, so while every weight, tree, and prior is 100% blind and 3-way disjoint, the architecture family `C8_HYB15_CANON10_B5X8_SAFEK0_CLEAN16` was fixed prior to this split.
-- On `TANG22`, `OPAL_V2_GROWTH` slightly trails uncalibrated `MID` at `k = 0` (`1.0176`) and `k = 5` (`1.0364`) before beating it at `k = 10, 20, 50`.
+- The 4 held-out screens were part of the historical `clean16` pool used during architecture design, so while every weight, tree, and prior is 100% blind and 3-way disjoint, the architecture family was fixed prior to this split.
 - Regenerate and verify with `python tracks/growth/build_leaderboard.py --check`.

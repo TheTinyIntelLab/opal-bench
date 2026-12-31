@@ -12,40 +12,6 @@
   "bench_preregistration_sha256": "180f7d292c3b28159a1e9119da8e5da15f17d509443e97cd90ceb09764292944",
   "sealed": [
     {
-      "entrant": "OPAL_V2_EMERALDBAY",
-      "sealed_score": 458.6372105805935,
-      "dev_score": 430.6277942445805,
-      "track_A_ratio": {
-        "k=0": 0.22778971302746814,
-        "k=2": 0.2241689365512638,
-        "k=5": 0.2160471932193778,
-        "k=10": 0.20486354464741557
-      },
-      "track_A_k0_ci95": [
-        0.18111269666138366,
-        0.2728278177369524
-      ],
-      "track_A_k0_top50_de_mse": 0.0807302489453221,
-      "track_A_k0_pearson_delta": 0.7267374426465587,
-      "track_A_k0_contexts_beating_add": 12,
-      "track_A_k0_contexts": 12,
-      "track_B_ratio": 0.4202001642999476,
-      "track_C_ratio": 0.4300136301454071,
-      "track_D_ratio": 0.40963381831050655,
-      "n_params": 70140,
-      "gzip_bytes": 128214,
-      "fit_cpu_s": 0.2672,
-      "infer_ms_per_pair": 0.118,
-      "peak_ram_mb": 459.46,
-      "symmetry_max_abs_diff": 1.1102230246251565e-16,
-      "sealed_receipt": "receipts/OPAL_V2_EMERALDBAY__sealed.json",
-      "sealed_receipt_sha256": "5bd8370479f744734d1f0ebcd8af4def555047a7f6647a51e387c950ab76ea1f",
-      "dev_receipt": "receipts/OPAL_V2_EMERALDBAY__dev.json",
-      "dev_receipt_sha256": "f628256a6b55111c91936b9284e6484b519dbc4dcf63a42326e252ef9111780d",
-      "qualification_status": "qualified",
-      "rank": 1
-    },
-    {
       "entrant": "CPA_STYLE",
       "sealed_score": 361.8765930943767,
       "dev_score": 346.58298340576846,
@@ -77,7 +43,7 @@
       "dev_receipt": "receipts/CPA_STYLE__dev.json",
       "dev_receipt_sha256": "7f812b3ce0558427157de2f8c7b3bd3f7a8a265782b2a0d11d3f64fd3ded8e8a",
       "qualification_status": "qualified",
-      "rank": 2
+      "rank": 1
     },
     {
       "entrant": "SINGLES_RIDGE",
@@ -111,7 +77,7 @@
       "dev_receipt": "receipts/SINGLES_RIDGE__dev.json",
       "dev_receipt_sha256": "bb133f577177d2df1cbab778de18d0b332b86340ba1f1ab19dbe57758c3dcb24",
       "qualification_status": "qualified",
-      "rank": 3
+      "rank": 2
     },
     {
       "entrant": "DEEPCE_MULTIDCP_STYLE",
@@ -145,7 +111,7 @@
       "dev_receipt": "receipts/DEEPCE_MULTIDCP_STYLE__dev.json",
       "dev_receipt_sha256": "e610befb3a146c472a39efba8b6fcdc87ea54a63aa6630fd5fbebe9853b08881",
       "qualification_status": "qualified",
-      "rank": 4
+      "rank": 3
     },
     {
       "entrant": "CHEMCPA_STYLE",
@@ -179,7 +145,7 @@
       "dev_receipt": "receipts/CHEMCPA_STYLE__dev.json",
       "dev_receipt_sha256": "0f78f960de2f60313ac98f219961df22ae1ff6439a3f1099789385b48d6800b1",
       "qualification_status": "qualified",
-      "rank": 5
+      "rank": 4
     },
     {
       "entrant": "COMBOSC_STYLE",
@@ -213,7 +179,7 @@
       "dev_receipt": "receipts/COMBOSC_STYLE__dev.json",
       "dev_receipt_sha256": "fd4812ed595bba683f6854f69099141b289031a2d779eeae31ffd7929b393168",
       "qualification_status": "qualified",
-      "rank": 6
+      "rank": 5
     },
     {
       "entrant": "LOEWE_EXPR",
@@ -247,7 +213,7 @@
       "dev_receipt": "receipts/LOEWE_EXPR__dev.json",
       "dev_receipt_sha256": "7b21b58227e6490a2c5ee15f26bb0e8fab3bb2a25a88afd458b71f6670b51102",
       "qualification_status": "qualified",
-      "rank": 7
+      "rank": 6
     },
     {
       "entrant": "OPAL_V1_EMERALDBAY",
@@ -281,7 +247,7 @@
       "dev_receipt": "receipts/OPAL_V1_EMERALDBAY__dev.json",
       "dev_receipt_sha256": "4e6639ee00faceffa7443abc05fd0939d3922b54766906c9da29a0d79435d3f5",
       "qualification_status": "qualified",
-      "rank": 8
+      "rank": 7
     },
     {
       "entrant": "ZERO",
@@ -315,7 +281,7 @@
       "dev_receipt": "receipts/ZERO__dev.json",
       "dev_receipt_sha256": "53b907a7aff7758c317be7f5c8fbdbcb29236d26bed43ab5ec4bec4b29dd4c04",
       "qualification_status": "below_emeraldbay_floor",
-      "rank": 9
+      "rank": 8
     },
     {
       "entrant": "MID",
@@ -349,7 +315,7 @@
       "dev_receipt": "receipts/MID__dev.json",
       "dev_receipt_sha256": "17bf8930de65ce829b4b04e762489710f56c47b9689e8ef1bb6ad030ed56e724",
       "qualification_status": "below_emeraldbay_floor",
-      "rank": 10
+      "rank": 9
     },
     {
       "entrant": "MAX_ABS",
@@ -383,7 +349,7 @@
       "dev_receipt": "receipts/MAX_ABS__dev.json",
       "dev_receipt_sha256": "3e159fb9a993236f6e84a863fa9574c2366ec90ea1dacbc16d9d31c41ab4815b",
       "qualification_status": "below_emeraldbay_floor",
-      "rank": 11
+      "rank": 10
     },
     {
       "entrant": "BLISS_EXPR",
@@ -417,7 +383,7 @@
       "dev_receipt": "receipts/BLISS_EXPR__dev.json",
       "dev_receipt_sha256": "e2ba7cab472ee8c5bc94d2d5b3f59d197e549c27e352dd0f44c12dfdf849dcdd",
       "qualification_status": "below_emeraldbay_floor",
-      "rank": 12
+      "rank": 11
     },
     {
       "entrant": "ADD",
@@ -451,7 +417,7 @@
       "dev_receipt": "receipts/ADD__dev.json",
       "dev_receipt_sha256": "2963479a10f098d6d260aa14b2213535c7c5aa88eb627436811cc063f29f81bc",
       "qualification_status": "below_emeraldbay_floor",
-      "rank": 13
+      "rank": 12
     }
   ]
 }

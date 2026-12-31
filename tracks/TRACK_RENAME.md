@@ -23,19 +23,17 @@ digests. Their bytes are unchanged, so they still carry the pre-rename names.
 | `tracks/growth/PREREGISTRATION.md` | `growth-blind`, `growth_blind_score` | `PREREGISTRATION.sha256.json`, every sealed receipt |
 | `tracks/growth/splits.json` | `"track": "growth-blind"`, salt `opal-growth-blind-v1`, the selection and draw-seed rule strings | `PREREGISTRATION.sha256.json`, every sealed receipt |
 | `tracks/growth/DATA_LICENSES.md` | `growth-blind` | `PREREGISTRATION.sha256.json` |
-| `tracks/growth/receipts/*_sealed.json` (10 files) | `"track": "growth-blind"`, `growth_blind_score` | `tracks/growth/SPENT_HOLDOUT_LEDGER.json`, `tracks/v2_1_replays.json` |
+| `tracks/growth/receipts/*_sealed.json` (9 files in the current tree) | `"track": "growth-blind"`, `growth_blind_score` | `tracks/growth/SPENT_HOLDOUT_LEDGER.json`, `tracks/v2_1_replays.json` |
 | `tracks/COMBINED_SCORE_SPEC.md` | `tracks/growth-blind/leaderboard.json`, `growth_blind_score`, "legacy growth" | `COMBINED_SCORE_SPEC.sha256.json` |
 | `tracks/norman-expression/PREREGISTRATION.md` | "never averaged with `growth`", meaning today's `growth-legacy` | `PREREGISTRATION.sha256.json` |
 | `tracks/emeraldbay-chem/PREREGISTRATION_BENCH.json` | "never averaged with growth", meaning today's `growth-legacy` | `PREREGISTRATION_BENCH.sha256` |
 | `PREREG_EXTERNAL.md`, `leaderboard/external-results.json`, `leaderboard/external-receipts.zip`, `leaderboard/supplemental-results.json` | "growth", meaning today's `growth-legacy` | `PREREG_EXTERNAL.sha256.json`, `tracks/build_spent_ledger.py` |
 
-Two derived names stay with their frozen sources on purpose:
+One derived name stays with its frozen source on purpose:
 
 - `growth_blind_score` remains the headline field of the `growth` track. It is defined by the frozen
   preregistration and written in every frozen sealed receipt, so the per-track ledger, the generated
   boards and the `score_metric` column keep that field name. The score itself is unchanged.
-- `Opal-v2-growth-blind-17builtin` remains the model id written into the Opal v2 weights artifact,
-  because the receipt footprint records that artifact's raw and gzip byte counts.
 
 The scorer and split builder therefore keep writing `"track": "growth-blind"` into new receipts and
 into a rebuilt `splits.json`, so that both reproduce the frozen bytes exactly.
@@ -47,9 +45,6 @@ commit keep the names that tag actually uses, so they stay resolvable:
 
 - [v2.0.0 combined board](https://github.com/TheTinyIntelLab/opal-bench/blob/v2.0.0/tracks/combined_leaderboard.md)
   and the `v2.1.0` tree both show the track as `growth-blind`, under `tracks/growth-blind/`.
-- The historical post-hoc growth row cites
-  [89583b1](https://github.com/TheTinyIntelLab/opal-bench/blob/89583b1149e4258bdab9894bb2144e1d645e98e6/leaderboard/LEADERBOARD.md#post-hoc-frontier-round)
-  and the `archive/growth-receipts` branch. Those refs and that branch name are unchanged.
 
 Anything reading the repository at its current head uses `growth` and `growth-legacy`. A receipt or
 submission manifest that declares `growth-blind` is still accepted for the frozen series; the receipt

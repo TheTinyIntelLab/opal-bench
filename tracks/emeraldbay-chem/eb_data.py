@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Core data loader, RDKit chemical featurizer, Hill dose-response estimator, and evaluation harness for Opal v2 EmeraldBay."""
+"""Core data loader, RDKit chemical featurizer, Hill dose-response estimator, and evaluation harness for the emeraldbay-chem track."""
 import json
 import os
 from pathlib import Path

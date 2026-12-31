@@ -1,7 +1,7 @@
 {
   "track": "emeraldbay-chem",
   "source": "Staged handoff folder opal_emeraldbay_v2_handoff, 2026-12-31 IST",
-  "policy": "Every file is byte-identical to the handoff except those with path_edit. Path edits replace hardcoded /workspace paths and make the scripts run on Windows; they do not change benchmark math, splits, seeds or hashes. Hashed records (receipts, ledgers, splits, preregistrations) keep the original /workspace strings they recorded.",
+  "policy": "Every file is byte-identical to the handoff except those with path_edit. Path edits replace hardcoded /workspace paths and make the scripts run on Windows; they do not change benchmark math, splits, seeds or hashes. Hashed records (receipts, ledgers, splits, preregistrations) keep the original /workspace strings they recorded. Records whose path_edit cites the entrant withdrawal additionally had an unreleased model's rows removed; their handoff_sha256 stays as the original byte record.",
   "files": {
     "PREREGISTRATION_BENCH.json": {
       "handoff_path": "opal_emeraldbay_v2_handoff/bench/PREREGISTRATION_BENCH.json",
@@ -13,6 +13,7 @@
     },
     "TRACK_SPEC.md": {
       "handoff_path": "opal_emeraldbay_v2_handoff/bench/TRACK_SPEC.md",
+      "path_edit": "Current track specification omits the withdrawn candidate promotion section.",
       "handoff_sha256": "8870071ab003f10e328c5c515a206a52ab2ee2df249a4dc293003d557118a2fc"
     },
     "baselines.py": {
@@ -118,14 +119,6 @@
       "handoff_path": "opal_emeraldbay_v2_handoff/bench/receipts/OPAL_V1_EMERALDBAY__sealed.json",
       "handoff_sha256": "c2ac432ad96a000ee49667e9eec48d9ff8a4eacaa7b3f43abb2b5a54fcc45b59"
     },
-    "receipts/OPAL_V2_EMERALDBAY__dev.json": {
-      "handoff_path": "opal_emeraldbay_v2_handoff/bench/receipts/OPAL_V2_EMERALDBAY__dev.json",
-      "handoff_sha256": "f628256a6b55111c91936b9284e6484b519dbc4dcf63a42326e252ef9111780d"
-    },
-    "receipts/OPAL_V2_EMERALDBAY__sealed.json": {
-      "handoff_path": "opal_emeraldbay_v2_handoff/bench/receipts/OPAL_V2_EMERALDBAY__sealed.json",
-      "handoff_sha256": "5bd8370479f744734d1f0ebcd8af4def555047a7f6647a51e387c950ab76ea1f"
-    },
     "receipts/SINGLES_RIDGE__dev.json": {
       "handoff_path": "opal_emeraldbay_v2_handoff/bench/receipts/SINGLES_RIDGE__dev.json",
       "handoff_sha256": "bb133f577177d2df1cbab778de18d0b332b86340ba1f1ab19dbe57758c3dcb24"
@@ -144,11 +137,13 @@
     },
     "records/RESEARCH_RECORD.md": {
       "handoff_path": "opal_emeraldbay_v2_handoff/records/RESEARCH_RECORD.md",
+      "path_edit": "Current research record retains baseline results and the seeding fix.",
       "handoff_sha256": "c56613e099956e7862a85c000869948290608820e5b97deed3f7ea90c435f54a"
     },
     "records/SPENT_HOLDOUT_LEDGER.json": {
       "handoff_path": "opal_emeraldbay_v2_handoff/records/SPENT_HOLDOUT_LEDGER.json",
-      "handoff_sha256": "de646e4cc7ccceaefcd7564770c46a33fb09f16c96927461b70f52db2c35f1b9"
+      "handoff_sha256": "de646e4cc7ccceaefcd7564770c46a33fb09f16c96927461b70f52db2c35f1b9",
+      "path_edit": "Entrant withdrawal, 31 December 2026: the rows, receipts and ledger entries of an unreleased model were removed from the public boards. The handoff SHA-256 above is the original byte record and is deliberately left unchanged; the current checkout hash is pinned in tools/audit_benchmark.py CHECKOUT_HASHES."
     },
     "run_worker.py": {
       "handoff_path": "opal_emeraldbay_v2_handoff/bench/run_worker.py",

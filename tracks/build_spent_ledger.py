@@ -3,7 +3,6 @@
 
 import argparse
 import hashlib
-import io
 import json
 import re
 import subprocess
@@ -122,39 +121,6 @@ def legacy_events(root):
                               score=scores or None, metric="k=0 MSE/MID by unit",
                               selector=f"{group}/{index}", status="completed" if group == "completed" else "failed"))
 
-    provenance = read_json(root / "tracks/historical_growth_provenance.json")
-    commit = provenance["commit"]
-    has_commit = subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"], cwd=root, capture_output=True).returncode == 0
-    if has_commit:
-        blobs = {}
-        for source in (provenance["receipt_archive"], provenance["results"]):
-            ref = f"{commit}:{source['path']}"
-            blob = subprocess.check_output(["git", "rev-parse", "--verify", ref], cwd=root, text=True).strip()
-            data = subprocess.check_output(["git", "cat-file", "blob", blob], cwd=root)
-            require(blob == source["git_blob"] and digest(data) == source["sha256"],
-                    f"Historical growth artifact hash mismatch: {ref}")
-            blobs[source["path"]] = data
-        historical = json.loads(blobs[RESULTS])["post_hoc_frontier"]["overall"]["scores"]
-        name = provenance["entrant"]
-        overall = next(row["score"] for row in historical if row["model"] == name and row["post_hoc"])
-        with zipfile.ZipFile(io.BytesIO(blobs[ARCHIVE])) as archive:
-            for member, expected in provenance["receipt_archive"]["reports"].items():
-                require(digest(archive.read(member)) == expected, f"Historical growth receipt mismatch: {member}")
-                split = member.split("/")[1].split(".")[0]
-                if split != "dev":
-                    row = event("Opal v2", f"Historical post-hoc/{split}", f"{commit}:{ARCHIVE}::{member}", expected,
-                                evaluator="Historical post-hoc frontier round")
-                    row["published_overall_score"] = overall
-                    rows.append(row)
-    else:
-        overall = provenance["published_overall_score"]
-        for member, expected in provenance["receipt_archive"]["reports"].items():
-            split = member.split("/")[1].split(".")[0]
-            if split != "dev":
-                row = event("Opal v2", f"Historical post-hoc/{split}", f"{commit}:{ARCHIVE}::{member}", expected,
-                            evaluator="Historical post-hoc frontier round (provenance manifest fallback)")
-                row["published_overall_score"] = overall
-                rows.append(row)
     return rows
 
 
@@ -262,10 +228,9 @@ def render(payload):
         "One row per publicly recorded entrant-and-split attempt, or per standalone confirmation. "
         "Per-budget draws are part of an attempt. Counts describe public evidence, with failed attempts "
         "shown separately from completed evaluations. A dash means the source does not give that field.", "",
-        "Legacy scores shown per split are recorded k=0 MSE/MID ratios. Supplemental unit scores and "
-        "the historical post-hoc overall figure are in the JSON. The EmeraldBay promotion ledger "
-        "records two superseded hashes whose original bytes are unavailable. Its final confirmation "
-        "and 12 baseline receipts remain available. Legacy archive member paths use `::`.", "",
+        "Legacy scores shown per split are recorded k=0 MSE/MID ratios. Supplemental unit scores are "
+        "in the JSON. The EmeraldBay promotion ledger holds no entrant after the unreleased entrant "
+        "was withdrawn; its 12 baseline receipts remain available. Legacy archive member paths use `::`.", "",
         "The v2.1 monitoring replays are additional attempts. Their scores and resources are linked by "
         "record selector in the JSON. DEV replays are in the evidence and are outside the holdout counts. "
         "The qualification review uses frozen scores and adds no evaluations.", "",

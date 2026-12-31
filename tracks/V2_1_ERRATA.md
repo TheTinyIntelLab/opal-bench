@@ -5,11 +5,10 @@ The [published v2.0.0 tree](https://github.com/TheTinyIntelLab/opal-bench/tree/v
 
 ## EmeraldBay qualification
 
-ADD sums two noisy single-drug effects, so ZERO scores 208.30669452440466 despite its zero Pearson delta correlation. The revised listing floor requires a sealed score strictly above that exact ZERO value and positive Track A k = 0 Pearson delta correlation. The EmeraldBay board still lists all scores and descriptive ranks, with qualification shown separately. The v2.0.0 board listed all 13 entrants without qualification labels. The prior-floor column reconstructs the v2.0.0 prospective numeric rule using score at least ZERO, Track A k = 0 MSE ratio at most 0.900 and its upper 95% bound below 1.
+ADD sums two noisy single-drug effects, so ZERO scores 208.30669452440466 despite its zero Pearson delta correlation. The revised listing floor requires a sealed score strictly above that exact ZERO value and positive Track A k = 0 Pearson delta correlation. The EmeraldBay board still lists all scores and descriptive ranks, with qualification shown separately. The v2.0.0 board listed all 12 remaining entrants without qualification labels. The prior-floor column reconstructs the v2.0.0 prospective numeric rule using score at least ZERO, Track A k = 0 MSE ratio at most 0.900 and its upper 95% bound below 1.
 
 | Entrant | Frozen sealed score | Frozen A k=0 Pearson Δ | Prior prospective floor | v2.1 floor |
 | --- | --- | --- | --- | --- |
-| `OPAL_V2_EMERALDBAY` | 458.6372105805935 | 0.7267374426465587 | passed | qualified |
 | `CPA_STYLE` | 361.8765930943767 | 0.5984187927200822 | passed | qualified |
 | `SINGLES_RIDGE` | 251.0359545046449 | 0.4024599569193421 | passed | qualified |
 | `DEEPCE_MULTIDCP_STYLE` | 247.08152789669734 | 0.5928700436865678 | passed | qualified |
@@ -23,13 +22,12 @@ ADD sums two noisy single-drug effects, so ZERO scores 208.30669452440466 despit
 | `BLISS_EXPR` | 101.13200680809864 | 0.2592837352310086 | below floor | below_emeraldbay_floor |
 | `ADD` | 100.0 | 0.26648170717284597 | below floor | below_emeraldbay_floor |
 
-The [v2.0.0 combined ranking](https://github.com/TheTinyIntelLab/opal-bench/blob/v2.0.0/tracks/combined_leaderboard.md) admitted seven complete rows, including grandfathered baselines. The new floor applies to every complete entry. The three passing entries keep their ranks and prior qualification categories. Four previous ranks become unranked comparisons. Standalone-only rows remain incomplete for the combined board. The geometric means and their component values are unchanged.
+The [v2.0.0 combined ranking](https://github.com/TheTinyIntelLab/opal-bench/blob/v2.0.0/tracks/combined_leaderboard.md) admitted seven complete rows, including grandfathered baselines. The new floor applies to every complete entry. The passing entries keep their prior qualification categories. Four previous ranks become unranked comparisons. Standalone-only rows remain incomplete for the combined board. The geometric means and their component values are unchanged. The rank column reads the v2.0.0 rank against the current board, which no longer lists the withdrawn unreleased entrant.
 
 | Entrant | v2.0.0 status | v2.1 status | Rank old → new | Geometric mean |
 | --- | --- | --- | --- | --- |
-| Opal v2 | qualified_legacy_symmetry | qualified_legacy_symmetry | 1 → 1 | 210.49154875865835 |
-| Singles-ridge | grandfathered_baseline | grandfathered_baseline | 2 → 2 | 153.51141957962008 |
-| Opal v1 | grandfathered_baseline | grandfathered_baseline | 3 → 3 | 150.9492064185611 |
+| Singles-ridge | grandfathered_baseline | grandfathered_baseline | 2 → 1 | 153.51141957962008 |
+| Opal v1 | grandfathered_baseline | grandfathered_baseline | 3 → 2 | 150.9492064185611 |
 | MID | grandfathered_baseline | below_emeraldbay_floor | 4 → unranked | 122.21095830746971 |
 | MAX_ABS | grandfathered_baseline | below_emeraldbay_floor | 5 → unranked | 110.86074303620792 |
 | ADD | grandfathered_baseline | below_emeraldbay_floor | 6 → unranked | 109.89400416338461 |
@@ -55,9 +53,9 @@ The growth track uses uncalibrated MID as its index denominator. Norman and Emer
 
 **v2.0.0 scope.** Fit CPU covered all Track A fits, infer ms per pair covered only Track A k = 0, and serialized size came from the first fitted model before adaptation. The 600-second cap used wall time. The resource columns on the original leaderboard and the frozen section of the report retain that scope.
 
-**v2.1 replay scope.** Construction and fit include every A–D fold. Adaptation includes the per-draw clone and support fit. Inference includes scored queries across A–D and every evaluated budget. The symmetry probe and scoring overhead count toward overall process CPU, with the input setup and data hash checks outside the timed interval. The latency denominator counts every scored query, including repeated queries across draws and tracks. Footprint fields are the independent maxima over a single fitted or adapted instance, measured using the entrant's serialized inference representation. Adaptive baselines include the learned shift; the Opal v2 handoff includes its gain and shift in addition to the declared FP16 state. Peak RSS is the worker high-water mark, including setup. The worker enforces 600 seconds of process CPU and 8,192 MiB peak RSS. Windows CPU accounting can round short stages to zero.
+**v2.1 replay scope.** Construction and fit include every A–D fold. Adaptation includes the per-draw clone and support fit. Inference includes scored queries across A–D and every evaluated budget. The symmetry probe and scoring overhead count toward overall process CPU, with the input setup and data hash checks outside the timed interval. The latency denominator counts every scored query, including repeated queries across draws and tracks. Footprint fields are the independent maxima over a single fitted or adapted instance, measured using the entrant's serialized inference representation. Adaptive baselines include the learned shift. Peak RSS is the worker high-water mark, including setup. The worker enforces 600 seconds of process CPU and 8,192 MiB peak RSS. Windows CPU accounting can round short stages to zero.
 
-All 13 entrants were remeasured on DEV and sealed using the matching registered matrix, locked splits and local handoff inputs. Each split used a fresh, single-thread Windows process under a 2 GiB job memory limit. The [machine-readable replay record](v2_1_replays.json) includes exact runtime versions, input hashes, resource values, and every changed numeric scoring metric. The Opal v2 run used the local handoff constructor and single-estimate cache with the footprint hook extended to include its few-shot state. Its handoff source hash matches the frozen receipt. The 12 pre-seeding baseline receipts and two superseded confirmation receipts are missing their original bytes. The ledger retains those attempts and their known hashes, with no resource values filled in.
+All 12 remaining entrants were remeasured on DEV and sealed using the matching registered matrix, locked splits and local handoff inputs. Each split used a fresh, single-thread Windows process under a 2 GiB job memory limit. The [machine-readable replay record](v2_1_replays.json) includes exact runtime versions, input hashes, resource values, and every changed numeric scoring metric. The 12 pre-seeding baseline receipts are missing their original bytes. The ledger retains those attempts and their known hashes, with no resource values filled in.
 
 Resource comparisons below read frozen → replay where both measurements exist, with new-only fields listed directly. Timings describe different workloads on different runtimes. In particular, the raw latency differences cannot establish a speedup or regression. All replayed EmeraldBay runs were within the new caps.
 
@@ -75,7 +73,6 @@ Resource comparisons below read frozen → replay where both measurements exist,
 | MAX_ABS | 0.0 | 0.0 → 0.0 | 4.0 | 0.0625 | 0.0346 → 0.0215 | 2907 | 4.734375 | 0.222 → 4.734813 |
 | MID | 0.0 | 0.0 → 0.0 | 4.125 | 0.015625 | 0.0179 → 0.005375 | 2907 | 5.15625 | 0.186 → 5.160048 |
 | OPAL_V1_EMERALDBAY | 0.0 | 0.1282 → 2.0 | 6.84375 | 1.625 | 0.0988 → 0.558996 | 2907 | 56.5625 | 3.059 → 59.058305 |
-| OPAL_V2_EMERALDBAY | 0.0 | 0.2672 → 5.234375 | 4.046875 | 0.5625 | 0.118 → 0.193498 | 2907 | 11.25 | 4.854 → 11.541243 |
 | SINGLES_RIDGE | 0.0 | 0.0504 → 0.515625 | 4.109375 | 0.078125 | 0.0114 → 0.026875 | 2907 | 5.46875 | 1.148 → 5.457745 |
 | ZERO | 0.0 | 0.0 → 0.0 | 3.84375 | 0.0 | 0.0004 → 0.0 | 2907 | 4.65625 | 0.172 → 4.657243 |
 
@@ -93,7 +90,6 @@ Resource comparisons below read frozen → replay where both measurements exist,
 | MAX_ABS | 0 → 0 | 0 → 0 | 0 → 0 | 304.77 → 350.02 | 0.0 → 0.0 |
 | MID | 0 → 0 | 0 → 0 | 0 → 0 | 294.18 → 350.08 | 0.0 → 0.0 |
 | OPAL_V1_EMERALDBAY | 1864704 → 1864704 | 7458816 → 7458816 | 6918128 → 6939626 | 336.82 → 403.17 | 0.0 → 0.0 |
-| OPAL_V2_EMERALDBAY | 70140 → 71165 | 140280 → 148480 | 128214 → 136633 | 459.46 → 406.07 | 1.1102230246251565e-16 → 2.220446049250313e-16 |
 | SINGLES_RIDGE | 3072 → 4096 | 12288 → 20480 | 11478 → 19586 | 305.57 → 350.25 | 0.0 → 0.0 |
 | ZERO | 0 → 0 | 0 → 0 | 0 → 0 | 298.53 → 349.31 | 0.0 → 0.0 |
 
@@ -111,7 +107,6 @@ Resource comparisons below read frozen → replay where both measurements exist,
 | MAX_ABS | 0.0 | 0.0 → 0.0 | 17.0 | 0.15625 | 0.0338 → 0.01776 | 8798 | 20.21875 | 1.102 → 20.776456 |
 | MID | 0.0 | 0.0 → 0.0 | 15.390625 | 0.078125 | 0.0169 → 0.00888 | 8798 | 18.5625 | 0.735 → 18.782563 |
 | OPAL_V1_EMERALDBAY | 0.0 | 0.4113 → 9.4375 | 21.859375 | 4.03125 | 0.1038 → 0.458201 | 8798 | 167.640625 | 9.09 → 171.992873 |
-| OPAL_V2_EMERALDBAY | 0.0 | 1.2606 → 31.140625 | 17.953125 | 1.5625 | 0.1222 → 0.177597 | 8798 | 56.53125 | 22.935 → 58.094641 |
 | SINGLES_RIDGE | 0.0 | 0.2336 → 6.078125 | 16.5625 | 0.71875 | 0.015 → 0.081695 | 8798 | 26.8125 | 5.052 → 27.4103 |
 | ZERO | 0.0 | 0.0 → 0.0 | 16.09375 | 0.03125 | 0.0005 → 0.003552 | 8798 | 19.1875 | 0.811 → 19.401404 |
 
@@ -129,7 +124,6 @@ Resource comparisons below read frozen → replay where both measurements exist,
 | MAX_ABS | 0 → 0 | 0 → 0 | 0 → 0 | 452.09 → 499.18 | 0.0 → 0.0 |
 | MID | 0 → 0 | 0 → 0 | 0 → 0 | 452.14 → 498.22 | 0.0 → 0.0 |
 | OPAL_V1_EMERALDBAY | 1560576 → 1560576 | 6242304 → 6242304 | 5789380 → 5806992 | 472.39 → 525.77 | 0.0 → 0.0 |
-| OPAL_V2_EMERALDBAY | 70140 → 71165 | 140280 → 148480 | 128317 → 136695 | 459.46 → 503.37 | 1.1102230246251565e-16 → 1.1102230246251565e-16 |
 | SINGLES_RIDGE | 3072 → 4096 | 12288 → 20480 | 11515 → 19607 | 455.82 → 499.71 | 0.0 → 0.0 |
 | ZERO | 0 → 0 | 0 → 0 | 0 → 0 | 436.29 → 498.01 | 0.0 → 0.0 |
 
@@ -145,7 +139,6 @@ The following EmeraldBay replays differed in headline score, prediction bytes, o
 | `DEEPCE_MULTIDCP_STYLE` | sealed | 247.08152789669734 | 247.10747092835527 | 0/7 |
 | `LOEWE_EXPR` | sealed | 232.98453467265867 | 232.98453467265858 | 0/7 |
 | `OPAL_V1_EMERALDBAY` | sealed | 231.13824577837173 | 231.14987151176248 | 0/7 |
-| `OPAL_V2_EMERALDBAY` | sealed | 458.6372105805935 | 458.6372105805932 | 0/7 |
 | `SINGLES_RIDGE` | sealed | 251.0359545046449 | 251.03595450464488 | 0/7 |
 | `CHEMCPA_STYLE` | dev | 218.91033892999025 | 218.91033985337967 | 0/7 |
 | `COMBOSC_STYLE` | dev | 213.68113360387508 | 213.68113360387503 | 0/7 |
@@ -153,7 +146,6 @@ The following EmeraldBay replays differed in headline score, prediction bytes, o
 | `DEEPCE_MULTIDCP_STYLE` | dev | 220.86210158392782 | 221.14315660860663 | 0/7 |
 | `LOEWE_EXPR` | dev | 241.526576893072 | 241.52657689307202 | 0/7 |
 | `OPAL_V1_EMERALDBAY` | dev | 207.02883663506873 | 207.0391169160996 | 0/7 |
-| `OPAL_V2_EMERALDBAY` | dev | 430.6277942445805 | 430.6277942445806 | 0/7 |
 | `SINGLES_RIDGE` | dev | 243.4822902399112 | 243.48229023991126 | 0/7 |
 
 ## Numerical drift findings
@@ -173,7 +165,7 @@ Follow-up runs compared fits across BLAS kernels and platforms to explain the re
 
 **The DeepCE frozen-versus-replay gap is unexplained.** The receipts never stored the fitted bases or the numerical environment. No tested environment reproduced the frozen DeepCE scores or matched their prediction hashes. The sign mechanism explains the difference between the Linux and Windows replays. It is not proven to be the cause of the historical gap between the frozen scores and the replays.
 
-**Small drift.** The remaining replay differences are ordinary numerical variation. ChemCPA's chemical SVD precision and Opal v2's float32 similarity reduction account for the larger differences in that group: ChemCPA differed by 1.25e-6 on sealed and 9.23e-7 on DEV, and Opal v2 by at most 2.84e-13. The `COMBOSC_STYLE`, `CPA_STYLE`, `LOEWE_EXPR` and `SINGLES_RIDGE` headline differences were 8.6e-14 or less.
+**Small drift.** The remaining replay differences are ordinary numerical variation. ChemCPA's chemical SVD precision accounts for the larger difference in that group: ChemCPA differed by 1.25e-6 on sealed and 9.23e-7 on DEV. The `COMBOSC_STYLE`, `CPA_STYLE`, `LOEWE_EXPR` and `SINGLES_RIDGE` headline differences were 8.6e-14 or less.
 
 ### Prevention in v2.1
 
@@ -193,7 +185,3 @@ The following fixes would remove these sources of drift. They change scores, so 
 ## External-asset provenance
 
 The validator and benchmark audit report mechanical status and external-asset provenance separately. A declaration with no external assets reports `not_applicable`. Any declared assets report `pending_review` after mechanical success, regardless of format. Maintainers record a separate `cleared` or `rejected` decision against the exact reviewed manifest and asset hashes before an external-asset entry can qualify. See the [submission contract](../SUBMISSIONS.md#scorer-isolation-and-provenance-clearance).
-
-## Historical growth reference
-
-The public `archive/growth-receipts` branch pins `89583b1149e4258bdab9894bb2144e1d645e98e6`. CI fetches that named ref and verifies the commit. The combined board and spent-holdout ledger verify the archived result and receipt blobs against their registered object IDs and SHA-256 digests.

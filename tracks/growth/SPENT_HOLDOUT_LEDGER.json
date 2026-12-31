@@ -1,13 +1,5 @@
 [
   {
-    "name": "OPAL_V2_GROWTH",
-    "timestamp_ist": "2026-12-31T13:09:53+05:30",
-    "growth_blind_score": 146.75159330958465,
-    "zeroshot_k0_ratio": 0.9986802215508528,
-    "receipt_file": "receipts/OPAL_V2_GROWTH_sealed.json",
-    "receipt_sha256": "093d052735b26969bc7716ba2a12ae5ca719b10e90541eb44ef7f3c95f33466f"
-  },
-  {
     "name": "OPAL_V1_GROWTH",
     "timestamp_ist": "2026-12-31T13:10:05+05:30",
     "growth_blind_score": 127.80295906874801,

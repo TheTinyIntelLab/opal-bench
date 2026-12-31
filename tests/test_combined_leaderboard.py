@@ -56,8 +56,8 @@ def test_growth_prereg_disjointness_and_receipts(tmp_path):
     )
     board = read_json(GROWTH / "leaderboard.json")
     ledger = {e["name"]: e for e in read_json(GROWTH / "SPENT_HOLDOUT_LEDGER.json")}
-    assert len(board["sealed"]) == 10
-    assert board["sealed"][0]["name"] == "OPAL_V2_GROWTH"
+    assert len(board["sealed"]) == 9
+    assert "OPAL_V1_GROWTH" in {row["name"] for row in board["sealed"]}
     for row in board["sealed"]:
         rec_path = GROWTH / "receipts" / f"{row['name']}_sealed.json"
         assert sha256(rec_path) == ledger[row["name"]]["receipt_sha256"]
@@ -72,7 +72,6 @@ def test_eligible_combined_scores_recompute_from_track_leaderboards():
     norman_scores = {row["name"]: row["holdout_fewshot"]["norman_score"] for row in norman}
     emeraldbay_scores = {row["entrant"]: row["sealed_score"] for row in emeraldbay}
     expected_ids = {
-        "Opal v2": ("OPAL_V2_GROWTH", "OPAL_V2_NORMAN", "OPAL_V2_EMERALDBAY"),
         "Singles-ridge": ("SINGLES_RIDGE", "SINGLES_RIDGE", "SINGLES_RIDGE"),
         "Opal v1": ("OPAL_V1_GROWTH", "OPAL_V1_KERNEL", "OPAL_V1_EMERALDBAY"),
         "MID": ("MID", "MID", "MID"),
@@ -80,7 +79,7 @@ def test_eligible_combined_scores_recompute_from_track_leaderboards():
         "ADD": ("ADD", "ADD", "ADD"),
         "ZERO": ("ZERO", "ZERO", "ZERO"),
     }
-    assert {row["model"] for row in board["eligible"]} == {"Opal v2", "Opal v1", "Singles-ridge"}
+    assert {row["model"] for row in board["eligible"]} == {"Opal v1", "Singles-ridge"}
     assert {row["model"] for row in board["unqualified"]} == {"MID", "MAX_ABS", "ADD", "ZERO"}
     for row in board["unqualified"]:
         growth_id, norman_id, emeraldbay_id = expected_ids[row["model"]]
@@ -90,7 +89,7 @@ def test_eligible_combined_scores_recompute_from_track_leaderboards():
         assert row["comparison_score"] == (g * n * e) ** (1 / 3)
         assert row["combined_score"] is None and row["rank"] is None
         assert row["qualification_status"] == "below_emeraldbay_floor"
-    assert board["eligible"][0]["model"] == "Opal v2"
+    assert board["eligible"][0]["model"] == "Singles-ridge"
     for rank, row in enumerate(board["eligible"], start=1):
         growth_id, norman_id, emeraldbay_id = expected_ids[row["model"]]
         assert tuple(row["entrant_ids"].values()) == expected_ids[row["model"]]
@@ -100,20 +99,7 @@ def test_eligible_combined_scores_recompute_from_track_leaderboards():
         assert row["rank"] == rank
         assert row["growth_protocol"] == "sealed_blind"
     assert board["eligible"] == sorted(board["eligible"], key=lambda row: (-row["combined_score"], row["model"]))
-
-    [historical] = board["historical"]
-    provenance = read_json(TRACKS / "historical_growth_provenance.json")
-    results = json.loads(subprocess.check_output(
-        ["git", "show", f"{provenance['commit']}:{provenance['results']['path']}"], cwd=ROOT
-    ))
-    g = next(row["score"] for row in results["post_hoc_frontier"]["overall"]["scores"] if row["model"] == "Opal-v2")
-    n, e = norman_scores["OPAL_V2_NORMAN"], emeraldbay_scores["OPAL_V2_EMERALDBAY"]
-    assert historical["model"] == "Opal v2 (historical post-hoc growth)"
-    assert tuple(historical["track_scores"].values()) == (g, n, e)
-    assert historical["historical_combined_score"] == (g * n * e) ** (1 / 3)
-    assert historical["growth_protocol"] == "historical_post_hoc"
-    assert historical["combined_score"] is None
-    assert historical["rank"] is None
+    assert "historical" not in board
 
 
 @pytest.mark.parametrize(("norman_score", "score_all", "expected"), [
@@ -156,7 +142,6 @@ def test_ineligible_models_render_a_dash():
         assert model["combined_score"] is None
         assert model["rank"] is None
         assert rows[model["model"]][5] == "—"
-    assert rows["Opal v2 (historical post-hoc growth)"][5] == "—"
 
 
 def test_combined_outputs_are_current(tmp_path):
@@ -176,7 +161,6 @@ def test_superseded_emeraldbay_number_is_absent():
     paths = [
         *TRACKS.glob("COMBINED_SCORE_SPEC*"),
         *TRACKS.glob("*combined_leaderboard*"),
-        TRACKS / "historical_growth_provenance.json",
         TRACKS / "README.md",
         ROOT / "README.md",
         ROOT / "SHA256SUMS.txt",

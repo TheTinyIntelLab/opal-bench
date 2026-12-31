@@ -1,7 +1,7 @@
 {
   "track": "norman-expression",
   "source": "Staged handoff folder opal_norman_v2_handoff, 2026-12-31 IST",
-  "policy": "Every file is byte-identical to the handoff except those with path_edit. Path edits replace hardcoded /workspace paths and make the scripts run on Windows; they do not change benchmark math, splits, seeds or hashes. Hashed records (receipts, ledgers, splits, preregistrations) keep the original /workspace strings they recorded.",
+  "policy": "Every file is byte-identical to the handoff except those with path_edit. Path edits replace hardcoded /workspace paths and make the scripts run on Windows; they do not change benchmark math, splits, seeds or hashes. Hashed records (receipts, ledgers, splits, preregistrations) keep the original /workspace strings they recorded. Records whose path_edit cites the entrant withdrawal additionally had an unreleased model's rows removed; their handoff_sha256 stays as the original byte record.",
   "files": {
     "DATA_LICENSES.md": {
       "handoff_path": "opal_norman_v2_handoff/bench/DATA_LICENSES.md",
@@ -17,7 +17,8 @@
     },
     "SPENT_HOLDOUT_LEDGER.json": {
       "handoff_path": "opal_norman_v2_handoff/bench/SPENT_HOLDOUT_LEDGER.json",
-      "handoff_sha256": "2f85b97baa423a60e5e353a96ebc1b339ee71406b3aa82aa784f13fd624a12c3"
+      "handoff_sha256": "2f85b97baa423a60e5e353a96ebc1b339ee71406b3aa82aa784f13fd624a12c3",
+      "path_edit": "Entrant withdrawal, 31 December 2026: the rows, receipts and ledger entries of an unreleased model were removed from the public boards. The handoff SHA-256 above is the original byte record and is deliberately left unchanged; the current checkout hash is pinned in tools/audit_benchmark.py CHECKOUT_HASHES."
     },
     "audit_v1_frozen.py": {
       "handoff_path": "opal_norman_v2_handoff/bench/audit_v1_frozen.py",
@@ -36,11 +37,13 @@
     },
     "leaderboard.json": {
       "handoff_path": "opal_norman_v2_handoff/bench/leaderboard.json",
-      "handoff_sha256": "daa4a3c8bc34e0cc4fcb4c2ec0a673c87f3e3e53da3e6f2a89c04f9de5bfce22"
+      "handoff_sha256": "daa4a3c8bc34e0cc4fcb4c2ec0a673c87f3e3e53da3e6f2a89c04f9de5bfce22",
+      "path_edit": "Entrant withdrawal, 31 December 2026: the rows, receipts and ledger entries of an unreleased model were removed from the public boards. The handoff SHA-256 above is the original byte record and is deliberately left unchanged; the current checkout hash is pinned in tools/audit_benchmark.py CHECKOUT_HASHES."
     },
     "leaderboard.md": {
       "handoff_path": "opal_norman_v2_handoff/bench/leaderboard.md",
-      "handoff_sha256": "09cf5b4b23a33f6dc6906dbe02ec98995942f8b23143bd182619e10446343998"
+      "handoff_sha256": "09cf5b4b23a33f6dc6906dbe02ec98995942f8b23143bd182619e10446343998",
+      "path_edit": "Entrant withdrawal, 31 December 2026: the rows, receipts and ledger entries of an unreleased model were removed from the public boards. The handoff SHA-256 above is the original byte record and is deliberately left unchanged; the current checkout hash is pinned in tools/audit_benchmark.py CHECKOUT_HASHES."
     },
     "receipts/ADD_dev.json": {
       "handoff_path": "opal_norman_v2_handoff/bench/receipts/ADD_dev.json",
@@ -89,14 +92,6 @@
     "receipts/OPAL_V1_KERNEL_holdout.json": {
       "handoff_path": "opal_norman_v2_handoff/bench/receipts/OPAL_V1_KERNEL_holdout.json",
       "handoff_sha256": "dbb8a21295f3710a1065f8dd03c1f18997190d140a797c8086ee60c4d71dd527"
-    },
-    "receipts/OPAL_V2_NORMAN_dev.json": {
-      "handoff_path": "opal_norman_v2_handoff/bench/receipts/OPAL_V2_NORMAN_dev.json",
-      "handoff_sha256": "bade46c34bfa00154545ce1b8fbd216965cf0e42b79cc7b0fc54869462eb8269"
-    },
-    "receipts/OPAL_V2_NORMAN_holdout.json": {
-      "handoff_path": "opal_norman_v2_handoff/bench/receipts/OPAL_V2_NORMAN_holdout.json",
-      "handoff_sha256": "a7629c4c54b85e0bf45cce887e97decaee0902c91e5e71d9ee67d74dee4cea5e"
     },
     "receipts/PCA_LINEAR_RIDGE_dev.json": {
       "handoff_path": "opal_norman_v2_handoff/bench/receipts/PCA_LINEAR_RIDGE_dev.json",

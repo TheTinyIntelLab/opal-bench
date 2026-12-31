@@ -333,7 +333,7 @@ def _worker_main(spec: str, mode: str, name: str, run_loco: bool):
 
 def run_isolated(spec: str, mode: str, name: str, run_loco: bool = True, save_receipt: bool = True) -> dict:
     env = child_environment()
-    # Entrant modules outside this directory (for example opal_v2_norman) come from the caller's PYTHONPATH.
+    # Entrant modules outside this directory come from the caller's PYTHONPATH.
     env["PYTHONPATH"] = os.pathsep.join(p for p in (str(BENCH_DIR), env.get("PYTHONPATH", "")) if p)
 
     cmd = [

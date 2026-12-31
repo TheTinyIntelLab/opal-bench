@@ -19,25 +19,27 @@ from tracks.governance import (
 )
 
 # The handoff records original hashes. Pin the corresponding checkout files, including the v2.1 scorer amendments
-# and the thread pin and numerical-environment record, which leave the scoring mathematics unchanged.
+# and the thread pin and numerical-environment record, which leave the scoring mathematics unchanged, and the
+# boards and ledgers from which an unreleased model's rows were withdrawn.
 CHECKOUT_HASHES = {
+    "emeraldbay-chem/TRACK_SPEC.md": "6525632802b82748f62af277a262ca7ddd30ed9d0d1d87d33851b2f127156bfe",
     "emeraldbay-chem/baselines.py": "119dd7144bcc0ada885f2286b91850ddd16f13968f6eee7ee5a79895a78c3858",
-    "emeraldbay-chem/eb_data.py": "72a0e47312b1107ce7c4f69a0e36d59cdeb9012ac7e576a3fd43826778ee6f91",
+    "emeraldbay-chem/eb_data.py": "8f5ff2c48cc9aafffa3af83f5a130fc70e229a965487c87a67b023e91da6a3fc",
     "emeraldbay-chem/harness.py": "25dc914d9dfe532704148d2c626096d7ed0598b0aa199730bb1c60f9f89407eb",
+    "emeraldbay-chem/records/RESEARCH_RECORD.md": "9c340a09cd3f6412a025b5b34faa5ee70ddf1916b30cc23d2e44b261cba2adbc",
+    "emeraldbay-chem/records/SPENT_HOLDOUT_LEDGER.json": "2e0e37005e4f73bd9c6ac1223e7c37bf11319f8e853feb28def47e2eadb4e304",
     "emeraldbay-chem/run_worker.py": "9df29a1387e8931e7daf561fb78df04c3c95d5c8b47f9ef1dcb0d470fb1a6df1",
+    "norman-expression/SPENT_HOLDOUT_LEDGER.json": "2536f295dc486c3e86b4d5b5f7d5b8dae1d15024bbe2982d345ba90ce72fa1d6",
     "norman-expression/audit_v1_frozen.py": "11d3627b4821d70c1dbc74f90c1f57395d78e17423295fe336a4f6a3663918fc",
     "norman-expression/baselines.py": "417635ac88555718c76436aa2c77229a69c6af749ab3d6276b1bf68168d4b6c4",
     "norman-expression/build_splits.py": "41616c5da001073b11e63cd8c4a407b88d4ac83b7218673db5fbb4e665c44bc5",
+    "norman-expression/leaderboard.json": "bf055cef49c413432c1d6fd73d03931c2d88a7845b3591765c19af0a5c73afe5",
+    "norman-expression/leaderboard.md": "4355242c31e11f1df3c8c7fce717fb8040d8db578b45ca1719dc0247b4832eb2",
     "norman-expression/run_baselines.py": "9f338eff19d1ec04f0f07caa263979e1194ce7d795478469d66329a42aeb8fb8",
-    "norman-expression/scorer.py": "691425840f33652d2f9fb3753051cea1b3ab5a17e6840a164a078519205a1c52",
+    "norman-expression/scorer.py": "6e0937038043e147b1b278e976d900da359aa5e4dfc5fe16ed1752ba42fe3261",
 }
 # The v2.1 EmeraldBay replays ran this harness, before the numerical-environment record was added.
 REPLAY_SCORER_SHA256 = "58f5bb0359b68728616ecce96d8e1da1d52db8172048019bc214485898d8fef9"
-# Both ledger entries point to the overwritten filename. See the frozen research record.
-SUPERSEDED_EMERALDBAY = {
-    "2026-12-31T09:59:58+05:30": "61c78f255fccbff5024e16a61101c87c2ce1e9ef64239e50e1b5e6646a803217",
-    "2026-12-31T10:12:46+05:30": "2199f1a5aedd5ed88121c5a8cdb7c78a6aed859c607453a90c32f44e5f08b475",
-}
 CHEM_LEDGER = "records/SPENT_HOLDOUT_LEDGER.json"
 
 
@@ -74,7 +76,7 @@ def audit_locks(root):
     digest, name = (chem / "PREREGISTRATION_BENCH.sha256").read_text(encoding="ascii").split()
     require(name == PREREG["emeraldbay-chem"], "Unexpected EmeraldBay preregistration lock target")
     verify_hash(chem / name, digest)
-    for track, expected_count in (("norman-expression", 36), ("emeraldbay-chem", 37)):
+    for track, expected_count in (("norman-expression", 34), ("emeraldbay-chem", 35)):
         directory = tracks / track
         files = read_json(directory / "PROVENANCE.json")["files"]
         require(len(files) == expected_count, f"Incomplete handoff manifest: {track}")
@@ -209,9 +211,6 @@ def audit_receipts(root):
             require(recorded.endswith(f"receipts/{name}") and name in by_name,
                     f"Missing sealed ledger receipt: {recorded}")
             expected = row["receipt_sha256"]
-            if (chem and name == "OPAL_V2_EMERALDBAY__sealed.json" and
-                    SUPERSEDED_EMERALDBAY.get(row["timestamp_ist"]) == expected):
-                continue
             verify_hash(by_name[name], expected)
             rec = read_json(by_name[name])
             score_field = {"growth": "growth_blind_score", "norman-expression": "norman_score",
@@ -222,8 +221,9 @@ def audit_receipts(root):
                     f"Sealed ledger identity, uniqueness or score mismatch: {recorded}")
             verified.add(name)
         if chem:
-            require(verified == {"OPAL_V2_EMERALDBAY__sealed.json"},
-                    "EmeraldBay confirmation ledger is missing its verified final run")
+            # The EmeraldBay promotion ledger holds no entrant: its only candidate was an
+            # unreleased model that has been withdrawn. Its 12 baseline receipts stand alone.
+            require(verified == set(), "EmeraldBay confirmation ledger lists an unexpected run")
         else:
             require(verified == by_name.keys(), f"Sealed ledger coverage mismatch: {track}")
         for path in sorted((directory / "receipts").glob("*.json")):

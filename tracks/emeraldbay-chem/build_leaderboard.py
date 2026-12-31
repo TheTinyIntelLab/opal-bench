@@ -30,7 +30,7 @@ The resource columns below are frozen v2.0.0 measurements. Fit covers Track A, i
 
 `EmeraldBay-Chem Score = 100 / geom_mean(Track A MSE / ADD at k = 0, 2, 5, 10)` on the 12 sealed cell lines (1,024 vehicle-selected genes). Higher is better and `ADD` = 100.00.
 
-**ADD is a weak anchor on this track.** Adding two single-drug effects also adds their vehicle noise, so the predict-nothing `ZERO` baseline scores {zero:.2f}. Read every score against `ZERO` ({zero:.2f}) and the strongest frontier baseline `CPA_STYLE` ({cpa:.2f}), not against `ADD` alone. Opal v2 EmeraldBay scores {opal:.2f}.
+**ADD is a weak anchor on this track.** Adding two single-drug effects also adds their vehicle noise, so the predict-nothing `ZERO` baseline scores {zero:.2f}. Read every score against `ZERO` ({zero:.2f}) and the strongest frontier baseline `CPA_STYLE` ({cpa:.2f}), not against `ADD` alone.
 
 Track A k = 20 and 50 are N/A: each cell line has only 15–17 exact-dose matched pairs. Tracks B (unseen combination), C (unseen drug) and D (unseen dose) are scored at k = 0 on the sealed cell lines. Ratios are MSE / ADD (lower is better). The k = 0 interval is a 1,000-draw cell-line block bootstrap.
 
@@ -100,10 +100,9 @@ def render(rows: list[dict]) -> tuple[str, str]:
     text = HEADER.format(
         zero=by_name["ZERO"]["sealed_score"],
         cpa=by_name["CPA_STYLE"]["sealed_score"],
-        opal=by_name["OPAL_V2_EMERALDBAY"]["sealed_score"],
     ) + COLUMNS
     for r in rows:
-        name = f"**{r['entrant']}**" if r["entrant"] == "OPAL_V2_EMERALDBAY" else r["entrant"]
+        name = r["entrant"]
         lo, hi = r["track_A_k0_ci95"]
         ta = r["track_A_ratio"]
         text += (

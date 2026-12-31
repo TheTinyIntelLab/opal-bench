@@ -123,8 +123,9 @@ def test_schemas_and_receipt_backed_summary():
             else:
                 field = "growth_blind_score" if track == "growth" else "emeraldbay_chem_score"
                 assert row["score"] == receipt[field]
-    row = next(r for r in summary["tracks"]["growth"]["sealed"] if r["entrant"] == "OPAL_V2_GROWTH")
-    assert row["footprint"]["symmetry_max_abs_diff"] == pytest.approx(0.023556121962767573)
+    symmetry = {r["entrant"]: r["footprint"]["symmetry_max_abs_diff"]
+                for r in summary["tracks"]["growth"]["sealed"]}
+    assert symmetry and set(symmetry.values()) == {0.0}
     row = summary["tracks"]["emeraldbay-chem"]["sealed"][0]
     limits = row["track_a"]["k=0"]
     lo, hi = limits["ratio_ci95"]
@@ -389,10 +390,10 @@ def test_spent_ledger_exposes_missing_receipts():
     chem = ledger["emeraldbay-chem"]["evaluations"]
     assert ledger["emeraldbay-chem"]["status"] == "retired-threshold-reached"
     missing = [r for r in chem if r["status"] == "superseded-receipt-unavailable"]
-    assert len(missing) == 14 and all(r["receipt_path"] is None for r in missing)
-    assert sum(1 for r in missing if r["receipt_sha256"] is not None) == 2
-    assert len(chem) == 40
-    assert sum(row["phase"] == "v2.1 monitoring replay" for row in chem) == 13
+    assert len(missing) == 12 and all(r["receipt_path"] is None for r in missing)
+    assert not any(r["receipt_sha256"] is not None for r in missing)
+    assert len(chem) == 36
+    assert sum(row["phase"] == "v2.1 monitoring replay" for row in chem) == 12
 
 
 @pytest.mark.parametrize("script", ["build_spent_ledger.py", "build_benchmark_report.py"])

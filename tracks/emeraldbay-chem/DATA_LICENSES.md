@@ -40,6 +40,5 @@ Opal-Bench follows the stricter of the two. Whichever statement governs, this tr
 | Cellosaurus cell-line identifiers (for example `CVCL_0320` = HT-29) | SIB Swiss Institute of Bioinformatics | CC BY 4.0 | Identifiers only |
 | RDKit (drug fingerprints and descriptors in `eb_data.py`) | PyPI | BSD-3-Clause | No (dependency) |
 | Opal v1 `opal-emeraldbay` checkpoint | `TheTinyIntelLab/opal-emeraldbay` v1.0.0 | CC BY 4.0 (data-derived weights); GPL-3.0-only (code) | No. Scored as the `OPAL_V1_EMERALDBAY` baseline |
-| Opal v2 EmeraldBay code and weights | The Tiny Intelligence Lab | GPL-3.0-only | No. Only its receipts are here |
 
 This track uses no data from the restricted-licence growth labs.

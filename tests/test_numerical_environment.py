@@ -203,7 +203,7 @@ def test_frozen_track_receipts_have_no_record_and_stay_valid():
     schema = read_json(ROOT / "schemas/receipt.schema.json")
     Draft202012Validator.check_schema(schema)
     receipts = sorted(TRACKS.glob("*/receipts/*.json"))
-    assert len(receipts) == 10 + 24 + 26
+    assert len(receipts) == 9 + 22 + 24
     assert not any("numerical_environment" in read_json(path) for path in receipts)
 
 

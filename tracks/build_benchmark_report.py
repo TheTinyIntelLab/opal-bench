@@ -104,8 +104,7 @@ def render(payload):
         lines.extend([f"## {track}", "", block["meaningful_difference"], ""])
         if track == "growth":
             lines.extend([
-                "The growth track uses Python `tracemalloc` and reports peak traced MiB in its own column. "
-                "`OPAL_V2_GROWTH` recorded a pair-order discrepancy of 0.0236.",
+                "The growth track uses Python `tracemalloc` and reports peak traced MiB in its own column.",
                 "",
             ])
         elif track == "norman-expression":

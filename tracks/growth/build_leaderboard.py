@@ -73,7 +73,7 @@ def build_board() -> tuple[dict, str]:
     lines = [
         "# growth sealed holdout leaderboard",
         "",
-        "Architecture-exposed, gene-disjoint sealed refit holdout for the Opal-Bench growth track, named `growth-blind` through v2.1.0 (0 lab overlap, 0 gene overlap, 0 pair-key overlap, 0 spent/restricted lab overlap). The four held-out screens belonged to the historical clean16 pool used during architecture design, so the fitted weights are blind but the architecture choice was not. All 10 entrants are refitted from scratch on the 96,978-pair gene-purged training set (12 open-licence screens) and scored once on the 184,951-pair sealed holdout (" + ", ".join(f"{bt}{l}{bt}" for l in splits["held_labs"]) + "; 2,135 held-out genes).",
+        "Architecture-exposed, gene-disjoint sealed refit holdout for the Opal-Bench growth track, named `growth-blind` through v2.1.0 (0 lab overlap, 0 gene overlap, 0 pair-key overlap, 0 spent/restricted lab overlap). The four held-out screens belonged to the historical clean16 pool used during architecture design, so the fitted weights are blind but the architecture choice was not. All 9 entrants are refitted from scratch on the 96,978-pair gene-purged training set (12 open-licence screens) and scored once on the 184,951-pair sealed holdout (" + ", ".join(f"{bt}{l}{bt}" for l in splits["held_labs"]) + "; 2,135 held-out genes).",
         "",
         f"{bt}Growth Score = 100 / geometric_mean(MSE / MSE_MID_uncalibrated at k = 5, 10, 20, 50){bt} (equal weight per screen, 20 SHA-256-seeded draws per budget). Higher is better; uncalibrated {bt}MID{bt} = 100.00. {bt}k = 0{bt} is reported separately as a zero-shot safety check.",
         "",
@@ -115,10 +115,7 @@ def build_board() -> tuple[dict, str]:
         "",
         "## Honest provenance notes",
         "",
-        f"- {bt}OPAL_V2_GROWTH{bt} scores **146.752** on this blind 3-way disjoint holdout, **-10.694 points** below the historical post-hoc growth figure ({bt}157.446{bt}, commit {bt}89583b1{bt}), while ranking **#1 of 10** (+10.71 over calibrated {bt}MID{bt}, +14.04 over calibrated {bt}ADD{bt}, +18.95 over {bt}OPAL_V1_GROWTH{bt}, +19.16 over {bt}SINGLES_RIDGE{bt}) and preserving {bt}k = 0{bt} safety ({bt}0.9987{bt}).",
-        f"- {bt}OPAL_V2_GROWTH{bt} is trained from scratch here using only its **17 bundled open-licence built-in features** (DepMap 24Q4 + STRING v12 / Ensembl Compara bundled priors + target {bt}lo{bt}/{bt}hi{bt}; 67 optional external features zero-filled) for 100% self-contained reproducibility.",
-        f"- The 4 held-out screens were part of the historical {bt}clean16{bt} pool during Opal v2's architecture design, so while every weight, tree, and prior is 100% blind and 3-way disjoint, the architecture family {bt}C8_HYB15_CANON10_B5X8_SAFEK0_CLEAN16{bt} was fixed prior to this split.",
-        f"- On {bt}TANG22{bt}, {bt}OPAL_V2_GROWTH{bt} slightly trails uncalibrated {bt}MID{bt} at {bt}k = 0{bt} ({bt}1.0176{bt}) and {bt}k = 5{bt} ({bt}1.0364{bt}) before beating it at {bt}k = 10, 20, 50{bt}.",
+        f"- The 4 held-out screens were part of the historical {bt}clean16{bt} pool used during architecture design, so while every weight, tree, and prior is 100% blind and 3-way disjoint, the architecture family was fixed prior to this split.",
         f"- Regenerate and verify with {bt}python tracks/growth/build_leaderboard.py --check{bt}.",
         "",
     ])

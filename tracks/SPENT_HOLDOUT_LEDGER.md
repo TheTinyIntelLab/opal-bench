@@ -3,7 +3,7 @@
 
 One row per publicly recorded entrant-and-split attempt, or per standalone confirmation. Per-budget draws are part of an attempt. Counts describe public evidence, with failed attempts shown separately from completed evaluations. A dash means the source does not give that field.
 
-Legacy scores shown per split are recorded k=0 MSE/MID ratios. Supplemental unit scores and the historical post-hoc overall figure are in the JSON. The EmeraldBay promotion ledger records two superseded hashes whose original bytes are unavailable. Its final confirmation and 12 baseline receipts remain available. Legacy archive member paths use `::`.
+Legacy scores shown per split are recorded k=0 MSE/MID ratios. Supplemental unit scores are in the JSON. The EmeraldBay promotion ledger holds no entrant after the unreleased entrant was withdrawn; its 12 baseline receipts remain available. Legacy archive member paths use `::`.
 
 The v2.1 monitoring replays are additional attempts. Their scores and resources are linked by record selector in the JSON. DEV replays are in the evidence and are outside the holdout counts. The qualification review uses frozen scores and adds no evaluations.
 
@@ -13,11 +13,10 @@ The v2.1 monitoring replays are additional attempts. Their scores and resources 
 
 ## growth
 
-Status **monitoring**. 11 completed evaluations from 11 recorded attempts.
+Status **monitoring**. 10 completed evaluations from 10 recorded attempts.
 
 | Entrant | Phase | Attempt status | Timestamp (IST) | Evaluator or attribution | Score or ratio | Receipt | SHA-256 |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| OPAL_V2_GROWTH | sealed | completed | 2026-12-31T13:09:53+05:30 | growth frozen benchmark handoff | 146.752 | `tracks/growth/receipts/OPAL_V2_GROWTH_sealed.json` | `093d052735b26969bc7716ba2a12ae5ca719b10e90541eb44ef7f3c95f33466f` |
 | OPAL_V1_GROWTH | sealed | completed | 2026-12-31T13:10:05+05:30 | growth frozen benchmark handoff | 127.803 | `tracks/growth/receipts/OPAL_V1_GROWTH_sealed.json` | `4271d3d9ce1b6b29c069e70adda8b68ee518da570fa59a857a4602dd27c523c9` |
 | SINGLES_RIDGE | sealed | completed | 2026-12-31T13:10:21+05:30 | growth frozen benchmark handoff | 127.593 | `tracks/growth/receipts/SINGLES_RIDGE_sealed.json` | `5ae26ab1134dd73ec5d597d29a798243fcadbabc8d4c5d35bae771d3ce1a8c66` |
 | FS_LIN5_LAM | sealed | completed | 2026-12-31T13:10:32+05:30 | growth frozen benchmark handoff | 113.822 | `tracks/growth/receipts/FS_LIN5_LAM_sealed.json` | `010e99c9f216fd58684243aa9d62212a417805b28026e55037be192822752061` |
@@ -27,16 +26,14 @@ Status **monitoring**. 11 completed evaluations from 11 recorded attempts.
 | MAX_ABS | sealed | completed | 2026-12-31T13:11:09+05:30 | growth frozen benchmark handoff | 111.128 | `tracks/growth/receipts/MAX_ABS_sealed.json` | `97c583c8b67e379dfe4455f9ab907d0ccf7adf1de3d7aee9cc07a7901c3b735a` |
 | ZERO | sealed | completed | 2026-12-31T13:11:17+05:30 | growth frozen benchmark handoff | 7.2881 | `tracks/growth/receipts/ZERO_sealed.json` | `77df6f06831a90ff88f77b89ad84d244b8cf16147fb75a9e628b0805fc918819` |
 | TRAIN_MEAN | sealed | completed | 2026-12-31T13:11:23+05:30 | growth frozen benchmark handoff | 13.5859 | `tracks/growth/receipts/TRAIN_MEAN_sealed.json` | `0a684d847150b22aeac34cfbe6d558a3fdde9a2835a0be36925ca7c5d759663e` |
-| MAX_ABS | v2.1 monitoring replay | completed | 2026-12-31T17:09:32+05:30 | MAX_ABS tie-rule replay | 111.128 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
+| MAX_ABS | v2.1 monitoring replay | completed | 2026-12-31T17:09:32+05:30 | MAX_ABS tie-rule replay | 111.128 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
 
 ## growth-legacy
 
-Status **retired-spent**. 140 completed evaluations from 151 recorded attempts.
+Status **retired-spent**. 138 completed evaluations from 149 recorded attempts.
 
 | Entrant | Phase | Attempt status | Timestamp (IST) | Evaluator or attribution | Score or ratio | Receipt | SHA-256 |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| Opal v2 | Historical post-hoc/fresh | completed | — | Historical post-hoc frontier round | — | `89583b1149e4258bdab9894bb2144e1d645e98e6:leaderboard/external-receipts.zip::frontier/fresh.Opal-v2-C8.report.0.json` | `a7c11989ee4213e2ad5ebb9b3b620d206e6f12325e53d7a73b28b244487cc28e` |
-| Opal v2 | Historical post-hoc/test | completed | — | Historical post-hoc frontier round | — | `89583b1149e4258bdab9894bb2144e1d645e98e6:leaderboard/external-receipts.zip::frontier/test.Opal-v2-C8.report.0.json` | `1e1ef34008cd77c1088b1eaeb32cd7dc9a9858a192bf96ecff7bfe29610aec27` |
 | AE-MultiFM-Ridge | frontier/fresh | completed | — | Post-hoc frontier round | 1.3909 | `leaderboard/external-receipts.zip::frontier/fresh.AE-MultiFM-Ridge.report.2.json` | `5932b64a6dcb10899bfed636dddb08c9a1f4863c5bc3e88b17028cb99824b78d` |
 | GAIN-MLP | frontier/fresh | completed | — | Post-hoc frontier round | 1.17151 | `leaderboard/external-receipts.zip::frontier/fresh.GAIN-MLP.report.1.json` | `5648c07f67b55db17a97c6aefc3d625fb659c74a62e24f958fb8c5926aebfe07` |
 | ParalogMap-RF | frontier/fresh | completed | — | Post-hoc frontier round | 0.945355 | `leaderboard/external-receipts.zip::frontier/fresh.ParalogMap-RF.report.0.json` | `0f255e9f0c452cc7b2d318a9b298c84d73a78f9b2997dc6247140ed35c75f7e8` |
@@ -189,7 +186,7 @@ Status **retired-spent**. 140 completed evaluations from 151 recorded attempts.
 
 ## norman-expression
 
-Status **monitoring**. 13 completed evaluations from 13 recorded attempts.
+Status **monitoring**. 12 completed evaluations from 12 recorded attempts.
 
 | Entrant | Phase | Attempt status | Timestamp (IST) | Evaluator or attribution | Score or ratio | Receipt | SHA-256 |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
@@ -204,12 +201,11 @@ Status **monitoring**. 13 completed evaluations from 13 recorded attempts.
 | SCLAMBDA_LATENT_CPU | sealed | completed | 2026-12-31T09:07:53+05:30 | norman-expression frozen benchmark handoff | 88.1125 | `tracks/norman-expression/receipts/SCLAMBDA_LATENT_CPU_holdout.json` | `cdf9579073d066c1bc1be19e0050ffb62b8e909775d5867ead8b3e4a05a640ca` |
 | GEARS_LITE_CPU | sealed | completed | 2026-12-31T09:08:51+05:30 | norman-expression frozen benchmark handoff | 108.338 | `tracks/norman-expression/receipts/GEARS_LITE_CPU_holdout.json` | `07999a27877866555f0624bf845514a411bc98a1a347b9b438cb659bcce120e0` |
 | CPA_BIOLORD_CPU | sealed | completed | 2026-12-31T09:09:48+05:30 | norman-expression frozen benchmark handoff | 105.415 | `tracks/norman-expression/receipts/CPA_BIOLORD_CPU_holdout.json` | `9b3807ca62f026ac243f3e07c0c022104490f52d466ea627432f5f1909b95d46` |
-| OPAL_V2_NORMAN | sealed | completed | 2026-12-31T09:52:24+05:30 | norman-expression frozen benchmark handoff | 138.564 | `tracks/norman-expression/receipts/OPAL_V2_NORMAN_holdout.json` | `a7629c4c54b85e0bf45cce887e97decaee0902c91e5e71d9ee67d74dee4cea5e` |
-| MAX_ABS | v2.1 monitoring replay | completed | 2026-12-31T17:09:28+05:30 | MAX_ABS tie-rule replay | 98.5581 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
+| MAX_ABS | v2.1 monitoring replay | completed | 2026-12-31T17:09:28+05:30 | MAX_ABS tie-rule replay | 98.5581 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
 
 ## emeraldbay-chem
 
-Status **retired-threshold-reached**. 40 completed evaluations from 40 recorded attempts.
+Status **retired-threshold-reached**. 36 completed evaluations from 36 recorded attempts.
 
 | Entrant | Phase | Attempt status | Timestamp (IST) | Evaluator or attribution | Score or ratio | Receipt | SHA-256 |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
@@ -237,19 +233,15 @@ Status **retired-threshold-reached**. 40 completed evaluations from 40 recorded 
 | OPAL_V1_EMERALDBAY | sealed-pre-seeding-fix | superseded-receipt-unavailable | — | emeraldbay-chem pre-seeding-fix run (documented in RESEARCH_RECORD.md; receipt overwritten) | — | — | `None` |
 | SINGLES_RIDGE | sealed-pre-seeding-fix | superseded-receipt-unavailable | — | emeraldbay-chem pre-seeding-fix run (documented in RESEARCH_RECORD.md; receipt overwritten) | — | — | `None` |
 | ZERO | sealed-pre-seeding-fix | superseded-receipt-unavailable | — | emeraldbay-chem pre-seeding-fix run (documented in RESEARCH_RECORD.md; receipt overwritten) | — | — | `None` |
-| OPAL_V2_EMERALDBAY | sealed | superseded-receipt-unavailable | 2026-12-31T09:59:58+05:30 | emeraldbay-chem frozen benchmark handoff | 460.448 | — | `61c78f255fccbff5024e16a61101c87c2ce1e9ef64239e50e1b5e6646a803217` |
-| OPAL_V2_EMERALDBAY | sealed | superseded-receipt-unavailable | 2026-12-31T10:12:46+05:30 | emeraldbay-chem frozen benchmark handoff | 458.637 | — | `2199f1a5aedd5ed88121c5a8cdb7c78a6aed859c607453a90c32f44e5f08b475` |
-| OPAL_V2_EMERALDBAY | sealed | completed | 2026-12-31T10:14:16+05:30 | emeraldbay-chem frozen benchmark handoff | 458.637 | `tracks/emeraldbay-chem/receipts/OPAL_V2_EMERALDBAY__sealed.json` | `5bd8370479f744734d1f0ebcd8af4def555047a7f6647a51e387c950ab76ea1f` |
-| ADD | v2.1 monitoring replay | completed | 2026-12-31T17:10:58+05:30 | EmeraldBay resource measurement replay | 100 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| BLISS_EXPR | v2.1 monitoring replay | completed | 2026-12-31T17:11:04+05:30 | EmeraldBay resource measurement replay | 101.132 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| CHEMCPA_STYLE | v2.1 monitoring replay | completed | 2026-12-31T17:11:14+05:30 | EmeraldBay resource measurement replay | 244.089 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| COMBOSC_STYLE | v2.1 monitoring replay | completed | 2026-12-31T17:11:36+05:30 | EmeraldBay resource measurement replay | 236.577 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| CPA_STYLE | v2.1 monitoring replay | completed | 2026-12-31T17:11:48+05:30 | EmeraldBay resource measurement replay | 361.877 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| DEEPCE_MULTIDCP_STYLE | v2.1 monitoring replay | completed | 2026-12-31T17:12:00+05:30 | EmeraldBay resource measurement replay | 247.107 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| LOEWE_EXPR | v2.1 monitoring replay | completed | 2026-12-31T17:12:06+05:30 | EmeraldBay resource measurement replay | 232.985 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| MAX_ABS | v2.1 monitoring replay | completed | 2026-12-31T17:12:10+05:30 | EmeraldBay resource measurement replay | 124.399 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| MID | v2.1 monitoring replay | completed | 2026-12-31T17:12:16+05:30 | EmeraldBay resource measurement replay | 200.141 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| OPAL_V1_EMERALDBAY | v2.1 monitoring replay | completed | 2026-12-31T17:13:16+05:30 | EmeraldBay resource measurement replay | 231.15 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| OPAL_V2_EMERALDBAY | v2.1 monitoring replay | completed | 2026-12-31T17:13:28+05:30 | EmeraldBay resource measurement replay | 458.637 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| SINGLES_RIDGE | v2.1 monitoring replay | completed | 2026-12-31T17:13:34+05:30 | EmeraldBay resource measurement replay | 251.036 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
-| ZERO | v2.1 monitoring replay | completed | 2026-12-31T17:13:40+05:30 | EmeraldBay resource measurement replay | 208.307 | `tracks/v2_1_replays.json` | `3f32da5e14b925c693a8c5dad2b3e9716400fa4010094ef09e06c8ec88ac2c4a` |
+| ADD | v2.1 monitoring replay | completed | 2026-12-31T17:10:58+05:30 | EmeraldBay resource measurement replay | 100 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| BLISS_EXPR | v2.1 monitoring replay | completed | 2026-12-31T17:11:04+05:30 | EmeraldBay resource measurement replay | 101.132 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| CHEMCPA_STYLE | v2.1 monitoring replay | completed | 2026-12-31T17:11:14+05:30 | EmeraldBay resource measurement replay | 244.089 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| COMBOSC_STYLE | v2.1 monitoring replay | completed | 2026-12-31T17:11:36+05:30 | EmeraldBay resource measurement replay | 236.577 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| CPA_STYLE | v2.1 monitoring replay | completed | 2026-12-31T17:11:48+05:30 | EmeraldBay resource measurement replay | 361.877 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| DEEPCE_MULTIDCP_STYLE | v2.1 monitoring replay | completed | 2026-12-31T17:12:00+05:30 | EmeraldBay resource measurement replay | 247.107 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| LOEWE_EXPR | v2.1 monitoring replay | completed | 2026-12-31T17:12:06+05:30 | EmeraldBay resource measurement replay | 232.985 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| MAX_ABS | v2.1 monitoring replay | completed | 2026-12-31T17:12:10+05:30 | EmeraldBay resource measurement replay | 124.399 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| MID | v2.1 monitoring replay | completed | 2026-12-31T17:12:16+05:30 | EmeraldBay resource measurement replay | 200.141 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| OPAL_V1_EMERALDBAY | v2.1 monitoring replay | completed | 2026-12-31T17:13:16+05:30 | EmeraldBay resource measurement replay | 231.15 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| SINGLES_RIDGE | v2.1 monitoring replay | completed | 2026-12-31T17:13:34+05:30 | EmeraldBay resource measurement replay | 251.036 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| ZERO | v2.1 monitoring replay | completed | 2026-12-31T17:13:40+05:30 | EmeraldBay resource measurement replay | 208.307 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
