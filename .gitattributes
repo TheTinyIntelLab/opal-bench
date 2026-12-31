@@ -6,3 +6,9 @@
 
 # Keep the official Apache license text identical in checkouts and packages.
 /LICENSE -text
+
+# Keep the exact bytes of the standalone track receipts and registered inputs.
+/tracks/** -text
+
+# Submission manifests hash the original example bytes.
+/submissions/examples/** -text

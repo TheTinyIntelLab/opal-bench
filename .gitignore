@@ -6,3 +6,12 @@ __pycache__/
 .venv/
 build/
 dist/
+
+# Local inputs for the standalone expression tracks.
+/tracks/**/*.npz
+/tracks/**/*.parquet
+/tracks/**/*.h5ad
+/tracks/**/raw/
+/tracks/**/external/
+/tracks/**/embeddings/
+/tracks/norman-expression/data/
