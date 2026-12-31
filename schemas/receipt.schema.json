@@ -5,7 +5,10 @@
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "1.0.0"
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
     },
     "entrant_name": {
       "type": "string",
@@ -108,6 +111,9 @@
     },
     "metrics": {
       "type": "object"
+    },
+    "numerical_environment": {
+      "$ref": "#/$defs/numerical_environment"
     }
   },
   "required": [
@@ -121,5 +127,436 @@
     "preregistration_sha256",
     "footprint"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.1.0"
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "numerical_environment"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "numerical_environment": {
+      "$comment": "Written by opal_bench.numerical_env.record() after scoring. Optional in schema 1.0.0 receipts, which may predate it; required from schema 1.1.0.",
+      "type": "object",
+      "properties": {
+        "record_version": {
+          "const": "1.0.0"
+        },
+        "requested_threads": {
+          "const": 1
+        },
+        "thread_environment": {
+          "type": "object",
+          "properties": {
+            "OMP_NUM_THREADS": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "OPENBLAS_NUM_THREADS": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "MKL_NUM_THREADS": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "BLIS_NUM_THREADS": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "VECLIB_MAXIMUM_THREADS": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "NUMEXPR_NUM_THREADS": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS",
+            "MKL_NUM_THREADS",
+            "BLIS_NUM_THREADS",
+            "VECLIB_MAXIMUM_THREADS",
+            "NUMEXPR_NUM_THREADS"
+          ],
+          "additionalProperties": false
+        },
+        "pinned_before_numerical_imports": {
+          "type": "boolean"
+        },
+        "loaded_before_pin": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "effective_threads": {
+          "type": "object",
+          "properties": {
+            "threadpools": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "user_api": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "internal_api": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "prefix": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "num_threads": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "threading_layer": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "architecture": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "library": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "user_api",
+                  "internal_api",
+                  "version",
+                  "num_threads",
+                  "threading_layer",
+                  "architecture",
+                  "library"
+                ]
+              }
+            },
+            "threadpoolctl_available": {
+              "type": "boolean"
+            },
+            "torch": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "intra_op": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "inter_op": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "intra_op",
+                "inter_op"
+              ]
+            },
+            "numexpr": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          },
+          "required": [
+            "threadpools",
+            "threadpoolctl_available",
+            "torch",
+            "numexpr"
+          ]
+        },
+        "python": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "implementation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "compiler": {
+              "type": "string"
+            },
+            "build": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "version",
+            "implementation",
+            "compiler",
+            "build"
+          ]
+        },
+        "packages": {
+          "type": "object",
+          "properties": {
+            "numpy": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "required": [
+            "numpy"
+          ]
+        },
+        "builds": {
+          "type": "object",
+          "properties": {
+            "numpy": {
+              "type": "object",
+              "properties": {
+                "compilers": {
+                  "type": "object"
+                },
+                "machine": {
+                  "type": "object"
+                },
+                "blas_lapack": {
+                  "type": "object"
+                },
+                "cpu_dispatch": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "baseline": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "found": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "not_found": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "baseline",
+                    "found",
+                    "not_found"
+                  ]
+                }
+              },
+              "required": [
+                "compilers",
+                "machine",
+                "blas_lapack",
+                "cpu_dispatch"
+              ]
+            },
+            "scipy": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "compilers": {
+                  "type": "object"
+                },
+                "machine": {
+                  "type": "object"
+                },
+                "blas_lapack": {
+                  "type": "object"
+                },
+                "cpu_dispatch": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "baseline": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "found": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "not_found": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "baseline",
+                    "found",
+                    "not_found"
+                  ]
+                }
+              },
+              "required": [
+                "compilers",
+                "machine",
+                "blas_lapack",
+                "cpu_dispatch"
+              ]
+            }
+          },
+          "required": [
+            "numpy",
+            "scipy"
+          ]
+        },
+        "platform": {
+          "type": "object",
+          "properties": {
+            "system": {
+              "type": "string"
+            },
+            "release": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "machine": {
+              "type": "string"
+            },
+            "platform": {
+              "type": "string"
+            },
+            "cpu": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cpu_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "affinity_cpu_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "byteorder": {
+              "enum": [
+                "little",
+                "big"
+              ]
+            }
+          },
+          "required": [
+            "system",
+            "release",
+            "version",
+            "machine",
+            "platform",
+            "cpu",
+            "cpu_count",
+            "affinity_cpu_count",
+            "byteorder"
+          ]
+        }
+      },
+      "required": [
+        "record_version",
+        "requested_threads",
+        "thread_environment",
+        "pinned_before_numerical_imports",
+        "loaded_before_pin",
+        "effective_threads",
+        "python",
+        "packages",
+        "builds",
+        "platform"
+      ]
+    }
+  }
 }

@@ -42,6 +42,15 @@ def validate_schema(name, instance, root=ROOT):
         raise ValueError(f"{name} {error.json_path}: {error.message}")
 
 
+def validate_numerical_environment(record, root=ROOT):
+    """Check a receipt's numerical-environment record against the receipt schema definition."""
+    definitions = read_json(root / "schemas" / "receipt.schema.json")["$defs"]
+    validator = Draft202012Validator({"$defs": definitions, "$ref": "#/$defs/numerical_environment"})
+    error = next(validator.iter_errors(record), None)
+    if error:
+        raise ValueError(f"numerical_environment {error.json_path}: {error.message}")
+
+
 def spdx(expression, *, data=False):
     try:
         canonical = canonicalize_license_expression(expression)
