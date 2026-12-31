@@ -80,6 +80,7 @@ def test_emeraldbay_outcome_isolation_and_calibration_deepcopy():
     eb_dir = ROOT / "tracks/emeraldbay-chem"
     if str(eb_dir) not in sys.path:
         sys.path.insert(0, str(eb_dir))
+    _stub_missing_rdkit()
     eb_data = _load_module("eb_data_test", eb_dir / "eb_data.py")
 
     rec = {
@@ -194,3 +195,21 @@ def test_combined_qualification_fields_and_counterexamples():
     assert by_name["Opal v2"]["growth_zeroshot_geom_ratio"] < 1.0
     assert by_name["MAX_ABS"]["growth_zeroshot_geom_ratio"] > 1.0
     assert by_name["ADD"]["qualification_status"] == "grandfathered_baseline"
+
+
+def _stub_missing_rdkit():
+    # CI installs only the core and test extras, so rdkit is absent there.
+    # The helpers under test never build drug features, so a stub keeps the import working.
+    try:
+        import rdkit  # noqa: F401
+    except ModuleNotFoundError:
+        import sys
+        import types
+        rdkit = types.ModuleType('rdkit')
+        chem = types.ModuleType('rdkit.Chem')
+        chem.Descriptors = types.ModuleType('rdkit.Chem.Descriptors')
+        chem.rdFingerprintGenerator = types.ModuleType('rdkit.Chem.rdFingerprintGenerator')
+        rdkit.Chem = chem
+        sys.modules.update({'rdkit': rdkit, 'rdkit.Chem': chem,
+                            'rdkit.Chem.Descriptors': chem.Descriptors,
+                            'rdkit.Chem.rdFingerprintGenerator': chem.rdFingerprintGenerator})
