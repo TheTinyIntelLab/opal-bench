@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Shared pair-order-independent benchmark rules."""
+from .numerical_env import pin_threads
+
+pin_threads()
+
 import numpy as np
 
 

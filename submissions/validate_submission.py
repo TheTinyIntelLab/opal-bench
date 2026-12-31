@@ -222,7 +222,10 @@ def validate(directory, *, root=ROOT, assets=None, smoke=True) -> ValidationResu
         # Separate interpreter and disposable working directory. Reviewed code is still trusted code.
         environment_keys = ("SYSTEMROOT", "WINDIR", "PATH", "APPDATA", "LOCALAPPDATA", "USERPROFILE", "HOME")
         env = {key: os.environ[key] for key in environment_keys if key in os.environ}
-        env.update({key: "1" for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")})
+        env.update({key: "1" for key in (
+            "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+            "BLIS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS",
+        )})
         with TemporaryDirectory() as sandbox:
             env.update(TEMP=sandbox, TMP=sandbox, TMPDIR=sandbox)
             worker = Path(__file__).with_name("_smoke_adapter.py")

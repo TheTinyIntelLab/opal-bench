@@ -7,6 +7,10 @@ preds.csv columns: task, lab, key, pred
               neither gene in the row's fold (other labs allowed).
   task c      strong-negative-interaction score (higher = more likely z(gA) <= -2); same information rules as task a.
 """
+from .numerical_env import pin_threads
+
+pin_threads()
+
 import argparse, json, sys, numpy as np, pandas as pd
 from .data import load_pairs, calibration_mask, gene_split_rows
 from . import baselines as B

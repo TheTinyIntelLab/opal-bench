@@ -19,6 +19,10 @@ Columns available: lab, unit, key, a, b, sa, sb, lo, hi, ADD, MIN, MID (+ y for 
 Evaluation includes optional published input columns where present.
 Run:  opal-bench-score fewshot --method mypackage.mymodule:make_method --name MYMODEL
 """
+from .numerical_env import pin_threads
+
+pin_threads()
+
 import hashlib, os, numpy as np, pandas as pd
 from dataclasses import dataclass
 from .data import ROOT, load_pairs
