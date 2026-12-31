@@ -6,7 +6,7 @@
 
 <div align="center">
   <a href="https://thetinyintelligencelab.vercel.app/"><img src="images/lab_badge.svg" alt="The Tiny Intelligence Lab" /></a>
-  <a href="https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.6.0"><img src="https://img.shields.io/badge/release-v1.6.0-blue" alt="Release v1.6.0" /></a>
+  <a href="https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/release-v2.0.0-blue" alt="Release v2.0.0" /></a>
   <a href="LICENSE"><img src="images/license_badge.svg" alt="Growth benchmark code license: Apache-2.0" /></a>
   <a href="DATA_LICENSES.md"><img src="images/data_badge.svg" alt="Data: per-source licenses" /></a>
 </div>
@@ -37,7 +37,7 @@ The growth benchmark, scorer and release below retain their Apache-2.0 licence. 
 
 ## Main Opal-Bench score
 
-[Full combined leaderboard](tracks/combined_leaderboard.md) · [Combined score specification (retrospective for v1.x)](tracks/COMBINED_SCORE_SPEC.md)
+[Full combined leaderboard](tracks/combined_leaderboard.md) · [Combined score specification (retrospective)](tracks/COMBINED_SCORE_SPEC.md)
 
 Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.
 
@@ -93,7 +93,7 @@ Supplemental metrics average draws within cell lines, then cell lines within lab
 
 ## Install
 
-Download the wheel, source distribution, and SHA-256 checksums from the [Opal-Bench v1.6.0 release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v1.6.0). To reproduce the published environment from source, create and activate a virtual environment with Python 3.14.0, then run:
+Download the wheel, source distribution, and SHA-256 checksums from the [Opal-Bench v2.0.0 release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.0.0). To reproduce the published environment from source, create and activate a virtual environment with Python 3.14.0, then run:
 
 ```bash
 git clone https://github.com/TheTinyIntelLab/opal-bench.git  # or --branch v1.6.0 for legacy growth-only replay

@@ -13,7 +13,7 @@ Each standalone track has its own splits, metrics, and leaderboard.
 
 ## Main Opal-Bench score
 
-[Full combined leaderboard](combined_leaderboard.md) · [Combined score specification (retrospective for v1.x)](COMBINED_SCORE_SPEC.md)
+[Full combined leaderboard](combined_leaderboard.md) · [Combined score specification (retrospective)](COMBINED_SCORE_SPEC.md)
 
 Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.
 

@@ -230,7 +230,7 @@ def main():
     board = build_leaderboard()
     markdown = "\n\n".join((
         "# Main Opal-Bench score",
-        "[Combined score specification (retrospective for v1.x)](COMBINED_SCORE_SPEC.md) · [Machine-readable leaderboard](combined_leaderboard.json)",
+        "[Combined score specification (retrospective)](COMBINED_SCORE_SPEC.md) · [Machine-readable leaderboard](combined_leaderboard.json)",
         render_summary(board),
         "## Entrants without an eligible combined score",
         "An em dash marks a missing track. Growth uses `tracks/growth-blind`; Norman and EmeraldBay use their sealed headline scores.",
