@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Isolated single-thread scorer for the norman-expression benchmark track.
 
 Matches Opal-Bench's contract:
@@ -43,8 +44,9 @@ CAP_RAM_GB = 8.0
 
 def _peak_ram_mb() -> float:
     if resource is not None:
-        # ru_maxrss is in KB on Linux
-        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
+        raw = float(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+        # ru_maxrss is bytes on macOS (darwin) and KiB on Linux
+        return raw / (1024.0 * 1024.0) if sys.platform == "darwin" else raw / 1024.0
     try:
         import psutil
         info = psutil.Process().memory_info()
@@ -61,8 +63,12 @@ def sha256_file(p: Path) -> str:
     return sha256_bytes(p.read_bytes())
 
 
-def load_context_and_truth():
-    d = np.load(DATA_PATH, allow_pickle=True)
+def load_context_and_truth(expected_data_sha256: str | None = None, data_path: Path | None = None):
+    path = data_path or DATA_PATH
+    observed_sha = sha256_file(path)
+    if expected_data_sha256 is not None and observed_sha != expected_data_sha256:
+        raise ValueError(f"Norman dataset SHA-256 mismatch for {path}: observed {observed_sha}, expected {expected_data_sha256}")
+    d = np.load(path, allow_pickle=True)
     ctx = {
         "singles": d["singles"].astype(np.float64),
         "control": d["control"].astype(np.float64),
@@ -76,7 +82,7 @@ def load_context_and_truth():
     doubles = d["doubles"].astype(np.float64)
     # Evaluation-only top-20 DE gene indices per pair (largest |double| = |log2FC vs control|)
     de20_idx = np.argsort(-np.abs(doubles), axis=1)[:, :20]
-    return ctx, pairs, doubles, de20_idx
+    return ctx, pairs, doubles, de20_idx, observed_sha
 
 
 def pearson_rows(a: np.ndarray, b: np.ndarray) -> float:
@@ -89,8 +95,10 @@ def pearson_rows(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def eval_metrics(y_pred: np.ndarray, y_true: np.ndarray, y_add: np.ndarray, de20_idx: np.ndarray) -> dict:
-    assert y_pred.shape == y_true.shape, f"shape mismatch {y_pred.shape} vs {y_true.shape}"
-    assert np.all(np.isfinite(y_pred)), "non-finite predictions"
+    if y_pred.shape != y_true.shape:
+        raise ValueError(f"shape mismatch {y_pred.shape} vs {y_true.shape}")
+    if not np.all(np.isfinite(y_pred)):
+        raise ValueError("non-finite predictions")
     row_idx = np.arange(len(y_true))[:, None]
 
     mse_all = float(np.mean((y_pred - y_true) ** 2))
@@ -175,8 +183,8 @@ def _worker_main(spec: str, mode: str, name: str, run_loco: bool):
     mod = importlib.import_module(mod_name)
     make_model = getattr(mod, fn_name)
 
-    ctx, pairs, doubles, de20_idx = load_context_and_truth()
     splits = json.loads(SPLITS_PATH.read_text(encoding="utf-8"))
+    ctx, pairs, doubles, de20_idx, observed_data_sha = load_context_and_truth(expected_data_sha256=splits["data_sha256"])
     singles = ctx["singles"]
     add_all = singles[pairs[:, 0]] + singles[pairs[:, 1]]
     ks = splits["ks"]
@@ -201,8 +209,8 @@ def _worker_main(spec: str, mode: str, name: str, run_loco: bool):
         "spec": spec,
         "mode": mode,
         "track": "norman-expression",
-        "timestamp_ist": datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S+05:30"),
-        "data_sha256": splits["data_sha256"],
+        "timestamp_ist": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).isoformat(timespec="seconds"),
+        "data_sha256": observed_data_sha,
         "splits_sha256": sha256_file(SPLITS_PATH),
         "symmetry_max_diff": sym_max_diff,
         "footprint": fp,
@@ -342,9 +350,13 @@ def run_isolated(spec: str, mode: str, name: str, run_loco: bool = True, save_re
     line = [l for l in proc.stdout.splitlines() if l.startswith(marker)][-1]
     res = json.loads(line[len(marker):])
 
+    if mode == "holdout" and not save_receipt:
+        raise ValueError("--no-receipt is forbidden for sealed holdout evaluations")
     if save_receipt:
         RECEIPTS_DIR.mkdir(parents=True, exist_ok=True)
         rpath = RECEIPTS_DIR / f"{name}_{mode}.json"
+        if mode == "holdout" and rpath.exists() and not os.environ.get("OPAL_NORMAN_OVERWRITE_REPLAY"):
+            raise FileExistsError(f"Refusing to overwrite existing holdout receipt {rpath}; set OPAL_NORMAN_OVERWRITE_REPLAY=1 for an audited replay")
         payload = json.dumps(res, indent=2) + "\n"
         rpath.write_text(payload, encoding="utf-8", newline="\n")
         res["receipt_path"] = str(rpath)

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Core data loader, RDKit chemical featurizer, Hill dose-response estimator, and evaluation harness for Opal v2 EmeraldBay."""
 import json
 import os
@@ -221,11 +222,34 @@ class EmeraldBayDataset:
         raise ValueError(f"Unknown mode: {mode}")
 
 
+class DatasetPublicView:
+    """Restricted read-only view of EmeraldBayDataset excluding held-out pair outcomes."""
+
+    def __init__(self, ds):
+        self._ds = ds
+        self.n_genes = ds.n_genes
+        self.genes = getattr(ds, "genes", None)
+        self.singles = ds.singles
+        self.singles_by_drug = ds.singles_by_drug
+        self.controls = ds.controls
+        self.dev_folds = getattr(ds, "dev_folds", {})
+        self.sealed_cell_lines = getattr(ds, "sealed_cell_lines", set())
+
+    def estimate_single(self, cl: str, drug: str, dose: float, mode: str = "hill", hill_n: float = 1.0, ec50_scale: float = 1.0) -> np.ndarray:
+        return self._ds.estimate_single(cl, drug, dose, mode=mode, hill_n=hill_n, ec50_scale=ec50_scale)
+
+
+def strip_outcome_records(records: list[dict]) -> list[dict]:
+    """Return copies of evaluation records without ground-truth pair outcome y."""
+    return [{k: v for k, v in r.items() if k != "y"} for r in records]
+
+
 def score_predictions(records: list[dict], preds: np.ndarray, add_preds: np.ndarray | None = None, n_boot: int = 1000, seed: int = 42) -> dict:
     """Compute pre-registered metrics: all_gene_mse, top50_de_mse, pearson_delta, ratio vs ADD + context block-bootstrap CI."""
     Y = np.stack([r["y"] for r in records], axis=0)
     P = np.asarray(preds, dtype=np.float64)
-    assert P.shape == Y.shape and np.all(np.isfinite(P)), f"Invalid preds shape/finite: {P.shape}"
+    if P.shape != Y.shape or not np.all(np.isfinite(P)):
+        raise ValueError(f"Invalid preds shape/finite: {P.shape} vs {Y.shape}")
 
     row_mse = np.mean((P - Y) ** 2, axis=1)
     # Top-50 DE genes per condition (ranked by |y_true|)

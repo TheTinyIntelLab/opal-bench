@@ -117,7 +117,7 @@ def build_splits() -> dict:
 
 def main() -> None:
     spec = build_splits()
-    SPLITS_PATH.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
+    SPLITS_PATH.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(spec["totals"], indent=2))
     print("held_labs:", spec["held_labs"])
     print("disjointness:", spec["disjointness_verified"])

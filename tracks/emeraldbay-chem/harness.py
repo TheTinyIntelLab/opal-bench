@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Single-threaded Opal-Bench harness for the emeraldbay-chem track.
 
 Enforces:
@@ -10,6 +11,7 @@ Enforces:
 - Frozen receipts with SHA-256 hashes of data, splits, prereg, code, and predictions
 """
 from __future__ import annotations
+import copy
 import gzip
 import hashlib
 import json
@@ -30,7 +32,7 @@ os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["NUMEXPR_NUM_THREADS"] = "1"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from eb_data import EmeraldBayDataset, score_predictions, DATA_DIR, SPLITS_JSON
+from eb_data import DatasetPublicView, EmeraldBayDataset, score_predictions, strip_outcome_records, DATA_DIR, SPLITS_JSON
 
 # Paths resolve from this file; derived data stays outside git (see README.md).
 BENCH_DIR = Path(__file__).resolve().parent
@@ -59,8 +61,9 @@ def sha256_array(arr: np.ndarray) -> str:
 
 def get_peak_ram_mb() -> float:
     if resource is not None:
-        # ru_maxrss is in KiB on Linux
-        return float(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss) / 1024.0
+        raw = float(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+        # ru_maxrss is bytes on macOS (darwin) and KiB on Linux
+        return raw / (1024.0 * 1024.0) if sys.platform == "darwin" else raw / 1024.0
     try:
         import psutil
         info = psutil.Process().memory_info()
@@ -151,8 +154,9 @@ def evaluate_entrant(
     else:
         fold_splits = [(dev_matched, sealed_matched)]
 
+    ds_view = DatasetPublicView(ds)
     for fold_idx, (tr_recs, te_recs) in enumerate(fold_splits):
-        m = make_model(ds)
+        m = make_model(ds_view)
         tc0 = time.process_time()
         m.fit(tr_recs)
         fit_cpu_s += time.process_time() - tc0
@@ -160,22 +164,24 @@ def evaluate_entrant(
         if fp_info is None:
             fp_info = m.footprint()
 
-        # Symmetry test on first fold's test records
-        if fold_idx == 0 and len(te_recs) > 0:
-            sample = te_recs[: min(20, len(te_recs))]
+        te_unlabeled = strip_outcome_records(te_recs)
+
+        # Symmetry test on first fold's test records (truth-stripped)
+        if fold_idx == 0 and len(te_unlabeled) > 0:
+            sample = te_unlabeled[: min(20, len(te_unlabeled))]
             p1 = m.predict(sample)
             p2 = m.predict([_swap_record(r) for r in sample])
             sym_max_diff = float(np.max(np.abs(p1 - p2)))
 
-        # k=0 prediction
+        # k=0 prediction (truth-stripped)
         ti0 = time.process_time()
-        p0 = m.predict(te_recs)
+        p0 = m.predict(te_unlabeled)
         infer_times.append(time.process_time() - ti0)
-        infer_counts += len(te_recs)
+        infer_counts += len(te_unlabeled)
         k_preds[0].append(p0)
         k_recs[0].extend(te_recs)
 
-        # k > 0 few-shot target-context adaptation
+        # k > 0 few-shot target-context adaptation (fresh deepcopy per draw prevents state carryover)
         if run_fewshot:
             by_ctx = {}
             for r in te_recs:
@@ -185,11 +191,10 @@ def evaluate_entrant(
                     continue
                 for cl, cl_recs in sorted(by_ctx.items()):
                     for sup, qry in _deterministic_fewshot_splits(cl_recs, k):
-                        if hasattr(m, "adapt"):
-                            m.adapt(sup)
-                        pk = m.predict(qry)
-                        if hasattr(m, "reset_adapt"):
-                            m.reset_adapt()
+                        m_draw = copy.deepcopy(m)
+                        if hasattr(m_draw, "adapt"):
+                            m_draw.adapt(sup)
+                        pk = m_draw.predict(strip_outcome_records(qry))
                         k_preds[k].append(pk)
                         k_recs[k].extend(qry)
 
@@ -228,9 +233,9 @@ def evaluate_entrant(
                 for f in sorted(set(r["fold"] for r in te)):
                     tr_f = [r for r in tr if r["fold"] != f]
                     te_f = [r for r in te if r["fold"] == f]
-                    m = make_model(ds)
+                    m = make_model(ds_view)
                     m.fit(tr_f)
-                    tb_preds.append(m.predict(te_f))
+                    tb_preds.append(m.predict(strip_outcome_records(te_f)))
                     tb_recs.extend(te_f)
         else:
             for fam in families:
@@ -238,9 +243,9 @@ def evaluate_entrant(
                 te = [r for r in sealed_matched if r["family"] == fam]
                 if not te:
                     continue
-                m = make_model(ds)
+                m = make_model(ds_view)
                 m.fit(tr)
-                tb_preds.append(m.predict(te))
+                tb_preds.append(m.predict(strip_outcome_records(te)))
                 tb_recs.extend(te)
         PB = np.vstack(tb_preds)
         results["track_B_unseen_combination"] = score_predictions(tb_recs, PB, add_preds=_add_anchor_preds(ds, tb_recs, "B"))
@@ -258,9 +263,9 @@ def evaluate_entrant(
                     te_f = [r for r in te if r["fold"] == f]
                     if not te_f:
                         continue
-                    m = make_model(ds)
+                    m = make_model(ds_view)
                     m.fit(tr_f)
-                    tc_preds.append(m.predict(te_f))
+                    tc_preds.append(m.predict(strip_outcome_records(te_f)))
                     tc_recs.extend(te_f)
         else:
             for dr in drugs:
@@ -268,9 +273,9 @@ def evaluate_entrant(
                 te = [r for r in sealed_matched if r["drug_a"] == dr or r["drug_b"] == dr]
                 if not te:
                     continue
-                m = make_model(ds)
+                m = make_model(ds_view)
                 m.fit(tr)
-                tc_preds.append(m.predict(te))
+                tc_preds.append(m.predict(strip_outcome_records(te)))
                 tc_recs.extend(te)
         PC = np.vstack(tc_preds)
         results["track_C_unseen_drug"] = score_predictions(tc_recs, PC, add_preds=_add_anchor_preds(ds, tc_recs, "C"))
@@ -284,14 +289,14 @@ def evaluate_entrant(
                 te_f = [r for r in dev_unmatched if r["fold"] == f]
                 if not te_f:
                     continue
-                m = make_model(ds)
+                m = make_model(ds_view)
                 m.fit(tr_f)
-                td_preds.append(m.predict(te_f))
+                td_preds.append(m.predict(strip_outcome_records(te_f)))
                 td_recs.extend(te_f)
         else:
-            m = make_model(ds)
+            m = make_model(ds_view)
             m.fit(dev_matched)
-            td_preds.append(m.predict(sealed_unmatched))
+            td_preds.append(m.predict(strip_outcome_records(sealed_unmatched)))
             td_recs.extend(sealed_unmatched)
         PD = np.vstack(td_preds)
         results["track_D_unseen_dose"] = score_predictions(td_recs, PD, add_preds=_add_anchor_preds(ds, td_recs, "D"))
@@ -323,10 +328,12 @@ def evaluate_entrant(
     return results
 
 
-def save_receipt(res: dict) -> Path:
+def save_receipt(res: dict, overwrite: bool = False) -> Path:
     RECEIPT_DIR.mkdir(parents=True, exist_ok=True)
     fname = f"{res['entrant']}__{res['split']}.json"
     p = RECEIPT_DIR / fname
+    if p.exists() and not overwrite:
+        raise FileExistsError(f"Refusing to overwrite existing receipt {p}; pass overwrite=True for an audited replay")
     p.write_text(json.dumps(res, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return p
 

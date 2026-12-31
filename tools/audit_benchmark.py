@@ -19,14 +19,14 @@ from tracks.governance import (
 
 # The handoff records original hashes for scripts whose checkout paths were adapted.
 CHECKOUT_HASHES = {
-    "emeraldbay-chem/eb_data.py": "50fcc1671baae70ca6022411061deb72d4244612a9a49f64a12a2c66dbf8d7c6",
-    "emeraldbay-chem/harness.py": "c318a477d206468ae05f80d67993a4c6082731f6d736e734665db2b07ea9701e",
+    "emeraldbay-chem/eb_data.py": "76908fdacf7ab2ccf58f6e05e01ef7aadcc8b1005b37f6a24b8ed7d581e0a657",
+    "emeraldbay-chem/harness.py": "1c456c2c26205967a5abcde3309d8b98fedb8c5be97e60b859344375f76b8c21",
     "emeraldbay-chem/run_worker.py": "2e105e58ee8dea82fd5e1b80ca7e879ba1822550ffd5c1912d739365f0fcb18c",
     "norman-expression/audit_v1_frozen.py": "8f7901dfed981618a9c2dc23d3a5f70da99eaf89b9f85489480333e6fc3873d9",
     "norman-expression/baselines.py": "5c1f447d60f58fbb500c80290b4fc9e194de7e8f9141eedc32f17273554e1d02",
-    "norman-expression/build_splits.py": "b1599c2995ea9b14656c8f739246453821b606d08ba69d9066b666b95940cd77",
+    "norman-expression/build_splits.py": "41616c5da001073b11e63cd8c4a407b88d4ac83b7218673db5fbb4e665c44bc5",
     "norman-expression/run_baselines.py": "dc25cc0577d45d6deecefaba4e0a294708d1b7dc223f3e7603835b74df883858",
-    "norman-expression/scorer.py": "2eba36554daf7aadb1c660503bfe62d8a08ce71b91aa0eef0dafb1b715913f92",
+    "norman-expression/scorer.py": "47589ce0e3264ecb2befb06acd94c0cc4a559460be12bed3f281c9e961ce5cf0",
 }
 # Both ledger entries point to the overwritten filename. See the frozen research record.
 SUPERSEDED_EMERALDBAY = {

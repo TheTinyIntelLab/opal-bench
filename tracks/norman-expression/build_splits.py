@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Build deterministic, graph-stratified, leak-free splits for the norman-expression benchmark track.
 
 Uses ONLY the pair adjacency graph and gene symbols (zero expression values) to partition
@@ -44,6 +45,7 @@ def mseed(*parts) -> int:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=OUT_PATH)
+    ap.add_argument("--check", action="store_true", help="Exit nonzero if regenerated splits differ from sealed splits.json")
     out_path = ap.parse_args().out
     d = np.load(DATA_PATH, allow_pickle=True)
     pairs = d["pairs"].astype(int)
@@ -188,8 +190,14 @@ def main():
     print("Wrote", out_path, "sha256:", sha256_file(out_path))
     # data_path records the local file location, so compare every other field with the sealed file.
     sealed = json.loads(SEALED_PATH.read_text(encoding="utf-8"))
-    same = {k: v for k, v in sealed.items() if k != "data_path"} == {k: v for k, v in splits.items() if k != "data_path"}
+    s_cmp = {k: v for k, v in sealed.items() if k != "data_path"}
+    n_cmp = {k: v for k, v in splits.items() if k != "data_path"}
+    same = s_cmp == n_cmp
     print("Matches sealed splits.json (excluding data_path):", same)
+    if getattr(args, "check", False) and not same:
+        for k in sorted(set(s_cmp) | set(n_cmp)):
+            if s_cmp.get(k) != n_cmp.get(k):
+                raise SystemExit(f"Split mismatch on field {k!r}")
     print(f"DEV={len(dev_idx)}, HOLDOUT={len(hold_idx)} (0-seen={len(hold_0seen)}, 1-seen={len(hold_1seen)}, 2-seen={len(hold_2seen)})")
     print("DEV gene CV totals: 0-seen =", sum(len(f["eval_0seen_idx"]) for f in dev_gene_folds),
           "1-seen =", sum(len(f["eval_1seen_idx"]) for f in dev_gene_folds))

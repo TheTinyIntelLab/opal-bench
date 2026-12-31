@@ -416,8 +416,13 @@ def fit_singles_ridge(train_df: pd.DataFrame):
     )
 
 
+def _strip_outcomes(df: pd.DataFrame) -> pd.DataFrame:
+    """Return a copy of df without the ground-truth outcome column y."""
+    return df.drop(columns=["y"], errors="ignore").copy()
+
+
 def check_symmetry(predict_fn, cal: pd.DataFrame, ev: pd.DataFrame) -> float:
-    sub = ev.iloc[:min(200, len(ev))].copy()
+    sub = _strip_outcomes(ev.iloc[:min(200, len(ev))])
     swapped = sub.copy()
     swapped["a"], swapped["b"] = sub["b"].values, sub["a"].values
     swapped["sa"], swapped["sb"] = sub["sb"].values, sub["sa"].values
@@ -428,7 +433,8 @@ def check_symmetry(predict_fn, cal: pd.DataFrame, ev: pd.DataFrame) -> float:
 
 
 def score_entrant(name: str, spec: str, predict_for_screen, screens: dict[str, pd.DataFrame],
-                  splits: dict, prereg_sha: dict, footprint: dict, train_cpu_s: float) -> dict:
+                  splits: dict, prereg_sha: dict, footprint: dict, train_cpu_s: float,
+                  observed_data_sha256: str | None = None) -> dict:
     salt = splits["split_salt"]
     budgets = list(splits["budgets_headline"])
     draws = int(splits["draws_per_budget"])
@@ -441,10 +447,13 @@ def score_entrant(name: str, spec: str, predict_for_screen, screens: dict[str, p
     sym_max = 0.0
     for lab in held_labs:
         D = screens[lab]
-        fn = predict_for_screen(lab, D)
+        D_unlabeled = _strip_outcomes(D)
+        fn = predict_for_screen(lab, D_unlabeled)
         lab_res = {}
-        # k = 0 zero-shot safety check
-        p0 = np.asarray(fn(D.iloc[:0], D), dtype=np.float64)
+        # k = 0 zero-shot safety check (evaluation frame has no outcome column y)
+        p0 = np.asarray(fn(D.iloc[:0], D_unlabeled), dtype=np.float64)
+        if p0.shape != (len(D),) or not np.isfinite(p0).all():
+            raise ValueError(f"{name} produced invalid zero-shot predictions on {lab}")
         mse0 = float(np.mean((p0 - D["y"].to_numpy(dtype=np.float64)) ** 2))
         mid0 = float(np.mean((D["MID"].to_numpy(dtype=np.float64) - D["y"].to_numpy(dtype=np.float64)) ** 2))
         lab_res["0"] = {"ratio": float(mse0 / mid0), "mse": mse0, "mid_mse": mid0}
@@ -457,8 +466,9 @@ def score_entrant(name: str, spec: str, predict_for_screen, screens: dict[str, p
                 ci = rng.choice(len(D), min(k, len(D)), replace=False)
                 m = np.zeros(len(D), dtype=bool)
                 m[ci] = True
-                cal, ev = D.iloc[m], D.iloc[~m]
-                pred = np.asarray(fn(cal, ev), dtype=np.float64)
+                cal, ev = D.iloc[m].copy(), D.iloc[~m]
+                ev_unlabeled = _strip_outcomes(ev)
+                pred = np.asarray(fn(cal, ev_unlabeled), dtype=np.float64)
                 if pred.shape != (len(ev),) or not np.isfinite(pred).all():
                     raise ValueError(f"{name} produced invalid predictions on {lab} k={k} r={r}")
                 yv = ev["y"].to_numpy(dtype=np.float64)
@@ -468,7 +478,7 @@ def score_entrant(name: str, spec: str, predict_for_screen, screens: dict[str, p
                 log_ratios.append(float(np.log(mse / mid_mse)))
                 mses.append(mse)
                 if k == 20 and r == 0:
-                    sym_max = max(sym_max, check_symmetry(fn, cal, ev))
+                    sym_max = max(sym_max, check_symmetry(fn, cal, ev_unlabeled))
             lab_res[str(k)] = {
                 "ratio": float(np.exp(np.mean(log_ratios))),
                 "mean_mse": float(np.mean(mses)),
@@ -500,7 +510,7 @@ def score_entrant(name: str, spec: str, predict_for_screen, screens: dict[str, p
         "timestamp_ist": datetime.now(IST).isoformat(timespec="seconds"),
         "preregistration_sha256": prereg_sha["preregistration_sha256"],
         "splits_sha256": prereg_sha["files"]["splits.json"],
-        "data_sha256": prereg_sha["files"]["bench_pairs.csv.gz"],
+        "data_sha256": observed_data_sha256 or prereg_sha["files"]["bench_pairs.csv.gz"],
         "anchor": "MID_uncalibrated = 100.00",
         "symmetry_max_diff": sym_max,
         "footprint": fp,
@@ -512,18 +522,32 @@ def score_entrant(name: str, spec: str, predict_for_screen, screens: dict[str, p
     }
 
 
+def _require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise ValueError(msg)
+
+
+def verify_and_load_data(splits: dict, prereg_sha: dict, data_path: Path | None = None) -> tuple[pd.DataFrame, str]:
+    path = data_path or (ROOT / splits["data_file"])
+    observed_sha = sha256_file(path)
+    expected_sha = prereg_sha["files"]["bench_pairs.csv.gz"]
+    _require(observed_sha == expected_sha, f"Dataset SHA-256 mismatch for {path}: observed {observed_sha}, expected {expected_sha}")
+    return add_basic(pd.read_csv(path)), observed_sha
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--opal-repo", type=Path, required=True)
     ap.add_argument("--work-dir", type=Path, required=True)
+    ap.add_argument("--overwrite-replay", action="store_true", help="Allow overwriting existing receipts during an audited replay")
     args = ap.parse_args()
 
     splits = json.loads(SPLITS_PATH.read_text(encoding="utf-8"))
     prereg_sha = json.loads(PREREG_SHA_PATH.read_text(encoding="utf-8"))
-    assert sha256_file(TRACK_DIR / "PREREGISTRATION.md") == prereg_sha["preregistration_sha256"]
-    assert sha256_file(SPLITS_PATH) == prereg_sha["files"]["splits.json"]
+    _require(sha256_file(TRACK_DIR / "PREREGISTRATION.md") == prereg_sha["preregistration_sha256"], "PREREGISTRATION.md SHA-256 mismatch")
+    _require(sha256_file(SPLITS_PATH) == prereg_sha["files"]["splits.json"], "splits.json SHA-256 mismatch")
 
-    P = add_basic(pd.read_csv(ROOT / splits["data_file"]))
+    P, observed_data_sha = verify_and_load_data(splits, prereg_sha)
     held_labs = splits["held_labs"]
     train_labs = splits["train_labs"]
 
@@ -531,19 +555,22 @@ def main() -> None:
     held_genes = set(H_all["a"]).union(set(H_all["b"]))
     TR = P[P["lab"].isin(train_labs) & (~P["a"].isin(held_genes)) & (~P["b"].isin(held_genes))].reset_index(drop=True)
 
-    # Re-verify hard disjointness right before training
+    # Re-verify hard disjointness right before training (never stripped under python -O)
     tr_genes = set(TR["a"]).union(set(TR["b"]))
-    assert tr_genes.isdisjoint(held_genes)
-    assert set(TR["key"]).isdisjoint(set(H_all["key"]))
-    assert len(TR) == splits["totals"]["train_pairs_purged"]
-    assert len(H_all) == splits["totals"]["held_pairs"]
+    _require(tr_genes.isdisjoint(held_genes), "Training and held-out genes overlap")
+    _require(set(TR["key"]).isdisjoint(set(H_all["key"])), "Training and held-out pair keys overlap")
+    _require(len(TR) == splits["totals"]["train_pairs_purged"], f"Unexpected purged train row count: {len(TR)}")
+    _require(len(H_all) == splits["totals"]["held_pairs"], f"Unexpected held-out row count: {len(H_all)}")
 
     screens = {lab: H_all[H_all["lab"] == lab].reset_index(drop=True) for lab in held_labs}
     RECEIPT_DIR.mkdir(parents=True, exist_ok=True)
-    ledger = []
+    ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8")) if LEDGER_PATH.exists() else []
 
     def save_receipt(rec: dict) -> None:
+        rec["data_sha256"] = observed_data_sha
         path = RECEIPT_DIR / f"{rec['name']}_sealed.json"
+        if path.exists() and not args.overwrite_replay:
+            raise FileExistsError(f"Refusing to overwrite existing receipt {path}; pass --overwrite-replay for an audited replay")
         raw = (json.dumps(rec, indent=2) + "\n").encode("utf-8")
         path.write_bytes(raw)
         ledger.append({
@@ -554,6 +581,7 @@ def main() -> None:
             "receipt_file": f"receipts/{path.name}",
             "receipt_sha256": sha256_bytes(raw),
         })
+        LEDGER_PATH.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(f"SCORED {rec['name']:16s} score={rec['growth_blind_score']:8.3f} k0={rec['zeroshot_k0_ratio']:.4f} sym={rec['symmetry_max_diff']:.2e}", flush=True)
 
     # 1. OPAL_V2_GROWTH (trained from scratch on 12 gene-purged training labs, 17 built-in open features)
@@ -650,7 +678,7 @@ def main() -> None:
         screens, splits, prereg_sha, dict(n_params=1, raw_bytes=0, gzip_bytes=0), 0.0
     ))
 
-    LEDGER_PATH.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
+    LEDGER_PATH.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8", newline="\n")
     print("Wrote SPENT_HOLDOUT_LEDGER.json with", len(ledger), "entries.")
 
 

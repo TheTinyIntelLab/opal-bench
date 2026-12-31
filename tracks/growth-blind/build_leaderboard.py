@@ -31,10 +31,10 @@ def build_board() -> tuple[dict, str]:
     for p in sorted(RECEIPT_DIR.glob("*_sealed.json")):
         rec = json.loads(p.read_text(encoding="utf-8"))
         name = rec["name"]
-        assert name in ledger, f"Missing ledger entry for {name}"
-        assert sha256_file(p) == ledger[name]["receipt_sha256"], f"Receipt SHA mismatch for {name}"
-        assert rec["splits_sha256"] == prereg["files"]["splits.json"]
-        assert rec["preregistration_sha256"] == prereg["preregistration_sha256"]
+        if not (name in ledger): raise ValueError(f"Missing ledger entry for {name}")
+        if not (sha256_file(p) == ledger[name]["receipt_sha256"]): raise ValueError(f"Receipt SHA mismatch for {name}")
+        if not (rec["splits_sha256"] == prereg["files"]["splits.json"]): raise ValueError('Validation failed: rec["splits_sha256"] == prereg["files"]["splits.json"]')
+        if not (rec["preregistration_sha256"] == prereg["preregistration_sha256"]): raise ValueError('Validation failed: rec["preregistration_sha256"] == prereg["preregistration_sha256"]')
         rows.append(rec)
 
     rows.sort(key=lambda r: (-r["growth_blind_score"], r["name"]))

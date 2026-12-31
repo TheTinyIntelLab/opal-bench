@@ -154,5 +154,11 @@
       "handoff_sha256": "c30a58ab8d204621b13a5d3bc0ef2b404307824a63dfe2da0fb1a71698a9dfcc",
       "path_edit": "sys.path and code_path resolve from this file."
     }
+  },
+  "harness_amendment": {
+    "preregistered_harness_sha256": "fb227f7684826a44fd98826661194355868596a5a59a78a600f35ca7616bfd42",
+    "handoff_harness_sha256": "fb18cf69f9a17b2192eed145b8409424ee071cce470b66c6e3b78b3daf1b1b06",
+    "checked_in_harness_sha256": "1c456c2c26205967a5abcde3309d8b98fedb8c5be97e60b859344375f76b8c21",
+    "summary": "Handoff fixed few-shot seeding via SHA-256; review hardening added outcome-stripped evaluation records, restricted DatasetPublicView, per-draw deepcopy calibration isolation, macOS peak-RAM fix, and overwrite guard without altering historical receipts."
   }
 }
