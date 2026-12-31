@@ -282,6 +282,11 @@ def audit_replays(root):
                 "infer_cpu_s", "total_cpu_s", "infer_ms_per_pair", "peak_ram_mb", "total_wall_s",
                 "symmetry_max_abs_diff", "infer_pairs",
             )})
+            # The harness stores round(1000 * infer_cpu_s / infer_pairs, 6) and round(infer_cpu_s, 6).
+            rate = 1000.0 * measures["infer_cpu_s"] / max(measures["infer_pairs"], 1)
+            rounding = 1000.0 * 5e-7 / max(measures["infer_pairs"], 1) + 5e-7 + 1e-12
+            require(abs(measures["infer_ms_per_pair"] - rate) <= rounding,
+                    f"Replay latency disagrees with inference CPU and query count: {path}")
             require(measures["infer_pairs"] > 0
                     and sum(measures[f"{stage}_cpu_s"] for stage in ("construct", "fit", "adapt", "infer"))
                     <= measures["total_cpu_s"] + 0.000003
