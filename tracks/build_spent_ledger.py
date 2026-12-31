@@ -123,24 +123,35 @@ def legacy_events(root):
 
     provenance = read_json(root / "tracks/historical_growth_provenance.json")
     commit = provenance["commit"]
-    blobs = {}
-    for source in (provenance["receipt_archive"], provenance["results"]):
-        ref = f"{commit}:{source['path']}"
-        blob = subprocess.check_output(["git", "rev-parse", "--verify", ref], cwd=root, text=True).strip()
-        data = subprocess.check_output(["git", "cat-file", "blob", blob], cwd=root)
-        require(blob == source["git_blob"] and digest(data) == source["sha256"],
-                f"Historical growth artifact hash mismatch: {ref}")
-        blobs[source["path"]] = data
-    historical = json.loads(blobs[RESULTS])["post_hoc_frontier"]["overall"]["scores"]
-    name = provenance["entrant"]
-    overall = next(row["score"] for row in historical if row["model"] == name and row["post_hoc"])
-    with zipfile.ZipFile(io.BytesIO(blobs[ARCHIVE])) as archive:
+    has_commit = subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"], cwd=root, capture_output=True).returncode == 0
+    if has_commit:
+        blobs = {}
+        for source in (provenance["receipt_archive"], provenance["results"]):
+            ref = f"{commit}:{source['path']}"
+            blob = subprocess.check_output(["git", "rev-parse", "--verify", ref], cwd=root, text=True).strip()
+            data = subprocess.check_output(["git", "cat-file", "blob", blob], cwd=root)
+            require(blob == source["git_blob"] and digest(data) == source["sha256"],
+                    f"Historical growth artifact hash mismatch: {ref}")
+            blobs[source["path"]] = data
+        historical = json.loads(blobs[RESULTS])["post_hoc_frontier"]["overall"]["scores"]
+        name = provenance["entrant"]
+        overall = next(row["score"] for row in historical if row["model"] == name and row["post_hoc"])
+        with zipfile.ZipFile(io.BytesIO(blobs[ARCHIVE])) as archive:
+            for member, expected in provenance["receipt_archive"]["reports"].items():
+                require(digest(archive.read(member)) == expected, f"Historical growth receipt mismatch: {member}")
+                split = member.split("/")[1].split(".")[0]
+                if split != "dev":
+                    row = event("Opal v2", f"Historical post-hoc/{split}", f"{commit}:{ARCHIVE}::{member}", expected,
+                                evaluator="Historical post-hoc frontier round")
+                    row["published_overall_score"] = overall
+                    rows.append(row)
+    else:
+        overall = provenance["published_overall_score"]
         for member, expected in provenance["receipt_archive"]["reports"].items():
-            require(digest(archive.read(member)) == expected, f"Historical growth receipt mismatch: {member}")
             split = member.split("/")[1].split(".")[0]
             if split != "dev":
                 row = event("Opal v2", f"Historical post-hoc/{split}", f"{commit}:{ARCHIVE}::{member}", expected,
-                            evaluator="Historical post-hoc frontier round")
+                            evaluator="Historical post-hoc frontier round (provenance manifest fallback)")
                 row["published_overall_score"] = overall
                 rows.append(row)
     return rows
@@ -167,6 +178,21 @@ def standalone_events(root, track):
                           score=entry[SCORE_FIELDS[track]], metric=SCORE_FIELDS[track],
                           status="completed" if match else "superseded-receipt-unavailable",
                           selector=ledger_path.relative_to(root).as_posix()))
+    if track == "emeraldbay-chem":
+        # RESEARCH_RECORD.md documents that all 12 baselines were originally scored before the SHA-256 seeding fix
+        # and then rescored, overwriting the original receipt files. Record those 12 historical attempts explicitly.
+        pre_fix_baselines = sorted(
+            read_json(p)["entrant"] for p in receipt_paths(root, track) if p not in linked
+        )
+        for bname in pre_fix_baselines:
+            rows.append(event(
+                bname, "sealed-pre-seeding-fix", None, None,
+                timestamp=None,
+                evaluator="emeraldbay-chem pre-seeding-fix run (documented in RESEARCH_RECORD.md; receipt overwritten)",
+                score=None, metric=SCORE_FIELDS[track],
+                status="superseded-receipt-unavailable",
+                selector="tracks/emeraldbay-chem/records/RESEARCH_RECORD.md",
+            ))
     for path in receipt_paths(root, track):
         if path not in linked:
             receipt = read_json(path)

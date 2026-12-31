@@ -3,7 +3,7 @@
   "spec_sha256": "5edf1ab296c66e9ccdcae336c6a60c969e5c59f4957ad69fce18d068ffdc2449",
   "growth_source": "tracks/growth-blind/leaderboard.json",
   "growth_preregistration_sha256": "a343fa6b16d14eb4e0a075c459e7ce18297a608a308def0f898f4a2b0e903524",
-  "caveat": "A blended number can hide a weak track. The three per-track scores remain the primary result.",
+  "caveat": "Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.",
   "historical_growth_provenance": {
     "commit": "89583b1149e4258bdab9894bb2144e1d645e98e6",
     "removed_in_commit": "fa6cddc071183d552b891adac506d8ed0f9b8504",
@@ -23,7 +23,8 @@
         "frontier/test.Opal-v2-C8.report.0.json": "1e1ef34008cd77c1088b1eaeb32cd7dc9a9858a192bf96ecff7bfe29610aec27",
         "frontier/fresh.Opal-v2-C8.report.0.json": "a7c11989ee4213e2ad5ebb9b3b620d206e6f12325e53d7a73b28b244487cc28e"
       }
-    }
+    },
+    "published_overall_score": 157.44640629391114
   },
   "eligible": [
     {
@@ -40,6 +41,9 @@
         "emeraldbay-chem": 458.6372105805935
       },
       "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 0.9986802215508528,
+      "growth_symmetry_max_diff": 0.023556121962767573,
+      "qualification_status": "qualified_legacy_symmetry",
       "combined_score": 210.49154875865835
     },
     {
@@ -56,6 +60,9 @@
         "emeraldbay-chem": 251.0359545046449
       },
       "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 2.807677697268015,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "grandfathered_baseline",
       "combined_score": 153.51141957962008
     },
     {
@@ -72,6 +79,9 @@
         "emeraldbay-chem": 231.13824577837173
       },
       "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 2.7786317470957482,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "grandfathered_baseline",
       "combined_score": 150.9492064185611
     },
     {
@@ -88,6 +98,9 @@
         "emeraldbay-chem": 200.14113024794386
       },
       "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.0,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "grandfathered_baseline",
       "combined_score": 122.21095830746971
     },
     {
@@ -104,6 +117,9 @@
         "emeraldbay-chem": 124.39887074672811
       },
       "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.3716576355862018,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "grandfathered_baseline",
       "combined_score": 110.86074303620792
     },
     {
@@ -120,6 +136,9 @@
         "emeraldbay-chem": 100.0
       },
       "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.3654350865571814,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "grandfathered_baseline",
       "combined_score": 109.89400416338461
     },
     {
@@ -136,6 +155,9 @@
         "emeraldbay-chem": 208.30669452440466
       },
       "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 13.722684186656213,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "grandfathered_baseline",
       "combined_score": 32.01423826848589
     }
   ],
@@ -173,6 +195,9 @@
         "emeraldbay-chem": 101.13200680809864
       },
       "growth_protocol": null,
+      "growth_zeroshot_geom_ratio": null,
+      "growth_symmetry_max_diff": null,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -189,6 +214,9 @@
         "emeraldbay-chem": 244.0887943388087
       },
       "growth_protocol": null,
+      "growth_zeroshot_geom_ratio": null,
+      "growth_symmetry_max_diff": null,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -205,6 +233,9 @@
         "emeraldbay-chem": 236.57672282496983
       },
       "growth_protocol": null,
+      "growth_zeroshot_geom_ratio": null,
+      "growth_symmetry_max_diff": null,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -221,6 +252,9 @@
         "emeraldbay-chem": null
       },
       "growth_protocol": null,
+      "growth_zeroshot_geom_ratio": null,
+      "growth_symmetry_max_diff": null,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -237,6 +271,9 @@
         "emeraldbay-chem": 361.8765930943767
       },
       "growth_protocol": null,
+      "growth_zeroshot_geom_ratio": null,
+      "growth_symmetry_max_diff": null,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -253,6 +290,9 @@
         "emeraldbay-chem": 247.08152789669734
       },
       "growth_protocol": null,
+      "growth_zeroshot_geom_ratio": null,
+      "growth_symmetry_max_diff": null,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -269,6 +309,9 @@
         "emeraldbay-chem": null
       },
       "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.0,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -285,6 +328,9 @@
         "emeraldbay-chem": null
       },
       "growth_protocol": null,
+      "growth_zeroshot_geom_ratio": null,
+      "growth_symmetry_max_diff": null,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -301,6 +347,9 @@
         "emeraldbay-chem": 232.98453467265867
       },
       "growth_protocol": null,
+      "growth_zeroshot_geom_ratio": null,
+      "growth_symmetry_max_diff": null,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -317,6 +366,9 @@
         "emeraldbay-chem": null
       },
       "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.5801525669876686,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -333,6 +385,9 @@
         "emeraldbay-chem": null
       },
       "growth_protocol": null,
+      "growth_zeroshot_geom_ratio": null,
+      "growth_symmetry_max_diff": null,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -349,6 +404,9 @@
         "emeraldbay-chem": null
       },
       "growth_protocol": null,
+      "growth_zeroshot_geom_ratio": null,
+      "growth_symmetry_max_diff": null,
+      "qualification_status": "incomplete",
       "combined_score": null
     },
     {
@@ -356,31 +414,18 @@
       "rank": null,
       "entrant_ids": {
         "growth": "TRAIN_MEAN",
-        "norman-expression": null,
-        "emeraldbay-chem": null
-      },
-      "track_scores": {
-        "growth": 13.585948278416955,
-        "norman-expression": null,
-        "emeraldbay-chem": null
-      },
-      "growth_protocol": "sealed_blind",
-      "combined_score": null
-    },
-    {
-      "model": "TRAIN_MEAN",
-      "rank": null,
-      "entrant_ids": {
-        "growth": null,
         "norman-expression": "TRAIN_MEAN",
         "emeraldbay-chem": null
       },
       "track_scores": {
-        "growth": null,
+        "growth": 13.585948278416955,
         "norman-expression": 29.198666003782094,
         "emeraldbay-chem": null
       },
-      "growth_protocol": null,
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 30.763617320893715,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "incomplete",
       "combined_score": null
     }
   ]

@@ -301,9 +301,11 @@ def test_spent_ledger_exposes_missing_receipts():
     assert set(ledger) == {"growth", "growth-blind", "norman-expression", "emeraldbay-chem"}
     assert ledger["growth"]["status"] == "retired-spent"
     chem = ledger["emeraldbay-chem"]["evaluations"]
+    assert ledger["emeraldbay-chem"]["status"] == "retired-threshold-reached"
     missing = [r for r in chem if r["status"] == "superseded-receipt-unavailable"]
-    assert len(missing) == 2 and all(r["receipt_path"] is None and r["receipt_sha256"] for r in missing)
-    assert len(chem) == 15
+    assert len(missing) == 14 and all(r["receipt_path"] is None for r in missing)
+    assert sum(1 for r in missing if r["receipt_sha256"] is not None) == 2
+    assert len(chem) == 27
 
 
 @pytest.mark.parametrize("script", ["build_spent_ledger.py", "build_benchmark_report.py"])

@@ -34,7 +34,7 @@ STATUSES = {
     "growth": "retired-spent",
     "growth-blind": "monitoring",
     "norman-expression": "monitoring",
-    "emeraldbay-chem": "monitoring",
+    "emeraldbay-chem": "retired-threshold-reached",
 }
 FOOTPRINT_FIELDS = (
     "n_params", "raw_bytes", "gzip_bytes", "fit_cpu_s", "infer_cpu_s",

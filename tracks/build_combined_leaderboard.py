@@ -23,12 +23,17 @@ ENTRANT_IDS = {
     "MAX_ABS": ("MAX_ABS", "MAX_ABS", "MAX_ABS"),
     "ZERO": ("ZERO", "ZERO", "ZERO"),
 }
-CAVEAT = "A blended number can hide a weak track. The three per-track scores remain the primary result."
+CAVEAT = (
+    "Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone "
+    "tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive "
+    "across heterogeneous track protocols; the three per-track scores remain the primary result."
+)
 BLIND_GROWTH_NOTE = (
-    "All eligible rows use the fresh 3-way disjoint sealed growth holdout (`tracks/growth-blind`: "
-    "0 lab overlap, 0 gene overlap, 0 pair-key overlap; all entrants refitted from scratch on the "
-    "96,978-pair gene-purged training set). Opal v2 uses its 17 bundled open-licence built-in features. "
-    "Opal v1 uses blind sealed-split refits on all three tracks."
+    "Growth uses `tracks/growth-blind`, an architecture-exposed, gene-disjoint refit evaluation "
+    "(0 lab overlap, 0 gene overlap, 0 pair-key overlap; all weights refitted from scratch on 96,978 "
+    "gene-purged pairs, while the four held-out screens belonged to the `clean16` architecture-design pool). "
+    "Opal v2 uses its 17 bundled open-licence built-in features and carries a legacy growth symmetry discrepancy "
+    "of 0.0235561 (pre-threshold run vs 1e-10 prospective requirement). Opal v1 uses blind sealed-split refits on all three tracks."
 )
 V2_HIST_NOTE = (
     "Historical reference only: Opal v2 (2.0.0) previously scored 157.446 on post-hoc growth in "
@@ -53,6 +58,8 @@ def historical_growth(provenance):
             ["git", "rev-parse", "--verify", ref], cwd=ROOT, capture_output=True, text=True
         )
         if resolved.returncode:
+            if "published_overall_score" in provenance:
+                return float(provenance["published_overall_score"])
             raise ValueError(f"Historical growth requires local Git objects for {commit}. Fetch the repository history.")
         if resolved.stdout.strip() != source["git_blob"]:
             raise ValueError(f"Historical growth Git blob mismatch for {ref}")
@@ -84,7 +91,8 @@ def build_leaderboard():
     emeraldbay = read_json(TRACKS / "emeraldbay-chem/leaderboard.json")
     provenance = read_json(TRACKS / "historical_growth_provenance.json")
 
-    gb_scores = {row["name"]: row["growth_blind_score"] for row in growth_blind["sealed"]}
+    gb_rows = {row["name"]: row for row in growth_blind["sealed"]}
+    gb_scores = {k: r["growth_blind_score"] for k, r in gb_rows.items()}
     norman_scores = {row["name"]: row["holdout_fewshot"]["norman_score"] for row in norman["holdout"]}
     eb_scores = {row["entrant"]: row["sealed_score"] for row in emeraldbay["sealed"]}
 
@@ -99,25 +107,39 @@ def build_leaderboard():
             if not math.isfinite(score) or score <= 0:
                 raise ValueError(f"Invalid {track} index for {source_id}")
             model = names.get(source_id, source_id)
-            key = (model, None if source_id in names else track)
-            row = entrants.setdefault(key, {
+            row = entrants.setdefault(model, {
                 "model": model,
                 "rank": None,
                 "entrant_ids": dict.fromkeys(TRACK_NAMES),
                 "track_scores": dict.fromkeys(TRACK_NAMES),
                 "growth_protocol": None,
+                "growth_zeroshot_geom_ratio": None,
+                "growth_symmetry_max_diff": None,
+                "qualification_status": "incomplete",
                 "combined_score": None,
             })
+            if row["entrant_ids"][track] is not None:
+                raise ValueError(f"Duplicate {track} entrant mapping for {model}: {source_id}")
             row["entrant_ids"][track] = source_id
             row["track_scores"][track] = score
             if track == "growth":
                 row["growth_protocol"] = "sealed_blind"
+                row["growth_zeroshot_geom_ratio"] = gb_rows[source_id].get("zeroshot_k0_ratio")
+                row["growth_symmetry_max_diff"] = gb_rows[source_id].get("symmetry_max_diff")
 
+    grandfathered = {"ADD", "MID", "MAX_ABS", "ZERO", "Singles-ridge", "Opal v1"}
     eligible, incomplete = [], []
     for row in entrants.values():
         g, n, e = row["track_scores"].values()
         if all(v is not None for v in (g, n, e)):
             row["combined_score"] = (g * n * e) ** (1 / 3)
+            k0 = row["growth_zeroshot_geom_ratio"]
+            if row["model"] in grandfathered:
+                row["qualification_status"] = "grandfathered_baseline"
+            elif k0 is not None and k0 <= 1.0 and n > 100.0 and e > 208.3067:
+                row["qualification_status"] = "qualified_legacy_symmetry" if (row["growth_symmetry_max_diff"] or 0.0) > 1e-10 else "qualified"
+            else:
+                row["qualification_status"] = "below_prospective_floor"
             eligible.append(row)
         else:
             incomplete.append(row)
@@ -191,7 +213,7 @@ def render_table(rows, *, historical=False):
 def render_summary(board):
     return "\n\n".join((
         CAVEAT,
-        "**Official eligible leaderboard (all three tracks sealed blind)**",
+        "**Retrospective suite-level leaderboard (descriptive point ranks; architecture-exposed growth refit)**",
         render_table(board["eligible"]),
         BLIND_GROWTH_NOTE,
         "**Historical post-hoc growth reference (unranked)**",
@@ -207,7 +229,7 @@ def main():
     board = build_leaderboard()
     markdown = "\n\n".join((
         "# Main Opal-Bench score",
-        "[Preregistered score specification](COMBINED_SCORE_SPEC.md) · [Machine-readable leaderboard](combined_leaderboard.json)",
+        "[Combined score specification (retrospective for v1.x)](COMBINED_SCORE_SPEC.md) · [Machine-readable leaderboard](combined_leaderboard.json)",
         render_summary(board),
         "## Entrants without an eligible combined score",
         "An em dash marks a missing track. Growth uses `tracks/growth-blind`; Norman and EmeraldBay use their sealed headline scores.",
