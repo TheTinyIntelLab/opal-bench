@@ -22,7 +22,7 @@
     "audit_v1_frozen.py": {
       "handoff_path": "opal_norman_v2_handoff/bench/audit_v1_frozen.py",
       "handoff_sha256": "0784f20d8b6bf30e284d26fd815afe07655bf642a32a1084ac990d32a1f19c46",
-      "path_edit": "Paths resolve from this file or OPAL_V1_NORMAN_CHECKPOINT, OPAL_V1_SRC and OPAL_NORMAN_DATA."
+      "path_edit": "Paths resolve from this file or OPAL_V1_NORMAN_CHECKPOINT, OPAL_V1_SRC and OPAL_NORMAN_DATA. v2.1: all thread variables pinned through opal_bench.numerical_env before NumPy loads."
     },
     "baselines.py": {
       "handoff_path": "opal_norman_v2_handoff/bench/baselines.py",
@@ -146,7 +146,7 @@
     "scorer.py": {
       "handoff_path": "opal_norman_v2_handoff/bench/scorer.py",
       "handoff_sha256": "a20b0007a13a0e31ff2b15315cbc4c916eafebf330012fe8389a4f6e7bcc86e3",
-      "path_edit": "Paths resolve from this file (data via OPAL_NORMAN_DATA); os.pathsep PYTHONPATH; optional resource import with psutil peak-RAM fallback on Windows; receipts and ledger written as UTF-8 with LF."
+      "path_edit": "Paths resolve from this file (data via OPAL_NORMAN_DATA); os.pathsep PYTHONPATH; optional resource import with psutil peak-RAM fallback on Windows; receipts and ledger written as UTF-8 with LF. v2.1: all thread variables pinned through opal_bench.numerical_env before NumPy loads in the parent and the worker; new receipts add numerical_environment. Scoring mathematics unchanged."
     },
     "splits.json": {
       "handoff_path": "opal_norman_v2_handoff/bench/splits.json",

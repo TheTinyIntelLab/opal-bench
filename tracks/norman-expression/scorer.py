@@ -9,7 +9,9 @@ Matches Opal-Bench's contract:
              Pearson delta (all genes & top-20 DE genes)
   - Regimes: 0-seen, 1-seen, 2-seen, and LOCO (86-fold DEV / 126-fold FULL)
   - Caps: CAP_CPU = 600s, CAP_RAM = 8 GB, single-thread BLAS/OMP in isolated subprocess
-  - Receipts: SHA-256 hashed JSON in bench/receipts/; holdout runs logged in SPENT_HOLDOUT_LEDGER.json
+    (thread variables pinned before NumPy loads in both the parent and the worker)
+  - Receipts: SHA-256 hashed JSON in bench/receipts/; holdout runs logged in SPENT_HOLDOUT_LEDGER.json;
+    new receipts record the worker's numerical environment
 """
 import argparse
 import datetime
@@ -24,6 +26,11 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+
+from opal_bench.numerical_env import child_environment, pin_threads, record as numerical_environment
+
+pin_threads()
+
 import numpy as np
 
 try:
@@ -319,15 +326,13 @@ def _worker_main(spec: str, mode: str, name: str, run_loco: bool):
         "cap_ram_gb": CAP_RAM_GB,
         "within_caps": bool((t_cpu1 - t_cpu0) <= CAP_CPU_S and (peak_ram_mb / 1024.0) <= CAP_RAM_GB),
     }
+    # Additive record; receipts frozen before v2.1 have no numerical_environment field.
+    out["numerical_environment"] = numerical_environment()
     print("__RESULT_JSON__" + json.dumps(out))
 
 
 def run_isolated(spec: str, mode: str, name: str, run_loco: bool = True, save_receipt: bool = True) -> dict:
-    env = os.environ.copy()
-    env["OMP_NUM_THREADS"] = "1"
-    env["OPENBLAS_NUM_THREADS"] = "1"
-    env["MKL_NUM_THREADS"] = "1"
-    env["NUMEXPR_NUM_THREADS"] = "1"
+    env = child_environment()
     # Entrant modules outside this directory (for example opal_v2_norman) come from the caller's PYTHONPATH.
     env["PYTHONPATH"] = os.pathsep.join(p for p in (str(BENCH_DIR), env.get("PYTHONPATH", "")) if p)
 

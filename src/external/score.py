@@ -15,7 +15,12 @@ import sys
 import time
 from zipfile import ZipFile
 
-from ..opal_v1 import API_METHOD as OPAL
+from ..numerical_env import THREADS, pin_threads, record as numerical_environment
+
+# Workers inherit the pin through THREADS. Pin here as well, before opal_v1 loads NumPy.
+pin_threads()
+
+from ..opal_v1 import API_METHOD as OPAL  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,8 +57,6 @@ CELLGEMMA = ("CellGemma-A-token", "CellGemma-A-prompt", "CellGemma-B-response")
 LEGACY_HEADS = ("GenePT-ridge", "ESM2-ridge", "Geneformer-v2-ridge", "scGPT-human-ridge",
                 "scGPT-pancancer-ridge", "GeneCompass-ridge", "UCE-33L-ridge",
                 "scFoundation-ridge", "scPRINT-ridge")
-THREADS = dict.fromkeys(("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "BLIS_NUM_THREADS",
-                         "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"), "1")
 
 
 def digest(path):
@@ -254,6 +257,7 @@ def _worker(args):
             "platform": host_platform, "python": platform.python_version(), "threads": 1,
             **({"scoring_cpu_s": round(time.process_time() - cpu_start, 5)} if args.method in CELLGEMMA else {}),
         },
+        "numerical_environment": numerical_environment(),
     })
 
 

@@ -2,21 +2,35 @@
 
   opal-bench-score fewshot [--split dev|test|fresh] [--method pkg.mod:make_method --name NAME ...] [--opal-v1 DIR]
                            [--embedding-heads [NAME ...]] [--rows out.csv.gz] [--out leaderboard.md] [--json summary.json] [--data DIR]
+                           [--environment environment.json]
       Score ADD, MIN, MID and FS_LIN5_lam, the optional official K562 API, or your own adapter.
   opal-bench-score tasks [--pred preds.csv:NAME ...] [--out leaderboard.md] [--json results.json] [--data DIR]
       Run tasks a, a_fs20, b, c and d; see src/evaluate.py for the prediction schema.
   opal-bench-score tracks [--split dev|test|fresh] [--budget K] [--method pkg.mod:make_method --name NAME ...]
                            [--unseen-method NAME ...] [--embedding-heads [NAME ...]] [--opal-v1 DIR] [--out report.md] [--json report.json]
                            [--baseline-intervals] [--training-intervals] [--historical-rows leaderboard/rows.csv.gz]
+                           [--environment environment.json]
       Score unseen-gene MSE, top-5% hits and optional 90% prediction intervals.
   opal-bench-score table ROWS.csv.gz [--out leaderboard.md]
   opal-bench-score --version
       Rebuild ratios, ranks and rank intervals from per-draw MSE rows.
+
+Scoring pins every BLAS and OpenMP thread variable to one thread before NumPy loads.
+--environment writes the run's numerical environment (thread counts, versions, builds, platform).
 """
+from .numerical_env import pin_threads, record as numerical_environment
+
+pin_threads()
+
 import argparse, importlib, json, sys, pandas as pd
 from importlib.metadata import version
 from pathlib import Path
 from . import fewshot as F, leaderboard as LB
+
+def _write_environment(path):
+    if path:
+        Path(path).write_text(json.dumps(numerical_environment(), indent=2, sort_keys=True, allow_nan=False) + "\n",
+                              encoding="utf-8")
 
 def _load(spec):
     mod, _, fn = spec.partition(":"); return getattr(importlib.import_module(mod), fn or "make_method")
@@ -49,6 +63,7 @@ def main(argv=None):
     ap.add_argument("--split", default="all"); ap.add_argument("--method", action="append", default=[]); ap.add_argument("--name", action="append", default=[])
     ap.add_argument("--opal-v1", metavar="DIR", help="Score the official K562 API using the published growth bundle")
     ap.add_argument("--data"); ap.add_argument("--rows"); ap.add_argument("--out"); ap.add_argument("--json")
+    ap.add_argument("--environment", metavar="PATH", help="Write the numerical environment of this run as JSON")
     ap.add_argument("--embedding-heads", nargs="*", choices=embedding_heads, metavar="NAME",
                     help="Enable the pinned embedding heads. Omit names to enable every head.")
     if cmd == "tracks":
@@ -128,6 +143,7 @@ def main(argv=None):
         if a.json:
             Path(a.json).write_text(json.dumps(results, indent=2, allow_nan=False) + "\n",
                                     encoding="utf-8")
+        _write_environment(a.environment)
         return
     allr = []; md = ["# Opal-Bench few-shot track", ""]; js = {}
     for s in splits:
@@ -141,6 +157,7 @@ def main(argv=None):
     if a.rows and allr: pd.concat(allr).to_csv(a.rows, index=False)
     if a.out: open(a.out, "w", encoding="utf-8").write(txt + "\n")
     if a.json: json.dump(js, open(a.json, "w", encoding="utf-8"), indent=1)
+    _write_environment(a.environment)
 
 if __name__ == "__main__":
     main()

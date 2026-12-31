@@ -2,13 +2,14 @@
 """Single-threaded Opal-Bench harness for the emeraldbay-chem track.
 
 Enforces:
-- Single-thread CPU execution (OMP/OPENBLAS/MKL=1)
+- Single-thread CPU execution (every BLAS/OpenMP thread variable pinned to 1 before NumPy loads)
 - Caps: CAP_CPU=600s, CAP_RAM=8GB
 - Tracks A (unseen_context + fewshot k in {0,2,5,10}), B (unseen_combination),
   C (unseen_drug), D (unseen_dose)
 - Exact pair-order symmetry check ||f(A,B) - f(B,A)||_inf
 - Full A–D CPU accounting and peak fitted/adapted inference footprint
-- Frozen receipts with SHA-256 hashes of data, splits, prereg, code, and predictions
+- Frozen receipts with SHA-256 hashes of data, splits, prereg, code, and predictions,
+  plus the numerical environment of the run
 """
 from __future__ import annotations
 import copy
@@ -24,10 +25,9 @@ try:
 except ImportError:  # Windows: peak RAM falls back to psutil when available
     resource = None
 
-os.environ["OMP_NUM_THREADS"] = "1"
-os.environ["OPENBLAS_NUM_THREADS"] = "1"
-os.environ["MKL_NUM_THREADS"] = "1"
-os.environ["NUMEXPR_NUM_THREADS"] = "1"
+from opal_bench.numerical_env import pin_threads, record as numerical_environment
+
+pin_threads()
 
 import numpy as np
 
@@ -338,6 +338,9 @@ def evaluate_entrant(
         "symmetry_max_abs_diff": sym_max_diff,
         "within_caps": True,
     }
+
+    # Additive record; receipts frozen before v2.1 have no numerical_environment field.
+    results["numerical_environment"] = numerical_environment()
 
     results["receipt_hashes"] = {
         "data_npz_sha256": data_sha256,

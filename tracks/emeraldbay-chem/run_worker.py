@@ -1,13 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Single-threaded isolated subprocess worker for scoring one emeraldbay-chem entrant."""
 import argparse
-import os
 import sys
 from pathlib import Path
 
-os.environ["OMP_NUM_THREADS"] = "1"
-os.environ["OPENBLAS_NUM_THREADS"] = "1"
-os.environ["MKL_NUM_THREADS"] = "1"
+from opal_bench.numerical_env import pin_threads
+
+pin_threads()
 
 BENCH_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BENCH_DIR))

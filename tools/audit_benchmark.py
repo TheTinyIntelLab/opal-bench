@@ -11,25 +11,28 @@ import subprocess
 
 import pandas as pd
 
-from submissions.validate_submission import check_restricted, is_link, validate
+from submissions.validate_submission import check_restricted, is_link, validate, validate_numerical_environment
 from tracks.build_spent_ledger import legacy_events
 from tracks.governance import (
     LEGACY_HOLDOUT_LABS, PREREG, ROOT, SPLITS, V21_REPLAYS, frozen_footprint, published_score,
     read_json, receipt_paths, require, sha256, verified_replay_score, verify_measurements,
 )
 
-# The handoff records original hashes. Pin the corresponding checkout files, including the v2.1 scorer amendments.
+# The handoff records original hashes. Pin the corresponding checkout files, including the v2.1 scorer amendments
+# and the thread pin and numerical-environment record, which leave the scoring mathematics unchanged.
 CHECKOUT_HASHES = {
     "emeraldbay-chem/baselines.py": "119dd7144bcc0ada885f2286b91850ddd16f13968f6eee7ee5a79895a78c3858",
     "emeraldbay-chem/eb_data.py": "72a0e47312b1107ce7c4f69a0e36d59cdeb9012ac7e576a3fd43826778ee6f91",
-    "emeraldbay-chem/harness.py": "58f5bb0359b68728616ecce96d8e1da1d52db8172048019bc214485898d8fef9",
-    "emeraldbay-chem/run_worker.py": "c4ba0a8b16d5a52186af2389ed3528ef070c520389c17fe920fe58d94f9f4d0b",
-    "norman-expression/audit_v1_frozen.py": "69b1527665353e999e8c007485db1b96ae7a2816312572266f1ea6e59b645f1d",
+    "emeraldbay-chem/harness.py": "25dc914d9dfe532704148d2c626096d7ed0598b0aa199730bb1c60f9f89407eb",
+    "emeraldbay-chem/run_worker.py": "9df29a1387e8931e7daf561fb78df04c3c95d5c8b47f9ef1dcb0d470fb1a6df1",
+    "norman-expression/audit_v1_frozen.py": "11d3627b4821d70c1dbc74f90c1f57395d78e17423295fe336a4f6a3663918fc",
     "norman-expression/baselines.py": "417635ac88555718c76436aa2c77229a69c6af749ab3d6276b1bf68168d4b6c4",
     "norman-expression/build_splits.py": "41616c5da001073b11e63cd8c4a407b88d4ac83b7218673db5fbb4e665c44bc5",
     "norman-expression/run_baselines.py": "9f338eff19d1ec04f0f07caa263979e1194ce7d795478469d66329a42aeb8fb8",
-    "norman-expression/scorer.py": "47589ce0e3264ecb2befb06acd94c0cc4a559460be12bed3f281c9e961ce5cf0",
+    "norman-expression/scorer.py": "691425840f33652d2f9fb3753051cea1b3ab5a17e6840a164a078519205a1c52",
 }
+# The v2.1 EmeraldBay replays ran this harness, before the numerical-environment record was added.
+REPLAY_SCORER_SHA256 = "58f5bb0359b68728616ecce96d8e1da1d52db8172048019bc214485898d8fef9"
 # Both ledger entries point to the overwritten filename. See the frozen research record.
 SUPERSEDED_EMERALDBAY = {
     "2026-12-31T09:59:58+05:30": "61c78f255fccbff5024e16a61101c87c2ce1e9ef64239e50e1b5e6646a803217",
@@ -193,6 +196,12 @@ def audit_receipts(root):
                     "EmeraldBay ledger lock mismatch")
             ledger = ledger["sealed_evaluations"]
         by_name = {path.name: path for path in receipt_paths(root, track)}
+        # Receipts frozen before the numerical-environment record keep their exact bytes.
+        frozen_bytes = {row["receipt_sha256"] for row in ledger}
+        if track != "growth-blind":
+            frozen_bytes |= {record["handoff_sha256"] for name, record in
+                             read_json(directory / "PROVENANCE.json")["files"].items()
+                             if name.startswith("receipts/") and "path_edit" not in record}
         verified = set()
         for row in ledger:
             recorded = row["receipt_file"] if track == "growth-blind" else row["receipt_path"]
@@ -229,6 +238,11 @@ def audit_receipts(root):
             require(recorded_data == expected_data, f"Receipt data hash mismatch: {path}")
             if path.name in by_name:
                 frozen_footprint(track, rec)
+            if "numerical_environment" in rec:
+                validate_numerical_environment(rec["numerical_environment"], root)
+            else:
+                require(sha256(path) in frozen_bytes,
+                        f"New receipt lacks a numerical_environment record: {path}")
 
 
 def audit_replays(root):
@@ -271,7 +285,7 @@ def audit_replays(root):
             require(measures["infer_pairs"] > 0
                     and sum(measures[f"{stage}_cpu_s"] for stage in ("construct", "fit", "adapt", "infer"))
                     <= measures["total_cpu_s"] + 0.000003
-                    and replay["scorer_sha256"] == CHECKOUT_HASHES["emeraldbay-chem/harness.py"],
+                    and replay["scorer_sha256"] == REPLAY_SCORER_SHA256,
                     f"Replay scope or scorer mismatch: {path}")
             require(replay["prediction_hashes_before"] == frozen["receipt_hashes"]["predictions_sha256"],
                     f"Replay source predictions mismatch: {path}")

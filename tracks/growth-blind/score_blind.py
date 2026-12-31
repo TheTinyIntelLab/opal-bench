@@ -9,9 +9,9 @@ training set (12 open-licence screens) and scores the 4 sealed holdout screens
 
 from __future__ import annotations
 
-import os
-for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "BLIS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
-    os.environ.setdefault(_v, "1")
+from opal_bench.numerical_env import pin_threads, record as numerical_environment
+
+pin_threads()
 
 import argparse
 from datetime import datetime, timedelta, timezone
@@ -521,6 +521,8 @@ def score_entrant(name: str, spec: str, predict_for_screen, screens: dict[str, p
         "zeroshot_k0_ratio": per_k_ratio["0"],
         "per_k_ratio": per_k_ratio,
         "per_screen": per_screen,
+        # Additive record; receipts frozen before v2.1 have no numerical_environment field.
+        "numerical_environment": numerical_environment(),
     }
 
 
