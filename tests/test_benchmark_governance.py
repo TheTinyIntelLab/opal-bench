@@ -55,6 +55,41 @@ def test_benchmark_audit_escapes_status_keys(monkeypatch, capsys):
     ]
 
 
+def test_audit_log_labels_escape_only_runner_commands():
+    assert audit_benchmark.log_label("submissions/entry #2") == "submissions/entry #2"
+    assert audit_benchmark.log_label("submissions/a##[error]b") == r"submissions/a##\[error]b"
+    assert audit_benchmark.log_label("::warning::x") == r"\::warning::x"
+    for name in ("submissions/a##[group]b", "::error::x", "submissions/caf\u00e9"):
+        label = audit_benchmark.log_label(name)
+        assert "##[" not in label and not label.lstrip().startswith("::")
+
+
+def test_audit_prints_a_visible_status_for_command_like_folders(monkeypatch, capsys):
+    result = {"mechanical_status": "passed", "external_asset_provenance": "not_applicable"}
+    monkeypatch.setattr(sys, "argv", ["audit_benchmark"])
+    monkeypatch.setattr(audit_benchmark, "audit", lambda *, assets: {
+        "submissions/entry #2": result,
+        "submissions/x##[endgroup]": result,
+    })
+    assert audit_benchmark.main() == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[:2] == [
+        f"submissions/entry #2 {json.dumps(result)}",
+        rf"submissions/x##\[endgroup] {json.dumps(result)}",
+    ]
+
+
+def test_audit_rejects_replay_latency_that_disagrees_with_cpu_time(monkeypatch):
+    evidence_path = ROOT / audit_benchmark.V21_REPLAYS
+    evidence = read_json(evidence_path)
+    replay = next(row for row in evidence["replays"] if row["track"] == "emeraldbay-chem"
+                  and row["entrant"] == "SINGLES_RIDGE" and row["split"] == "sealed")
+    replay["footprint_after"]["infer_ms_per_pair"] = 1000000
+    monkeypatch.setattr(audit_benchmark, "read_json", lambda path: evidence if path == evidence_path else read_json(path))
+    with pytest.raises(ValueError, match="Replay latency disagrees"):
+        audit_benchmark.audit_replays(ROOT)
+
+
 @pytest.mark.parametrize(("entrant", "field", "value", "message"), [
     ("ADD", "score_after", "bad score", "Invalid replay score"),
     ("ADD", "score_after", 101.0, "Replay headline delta mismatch"),

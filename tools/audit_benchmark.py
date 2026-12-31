@@ -329,6 +329,18 @@ def audit(root=ROOT, *, assets=None):
     return results
 
 
+def log_label(directory):
+    """Escape a folder name for one visible log line.
+
+    Non-printable characters use Python escapes. The GitHub Actions runner treats "##[" anywhere in a line,
+    and "::" at the start of a line, as workflow commands, so those sequences gain a backslash. Other
+    characters, including a single "#", print unchanged.
+    """
+    label = "".join(char if char.isprintable() else repr(char)[1:-1] for char in directory)
+    label = label.replace("##[", "##\\[")
+    return "\\" + label if label.lstrip().startswith("::") else label
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", type=Path, help="local directory for mechanical external asset checks")
@@ -339,8 +351,7 @@ def main():
         print(f"Benchmark audit failed: {exc}", file=sys.stderr)
         return 1
     for directory, result in results.items():
-        label = "".join(char if char.isprintable() else repr(char)[1:-1] for char in directory)
-        print(f"{label} {json.dumps(result)}")
+        print(f"{log_label(directory)} {json.dumps(result)}")
     print("Benchmark mechanical audit passed. Historical exceptions are documented in BENCHMARK_SPEC.md.")
     return 0
 
