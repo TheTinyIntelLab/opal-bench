@@ -13,7 +13,7 @@ The v2.1 monitoring replays are additional attempts. Their scores and resources 
 
 ## growth
 
-Status **monitoring**. 10 completed evaluations from 10 recorded attempts.
+Status **monitoring**. 18 completed evaluations from 18 recorded attempts.
 
 | Entrant | Phase | Attempt status | Timestamp (IST) | Evaluator or attribution | Score or ratio | Receipt | SHA-256 |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
@@ -27,6 +27,14 @@ Status **monitoring**. 10 completed evaluations from 10 recorded attempts.
 | ZERO | sealed | completed | 2026-12-31T13:11:17+05:30 | growth frozen benchmark handoff | 7.2881 | `tracks/growth/receipts/ZERO_sealed.json` | `77df6f06831a90ff88f77b89ad84d244b8cf16147fb75a9e628b0805fc918819` |
 | TRAIN_MEAN | sealed | completed | 2026-12-31T13:11:23+05:30 | growth frozen benchmark handoff | 13.5859 | `tracks/growth/receipts/TRAIN_MEAN_sealed.json` | `0a684d847150b22aeac34cfbe6d558a3fdde9a2835a0be36925ca7c5d759663e` |
 | MAX_ABS | v2.1 monitoring replay | completed | 2026-12-31T17:09:32+05:30 | MAX_ABS tie-rule replay | 111.128 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| LOEWE_EXPR | sealed | completed | 2027-01-01T12:55:29+05:30 | growth frozen benchmark handoff | 139.567 | `tracks/growth/receipts/LOEWE_EXPR_sealed.json` | `3eee82f8f6b37fc7310db496d1008663ec91aff3740dd23c764973200fce2f2e` |
+| PCA_LINEAR_RIDGE | sealed | completed | 2027-01-01T12:55:31+05:30 | growth frozen benchmark handoff | 126.283 | `tracks/growth/receipts/PCA_LINEAR_RIDGE_sealed.json` | `17953fda4ec59a202c33247b3a38998412bf7c029656c7f0872c11a7af6fbde6` |
+| SCLAMBDA_LATENT_CPU | sealed | completed | 2027-01-01T12:55:36+05:30 | growth frozen benchmark handoff | 127.604 | `tracks/growth/receipts/SCLAMBDA_LATENT_CPU_sealed.json` | `0525023ad71fa0680d0186bcb20f89ea2ff206d80b80f0a2e5c48f7457fc7cb3` |
+| COMBOSC_STYLE | sealed | completed | 2027-01-01T12:55:40+05:30 | growth frozen benchmark handoff | 127.598 | `tracks/growth/receipts/COMBOSC_STYLE_sealed.json` | `5475aa9563b83ab0298c5d4bd5c7631d54df728a67bc295bebd5e4c03b10a699` |
+| CPA_BIOLORD_CPU | sealed | completed | 2027-01-01T12:55:45+05:30 | growth frozen benchmark handoff | 125.627 | `tracks/growth/receipts/CPA_BIOLORD_CPU_sealed.json` | `6416bfa57bea2226de2ad9ec97a155b2543bb2085d661a899820f1dff10b2f96` |
+| CPA_STYLE | sealed | completed | 2027-01-01T12:55:49+05:30 | growth frozen benchmark handoff | 135.078 | `tracks/growth/receipts/CPA_STYLE_sealed.json` | `b67c023776e6306902d59e48a835930a2e5cdf03eb1a813f9432487438abf8f6` |
+| GEARS_LITE_CPU | sealed | completed | 2027-01-01T12:56:30+05:30 | growth frozen benchmark handoff | 124.633 | `tracks/growth/receipts/GEARS_LITE_CPU_sealed.json` | `540204592a93926063cedeb188441f131c53263f2afad175aca9fb15dba1b54f` |
+| BLISS_EXPR | sealed | completed | 2027-01-01T13:22:46+05:30 | growth frozen benchmark handoff | 115.33 | `tracks/growth/receipts/BLISS_EXPR_sealed.json` | `73c012b313b3214b25e234fd15afa3e1cc39ac671b8a1cd61a09d79552ea477e` |
 
 ## growth-legacy
 
@@ -186,7 +194,7 @@ Status **retired-spent**. 138 completed evaluations from 149 recorded attempts.
 
 ## norman-expression
 
-Status **monitoring**. 12 completed evaluations from 12 recorded attempts.
+Status **monitoring**. 18 completed evaluations from 18 recorded attempts.
 
 | Entrant | Phase | Attempt status | Timestamp (IST) | Evaluator or attribution | Score or ratio | Receipt | SHA-256 |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
@@ -202,10 +210,16 @@ Status **monitoring**. 12 completed evaluations from 12 recorded attempts.
 | GEARS_LITE_CPU | sealed | completed | 2026-12-31T09:08:51+05:30 | norman-expression frozen benchmark handoff | 108.338 | `tracks/norman-expression/receipts/GEARS_LITE_CPU_holdout.json` | `07999a27877866555f0624bf845514a411bc98a1a347b9b438cb659bcce120e0` |
 | CPA_BIOLORD_CPU | sealed | completed | 2026-12-31T09:09:48+05:30 | norman-expression frozen benchmark handoff | 105.415 | `tracks/norman-expression/receipts/CPA_BIOLORD_CPU_holdout.json` | `9b3807ca62f026ac243f3e07c0c022104490f52d466ea627432f5f1909b95d46` |
 | MAX_ABS | v2.1 monitoring replay | completed | 2026-12-31T17:09:28+05:30 | MAX_ABS tie-rule replay | 98.5581 | `tracks/v2_1_replays.json` | `53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628` |
+| MIN | sealed | completed | 2027-01-01T12:57:21+05:30 | norman-expression frozen benchmark handoff | 36.7572 | `tracks/norman-expression/receipts/MIN_holdout.json` | `4add75749885cf80fec07352d3270e57742f4810db3e05718c920be6236548d5` |
+| FS_LIN5_LAM | sealed | completed | 2027-01-01T12:58:13+05:30 | norman-expression frozen benchmark handoff | 72.2143 | `tracks/norman-expression/receipts/FS_LIN5_LAM_holdout.json` | `653bc5e23e64649ac56f3f512a8048ed5b6cf9d6fce31d995b072f85cebd29e5` |
+| LOEWE_EXPR | sealed | completed | 2027-01-01T13:00:28+05:30 | norman-expression frozen benchmark handoff | 104.875 | `tracks/norman-expression/receipts/LOEWE_EXPR_holdout.json` | `4785f84e8c0b4f140f62d47584754c48b8a01b2d527643222bf3c9769c61ea6a` |
+| COMBOSC_STYLE | sealed | completed | 2027-01-01T13:01:42+05:30 | norman-expression frozen benchmark handoff | 86.4873 | `tracks/norman-expression/receipts/COMBOSC_STYLE_holdout.json` | `c42a96289754ffd65c2f1c886e30e898123537d45ab14dce340545e98a97bc8e` |
+| CPA_STYLE | sealed | completed | 2027-01-01T13:03:22+05:30 | norman-expression frozen benchmark handoff | 63.2742 | `tracks/norman-expression/receipts/CPA_STYLE_holdout.json` | `9c4ea21204d19003ef5a44789abc3dd0ad227b1db7ad5776095cab232538d389` |
+| BLISS_EXPR | sealed | completed | 2027-01-01T13:22:57+05:30 | norman-expression frozen benchmark handoff | 93.4 | `tracks/norman-expression/receipts/BLISS_EXPR_holdout.json` | `4354b71dfd053db212e0b048f16d8b9a5f451b857f87d482355730e91e375a05` |
 
 ## emeraldbay-chem
 
-Status **retired-threshold-reached**. 36 completed evaluations from 36 recorded attempts.
+Status **retired-threshold-reached**. 43 completed evaluations from 43 recorded attempts.
 
 | Entrant | Phase | Attempt status | Timestamp (IST) | Evaluator or attribution | Score or ratio | Receipt | SHA-256 |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
@@ -213,13 +227,20 @@ Status **retired-threshold-reached**. 36 completed evaluations from 36 recorded 
 | BLISS_EXPR | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 101.132 | `tracks/emeraldbay-chem/receipts/BLISS_EXPR__sealed.json` | `c071bf8c0119c3450eb241fb6d5b41b1409b6d8549655a184dd5bc02637c6780` |
 | CHEMCPA_STYLE | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 244.089 | `tracks/emeraldbay-chem/receipts/CHEMCPA_STYLE__sealed.json` | `0d7afa12f5986d69414f5c1ba7162ecffc46a5f8597f531ea7e9292b7c59f9be` |
 | COMBOSC_STYLE | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 236.577 | `tracks/emeraldbay-chem/receipts/COMBOSC_STYLE__sealed.json` | `bf397126b5447eab6b0ded9ae3e4ebde0cb4828e989d8e60574fe101f71c40b9` |
+| CPA_BIOLORD_CPU | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 199.617 | `tracks/emeraldbay-chem/receipts/CPA_BIOLORD_CPU__sealed.json` | `e469d8bd05ada91307c6549b66102bd99962dd3ade0ba95913e0d8792b44a873` |
 | CPA_STYLE | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 361.877 | `tracks/emeraldbay-chem/receipts/CPA_STYLE__sealed.json` | `336cab74e94045da30ecb27759d94bdef66dba0595499499f4cb58df5a3d8e0d` |
 | DEEPCE_MULTIDCP_STYLE | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 247.082 | `tracks/emeraldbay-chem/receipts/DEEPCE_MULTIDCP_STYLE__sealed.json` | `045ff763dd8f5922450d6aaa9a96f05686aa4662f9f1fe9dc51cb6e69e6ebb52` |
+| FS_LIN5_LAM | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 267.93 | `tracks/emeraldbay-chem/receipts/FS_LIN5_LAM__sealed.json` | `f1491b12f9e4c48fc362e9ecf6cee381c67806efc17051ed3e801844d8324a04` |
+| GEARS_LITE_CPU | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 185.362 | `tracks/emeraldbay-chem/receipts/GEARS_LITE_CPU__sealed.json` | `8e70d6590217fe57856e4c44c6928b19a3992fdeb933f7740aa2dda7ee06f4d6` |
 | LOEWE_EXPR | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 232.985 | `tracks/emeraldbay-chem/receipts/LOEWE_EXPR__sealed.json` | `6092cc4edc92dd742ba10ecabe9419fd8ff49df1b46340edbca7e4dcc0ca7e41` |
 | MAX_ABS | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 124.399 | `tracks/emeraldbay-chem/receipts/MAX_ABS__sealed.json` | `8d7772c0e22d7d8558cebf29baf71c510e1ac5eb7e2c4d5d51749016f59391cf` |
 | MID | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 200.141 | `tracks/emeraldbay-chem/receipts/MID__sealed.json` | `d1161174bc31503766b8915bba71e5b7ac271e2cdbb43dc7f070019f162e5f7a` |
+| MIN | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 163.902 | `tracks/emeraldbay-chem/receipts/MIN__sealed.json` | `8a28fab806ca35b86fcde3f71b3487d8476eaa7a4d2b8d79fad50b1b2ed393a9` |
 | OPAL_V1_EMERALDBAY | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 231.138 | `tracks/emeraldbay-chem/receipts/OPAL_V1_EMERALDBAY__sealed.json` | `c2ac432ad96a000ee49667e9eec48d9ff8a4eacaa7b3f43abb2b5a54fcc45b59` |
+| PCA_LINEAR_RIDGE | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 216.489 | `tracks/emeraldbay-chem/receipts/PCA_LINEAR_RIDGE__sealed.json` | `10f2ac433d5417cc6c53546567102431293c6822d26407605082bf467492bd10` |
+| SCLAMBDA_LATENT_CPU | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 206.122 | `tracks/emeraldbay-chem/receipts/SCLAMBDA_LATENT_CPU__sealed.json` | `72884a17eba7028b4f6effc0fbe9f6580e892b3658db2bdfca7bb06f66e19481` |
 | SINGLES_RIDGE | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 251.036 | `tracks/emeraldbay-chem/receipts/SINGLES_RIDGE__sealed.json` | `c51452313a7361d021cc272196d4a63324be22e7f89a696076d3c22f96a2f881` |
+| TRAIN_MEAN | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 230.172 | `tracks/emeraldbay-chem/receipts/TRAIN_MEAN__sealed.json` | `b4b7bb2a4ea12e49107333c39326022911e1bd8cb690583fa965aa7c5ad0e1d3` |
 | ZERO | sealed | completed | — | emeraldbay-chem frozen benchmark handoff | 208.307 | `tracks/emeraldbay-chem/receipts/ZERO__sealed.json` | `5a7a7483c6372f065d3634d14977f12123e253515b94beacd151e34b96de6b81` |
 | ADD | sealed-pre-seeding-fix | superseded-receipt-unavailable | — | emeraldbay-chem pre-seeding-fix run (documented in RESEARCH_RECORD.md; receipt overwritten) | — | — | `None` |
 | BLISS_EXPR | sealed-pre-seeding-fix | superseded-receipt-unavailable | — | emeraldbay-chem pre-seeding-fix run (documented in RESEARCH_RECORD.md; receipt overwritten) | — | — | `None` |

@@ -74,7 +74,7 @@ def load_rows() -> list[dict]:
             "track_D_ratio": sealed["track_D_unseen_dose"]["mse_ratio_vs_ADD"],
             "n_params": fp["n_params"],
             "gzip_bytes": fp["gzip_bytes"],
-            "fit_cpu_s": fp["fit_cpu_s_trackA"],
+            "fit_cpu_s": fp["fit_cpu_s_trackA"] if "fit_cpu_s_trackA" in fp else fp["fit_cpu_s"],
             "infer_ms_per_pair": fp["infer_ms_per_pair"],
             "peak_ram_mb": fp["peak_ram_mb"],
             "symmetry_max_abs_diff": fp["symmetry_max_abs_diff"],

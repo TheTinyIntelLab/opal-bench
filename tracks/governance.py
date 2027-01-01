@@ -97,7 +97,7 @@ def frozen_footprint(track, receipt):
         result.update(combined_cpu_s=runtime["cpu_time_s"], peak_ram_mb=runtime["peak_ram_mb"],
                       symmetry_max_abs_diff=receipt["symmetry_max_diff"])
     else:
-        result.update(fit_cpu_s=fp["fit_cpu_s_trackA"], infer_ms_per_pair=fp["infer_ms_per_pair"],
+        result.update(fit_cpu_s=fp["fit_cpu_s_trackA"] if "fit_cpu_s_trackA" in fp else fp["fit_cpu_s"], infer_ms_per_pair=fp["infer_ms_per_pair"],
                       peak_ram_mb=fp["peak_ram_mb"], symmetry_max_abs_diff=fp["symmetry_max_abs_diff"])
     verify_measurements(result)
     return {**dict.fromkeys(FOOTPRINT_FIELDS), **result}
