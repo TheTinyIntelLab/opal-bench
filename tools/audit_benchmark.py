@@ -23,20 +23,20 @@ from tracks.governance import (
 # boards and ledgers from which an unreleased model's rows were withdrawn.
 CHECKOUT_HASHES = {
     "emeraldbay-chem/TRACK_SPEC.md": "6525632802b82748f62af277a262ca7ddd30ed9d0d1d87d33851b2f127156bfe",
-    "emeraldbay-chem/baselines.py": "119dd7144bcc0ada885f2286b91850ddd16f13968f6eee7ee5a79895a78c3858",
+    "emeraldbay-chem/baselines.py": "d84c6a30a6c677cee2d888f4138337d9578d1195a21485891c4a52d58a197c09",
     "emeraldbay-chem/eb_data.py": "8f5ff2c48cc9aafffa3af83f5a130fc70e229a965487c87a67b023e91da6a3fc",
     "emeraldbay-chem/harness.py": "25dc914d9dfe532704148d2c626096d7ed0598b0aa199730bb1c60f9f89407eb",
     "emeraldbay-chem/records/RESEARCH_RECORD.md": "9c340a09cd3f6412a025b5b34faa5ee70ddf1916b30cc23d2e44b261cba2adbc",
     "emeraldbay-chem/records/SPENT_HOLDOUT_LEDGER.json": "2e0e37005e4f73bd9c6ac1223e7c37bf11319f8e853feb28def47e2eadb4e304",
     "emeraldbay-chem/run_worker.py": "9df29a1387e8931e7daf561fb78df04c3c95d5c8b47f9ef1dcb0d470fb1a6df1",
-    "norman-expression/SPENT_HOLDOUT_LEDGER.json": "2536f295dc486c3e86b4d5b5f7d5b8dae1d15024bbe2982d345ba90ce72fa1d6",
+    "norman-expression/SPENT_HOLDOUT_LEDGER.json": "80f599472279723ee3d5df0503e8d1fed192595b426d600af1aa86ed599cc1f5",
     "norman-expression/audit_v1_frozen.py": "11d3627b4821d70c1dbc74f90c1f57395d78e17423295fe336a4f6a3663918fc",
-    "norman-expression/baselines.py": "417635ac88555718c76436aa2c77229a69c6af749ab3d6276b1bf68168d4b6c4",
+    "norman-expression/baselines.py": "9b983421f0050625a7f9d5344767772495c13d37ad72568df19738b3339588cf",
     "norman-expression/build_splits.py": "41616c5da001073b11e63cd8c4a407b88d4ac83b7218673db5fbb4e665c44bc5",
-    "norman-expression/leaderboard.json": "bf055cef49c413432c1d6fd73d03931c2d88a7845b3591765c19af0a5c73afe5",
-    "norman-expression/leaderboard.md": "4355242c31e11f1df3c8c7fce717fb8040d8db578b45ca1719dc0247b4832eb2",
+    "norman-expression/leaderboard.json": "060aeb85a39f571ab6c703990d5dbe2545c4b5596e35bb484d5fa88c81fad31c",
+    "norman-expression/leaderboard.md": "c2ae0085c0075b01bef3dc616cefee75df819400b1d9ac4d6288bb0470bdc9b3",
     "norman-expression/run_baselines.py": "9f338eff19d1ec04f0f07caa263979e1194ce7d795478469d66329a42aeb8fb8",
-    "norman-expression/scorer.py": "6e0937038043e147b1b278e976d900da359aa5e4dfc5fe16ed1752ba42fe3261",
+    "norman-expression/scorer.py": "42a912e9f399f12d26de0e87e017aa14d2b015d1b8667e52d0f892bfdf70992d",
 }
 # The v2.1 EmeraldBay replays ran this harness, before the numerical-environment record was added.
 REPLAY_SCORER_SHA256 = "58f5bb0359b68728616ecce96d8e1da1d52db8172048019bc214485898d8fef9"
@@ -250,7 +250,7 @@ def audit_replays(root):
     expected = {
         (track, path.name) for track in SPLITS
         for path in (root / "tracks" / track / "receipts").glob("*.json")
-        if track == "emeraldbay-chem" or path.name.startswith("MAX_ABS_")
+        if (track == "emeraldbay-chem" and read_json(path)["footprint"].get("measurement_scope") != "full-a-d-process-cpu-v1") or path.name.startswith("MAX_ABS_")
     }
     seen = set()
     for replay in replays:

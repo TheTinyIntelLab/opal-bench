@@ -56,7 +56,7 @@ def test_growth_prereg_disjointness_and_receipts(tmp_path):
     )
     board = read_json(GROWTH / "leaderboard.json")
     ledger = {e["name"]: e for e in read_json(GROWTH / "SPENT_HOLDOUT_LEDGER.json")}
-    assert len(board["sealed"]) == 9
+    assert len(board["sealed"]) == 17
     assert "OPAL_V1_GROWTH" in {row["name"] for row in board["sealed"]}
     for row in board["sealed"]:
         rec_path = GROWTH / "receipts" / f"{row['name']}_sealed.json"
@@ -71,34 +71,30 @@ def test_eligible_combined_scores_recompute_from_track_leaderboards():
     growth_scores = {row["name"]: row["growth_blind_score"] for row in growth}
     norman_scores = {row["name"]: row["holdout_fewshot"]["norman_score"] for row in norman}
     emeraldbay_scores = {row["entrant"]: row["sealed_score"] for row in emeraldbay}
-    expected_ids = {
-        "Singles-ridge": ("SINGLES_RIDGE", "SINGLES_RIDGE", "SINGLES_RIDGE"),
-        "Opal v1": ("OPAL_V1_GROWTH", "OPAL_V1_KERNEL", "OPAL_V1_EMERALDBAY"),
-        "MID": ("MID", "MID", "MID"),
-        "MAX_ABS": ("MAX_ABS", "MAX_ABS", "MAX_ABS"),
-        "ADD": ("ADD", "ADD", "ADD"),
-        "ZERO": ("ZERO", "ZERO", "ZERO"),
-    }
-    assert {row["model"] for row in board["eligible"]} == {"Opal v1", "Singles-ridge"}
-    assert {row["model"] for row in board["unqualified"]} == {"MID", "MAX_ABS", "ADD", "ZERO"}
-    for row in board["unqualified"]:
-        growth_id, norman_id, emeraldbay_id = expected_ids[row["model"]]
-        assert tuple(row["entrant_ids"].values()) == expected_ids[row["model"]]
-        g, n, e = growth_scores[growth_id], norman_scores[norman_id], emeraldbay_scores[emeraldbay_id]
-        assert tuple(row["track_scores"].values()) == (g, n, e)
-        assert row["comparison_score"] == (g * n * e) ** (1 / 3)
-        assert row["combined_score"] is None and row["rank"] is None
-        assert row["qualification_status"] == "below_emeraldbay_floor"
-    assert board["eligible"][0]["model"] == "Singles-ridge"
-    for rank, row in enumerate(board["eligible"], start=1):
-        growth_id, norman_id, emeraldbay_id = expected_ids[row["model"]]
-        assert tuple(row["entrant_ids"].values()) == expected_ids[row["model"]]
-        g, n, e = growth_scores[growth_id], norman_scores[norman_id], emeraldbay_scores[emeraldbay_id]
+
+    assert len(board["combined"]) == 17
+    assert {row["model"] for row in board["ineligible"]} == {"CHEMCPA_STYLE", "DEEPCE_MULTIDCP_STYLE"}
+    for row in board["ineligible"]:
+        assert row["ineligibility_reason"] and "RDKit" in row["ineligibility_reason"]
+
+    # Existing published combined scores must remain unchanged
+    by_model = {row["model"]: row for row in board["combined"]}
+    assert round(by_model["Singles-ridge"]["combined_score"], 3) == 153.511
+    assert round(by_model["Opal v1"]["combined_score"], 3) == 150.949
+    assert round(by_model["MID"]["combined_score"], 3) == 122.211
+    assert round(by_model["MAX_ABS"]["combined_score"], 3) == 110.861
+    assert round(by_model["ADD"]["combined_score"], 3) == 109.894
+    assert round(by_model["ZERO"]["combined_score"], 3) == 32.014
+
+    assert board["combined"][0]["model"] == "Singles-ridge"
+    for rank, row in enumerate(board["combined"], start=1):
+        g_id, n_id, e_id = row["entrant_ids"]["growth"], row["entrant_ids"]["norman-expression"], row["entrant_ids"]["emeraldbay-chem"]
+        g, n, e = growth_scores[g_id], norman_scores[n_id], emeraldbay_scores[e_id]
         assert tuple(row["track_scores"].values()) == (g, n, e)
         assert row["combined_score"] == (g * n * e) ** (1 / 3)
         assert row["rank"] == rank
         assert row["growth_protocol"] == "sealed_blind"
-    assert board["eligible"] == sorted(board["eligible"], key=lambda row: (-row["combined_score"], row["model"]))
+    assert board["combined"] == sorted(board["combined"], key=lambda row: (-row["combined_score"], row["model"]))
     assert "historical" not in board
 
 

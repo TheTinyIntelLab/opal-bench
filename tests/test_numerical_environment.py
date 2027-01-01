@@ -203,8 +203,13 @@ def test_frozen_track_receipts_have_no_record_and_stay_valid():
     schema = read_json(ROOT / "schemas/receipt.schema.json")
     Draft202012Validator.check_schema(schema)
     receipts = sorted(TRACKS.glob("*/receipts/*.json"))
-    assert len(receipts) == 9 + 22 + 24
-    assert not any("numerical_environment" in read_json(path) for path in receipts)
+    assert len(receipts) == 17 + 34 + 38
+    without_env = [path for path in receipts if "numerical_environment" not in read_json(path)]
+    with_env = [path for path in receipts if "numerical_environment" in read_json(path)]
+    assert len(without_env) == 9 + 22 + 24
+    assert len(with_env) == 8 + 12 + 14
+    for path in with_env:
+        validate_numerical_environment(read_json(path)["numerical_environment"], ROOT)
 
 
 def test_audit_requires_the_record_on_new_track_receipts(tmp_path):
