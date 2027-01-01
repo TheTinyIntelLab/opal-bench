@@ -377,7 +377,7 @@ def run_isolated(spec: str, mode: str, name: str, run_loco: bool = True, save_re
                 "norman_score": res["holdout_fewshot"]["norman_score"],
                 "score_all": res["holdout_fewshot"]["score_all"],
                 "score_de20": res["holdout_fewshot"]["score_de20"],
-                "receipt_path": str(rpath),
+                "receipt_path": rpath.as_posix(),
                 "receipt_sha256": res["receipt_sha256"],
             })
             LEDGER_PATH.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8", newline="\n")

@@ -108,5 +108,65 @@
     "score_de20": 109.77859374575057,
     "receipt_path": "/workspace/opal_norman_v2/bench/receipts/CPA_BIOLORD_CPU_holdout.json",
     "receipt_sha256": "9b3807ca62f026ac243f3e07c0c022104490f52d466ea627432f5f1909b95d46"
+  },
+  {
+    "timestamp_ist": "2027-01-01T12:57:21+05:30",
+    "name": "MIN",
+    "spec": "baselines:make_min",
+    "norman_score": 36.75717736150136,
+    "score_all": 68.3848508964602,
+    "score_de20": 19.757154835805967,
+    "receipt_path": "G:/opal-bench-combined/tracks/norman-expression/receipts/MIN_holdout.json",
+    "receipt_sha256": "4add75749885cf80fec07352d3270e57742f4810db3e05718c920be6236548d5"
+  },
+  {
+    "timestamp_ist": "2027-01-01T12:58:13+05:30",
+    "name": "FS_LIN5_LAM",
+    "spec": "baselines:make_fs_lin5_lam",
+    "norman_score": 72.21429829829474,
+    "score_all": 101.73041774449221,
+    "score_de20": 51.26200200821877,
+    "receipt_path": "G:/opal-bench-combined/tracks/norman-expression/receipts/FS_LIN5_LAM_holdout.json",
+    "receipt_sha256": "653bc5e23e64649ac56f3f512a8048ed5b6cf9d6fce31d995b072f85cebd29e5"
+  },
+  {
+    "timestamp_ist": "2027-01-01T13:00:28+05:30",
+    "name": "LOEWE_EXPR",
+    "spec": "baselines:make_loewe_expr",
+    "norman_score": 104.87463592041908,
+    "score_all": 114.57460687769361,
+    "score_de20": 95.99587167845458,
+    "receipt_path": "G:/opal-bench-combined/tracks/norman-expression/receipts/LOEWE_EXPR_holdout.json",
+    "receipt_sha256": "4785f84e8c0b4f140f62d47584754c48b8a01b2d527643222bf3c9769c61ea6a"
+  },
+  {
+    "timestamp_ist": "2027-01-01T13:01:42+05:30",
+    "name": "COMBOSC_STYLE",
+    "spec": "baselines:make_combosc_style",
+    "norman_score": 86.48729124895357,
+    "score_all": 75.35187494275068,
+    "score_de20": 99.26828699703042,
+    "receipt_path": "G:/opal-bench-combined/tracks/norman-expression/receipts/COMBOSC_STYLE_holdout.json",
+    "receipt_sha256": "c42a96289754ffd65c2f1c886e30e898123537d45ab14dce340545e98a97bc8e"
+  },
+  {
+    "timestamp_ist": "2027-01-01T13:03:22+05:30",
+    "name": "CPA_STYLE",
+    "spec": "baselines:make_cpa_style",
+    "norman_score": 63.27420966888614,
+    "score_all": 84.84769887023481,
+    "score_de20": 47.186024636275256,
+    "receipt_path": "G:/opal-bench-combined/tracks/norman-expression/receipts/CPA_STYLE_holdout.json",
+    "receipt_sha256": "9c4ea21204d19003ef5a44789abc3dd0ad227b1db7ad5776095cab232538d389"
+  },
+  {
+    "timestamp_ist": "2027-01-01T13:22:57+05:30",
+    "name": "BLISS_EXPR",
+    "spec": "baselines:make_bliss_expr",
+    "norman_score": 93.39997899163733,
+    "score_all": 99.00147881354799,
+    "score_de20": 88.11541181185373,
+    "receipt_path": "G:/opal-bench-combined/tracks/norman-expression/receipts/BLISS_EXPR_holdout.json",
+    "receipt_sha256": "4354b71dfd053db212e0b048f16d8b9a5f451b857f87d482355730e91e375a05"
   }
 ]

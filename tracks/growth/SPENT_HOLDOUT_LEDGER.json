@@ -70,5 +70,69 @@
     "zeroshot_k0_ratio": 30.763617320893715,
     "receipt_file": "receipts/TRAIN_MEAN_sealed.json",
     "receipt_sha256": "0a684d847150b22aeac34cfbe6d558a3fdde9a2835a0be36925ca7c5d759663e"
+  },
+  {
+    "name": "LOEWE_EXPR",
+    "timestamp_ist": "2027-01-01T12:55:29+05:30",
+    "growth_blind_score": 139.56742036185958,
+    "zeroshot_k0_ratio": 0.9995677367876397,
+    "receipt_file": "receipts/LOEWE_EXPR_sealed.json",
+    "receipt_sha256": "3eee82f8f6b37fc7310db496d1008663ec91aff3740dd23c764973200fce2f2e"
+  },
+  {
+    "name": "PCA_LINEAR_RIDGE",
+    "timestamp_ist": "2027-01-01T12:55:31+05:30",
+    "growth_blind_score": 126.28271428870202,
+    "zeroshot_k0_ratio": 3.022453600504017,
+    "receipt_file": "receipts/PCA_LINEAR_RIDGE_sealed.json",
+    "receipt_sha256": "17953fda4ec59a202c33247b3a38998412bf7c029656c7f0872c11a7af6fbde6"
+  },
+  {
+    "name": "SCLAMBDA_LATENT_CPU",
+    "timestamp_ist": "2027-01-01T12:55:36+05:30",
+    "growth_blind_score": 127.60384729384282,
+    "zeroshot_k0_ratio": 2.804975497815379,
+    "receipt_file": "receipts/SCLAMBDA_LATENT_CPU_sealed.json",
+    "receipt_sha256": "0525023ad71fa0680d0186bcb20f89ea2ff206d80b80f0a2e5c48f7457fc7cb3"
+  },
+  {
+    "name": "COMBOSC_STYLE",
+    "timestamp_ist": "2027-01-01T12:55:40+05:30",
+    "growth_blind_score": 127.59843046194989,
+    "zeroshot_k0_ratio": 2.806294625924925,
+    "receipt_file": "receipts/COMBOSC_STYLE_sealed.json",
+    "receipt_sha256": "5475aa9563b83ab0298c5d4bd5c7631d54df728a67bc295bebd5e4c03b10a699"
+  },
+  {
+    "name": "CPA_BIOLORD_CPU",
+    "timestamp_ist": "2027-01-01T12:55:45+05:30",
+    "growth_blind_score": 125.62733855214857,
+    "zeroshot_k0_ratio": 3.153498877758282,
+    "receipt_file": "receipts/CPA_BIOLORD_CPU_sealed.json",
+    "receipt_sha256": "6416bfa57bea2226de2ad9ec97a155b2543bb2085d661a899820f1dff10b2f96"
+  },
+  {
+    "name": "CPA_STYLE",
+    "timestamp_ist": "2027-01-01T12:55:49+05:30",
+    "growth_blind_score": 135.07844100690872,
+    "zeroshot_k0_ratio": 1.8094464774770362,
+    "receipt_file": "receipts/CPA_STYLE_sealed.json",
+    "receipt_sha256": "b67c023776e6306902d59e48a835930a2e5cdf03eb1a813f9432487438abf8f6"
+  },
+  {
+    "name": "GEARS_LITE_CPU",
+    "timestamp_ist": "2027-01-01T12:56:30+05:30",
+    "growth_blind_score": 124.63270713965557,
+    "zeroshot_k0_ratio": 3.325022494266917,
+    "receipt_file": "receipts/GEARS_LITE_CPU_sealed.json",
+    "receipt_sha256": "540204592a93926063cedeb188441f131c53263f2afad175aca9fb15dba1b54f"
+  },
+  {
+    "name": "BLISS_EXPR",
+    "timestamp_ist": "2027-01-01T13:22:46+05:30",
+    "growth_blind_score": 115.32993439622524,
+    "zeroshot_k0_ratio": 2.180671513631108,
+    "receipt_file": "receipts/BLISS_EXPR_sealed.json",
+    "receipt_sha256": "73c012b313b3214b25e234fd15afa3e1cc39ac671b8a1cd61a09d79552ea477e"
   }
 ]

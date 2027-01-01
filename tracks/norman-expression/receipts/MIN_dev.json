@@ -1,0 +1,239 @@
+{
+  "name": "MIN",
+  "spec": "baselines:make_min",
+  "mode": "dev",
+  "track": "norman-expression",
+  "timestamp_ist": "2027-01-01T12:57:19+05:30",
+  "data_sha256": "f67eee81f4cbc58b5f1f7cde68e24e6616c6b54e1b064315ab47ed378ba44c61",
+  "splits_sha256": "b710cd2376b939903d5172c9f1381439368b67887465c8fe66334f28117477d8",
+  "symmetry_max_diff": 0.0,
+  "footprint": {
+    "n_params": 0,
+    "raw_bytes": 0,
+    "gzip_bytes": 0
+  },
+  "dev_fewshot": {
+    "ratio_all": 1.5294459933745888,
+    "ratio_de20": 6.051598309950346,
+    "score_all": 65.38315209114299,
+    "score_de20": 16.524560104323996,
+    "norman_score": 32.86986197933069,
+    "pearson_delta_all": 0.6119368283681876,
+    "pearson_delta_de20": 0.6644222955420629,
+    "per_k": {
+      "0": {
+        "ratio_all": 1.5336341792834445,
+        "ratio_de20": 6.043253197619544,
+        "score_all": 65.20459790921112,
+        "score_de20": 16.547378825595178,
+        "norman_score": 32.84760543440462,
+        "mse_all": 0.012752987294026503,
+        "mse_de20": 1.354691534636968,
+        "pearson_delta_all": 0.6114915308623562,
+        "pearson_delta_de20": 0.663498626496719
+      },
+      "5": {
+        "ratio_all": 1.5344849240849625,
+        "ratio_de20": 6.108547249772274,
+        "score_all": 65.16844736003618,
+        "score_de20": 16.370504460570064,
+        "norman_score": 32.66252222648915,
+        "mse_all": 0.012731956202211125,
+        "mse_de20": 1.361018932269626,
+        "pearson_delta_all": 0.6086980509488035,
+        "pearson_delta_de20": 0.6599476281304909
+      },
+      "10": {
+        "ratio_all": 1.532711997280401,
+        "ratio_de20": 6.050949313583334,
+        "score_all": 65.24382935439733,
+        "score_de20": 16.526332450929196,
+        "norman_score": 32.836583474570915,
+        "mse_all": 0.012698016804762405,
+        "mse_de20": 1.3508463435208977,
+        "pearson_delta_all": 0.6128386507388943,
+        "pearson_delta_de20": 0.6672242374879096
+      },
+      "20": {
+        "ratio_all": 1.5261131113854853,
+        "ratio_de20": 6.035677809592915,
+        "score_all": 65.52594250973624,
+        "score_de20": 16.56814746490662,
+        "norman_score": 32.949104362308596,
+        "mse_all": 0.012645520979231866,
+        "mse_de20": 1.345082728489389,
+        "pearson_delta_all": 0.6116419779805915,
+        "pearson_delta_de20": 0.6686273615705537
+      },
+      "50": {
+        "ratio_all": 1.5203341309497562,
+        "ratio_de20": 6.019940140989428,
+        "score_all": 65.77501482357025,
+        "score_de20": 16.611460854752643,
+        "norman_score": 33.054789122947255,
+        "mse_all": 0.012961871171092298,
+        "mse_de20": 1.4177500561236287,
+        "pearson_delta_all": 0.6150139313102924,
+        "pearson_delta_de20": 0.6628136240246412
+      }
+    }
+  },
+  "dev_0seen": {
+    "mse_all": 0.012506858325488342,
+    "mse_all_add": 0.007228066534501116,
+    "ratio_all": 1.7303186496403178,
+    "mse_de20": 1.1959263449069109,
+    "mse_de20_add": 0.16114352063338738,
+    "ratio_de20": 7.4214981788050025,
+    "pearson_delta_all": 0.6318970479966545,
+    "pearson_delta_de20": 0.7176786258101667
+  },
+  "dev_1seen": {
+    "mse_all": 0.012804986371886677,
+    "mse_all_add": 0.00854528075239438,
+    "ratio_all": 1.4984863274736446,
+    "mse_de20": 1.3882334761292339,
+    "mse_de20_add": 0.23748053582815376,
+    "ratio_de20": 5.8456726623431186,
+    "pearson_delta_all": 0.6071805061156734,
+    "pearson_delta_de20": 0.6520521477685257
+  },
+  "dev_2seen": {
+    "mse_all": 0.012752987294026503,
+    "mse_all_add": 0.008315534086482763,
+    "ratio_all": 1.533634179283445,
+    "mse_de20": 1.3546915346369683,
+    "mse_de20_add": 0.22416594015464802,
+    "ratio_de20": 6.043253197619546,
+    "pearson_delta_all": 0.6114915308623563,
+    "pearson_delta_de20": 0.663498626496719
+  },
+  "dev_loco": {
+    "mse_all": 0.012752987294026503,
+    "mse_all_add": 0.008315534086482765,
+    "ratio_all": 1.5336341792834445,
+    "mse_de20": 1.354691534636968,
+    "mse_de20_add": 0.224165940154648,
+    "ratio_de20": 6.043253197619544,
+    "pearson_delta_all": 0.6114915308623562,
+    "pearson_delta_de20": 0.663498626496719
+  },
+  "runtime": {
+    "cpu_time_s": 1.8125,
+    "wall_time_s": 1.8025446999963606,
+    "peak_ram_mb": 184.67578125,
+    "cap_cpu_s": 600.0,
+    "cap_ram_gb": 8.0,
+    "within_caps": true
+  },
+  "numerical_environment": {
+    "record_version": "1.0.0",
+    "requested_threads": 1,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "pinned_before_numerical_imports": true,
+    "loaded_before_pin": [],
+    "effective_threads": {
+      "threadpools": [],
+      "threadpoolctl_available": true,
+      "torch": null,
+      "numexpr": null
+    },
+    "python": {
+      "version": "3.12.7",
+      "implementation": "cpython",
+      "compiler": "MSC v.1929 64 bit (AMD64)",
+      "build": [
+        "main",
+        "Oct 16 2024 00:21:24"
+      ]
+    },
+    "packages": {
+      "numpy": "2.6.0",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "threadpoolctl": "3.8.0",
+      "torch": null,
+      "lightgbm": null,
+      "rdkit": "2026.9.3",
+      "numexpr": null,
+      "psutil": "7.2.2"
+    },
+    "builds": {
+      "numpy": {
+        "compilers": {
+          "c": {
+            "name": "msvc",
+            "version": "19.44.35230"
+          },
+          "cython": {
+            "name": "cython",
+            "version": "3.3.1"
+          },
+          "c++": {
+            "name": "msvc",
+            "version": "19.44.35230"
+          }
+        },
+        "machine": {
+          "host": {
+            "cpu": "x86_64",
+            "family": "x86_64",
+            "endian": "little",
+            "system": "windows"
+          },
+          "build": {
+            "cpu": "x86_64",
+            "family": "x86_64",
+            "endian": "little",
+            "system": "windows"
+          }
+        },
+        "blas_lapack": {
+          "blas": {
+            "name": "scipy-openblas",
+            "found": true,
+            "version": "0.3.34.481.7",
+            "detection method": "pkgconfig",
+            "openblas configuration": "USE_64BITINT=1 NO_CBLAS= NO_LAPACK= NO_LAPACKE= DYNAMIC_ARCH=ON DYNAMIC_OLDER=OFF NO_AFFINITY=1 USE_OPENMP=0 PRESCOTT MAX_THREADS=24"
+          },
+          "lapack": {
+            "name": "scipy-openblas",
+            "found": true,
+            "version": "0.3.34.481.7",
+            "detection method": "pkgconfig",
+            "openblas configuration": "USE_64BITINT=1 NO_CBLAS= NO_LAPACK= NO_LAPACKE= DYNAMIC_ARCH=ON DYNAMIC_OLDER=OFF NO_AFFINITY=1 USE_OPENMP=0 PRESCOTT MAX_THREADS=24"
+          }
+        },
+        "cpu_dispatch": {
+          "baseline": [
+            "X86_V2"
+          ],
+          "found": [
+            "X86_V3"
+          ],
+          "not_found": []
+        }
+      },
+      "scipy": null
+    },
+    "platform": {
+      "system": "Windows",
+      "release": "10",
+      "version": "10.0.19045",
+      "machine": "AMD64",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cpu_count": 28,
+      "affinity_cpu_count": null,
+      "byteorder": "little"
+    }
+  }
+}

@@ -43,7 +43,7 @@ def test_norman_leaderboard_and_ledger_match_frozen_receipts():
     expected = set()
     for mode in ("dev", "holdout"):
         rows = leaderboard[mode]
-        assert len(rows) == 11
+        assert len(rows) == 17
         for row in rows:
             name = row["name"]
             receipt = NORMAN / "receipts" / f"{name}_{mode}.json"
@@ -58,7 +58,7 @@ def test_norman_leaderboard_and_ledger_match_frozen_receipts():
             if mode == "holdout":
                 assert sha256(receipt) == ledger[name]["receipt_sha256"]
                 assert score == ledger[name]["norman_score"]
-    assert len(expected) == 22
+    assert len(expected) == 34
     assert {p.name for p in (NORMAN / "receipts").glob("*.json")} == expected
     assert leaderboard["holdout"][0]["name"] == "OPAL_V1_KERNEL"
 
@@ -95,11 +95,11 @@ def test_emeraldbay_leaderboard_and_ledger_match_frozen_receipts(tmp_path):
     assert ledger["splits_sha256"] == split_hash
 
     rows = read_json(EMERALDBAY / "leaderboard.json")["sealed"]
-    assert len(rows) == 12
+    assert len(rows) == 19
     names = set()
     zero = next(row["sealed_score"] for row in rows if row["entrant"] == "ZERO")
     assert {row["entrant"] for row in rows if row["qualification_status"] == "below_emeraldbay_floor"} == {
-        "ADD", "BLISS_EXPR", "MAX_ABS", "MID", "ZERO",
+        "ADD", "BLISS_EXPR", "CPA_BIOLORD_CPU", "GEARS_LITE_CPU", "MAX_ABS", "MID", "MIN", "SCLAMBDA_LATENT_CPU", "ZERO",
     }
     for row in rows:
         assert (row["qualification_status"] == "qualified") == (
@@ -113,7 +113,7 @@ def test_emeraldbay_leaderboard_and_ledger_match_frozen_receipts(tmp_path):
             assert receipt["split"] == mode
             assert receipt["receipt_hashes"]["splits_sha256"] == split_hash
             assert receipt["receipt_hashes"]["prereg_sha256"] == prereg_hash
-    assert len(names) == 24
+    assert len(names) == 38
     assert {p.name for p in (EMERALDBAY / "receipts").glob("*.json")} == names
 
     # The promotion ledger's only candidate was an unreleased model that has been withdrawn.

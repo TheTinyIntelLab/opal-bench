@@ -26,8 +26,8 @@
   "tracks": {
     "growth": {
       "status": "monitoring",
-      "recorded_attempt_count": 10,
-      "evaluation_count": 10,
+      "recorded_attempt_count": 18,
+      "evaluation_count": 18,
       "evaluations": [
         {
           "entrant": "OPAL_V1_GROWTH",
@@ -147,6 +147,102 @@
           "receipt_sha256": "53d3a5572424186ba23f097236d8df69712a0dc8f15cbe841c1db59660827628",
           "source_selector": "replays/0",
           "score": 111.12828596174708,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "LOEWE_EXPR",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T12:55:29+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/LOEWE_EXPR_sealed.json",
+          "receipt_sha256": "3eee82f8f6b37fc7310db496d1008663ec91aff3740dd23c764973200fce2f2e",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 139.56742036185958,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "PCA_LINEAR_RIDGE",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T12:55:31+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/PCA_LINEAR_RIDGE_sealed.json",
+          "receipt_sha256": "17953fda4ec59a202c33247b3a38998412bf7c029656c7f0872c11a7af6fbde6",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 126.28271428870202,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "SCLAMBDA_LATENT_CPU",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T12:55:36+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/SCLAMBDA_LATENT_CPU_sealed.json",
+          "receipt_sha256": "0525023ad71fa0680d0186bcb20f89ea2ff206d80b80f0a2e5c48f7457fc7cb3",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 127.60384729384282,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "COMBOSC_STYLE",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T12:55:40+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/COMBOSC_STYLE_sealed.json",
+          "receipt_sha256": "5475aa9563b83ab0298c5d4bd5c7631d54df728a67bc295bebd5e4c03b10a699",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 127.59843046194989,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "CPA_BIOLORD_CPU",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T12:55:45+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/CPA_BIOLORD_CPU_sealed.json",
+          "receipt_sha256": "6416bfa57bea2226de2ad9ec97a155b2543bb2085d661a899820f1dff10b2f96",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 125.62733855214857,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "CPA_STYLE",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T12:55:49+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/CPA_STYLE_sealed.json",
+          "receipt_sha256": "b67c023776e6306902d59e48a835930a2e5cdf03eb1a813f9432487438abf8f6",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 135.07844100690872,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "GEARS_LITE_CPU",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T12:56:30+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/GEARS_LITE_CPU_sealed.json",
+          "receipt_sha256": "540204592a93926063cedeb188441f131c53263f2afad175aca9fb15dba1b54f",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 124.63270713965557,
+          "score_metric": "growth_blind_score"
+        },
+        {
+          "entrant": "BLISS_EXPR",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T13:22:46+05:30",
+          "evaluator_attribution": "growth frozen benchmark handoff",
+          "receipt_path": "tracks/growth/receipts/BLISS_EXPR_sealed.json",
+          "receipt_sha256": "73c012b313b3214b25e234fd15afa3e1cc39ac671b8a1cd61a09d79552ea477e",
+          "source_selector": "tracks/growth/SPENT_HOLDOUT_LEDGER.json",
+          "score": 115.32993439622524,
           "score_metric": "growth_blind_score"
         }
       ]
@@ -2017,8 +2113,8 @@
     },
     "norman-expression": {
       "status": "monitoring",
-      "recorded_attempt_count": 12,
-      "evaluation_count": 12,
+      "recorded_attempt_count": 18,
+      "evaluation_count": 18,
       "evaluations": [
         {
           "entrant": "ADD",
@@ -2163,13 +2259,85 @@
           "source_selector": "replays/2",
           "score": 98.5580952006534,
           "score_metric": "norman_score"
+        },
+        {
+          "entrant": "MIN",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T12:57:21+05:30",
+          "evaluator_attribution": "norman-expression frozen benchmark handoff",
+          "receipt_path": "tracks/norman-expression/receipts/MIN_holdout.json",
+          "receipt_sha256": "4add75749885cf80fec07352d3270e57742f4810db3e05718c920be6236548d5",
+          "source_selector": "tracks/norman-expression/SPENT_HOLDOUT_LEDGER.json",
+          "score": 36.75717736150136,
+          "score_metric": "norman_score"
+        },
+        {
+          "entrant": "FS_LIN5_LAM",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T12:58:13+05:30",
+          "evaluator_attribution": "norman-expression frozen benchmark handoff",
+          "receipt_path": "tracks/norman-expression/receipts/FS_LIN5_LAM_holdout.json",
+          "receipt_sha256": "653bc5e23e64649ac56f3f512a8048ed5b6cf9d6fce31d995b072f85cebd29e5",
+          "source_selector": "tracks/norman-expression/SPENT_HOLDOUT_LEDGER.json",
+          "score": 72.21429829829474,
+          "score_metric": "norman_score"
+        },
+        {
+          "entrant": "LOEWE_EXPR",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T13:00:28+05:30",
+          "evaluator_attribution": "norman-expression frozen benchmark handoff",
+          "receipt_path": "tracks/norman-expression/receipts/LOEWE_EXPR_holdout.json",
+          "receipt_sha256": "4785f84e8c0b4f140f62d47584754c48b8a01b2d527643222bf3c9769c61ea6a",
+          "source_selector": "tracks/norman-expression/SPENT_HOLDOUT_LEDGER.json",
+          "score": 104.87463592041908,
+          "score_metric": "norman_score"
+        },
+        {
+          "entrant": "COMBOSC_STYLE",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T13:01:42+05:30",
+          "evaluator_attribution": "norman-expression frozen benchmark handoff",
+          "receipt_path": "tracks/norman-expression/receipts/COMBOSC_STYLE_holdout.json",
+          "receipt_sha256": "c42a96289754ffd65c2f1c886e30e898123537d45ab14dce340545e98a97bc8e",
+          "source_selector": "tracks/norman-expression/SPENT_HOLDOUT_LEDGER.json",
+          "score": 86.48729124895357,
+          "score_metric": "norman_score"
+        },
+        {
+          "entrant": "CPA_STYLE",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T13:03:22+05:30",
+          "evaluator_attribution": "norman-expression frozen benchmark handoff",
+          "receipt_path": "tracks/norman-expression/receipts/CPA_STYLE_holdout.json",
+          "receipt_sha256": "9c4ea21204d19003ef5a44789abc3dd0ad227b1db7ad5776095cab232538d389",
+          "source_selector": "tracks/norman-expression/SPENT_HOLDOUT_LEDGER.json",
+          "score": 63.27420966888614,
+          "score_metric": "norman_score"
+        },
+        {
+          "entrant": "BLISS_EXPR",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": "2027-01-01T13:22:57+05:30",
+          "evaluator_attribution": "norman-expression frozen benchmark handoff",
+          "receipt_path": "tracks/norman-expression/receipts/BLISS_EXPR_holdout.json",
+          "receipt_sha256": "4354b71dfd053db212e0b048f16d8b9a5f451b857f87d482355730e91e375a05",
+          "source_selector": "tracks/norman-expression/SPENT_HOLDOUT_LEDGER.json",
+          "score": 93.39997899163733,
+          "score_metric": "norman_score"
         }
       ]
     },
     "emeraldbay-chem": {
       "status": "retired-threshold-reached",
-      "recorded_attempt_count": 36,
-      "evaluation_count": 36,
+      "recorded_attempt_count": 43,
+      "evaluation_count": 43,
       "evaluations": [
         {
           "entrant": "ADD",
@@ -2220,6 +2388,18 @@
           "score_metric": "emeraldbay_chem_score"
         },
         {
+          "entrant": "CPA_BIOLORD_CPU",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": null,
+          "evaluator_attribution": "emeraldbay-chem frozen benchmark handoff",
+          "receipt_path": "tracks/emeraldbay-chem/receipts/CPA_BIOLORD_CPU__sealed.json",
+          "receipt_sha256": "e469d8bd05ada91307c6549b66102bd99962dd3ade0ba95913e0d8792b44a873",
+          "source_selector": null,
+          "score": 199.6165030901963,
+          "score_metric": "emeraldbay_chem_score"
+        },
+        {
           "entrant": "CPA_STYLE",
           "phase": "sealed",
           "status": "completed",
@@ -2241,6 +2421,30 @@
           "receipt_sha256": "045ff763dd8f5922450d6aaa9a96f05686aa4662f9f1fe9dc51cb6e69e6ebb52",
           "source_selector": null,
           "score": 247.08152789669734,
+          "score_metric": "emeraldbay_chem_score"
+        },
+        {
+          "entrant": "FS_LIN5_LAM",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": null,
+          "evaluator_attribution": "emeraldbay-chem frozen benchmark handoff",
+          "receipt_path": "tracks/emeraldbay-chem/receipts/FS_LIN5_LAM__sealed.json",
+          "receipt_sha256": "f1491b12f9e4c48fc362e9ecf6cee381c67806efc17051ed3e801844d8324a04",
+          "source_selector": null,
+          "score": 267.9304947454908,
+          "score_metric": "emeraldbay_chem_score"
+        },
+        {
+          "entrant": "GEARS_LITE_CPU",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": null,
+          "evaluator_attribution": "emeraldbay-chem frozen benchmark handoff",
+          "receipt_path": "tracks/emeraldbay-chem/receipts/GEARS_LITE_CPU__sealed.json",
+          "receipt_sha256": "8e70d6590217fe57856e4c44c6928b19a3992fdeb933f7740aa2dda7ee06f4d6",
+          "source_selector": null,
+          "score": 185.3621094926658,
           "score_metric": "emeraldbay_chem_score"
         },
         {
@@ -2280,6 +2484,18 @@
           "score_metric": "emeraldbay_chem_score"
         },
         {
+          "entrant": "MIN",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": null,
+          "evaluator_attribution": "emeraldbay-chem frozen benchmark handoff",
+          "receipt_path": "tracks/emeraldbay-chem/receipts/MIN__sealed.json",
+          "receipt_sha256": "8a28fab806ca35b86fcde3f71b3487d8476eaa7a4d2b8d79fad50b1b2ed393a9",
+          "source_selector": null,
+          "score": 163.90195145107472,
+          "score_metric": "emeraldbay_chem_score"
+        },
+        {
           "entrant": "OPAL_V1_EMERALDBAY",
           "phase": "sealed",
           "status": "completed",
@@ -2292,6 +2508,30 @@
           "score_metric": "emeraldbay_chem_score"
         },
         {
+          "entrant": "PCA_LINEAR_RIDGE",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": null,
+          "evaluator_attribution": "emeraldbay-chem frozen benchmark handoff",
+          "receipt_path": "tracks/emeraldbay-chem/receipts/PCA_LINEAR_RIDGE__sealed.json",
+          "receipt_sha256": "10f2ac433d5417cc6c53546567102431293c6822d26407605082bf467492bd10",
+          "source_selector": null,
+          "score": 216.48886239828508,
+          "score_metric": "emeraldbay_chem_score"
+        },
+        {
+          "entrant": "SCLAMBDA_LATENT_CPU",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": null,
+          "evaluator_attribution": "emeraldbay-chem frozen benchmark handoff",
+          "receipt_path": "tracks/emeraldbay-chem/receipts/SCLAMBDA_LATENT_CPU__sealed.json",
+          "receipt_sha256": "72884a17eba7028b4f6effc0fbe9f6580e892b3658db2bdfca7bb06f66e19481",
+          "source_selector": null,
+          "score": 206.12235336654567,
+          "score_metric": "emeraldbay_chem_score"
+        },
+        {
           "entrant": "SINGLES_RIDGE",
           "phase": "sealed",
           "status": "completed",
@@ -2301,6 +2541,18 @@
           "receipt_sha256": "c51452313a7361d021cc272196d4a63324be22e7f89a696076d3c22f96a2f881",
           "source_selector": null,
           "score": 251.0359545046449,
+          "score_metric": "emeraldbay_chem_score"
+        },
+        {
+          "entrant": "TRAIN_MEAN",
+          "phase": "sealed",
+          "status": "completed",
+          "timestamp_ist": null,
+          "evaluator_attribution": "emeraldbay-chem frozen benchmark handoff",
+          "receipt_path": "tracks/emeraldbay-chem/receipts/TRAIN_MEAN__sealed.json",
+          "receipt_sha256": "b4b7bb2a4ea12e49107333c39326022911e1bd8cb690583fa965aa7c5ad0e1d3",
+          "source_selector": null,
+          "score": 230.17203989284573,
           "score_metric": "emeraldbay_chem_score"
         },
         {
@@ -2634,14 +2886,21 @@
     },
     "emeraldbay-chem": {
       "CPA_STYLE": "qualified",
+      "FS_LIN5_LAM": "qualified",
       "SINGLES_RIDGE": "qualified",
       "DEEPCE_MULTIDCP_STYLE": "qualified",
       "CHEMCPA_STYLE": "qualified",
       "COMBOSC_STYLE": "qualified",
       "LOEWE_EXPR": "qualified",
       "OPAL_V1_EMERALDBAY": "qualified",
+      "TRAIN_MEAN": "qualified",
+      "PCA_LINEAR_RIDGE": "qualified",
       "ZERO": "below_emeraldbay_floor",
+      "SCLAMBDA_LATENT_CPU": "below_emeraldbay_floor",
       "MID": "below_emeraldbay_floor",
+      "CPA_BIOLORD_CPU": "below_emeraldbay_floor",
+      "GEARS_LITE_CPU": "below_emeraldbay_floor",
+      "MIN": "below_emeraldbay_floor",
       "MAX_ABS": "below_emeraldbay_floor",
       "BLISS_EXPR": "below_emeraldbay_floor",
       "ADD": "below_emeraldbay_floor"
@@ -2649,9 +2908,20 @@
     "combined": {
       "Singles-ridge": "grandfathered_baseline",
       "Opal v1": "grandfathered_baseline",
+      "LOEWE_EXPR": "below_prospective_floor",
+      "CPA_STYLE": "below_prospective_floor",
+      "PCA_LINEAR_RIDGE": "below_prospective_floor",
+      "CPA_BIOLORD_CPU": "below_emeraldbay_floor",
+      "COMBOSC_STYLE": "below_prospective_floor",
+      "GEARS_LITE_CPU": "below_emeraldbay_floor",
+      "SCLAMBDA_LATENT_CPU": "below_emeraldbay_floor",
+      "FS_LIN5_LAM": "below_prospective_floor",
       "MID": "below_emeraldbay_floor",
       "MAX_ABS": "below_emeraldbay_floor",
       "ADD": "below_emeraldbay_floor",
+      "BLISS_EXPR": "below_emeraldbay_floor",
+      "MIN": "below_emeraldbay_floor",
+      "TRAIN_MEAN": "below_prospective_floor",
       "ZERO": "below_emeraldbay_floor"
     }
   }

@@ -158,8 +158,10 @@ def standalone_events(root, track):
     if track == "emeraldbay-chem":
         # RESEARCH_RECORD.md documents that all 12 baselines were originally scored before the SHA-256 seeding fix
         # and then rescored, overwriting the original receipt files. Record those 12 historical attempts explicitly.
-        pre_fix_baselines = sorted(
-            read_json(p)["entrant"] for p in receipt_paths(root, track) if p not in linked
+        pre_fix_baselines = (
+            "ADD", "BLISS_EXPR", "CHEMCPA_STYLE", "COMBOSC_STYLE", "CPA_STYLE",
+            "DEEPCE_MULTIDCP_STYLE", "LOEWE_EXPR", "MAX_ABS", "MID",
+            "OPAL_V1_EMERALDBAY", "SINGLES_RIDGE", "ZERO",
         )
         for bname in pre_fix_baselines:
             rows.append(event(

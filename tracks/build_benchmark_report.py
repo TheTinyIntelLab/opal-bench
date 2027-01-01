@@ -110,13 +110,22 @@ def render(payload):
         elif track == "norman-expression":
             lines.extend(["Norman's worker records combined CPU time, including fit and inference, in one field.", ""])
         else:
-            lines.extend(["The table below uses frozen v2.0.0 resources: Track A fit, Track A k=0 inference, "
-                          "and first fitted state before adaptation. See [v2.1 errata](V2_1_ERRATA.md#emeraldbay-resource-measurements) "
-                          "for both scopes and all measured values.", ""])
-        lines.extend([
-            "| Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair |",
-            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-        ])
+            lines.extend(["The resource scope column states what each row's resources measure. "
+                          "`v2.0.0-track-a` rows report frozen v2.0.0 resources: Track A fit, Track A k=0 inference, "
+                          "and the first fitted state before adaptation; see [v2.1 errata](V2_1_ERRATA.md#emeraldbay-resource-measurements) "
+                          "for their full-scope replay measurements. `full-a-d-process-cpu-v1` rows report Tracks A-D fit and "
+                          "inference, with the adapted state counted in parameters and gzip bytes. Compare resources only "
+                          "within one scope.", ""])
+        if track == "emeraldbay-chem":
+            lines.extend([
+                "| Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair | Resource scope |",
+                "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+            ])
+        else:
+            lines.extend([
+                "| Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair |",
+                "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            ])
         for row in block["sealed"]:
             fp = row["footprint"]
             lines.append(
@@ -125,6 +134,7 @@ def render(payload):
                 f"{fmt(fp['fit_cpu_s'])} | {fmt(fp['infer_cpu_s'])} | {fmt(fp['peak_ram_mb'], 2)} | "
                 f"{fp['symmetry_max_abs_diff']:.4g} | {fmt(fp.get('combined_cpu_s'))} | "
                 f"{fmt(fp.get('peak_traced_mib'), 2)} | {fmt(fp.get('infer_ms_per_pair'))} |"
+                + (f" {fp['measurement_scope']} |" if track == "emeraldbay-chem" else "")
             )
         lines.append("")
         if track == "growth":

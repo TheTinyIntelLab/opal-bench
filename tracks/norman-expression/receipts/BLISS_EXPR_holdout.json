@@ -1,0 +1,251 @@
+{
+  "name": "BLISS_EXPR",
+  "spec": "baselines:make_bliss_expr",
+  "mode": "holdout",
+  "track": "norman-expression",
+  "timestamp_ist": "2027-01-01T13:22:57+05:30",
+  "data_sha256": "f67eee81f4cbc58b5f1f7cde68e24e6616c6b54e1b064315ab47ed378ba44c61",
+  "splits_sha256": "b710cd2376b939903d5172c9f1381439368b67887465c8fe66334f28117477d8",
+  "symmetry_max_diff": 0.0,
+  "footprint": {
+    "n_params": 1,
+    "raw_bytes": 260,
+    "gzip_bytes": 160
+  },
+  "holdout_fewshot": {
+    "ratio_all": 1.0100859219318588,
+    "ratio_de20": 1.1348752498997854,
+    "score_all": 99.00147881354799,
+    "score_de20": 88.11541181185373,
+    "norman_score": 93.39997899163733,
+    "pearson_delta_all": 0.8179399534434765,
+    "pearson_delta_de20": 0.9277382185383114,
+    "per_k": {
+      "0": {
+        "ratio_all": 1.0,
+        "ratio_de20": 1.0,
+        "score_all": 100.0,
+        "score_de20": 100.0,
+        "norman_score": 100.0,
+        "mse_all": 0.008423812539388332,
+        "mse_de20": 0.29912470350890275,
+        "pearson_delta_all": 0.8177902769478591,
+        "pearson_delta_de20": 0.931189312237608
+      },
+      "5": {
+        "ratio_all": 1.012304422357688,
+        "ratio_de20": 1.1598994982743327,
+        "score_all": 98.78451362199617,
+        "score_de20": 86.21436611428604,
+        "norman_score": 92.28566640507319,
+        "mse_all": 0.008528336963564639,
+        "mse_de20": 0.35072078623600456,
+        "pearson_delta_all": 0.8179182472782672,
+        "pearson_delta_de20": 0.9271014994093616
+      },
+      "10": {
+        "ratio_all": 1.0153087004234276,
+        "ratio_de20": 1.199330551077517,
+        "score_all": 98.49221222894641,
+        "score_de20": 83.37984879160862,
+        "norman_score": 90.62155241884007,
+        "mse_all": 0.008553424759720438,
+        "mse_de20": 0.36236763348089307,
+        "pearson_delta_all": 0.8179125539385185,
+        "pearson_delta_de20": 0.9261816826606759
+      },
+      "20": {
+        "ratio_all": 1.011480170717415,
+        "ratio_de20": 1.1558999298703043,
+        "score_all": 98.86501277535946,
+        "score_de20": 86.51267935557391,
+        "norman_score": 92.48284786769594,
+        "mse_all": 0.008521126796760084,
+        "mse_de20": 0.34854396108743335,
+        "pearson_delta_all": 0.8179731018337927,
+        "pearson_delta_de20": 0.9272392134964818
+      },
+      "50": {
+        "ratio_all": 1.0114047193810947,
+        "ratio_de20": 1.1707418116313073,
+        "score_all": 98.87238815851349,
+        "score_de20": 85.4159294615611,
+        "norman_score": 91.89818786376408,
+        "mse_all": 0.008520018691413023,
+        "mse_de20": 0.3508983332346126,
+        "pearson_delta_all": 0.8181055872189453,
+        "pearson_delta_de20": 0.9269793848874299
+      }
+    }
+  },
+  "holdout_full_dev": {
+    "all": {
+      "mse_all": 0.008511896127537963,
+      "mse_all_add": 0.008423812539388332,
+      "ratio_all": 1.0104564990896658,
+      "mse_de20": 0.3479924764311534,
+      "mse_de20_add": 0.29912470350890275,
+      "ratio_de20": 1.1633692314576627,
+      "pearson_delta_all": 0.8181470139580433,
+      "pearson_delta_de20": 0.9271843962734693
+    },
+    "0-seen": {
+      "mse_all": 0.008509959243463178,
+      "mse_all_add": 0.008591420203077946,
+      "ratio_all": 0.9905183360039143,
+      "mse_de20": 0.19694362681395566,
+      "mse_de20_add": 0.16650766119028532,
+      "ratio_de20": 1.1827901815814232,
+      "pearson_delta_all": 0.7881020999337345,
+      "pearson_delta_de20": 0.9157635900537697
+    },
+    "1-seen": {
+      "mse_all": 0.009392626666317754,
+      "mse_all_add": 0.009221080434622516,
+      "ratio_all": 1.0186037019101504,
+      "mse_de20": 0.4891643021330816,
+      "mse_de20_add": 0.42357729341106615,
+      "ratio_de20": 1.1548407096939581,
+      "pearson_delta_all": 0.8275450825892856,
+      "pearson_delta_de20": 0.9321643489177702
+    },
+    "2-seen": {
+      "mse_all": 0.007045303152288166,
+      "mse_all_add": 0.00698329427153828,
+      "ratio_all": 1.00887960299806,
+      "mse_de20": 0.21340533333940478,
+      "mse_de20_add": 0.1801150818843754,
+      "ratio_de20": 1.18482767298965,
+      "pearson_delta_all": 0.8225135089221789,
+      "pearson_delta_de20": 0.9264983460127674
+    }
+  },
+  "full_loco": {
+    "mse_all": 0.008370329447230034,
+    "mse_all_add": 0.008349908198516278,
+    "ratio_all": 1.0024456854169228,
+    "mse_de20": 0.25955115399963247,
+    "mse_de20_add": 0.2479623729655225,
+    "ratio_de20": 1.0467360466651177,
+    "pearson_delta_all": 0.802523649914346,
+    "pearson_delta_de20": 0.9203524075207677
+  },
+  "runtime": {
+    "cpu_time_s": 9.515625,
+    "wall_time_s": 9.520523300001514,
+    "peak_ram_mb": 173.1484375,
+    "cap_cpu_s": 600.0,
+    "cap_ram_gb": 8.0,
+    "within_caps": true
+  },
+  "numerical_environment": {
+    "record_version": "1.0.0",
+    "requested_threads": 1,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "pinned_before_numerical_imports": true,
+    "loaded_before_pin": [],
+    "effective_threads": {
+      "threadpools": [],
+      "threadpoolctl_available": true,
+      "torch": null,
+      "numexpr": null
+    },
+    "python": {
+      "version": "3.12.7",
+      "implementation": "cpython",
+      "compiler": "MSC v.1929 64 bit (AMD64)",
+      "build": [
+        "main",
+        "Oct 16 2024 00:21:24"
+      ]
+    },
+    "packages": {
+      "numpy": "2.6.0",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "threadpoolctl": "3.8.0",
+      "torch": null,
+      "lightgbm": null,
+      "rdkit": "2026.9.3",
+      "numexpr": null,
+      "psutil": "7.2.2"
+    },
+    "builds": {
+      "numpy": {
+        "compilers": {
+          "c": {
+            "name": "msvc",
+            "version": "19.44.35230"
+          },
+          "cython": {
+            "name": "cython",
+            "version": "3.3.1"
+          },
+          "c++": {
+            "name": "msvc",
+            "version": "19.44.35230"
+          }
+        },
+        "machine": {
+          "host": {
+            "cpu": "x86_64",
+            "family": "x86_64",
+            "endian": "little",
+            "system": "windows"
+          },
+          "build": {
+            "cpu": "x86_64",
+            "family": "x86_64",
+            "endian": "little",
+            "system": "windows"
+          }
+        },
+        "blas_lapack": {
+          "blas": {
+            "name": "scipy-openblas",
+            "found": true,
+            "version": "0.3.34.481.7",
+            "detection method": "pkgconfig",
+            "openblas configuration": "USE_64BITINT=1 NO_CBLAS= NO_LAPACK= NO_LAPACKE= DYNAMIC_ARCH=ON DYNAMIC_OLDER=OFF NO_AFFINITY=1 USE_OPENMP=0 PRESCOTT MAX_THREADS=24"
+          },
+          "lapack": {
+            "name": "scipy-openblas",
+            "found": true,
+            "version": "0.3.34.481.7",
+            "detection method": "pkgconfig",
+            "openblas configuration": "USE_64BITINT=1 NO_CBLAS= NO_LAPACK= NO_LAPACKE= DYNAMIC_ARCH=ON DYNAMIC_OLDER=OFF NO_AFFINITY=1 USE_OPENMP=0 PRESCOTT MAX_THREADS=24"
+          }
+        },
+        "cpu_dispatch": {
+          "baseline": [
+            "X86_V2"
+          ],
+          "found": [
+            "X86_V3"
+          ],
+          "not_found": []
+        }
+      },
+      "scipy": null
+    },
+    "platform": {
+      "system": "Windows",
+      "release": "10",
+      "version": "10.0.19045",
+      "machine": "AMD64",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cpu_count": 28,
+      "affinity_cpu_count": null,
+      "byteorder": "little"
+    }
+  }
+}

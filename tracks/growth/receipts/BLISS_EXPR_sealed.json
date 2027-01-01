@@ -1,0 +1,234 @@
+{
+  "name": "BLISS_EXPR",
+  "spec": "emeraldbay:BlissExprBaseline (1-param saturating Bliss + k-shot)",
+  "track": "growth-blind",
+  "mode": "sealed",
+  "timestamp_ist": "2027-01-01T13:22:46+05:30",
+  "preregistration_sha256": "a343fa6b16d14eb4e0a075c459e7ce18297a608a308def0f898f4a2b0e903524",
+  "splits_sha256": "b9dbb21281c8c4a05b49ca5f6bf9fc96aaac8719a04dc04db41e926f70b8e2cd",
+  "data_sha256": "2328c2efd9be4c4a01fa7946f9616a4201865b63113c735517f7a3f57c017d0c",
+  "anchor": "MID_uncalibrated = 100.00",
+  "symmetry_max_diff": 0.0,
+  "footprint": {
+    "n_params": 7,
+    "raw_bytes": 23,
+    "gzip_bytes": 43,
+    "train_cpu_s": 0.0,
+    "score_cpu_s": 2.6875,
+    "peak_traced_mib": 59.723
+  },
+  "growth_blind_score": 115.32993439622524,
+  "adapted_geom_mean_ratio": 0.8670775763770227,
+  "zeroshot_k0_ratio": 2.180671513631108,
+  "per_k_ratio": {
+    "0": 2.180671513631108,
+    "5": 1.360270463219769,
+    "10": 0.9138365944343184,
+    "20": 0.7386168139619644,
+    "50": 0.6156286419313294
+  },
+  "per_screen": {
+    "SPIDR25": {
+      "0": {
+        "ratio": 3.4941741813783724,
+        "mse": 0.11092147825808367,
+        "mid_mse": 0.03174469059076147
+      },
+      "5": {
+        "ratio": 1.1022322924178738,
+        "mean_mse": 0.045411310544392264
+      },
+      "10": {
+        "ratio": 0.5172241438822519,
+        "mean_mse": 0.01867461725932748
+      },
+      "20": {
+        "ratio": 0.31855402214378065,
+        "mean_mse": 0.011529224480235387
+      },
+      "50": {
+        "ratio": 0.24404228900363686,
+        "mean_mse": 0.007773196588552364
+      }
+    },
+    "CHYMERA20": {
+      "0": {
+        "ratio": 1.5931085891862218,
+        "mse": 0.1767640372194765,
+        "mid_mse": 0.11095542288788338
+      },
+      "5": {
+        "ratio": 1.4392927114254461,
+        "mean_mse": 0.17440506912382647
+      },
+      "10": {
+        "ratio": 1.35275219109089,
+        "mean_mse": 0.15867811367310605
+      },
+      "20": {
+        "ratio": 1.060325807888139,
+        "mean_mse": 0.1186692693730039
+      },
+      "50": {
+        "ratio": 0.9466484274679744,
+        "mean_mse": 0.10594765345099888
+      }
+    },
+    "SLC25": {
+      "0": {
+        "ratio": 1.0985015955471875,
+        "mse": 0.003209288568030766,
+        "mid_mse": 0.002921514707889113
+      },
+      "5": {
+        "ratio": 1.2493868267977708,
+        "mean_mse": 0.0037137124461697167
+      },
+      "10": {
+        "ratio": 1.0888367701877693,
+        "mean_mse": 0.003231595957262418
+      },
+      "20": {
+        "ratio": 1.0517256569259334,
+        "mean_mse": 0.0030970282156607574
+      },
+      "50": {
+        "ratio": 0.9573282399257639,
+        "mean_mse": 0.0028067468515737
+      }
+    },
+    "TANG22": {
+      "0": {
+        "ratio": 3.6980295736904725,
+        "mse": 0.016865645178098725,
+        "mid_mse": 0.00456071127664551
+      },
+      "5": {
+        "ratio": 1.7273561577829857,
+        "mean_mse": 0.008948391487919143
+      },
+      "10": {
+        "ratio": 0.9154072910138726,
+        "mean_mse": 0.00444491186098459
+      },
+      "20": {
+        "ratio": 0.8378222028935483,
+        "mean_mse": 0.004264789438755426
+      },
+      "50": {
+        "ratio": 0.6494722359973896,
+        "mean_mse": 0.0029748046088721924
+      }
+    }
+  },
+  "numerical_environment": {
+    "record_version": "1.0.0",
+    "requested_threads": 1,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "pinned_before_numerical_imports": true,
+    "loaded_before_pin": [],
+    "effective_threads": {
+      "threadpools": [],
+      "threadpoolctl_available": true,
+      "torch": null,
+      "numexpr": null
+    },
+    "python": {
+      "version": "3.12.7",
+      "implementation": "cpython",
+      "compiler": "MSC v.1929 64 bit (AMD64)",
+      "build": [
+        "main",
+        "Oct 16 2024 00:21:24"
+      ]
+    },
+    "packages": {
+      "numpy": "2.6.0",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "threadpoolctl": "3.8.0",
+      "torch": null,
+      "lightgbm": null,
+      "rdkit": "2026.9.3",
+      "numexpr": null,
+      "psutil": "7.2.2"
+    },
+    "builds": {
+      "numpy": {
+        "compilers": {
+          "c": {
+            "name": "msvc",
+            "version": "19.44.35230"
+          },
+          "cython": {
+            "name": "cython",
+            "version": "3.3.1"
+          },
+          "c++": {
+            "name": "msvc",
+            "version": "19.44.35230"
+          }
+        },
+        "machine": {
+          "host": {
+            "cpu": "x86_64",
+            "family": "x86_64",
+            "endian": "little",
+            "system": "windows"
+          },
+          "build": {
+            "cpu": "x86_64",
+            "family": "x86_64",
+            "endian": "little",
+            "system": "windows"
+          }
+        },
+        "blas_lapack": {
+          "blas": {
+            "name": "scipy-openblas",
+            "found": true,
+            "version": "0.3.34.481.7",
+            "detection method": "pkgconfig",
+            "openblas configuration": "USE_64BITINT=1 NO_CBLAS= NO_LAPACK= NO_LAPACKE= DYNAMIC_ARCH=ON DYNAMIC_OLDER=OFF NO_AFFINITY=1 USE_OPENMP=0 PRESCOTT MAX_THREADS=24"
+          },
+          "lapack": {
+            "name": "scipy-openblas",
+            "found": true,
+            "version": "0.3.34.481.7",
+            "detection method": "pkgconfig",
+            "openblas configuration": "USE_64BITINT=1 NO_CBLAS= NO_LAPACK= NO_LAPACKE= DYNAMIC_ARCH=ON DYNAMIC_OLDER=OFF NO_AFFINITY=1 USE_OPENMP=0 PRESCOTT MAX_THREADS=24"
+          }
+        },
+        "cpu_dispatch": {
+          "baseline": [
+            "X86_V2"
+          ],
+          "found": [
+            "X86_V3"
+          ],
+          "not_found": []
+        }
+      },
+      "scipy": null
+    },
+    "platform": {
+      "system": "Windows",
+      "release": "10",
+      "version": "10.0.19045",
+      "machine": "AMD64",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cpu_count": 28,
+      "affinity_cpu_count": null,
+      "byteorder": "little"
+    }
+  }
+}

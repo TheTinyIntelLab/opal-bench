@@ -1,11 +1,12 @@
 {
   "benchmark": "Opal-Bench",
+  "formula": "(growth * norman-expression * emeraldbay-chem) ** (1 / 3)",
   "spec_sha256": "5edf1ab296c66e9ccdcae336c6a60c969e5c59f4957ad69fce18d068ffdc2449",
   "qualification_amendment": "V2_1_ERRATA.md#emeraldbay-qualification",
   "growth_source": "tracks/growth/leaderboard.json",
   "growth_preregistration_sha256": "a343fa6b16d14eb4e0a075c459e7ce18297a608a308def0f898f4a2b0e903524",
   "caveat": "Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.",
-  "eligible": [
+  "combined": [
     {
       "model": "Singles-ridge",
       "rank": 1,
@@ -25,7 +26,8 @@
       "qualification_status": "grandfathered_baseline",
       "combined_score": 153.51141957962008,
       "comparison_score": null,
-      "emeraldbay_qualification_status": "qualified"
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
     },
     {
       "model": "Opal v1",
@@ -46,10 +48,563 @@
       "qualification_status": "grandfathered_baseline",
       "combined_score": 150.9492064185611,
       "comparison_score": null,
-      "emeraldbay_qualification_status": "qualified"
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "LOEWE_EXPR",
+      "rank": 3,
+      "entrant_ids": {
+        "growth": "LOEWE_EXPR",
+        "norman-expression": "LOEWE_EXPR",
+        "emeraldbay-chem": "LOEWE_EXPR"
+      },
+      "track_scores": {
+        "growth": 139.56742036185958,
+        "norman-expression": 104.87463592041908,
+        "emeraldbay-chem": 232.98453467265867
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 0.9995677367876397,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 150.51988245446995,
+      "comparison_score": 150.51988245446995,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "CPA_STYLE",
+      "rank": 4,
+      "entrant_ids": {
+        "growth": "CPA_STYLE",
+        "norman-expression": "CPA_STYLE",
+        "emeraldbay-chem": "CPA_STYLE"
+      },
+      "track_scores": {
+        "growth": 135.07844100690872,
+        "norman-expression": 63.27420966888614,
+        "emeraldbay-chem": 361.8765930943767
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.8094464774770362,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 145.69939686041198,
+      "comparison_score": 145.69939686041198,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "PCA_LINEAR_RIDGE",
+      "rank": 5,
+      "entrant_ids": {
+        "growth": "PCA_LINEAR_RIDGE",
+        "norman-expression": "PCA_LINEAR_RIDGE",
+        "emeraldbay-chem": "PCA_LINEAR_RIDGE"
+      },
+      "track_scores": {
+        "growth": 126.28271428870202,
+        "norman-expression": 98.53911557785227,
+        "emeraldbay-chem": 216.48886239828508
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 3.022453600504017,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 139.14343124527812,
+      "comparison_score": 139.14343124527812,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "CPA_BIOLORD_CPU",
+      "rank": 6,
+      "entrant_ids": {
+        "growth": "CPA_BIOLORD_CPU",
+        "norman-expression": "CPA_BIOLORD_CPU",
+        "emeraldbay-chem": "CPA_BIOLORD_CPU"
+      },
+      "track_scores": {
+        "growth": 125.62733855214857,
+        "norman-expression": 105.41476632437309,
+        "emeraldbay-chem": 199.6165030901963
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 3.153498877758282,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 138.26980519152255,
+      "comparison_score": 138.26980519152255,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "COMBOSC_STYLE",
+      "rank": 7,
+      "entrant_ids": {
+        "growth": "COMBOSC_STYLE",
+        "norman-expression": "COMBOSC_STYLE",
+        "emeraldbay-chem": "COMBOSC_STYLE"
+      },
+      "track_scores": {
+        "growth": 127.59843046194989,
+        "norman-expression": 86.48729124895357,
+        "emeraldbay-chem": 236.57672282496983
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 2.806294625924925,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 137.69659880946247,
+      "comparison_score": 137.69659880946247,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "GEARS_LITE_CPU",
+      "rank": 8,
+      "entrant_ids": {
+        "growth": "GEARS_LITE_CPU",
+        "norman-expression": "GEARS_LITE_CPU",
+        "emeraldbay-chem": "GEARS_LITE_CPU"
+      },
+      "track_scores": {
+        "growth": 124.63270713965557,
+        "norman-expression": 108.337686489153,
+        "emeraldbay-chem": 185.3621094926658
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 3.325022494266917,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 135.7721982511338,
+      "comparison_score": 135.7721982511338,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "SCLAMBDA_LATENT_CPU",
+      "rank": 9,
+      "entrant_ids": {
+        "growth": "SCLAMBDA_LATENT_CPU",
+        "norman-expression": "SCLAMBDA_LATENT_CPU",
+        "emeraldbay-chem": "SCLAMBDA_LATENT_CPU"
+      },
+      "track_scores": {
+        "growth": 127.60384729384282,
+        "norman-expression": 88.11247609192189,
+        "emeraldbay-chem": 206.12235336654567
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 2.804975497815379,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 132.3352134602616,
+      "comparison_score": 132.3352134602616,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "FS_LIN5_LAM",
+      "rank": 10,
+      "entrant_ids": {
+        "growth": "FS_LIN5_LAM",
+        "norman-expression": "FS_LIN5_LAM",
+        "emeraldbay-chem": "FS_LIN5_LAM"
+      },
+      "track_scores": {
+        "growth": 113.8220395178229,
+        "norman-expression": 72.21429829829474,
+        "emeraldbay-chem": 267.9304947454908
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.0,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 130.10397582278895,
+      "comparison_score": 130.10397582278895,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "MID",
+      "rank": 11,
+      "entrant_ids": {
+        "growth": "MID",
+        "norman-expression": "MID",
+        "emeraldbay-chem": "MID"
+      },
+      "track_scores": {
+        "growth": 136.04029401929708,
+        "norman-expression": 67.03884740379044,
+        "emeraldbay-chem": 200.14113024794386
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.0,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 122.21095830746971,
+      "comparison_score": 122.21095830746971,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "MAX_ABS",
+      "rank": 12,
+      "entrant_ids": {
+        "growth": "MAX_ABS",
+        "norman-expression": "MAX_ABS",
+        "emeraldbay-chem": "MAX_ABS"
+      },
+      "track_scores": {
+        "growth": 111.12828596174708,
+        "norman-expression": 98.5580952006534,
+        "emeraldbay-chem": 124.39887074672811
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.3716576355862018,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 110.86074303620792,
+      "comparison_score": 110.86074303620792,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "ADD",
+      "rank": 13,
+      "entrant_ids": {
+        "growth": "ADD",
+        "norman-expression": "ADD",
+        "emeraldbay-chem": "ADD"
+      },
+      "track_scores": {
+        "growth": 132.7156057528722,
+        "norman-expression": 100.0,
+        "emeraldbay-chem": 100.0
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.3654350865571814,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 109.89400416338461,
+      "comparison_score": 109.89400416338461,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "BLISS_EXPR",
+      "rank": 14,
+      "entrant_ids": {
+        "growth": "BLISS_EXPR",
+        "norman-expression": "BLISS_EXPR",
+        "emeraldbay-chem": "BLISS_EXPR"
+      },
+      "track_scores": {
+        "growth": 115.32993439622524,
+        "norman-expression": 93.39997899163733,
+        "emeraldbay-chem": 101.13200680809864
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 2.180671513631108,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 102.89457624110265,
+      "comparison_score": 102.89457624110265,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "MIN",
+      "rank": 15,
+      "entrant_ids": {
+        "growth": "MIN",
+        "norman-expression": "MIN",
+        "emeraldbay-chem": "MIN"
+      },
+      "track_scores": {
+        "growth": 124.4157429667039,
+        "norman-expression": 36.75717736150136,
+        "emeraldbay-chem": 163.90195145107472
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.5801525669876686,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 90.83792501825907,
+      "comparison_score": 90.83792501825907,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "TRAIN_MEAN",
+      "rank": 16,
+      "entrant_ids": {
+        "growth": "TRAIN_MEAN",
+        "norman-expression": "TRAIN_MEAN",
+        "emeraldbay-chem": "TRAIN_MEAN"
+      },
+      "track_scores": {
+        "growth": 13.585948278416955,
+        "norman-expression": 29.198666003782094,
+        "emeraldbay-chem": 230.17203989284573
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 30.763617320893715,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 45.029989389712185,
+      "comparison_score": 45.029989389712185,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "ZERO",
+      "rank": 17,
+      "entrant_ids": {
+        "growth": "ZERO",
+        "norman-expression": "ZERO",
+        "emeraldbay-chem": "ZERO"
+      },
+      "track_scores": {
+        "growth": 7.2881015546950945,
+        "norman-expression": 21.61284185203777,
+        "emeraldbay-chem": 208.30669452440466
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 13.722684186656213,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 32.01423826848589,
+      "comparison_score": 32.01423826848589,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    }
+  ],
+  "eligible": [
+    {
+      "model": "Singles-ridge",
+      "rank": 1,
+      "entrant_ids": {
+        "growth": "SINGLES_RIDGE",
+        "norman-expression": "SINGLES_RIDGE",
+        "emeraldbay-chem": "SINGLES_RIDGE"
+      },
+      "track_scores": {
+        "growth": 127.59251237592396,
+        "norman-expression": 112.94342324532917,
+        "emeraldbay-chem": 251.0359545046449
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 2.807677697268015,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "grandfathered_baseline",
+      "combined_score": 153.51141957962008,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "Opal v1",
+      "rank": 2,
+      "entrant_ids": {
+        "growth": "OPAL_V1_GROWTH",
+        "norman-expression": "OPAL_V1_KERNEL",
+        "emeraldbay-chem": "OPAL_V1_EMERALDBAY"
+      },
+      "track_scores": {
+        "growth": 127.80295906874801,
+        "norman-expression": 116.43399000384407,
+        "emeraldbay-chem": 231.13824577837173
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 2.7786317470957482,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "grandfathered_baseline",
+      "combined_score": 150.9492064185611,
+      "comparison_score": null,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
     }
   ],
   "unqualified": [
+    {
+      "model": "LOEWE_EXPR",
+      "rank": null,
+      "entrant_ids": {
+        "growth": "LOEWE_EXPR",
+        "norman-expression": "LOEWE_EXPR",
+        "emeraldbay-chem": "LOEWE_EXPR"
+      },
+      "track_scores": {
+        "growth": 139.56742036185958,
+        "norman-expression": 104.87463592041908,
+        "emeraldbay-chem": 232.98453467265867
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 0.9995677367876397,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 150.51988245446995,
+      "comparison_score": 150.51988245446995,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "CPA_STYLE",
+      "rank": null,
+      "entrant_ids": {
+        "growth": "CPA_STYLE",
+        "norman-expression": "CPA_STYLE",
+        "emeraldbay-chem": "CPA_STYLE"
+      },
+      "track_scores": {
+        "growth": 135.07844100690872,
+        "norman-expression": 63.27420966888614,
+        "emeraldbay-chem": 361.8765930943767
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.8094464774770362,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 145.69939686041198,
+      "comparison_score": 145.69939686041198,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "PCA_LINEAR_RIDGE",
+      "rank": null,
+      "entrant_ids": {
+        "growth": "PCA_LINEAR_RIDGE",
+        "norman-expression": "PCA_LINEAR_RIDGE",
+        "emeraldbay-chem": "PCA_LINEAR_RIDGE"
+      },
+      "track_scores": {
+        "growth": 126.28271428870202,
+        "norman-expression": 98.53911557785227,
+        "emeraldbay-chem": 216.48886239828508
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 3.022453600504017,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 139.14343124527812,
+      "comparison_score": 139.14343124527812,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "CPA_BIOLORD_CPU",
+      "rank": null,
+      "entrant_ids": {
+        "growth": "CPA_BIOLORD_CPU",
+        "norman-expression": "CPA_BIOLORD_CPU",
+        "emeraldbay-chem": "CPA_BIOLORD_CPU"
+      },
+      "track_scores": {
+        "growth": 125.62733855214857,
+        "norman-expression": 105.41476632437309,
+        "emeraldbay-chem": 199.6165030901963
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 3.153498877758282,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 138.26980519152255,
+      "comparison_score": 138.26980519152255,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "COMBOSC_STYLE",
+      "rank": null,
+      "entrant_ids": {
+        "growth": "COMBOSC_STYLE",
+        "norman-expression": "COMBOSC_STYLE",
+        "emeraldbay-chem": "COMBOSC_STYLE"
+      },
+      "track_scores": {
+        "growth": 127.59843046194989,
+        "norman-expression": 86.48729124895357,
+        "emeraldbay-chem": 236.57672282496983
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 2.806294625924925,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 137.69659880946247,
+      "comparison_score": 137.69659880946247,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "GEARS_LITE_CPU",
+      "rank": null,
+      "entrant_ids": {
+        "growth": "GEARS_LITE_CPU",
+        "norman-expression": "GEARS_LITE_CPU",
+        "emeraldbay-chem": "GEARS_LITE_CPU"
+      },
+      "track_scores": {
+        "growth": 124.63270713965557,
+        "norman-expression": 108.337686489153,
+        "emeraldbay-chem": 185.3621094926658
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 3.325022494266917,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 135.7721982511338,
+      "comparison_score": 135.7721982511338,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "SCLAMBDA_LATENT_CPU",
+      "rank": null,
+      "entrant_ids": {
+        "growth": "SCLAMBDA_LATENT_CPU",
+        "norman-expression": "SCLAMBDA_LATENT_CPU",
+        "emeraldbay-chem": "SCLAMBDA_LATENT_CPU"
+      },
+      "track_scores": {
+        "growth": 127.60384729384282,
+        "norman-expression": 88.11247609192189,
+        "emeraldbay-chem": 206.12235336654567
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 2.804975497815379,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 132.3352134602616,
+      "comparison_score": 132.3352134602616,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "FS_LIN5_LAM",
+      "rank": null,
+      "entrant_ids": {
+        "growth": "FS_LIN5_LAM",
+        "norman-expression": "FS_LIN5_LAM",
+        "emeraldbay-chem": "FS_LIN5_LAM"
+      },
+      "track_scores": {
+        "growth": 113.8220395178229,
+        "norman-expression": 72.21429829829474,
+        "emeraldbay-chem": 267.9304947454908
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.0,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 130.10397582278895,
+      "comparison_score": 130.10397582278895,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
+    },
     {
       "model": "MID",
       "rank": null,
@@ -67,9 +622,10 @@
       "growth_zeroshot_geom_ratio": 1.0,
       "growth_symmetry_max_diff": 0.0,
       "qualification_status": "below_emeraldbay_floor",
-      "combined_score": null,
+      "combined_score": 122.21095830746971,
       "comparison_score": 122.21095830746971,
-      "emeraldbay_qualification_status": "below_emeraldbay_floor"
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
     },
     {
       "model": "MAX_ABS",
@@ -88,9 +644,10 @@
       "growth_zeroshot_geom_ratio": 1.3716576355862018,
       "growth_symmetry_max_diff": 0.0,
       "qualification_status": "below_emeraldbay_floor",
-      "combined_score": null,
+      "combined_score": 110.86074303620792,
       "comparison_score": 110.86074303620792,
-      "emeraldbay_qualification_status": "below_emeraldbay_floor"
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
     },
     {
       "model": "ADD",
@@ -109,9 +666,76 @@
       "growth_zeroshot_geom_ratio": 1.3654350865571814,
       "growth_symmetry_max_diff": 0.0,
       "qualification_status": "below_emeraldbay_floor",
-      "combined_score": null,
+      "combined_score": 109.89400416338461,
       "comparison_score": 109.89400416338461,
-      "emeraldbay_qualification_status": "below_emeraldbay_floor"
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "BLISS_EXPR",
+      "rank": null,
+      "entrant_ids": {
+        "growth": "BLISS_EXPR",
+        "norman-expression": "BLISS_EXPR",
+        "emeraldbay-chem": "BLISS_EXPR"
+      },
+      "track_scores": {
+        "growth": 115.32993439622524,
+        "norman-expression": 93.39997899163733,
+        "emeraldbay-chem": 101.13200680809864
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 2.180671513631108,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 102.89457624110265,
+      "comparison_score": 102.89457624110265,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "MIN",
+      "rank": null,
+      "entrant_ids": {
+        "growth": "MIN",
+        "norman-expression": "MIN",
+        "emeraldbay-chem": "MIN"
+      },
+      "track_scores": {
+        "growth": 124.4157429667039,
+        "norman-expression": 36.75717736150136,
+        "emeraldbay-chem": 163.90195145107472
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 1.5801525669876686,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_emeraldbay_floor",
+      "combined_score": 90.83792501825907,
+      "comparison_score": 90.83792501825907,
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
+    },
+    {
+      "model": "TRAIN_MEAN",
+      "rank": null,
+      "entrant_ids": {
+        "growth": "TRAIN_MEAN",
+        "norman-expression": "TRAIN_MEAN",
+        "emeraldbay-chem": "TRAIN_MEAN"
+      },
+      "track_scores": {
+        "growth": 13.585948278416955,
+        "norman-expression": 29.198666003782094,
+        "emeraldbay-chem": 230.17203989284573
+      },
+      "growth_protocol": "sealed_blind",
+      "growth_zeroshot_geom_ratio": 30.763617320893715,
+      "growth_symmetry_max_diff": 0.0,
+      "qualification_status": "below_prospective_floor",
+      "combined_score": 45.029989389712185,
+      "comparison_score": 45.029989389712185,
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": null
     },
     {
       "model": "ZERO",
@@ -130,33 +754,13 @@
       "growth_zeroshot_geom_ratio": 13.722684186656213,
       "growth_symmetry_max_diff": 0.0,
       "qualification_status": "below_emeraldbay_floor",
-      "combined_score": null,
+      "combined_score": 32.01423826848589,
       "comparison_score": 32.01423826848589,
-      "emeraldbay_qualification_status": "below_emeraldbay_floor"
+      "emeraldbay_qualification_status": "below_emeraldbay_floor",
+      "ineligibility_reason": null
     }
   ],
   "ineligible": [
-    {
-      "model": "BLISS_EXPR",
-      "rank": null,
-      "entrant_ids": {
-        "growth": null,
-        "norman-expression": null,
-        "emeraldbay-chem": "BLISS_EXPR"
-      },
-      "track_scores": {
-        "growth": null,
-        "norman-expression": null,
-        "emeraldbay-chem": 101.13200680809864
-      },
-      "growth_protocol": null,
-      "growth_zeroshot_geom_ratio": null,
-      "growth_symmetry_max_diff": null,
-      "qualification_status": "incomplete",
-      "combined_score": null,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": "below_emeraldbay_floor"
-    },
     {
       "model": "CHEMCPA_STYLE",
       "rank": null,
@@ -176,70 +780,8 @@
       "qualification_status": "incomplete",
       "combined_score": null,
       "comparison_score": null,
-      "emeraldbay_qualification_status": "qualified"
-    },
-    {
-      "model": "COMBOSC_STYLE",
-      "rank": null,
-      "entrant_ids": {
-        "growth": null,
-        "norman-expression": null,
-        "emeraldbay-chem": "COMBOSC_STYLE"
-      },
-      "track_scores": {
-        "growth": null,
-        "norman-expression": null,
-        "emeraldbay-chem": 236.57672282496983
-      },
-      "growth_protocol": null,
-      "growth_zeroshot_geom_ratio": null,
-      "growth_symmetry_max_diff": null,
-      "qualification_status": "incomplete",
-      "combined_score": null,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": "qualified"
-    },
-    {
-      "model": "CPA_BIOLORD_CPU",
-      "rank": null,
-      "entrant_ids": {
-        "growth": null,
-        "norman-expression": "CPA_BIOLORD_CPU",
-        "emeraldbay-chem": null
-      },
-      "track_scores": {
-        "growth": null,
-        "norman-expression": 105.41476632437309,
-        "emeraldbay-chem": null
-      },
-      "growth_protocol": null,
-      "growth_zeroshot_geom_ratio": null,
-      "growth_symmetry_max_diff": null,
-      "qualification_status": "incomplete",
-      "combined_score": null,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": null
-    },
-    {
-      "model": "CPA_STYLE",
-      "rank": null,
-      "entrant_ids": {
-        "growth": null,
-        "norman-expression": null,
-        "emeraldbay-chem": "CPA_STYLE"
-      },
-      "track_scores": {
-        "growth": null,
-        "norman-expression": null,
-        "emeraldbay-chem": 361.8765930943767
-      },
-      "growth_protocol": null,
-      "growth_zeroshot_geom_ratio": null,
-      "growth_symmetry_max_diff": null,
-      "qualification_status": "incomplete",
-      "combined_score": null,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": "qualified"
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": "Modality-ineligible (chem-only): requires RDKit small-molecule chemical fingerprints (SMILES) and Hill drug doses, which do not exist on CRISPR gene-perturbation tracks (growth, norman-expression). Zeroing those inputs would collapse it into PCA_LINEAR_RIDGE."
     },
     {
       "model": "DEEPCE_MULTIDCP_STYLE",
@@ -260,154 +802,8 @@
       "qualification_status": "incomplete",
       "combined_score": null,
       "comparison_score": null,
-      "emeraldbay_qualification_status": "qualified"
-    },
-    {
-      "model": "FS_LIN5_LAM",
-      "rank": null,
-      "entrant_ids": {
-        "growth": "FS_LIN5_LAM",
-        "norman-expression": null,
-        "emeraldbay-chem": null
-      },
-      "track_scores": {
-        "growth": 113.8220395178229,
-        "norman-expression": null,
-        "emeraldbay-chem": null
-      },
-      "growth_protocol": "sealed_blind",
-      "growth_zeroshot_geom_ratio": 1.0,
-      "growth_symmetry_max_diff": 0.0,
-      "qualification_status": "incomplete",
-      "combined_score": null,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": null
-    },
-    {
-      "model": "GEARS_LITE_CPU",
-      "rank": null,
-      "entrant_ids": {
-        "growth": null,
-        "norman-expression": "GEARS_LITE_CPU",
-        "emeraldbay-chem": null
-      },
-      "track_scores": {
-        "growth": null,
-        "norman-expression": 108.337686489153,
-        "emeraldbay-chem": null
-      },
-      "growth_protocol": null,
-      "growth_zeroshot_geom_ratio": null,
-      "growth_symmetry_max_diff": null,
-      "qualification_status": "incomplete",
-      "combined_score": null,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": null
-    },
-    {
-      "model": "LOEWE_EXPR",
-      "rank": null,
-      "entrant_ids": {
-        "growth": null,
-        "norman-expression": null,
-        "emeraldbay-chem": "LOEWE_EXPR"
-      },
-      "track_scores": {
-        "growth": null,
-        "norman-expression": null,
-        "emeraldbay-chem": 232.98453467265867
-      },
-      "growth_protocol": null,
-      "growth_zeroshot_geom_ratio": null,
-      "growth_symmetry_max_diff": null,
-      "qualification_status": "incomplete",
-      "combined_score": null,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": "qualified"
-    },
-    {
-      "model": "MIN",
-      "rank": null,
-      "entrant_ids": {
-        "growth": "MIN",
-        "norman-expression": null,
-        "emeraldbay-chem": null
-      },
-      "track_scores": {
-        "growth": 124.4157429667039,
-        "norman-expression": null,
-        "emeraldbay-chem": null
-      },
-      "growth_protocol": "sealed_blind",
-      "growth_zeroshot_geom_ratio": 1.5801525669876686,
-      "growth_symmetry_max_diff": 0.0,
-      "qualification_status": "incomplete",
-      "combined_score": null,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": null
-    },
-    {
-      "model": "PCA_LINEAR_RIDGE",
-      "rank": null,
-      "entrant_ids": {
-        "growth": null,
-        "norman-expression": "PCA_LINEAR_RIDGE",
-        "emeraldbay-chem": null
-      },
-      "track_scores": {
-        "growth": null,
-        "norman-expression": 98.53911557785227,
-        "emeraldbay-chem": null
-      },
-      "growth_protocol": null,
-      "growth_zeroshot_geom_ratio": null,
-      "growth_symmetry_max_diff": null,
-      "qualification_status": "incomplete",
-      "combined_score": null,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": null
-    },
-    {
-      "model": "SCLAMBDA_LATENT_CPU",
-      "rank": null,
-      "entrant_ids": {
-        "growth": null,
-        "norman-expression": "SCLAMBDA_LATENT_CPU",
-        "emeraldbay-chem": null
-      },
-      "track_scores": {
-        "growth": null,
-        "norman-expression": 88.11247609192189,
-        "emeraldbay-chem": null
-      },
-      "growth_protocol": null,
-      "growth_zeroshot_geom_ratio": null,
-      "growth_symmetry_max_diff": null,
-      "qualification_status": "incomplete",
-      "combined_score": null,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": null
-    },
-    {
-      "model": "TRAIN_MEAN",
-      "rank": null,
-      "entrant_ids": {
-        "growth": "TRAIN_MEAN",
-        "norman-expression": "TRAIN_MEAN",
-        "emeraldbay-chem": null
-      },
-      "track_scores": {
-        "growth": 13.585948278416955,
-        "norman-expression": 29.198666003782094,
-        "emeraldbay-chem": null
-      },
-      "growth_protocol": "sealed_blind",
-      "growth_zeroshot_geom_ratio": 30.763617320893715,
-      "growth_symmetry_max_diff": 0.0,
-      "qualification_status": "incomplete",
-      "combined_score": null,
-      "comparison_score": null,
-      "emeraldbay_qualification_status": null
+      "emeraldbay_qualification_status": "qualified",
+      "ineligibility_reason": "Modality-ineligible (chem-only): requires RDKit small-molecule chemical fingerprints (SMILES) gated against multi-cell-line basal context expression, which do not exist on growth or single-context K562 norman-expression."
     }
   ]
 }

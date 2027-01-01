@@ -321,6 +321,7 @@ def test_other_synthetic_interfaces(submission, track, adapter):
 
 def test_frozen_audit_rejects_modified_receipts_and_missing_footprint(tmp_path):
     shutil.copytree(TRACKS, tmp_path / "tracks")
+    shutil.copytree(ROOT / "schemas", tmp_path / "schemas")
     path = tmp_path / "tracks/norman-expression/receipts/ADD_holdout.json"
     rec = read_json(path)
     original = deepcopy(rec)
@@ -392,7 +393,7 @@ def test_spent_ledger_exposes_missing_receipts():
     missing = [r for r in chem if r["status"] == "superseded-receipt-unavailable"]
     assert len(missing) == 12 and all(r["receipt_path"] is None for r in missing)
     assert not any(r["receipt_sha256"] is not None for r in missing)
-    assert len(chem) == 36
+    assert len(chem) == 43
     assert sum(row["phase"] == "v2.1 monitoring replay" for row in chem) == 12
 
 

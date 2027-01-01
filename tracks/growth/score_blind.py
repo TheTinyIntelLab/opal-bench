@@ -137,6 +137,237 @@ def fit_singles_ridge(train_df: pd.DataFrame):
     )
 
 
+
+
+def fit_bliss_expr(train_df: pd.DataFrame):
+    sa = train_df["sa"].to_numpy(dtype=np.float64)
+    sb = train_df["sb"].to_numpy(dtype=np.float64)
+    y = train_df["y"].to_numpy(dtype=np.float64)
+    w = row_weights(train_df)
+    res = y - (sa + sb)
+    inter = -np.sign(sa * sb) * np.abs(sa * sb) / (1.0 + (np.abs(sa) + np.abs(sb)))
+    denom = float(np.sum(w * inter * inter)) + 1e-12
+    c = float(np.clip(np.sum(w * res * inter) / denom, -2.0, 5.0))
+
+    def point(df: pd.DataFrame) -> np.ndarray:
+        a = df["sa"].to_numpy(dtype=np.float64)
+        b = df["sb"].to_numpy(dtype=np.float64)
+        it = -np.sign(a * b) * np.abs(a * b) / (1.0 + (np.abs(a) + np.abs(b)))
+        return (a + b) + c * it
+
+    payload = json.dumps(dict(c=c)).encode()
+    return point, dict(
+        n_params=7,
+        raw_bytes=len(payload),
+        gzip_bytes=len(gzip.compress(payload, compresslevel=9)),
+    )
+
+
+def fit_loewe_expr(train_df: pd.DataFrame):
+    sa = train_df["sa"].to_numpy(dtype=np.float64)
+    sb = train_df["sb"].to_numpy(dtype=np.float64)
+    y = train_df["y"].to_numpy(dtype=np.float64)
+    sw = np.sqrt(row_weights(train_df))
+    na = np.abs(sa) + 1e-8
+    nb = np.abs(sb) + 1e-8
+    iso = (na / (na + nb)) * sa + (nb / (na + nb)) * sb
+    X = np.c_[iso, sa + sb]
+    w_coef = ridge_solve(X * sw[:, None], y * sw, 1e-4)
+
+    def point(df: pd.DataFrame) -> np.ndarray:
+        a = df["sa"].to_numpy(dtype=np.float64)
+        b = df["sb"].to_numpy(dtype=np.float64)
+        aa = np.abs(a) + 1e-8
+        bb = np.abs(b) + 1e-8
+        isod = (aa / (aa + bb)) * a + (bb / (aa + bb)) * b
+        return w_coef[0] * isod + w_coef[1] * (a + b)
+
+    payload = json.dumps(dict(w=w_coef.tolist())).encode()
+    return point, dict(
+        n_params=8,
+        raw_bytes=len(payload),
+        gzip_bytes=len(gzip.compress(payload, compresslevel=9)),
+    )
+
+
+def fit_pca_linear_ridge(train_df: pd.DataFrame):
+    sa = train_df["sa"].to_numpy(dtype=np.float64)
+    sb = train_df["sb"].to_numpy(dtype=np.float64)
+    y = train_df["y"].to_numpy(dtype=np.float64)
+    sw = np.sqrt(row_weights(train_df))
+    X = np.c_[np.ones(len(sa), dtype=np.float64), sa + sb, np.abs(sa - sb)]
+    coef = ridge_solve(X * sw[:, None], (y - (sa + sb)) * sw, 50.0)
+
+    def point(df: pd.DataFrame) -> np.ndarray:
+        a = df["sa"].to_numpy(dtype=np.float64)
+        b = df["sb"].to_numpy(dtype=np.float64)
+        Xd = np.c_[np.ones(len(a), dtype=np.float64), a + b, np.abs(a - b)]
+        return (a + b) + Xd @ coef
+
+    payload = json.dumps(dict(coef=coef.tolist())).encode()
+    return point, dict(
+        n_params=9,
+        raw_bytes=len(payload),
+        gzip_bytes=len(gzip.compress(payload, compresslevel=9)),
+    )
+
+
+def fit_sclambda_latent(train_df: pd.DataFrame):
+    sa = train_df["sa"].to_numpy(dtype=np.float64)
+    sb = train_df["sb"].to_numpy(dtype=np.float64)
+    y = train_df["y"].to_numpy(dtype=np.float64)
+    sw = np.sqrt(row_weights(train_df))
+    X = np.c_[np.ones(len(sa), dtype=np.float64), sa + sb, np.abs(sa - sb), sa * sb]
+    coef = ridge_solve(X * sw[:, None], (y - (sa + sb)) * sw, 50.0)
+
+    def point(df: pd.DataFrame) -> np.ndarray:
+        a = df["sa"].to_numpy(dtype=np.float64)
+        b = df["sb"].to_numpy(dtype=np.float64)
+        Xd = np.c_[np.ones(len(a), dtype=np.float64), a + b, np.abs(a - b), a * b]
+        return (a + b) + Xd @ coef
+
+    payload = json.dumps(dict(coef=coef.tolist())).encode()
+    return point, dict(
+        n_params=10,
+        raw_bytes=len(payload),
+        gzip_bytes=len(gzip.compress(payload, compresslevel=9)),
+    )
+
+
+def fit_combosc_style(train_df: pd.DataFrame):
+    sa = train_df["sa"].to_numpy(dtype=np.float64)
+    sb = train_df["sb"].to_numpy(dtype=np.float64)
+    y = train_df["y"].to_numpy(dtype=np.float64)
+    sw = np.sqrt(row_weights(train_df))
+    X = np.c_[sa + sb, np.abs(sa - sb), sa * sb, np.ones(len(sa), dtype=np.float64)]
+    coef = ridge_solve(X * sw[:, None], (y - (sa + sb)) * sw, 30.0)
+
+    def point(df: pd.DataFrame) -> np.ndarray:
+        a = df["sa"].to_numpy(dtype=np.float64)
+        b = df["sb"].to_numpy(dtype=np.float64)
+        Xd = np.c_[a + b, np.abs(a - b), a * b, np.ones(len(a), dtype=np.float64)]
+        return (a + b) + Xd @ coef
+
+    payload = json.dumps(dict(coef=coef.tolist())).encode()
+    return point, dict(
+        n_params=10,
+        raw_bytes=len(payload),
+        gzip_bytes=len(gzip.compress(payload, compresslevel=9)),
+    )
+
+
+def fit_cpa_biolord(train_df: pd.DataFrame):
+    sa = train_df["sa"].to_numpy(dtype=np.float64)
+    sb = train_df["sb"].to_numpy(dtype=np.float64)
+    y = train_df["y"].to_numpy(dtype=np.float64)
+    sw = np.sqrt(row_weights(train_df))
+    scale = float(max(np.std(np.concatenate([sa, sb])), 1e-6))
+    X = np.c_[
+        np.ones(len(sa), dtype=np.float64),
+        sa + sb,
+        np.tanh((sa + sb) / scale),
+        np.minimum(sa, sb),
+        np.maximum(sa, sb),
+    ]
+    coef = ridge_solve(X * sw[:, None], (y - (sa + sb)) * sw, 50.0)
+
+    def point(df: pd.DataFrame) -> np.ndarray:
+        a = df["sa"].to_numpy(dtype=np.float64)
+        b = df["sb"].to_numpy(dtype=np.float64)
+        Xd = np.c_[
+            np.ones(len(a), dtype=np.float64),
+            a + b,
+            np.tanh((a + b) / scale),
+            np.minimum(a, b),
+            np.maximum(a, b),
+        ]
+        return (a + b) + Xd @ coef
+
+    payload = json.dumps(dict(scale=scale, coef=coef.tolist())).encode()
+    return point, dict(
+        n_params=12,
+        raw_bytes=len(payload),
+        gzip_bytes=len(gzip.compress(payload, compresslevel=9)),
+    )
+
+
+def fit_cpa_style(train_df: pd.DataFrame):
+    sa = train_df["sa"].to_numpy(dtype=np.float64)
+    sb = train_df["sb"].to_numpy(dtype=np.float64)
+    y = train_df["y"].to_numpy(dtype=np.float64)
+    sw = np.sqrt(row_weights(train_df))
+    X = np.c_[sa + sb, np.ones(len(sa), dtype=np.float64)]
+    coef = ridge_solve(X * sw[:, None], y * sw, 20.0)
+
+    def point(df: pd.DataFrame) -> np.ndarray:
+        a = df["sa"].to_numpy(dtype=np.float64)
+        b = df["sb"].to_numpy(dtype=np.float64)
+        Xd = np.c_[a + b, np.ones(len(a), dtype=np.float64)]
+        return Xd @ coef
+
+    payload = json.dumps(dict(coef=coef.tolist())).encode()
+    return point, dict(
+        n_params=8,
+        raw_bytes=len(payload),
+        gzip_bytes=len(gzip.compress(payload, compresslevel=9)),
+    )
+
+
+def fit_gears_lite(train_df: pd.DataFrame):
+    sa = train_df["sa"].to_numpy(dtype=np.float64)
+    sb = train_df["sb"].to_numpy(dtype=np.float64)
+    y = train_df["y"].to_numpy(dtype=np.float64)
+    w = row_weights(train_df)
+    w_norm = w / np.sum(w)
+    h_scale = float(max(np.std(np.concatenate([sa, sb])), 1e-6))
+    ha = sa / h_scale
+    hb = sb / h_scale
+    X = np.c_[ha + hb, np.abs(ha - hb)]
+    R = (y - (sa + sb))[:, None]
+
+    rng = np.random.default_rng(42)
+    hidden = 32
+    W1 = rng.normal(0.0, 0.1 / np.sqrt(2.0), size=(2, hidden))
+    b1 = np.zeros(hidden)
+    W2 = np.zeros((hidden, 1))
+    b2 = np.zeros(1)
+    params = [W1, b1, W2, b2]
+    m_opt = [np.zeros_like(q) for q in params]
+    v_opt = [np.zeros_like(q) for q in params]
+    beta1, beta2, eps, lr, wd = 0.9, 0.999, 1e-8, 3e-3, 1e-2
+
+    for t in range(1, 121):
+        h = np.tanh(X @ W1 + b1)
+        pred = h @ W2 + b2
+        err = (pred - R) * (2.0 * w_norm[:, None])
+        gW2 = h.T @ err + wd * W2
+        gb2 = np.sum(err, axis=0)
+        dh = (err @ W2.T) * (1.0 - h * h)
+        gW1 = X.T @ dh + wd * W1
+        gb1 = np.sum(dh, axis=0)
+        for i, (q, g) in enumerate(zip(params, [gW1, gb1, gW2, gb2])):
+            m_opt[i] = beta1 * m_opt[i] + (1.0 - beta1) * g
+            v_opt[i] = beta2 * v_opt[i] + (1.0 - beta2) * (g * g)
+            mh = m_opt[i] / (1.0 - beta1 ** t)
+            vh = v_opt[i] / (1.0 - beta2 ** t)
+            q -= lr * mh / (np.sqrt(vh) + eps)
+
+    def point(df: pd.DataFrame) -> np.ndarray:
+        a = df["sa"].to_numpy(dtype=np.float64)
+        b = df["sb"].to_numpy(dtype=np.float64)
+        Xd = np.c_[(a + b) / h_scale, np.abs(a - b) / h_scale]
+        return (a + b) + (np.tanh(Xd @ W1 + b1) @ W2 + b2).ravel()
+
+    payload = json.dumps(dict(
+        h_scale=h_scale, W1=W1.tolist(), b1=b1.tolist(), W2=W2.tolist(), b2=b2.tolist()
+    )).encode()
+    return point, dict(
+        n_params=136,
+        raw_bytes=len(payload),
+        gzip_bytes=len(gzip.compress(payload, compresslevel=9)),
+    )
+
+
 def _strip_outcomes(df: pd.DataFrame) -> pd.DataFrame:
     """Return a copy of df without the ground-truth outcome column y."""
     return df.drop(columns=["y"], errors="ignore").copy()
@@ -263,6 +494,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--work-dir", type=Path, help="Accepted for compatibility with earlier scorer invocations")
     ap.add_argument("--overwrite-replay", action="store_true", help="Allow overwriting existing receipts during an audited replay")
+    ap.add_argument("--entrants", nargs="*", help="Optional subset of entrant names to score")
     args = ap.parse_args()
 
     splits = json.loads(SPLITS_PATH.read_text(encoding="utf-8"))
@@ -307,37 +539,44 @@ def main() -> None:
         LEDGER_PATH.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(f"SCORED {rec['name']:16s} score={rec['growth_blind_score']:8.3f} k0={rec['zeroshot_k0_ratio']:.4f} sym={rec['symmetry_max_diff']:.2e}", flush=True)
 
+    selected = set(args.entrants) if args.entrants else None
+    def want(name: str) -> bool:
+        return selected is None or name in selected
+
     # 1. OPAL_V1_GROWTH
-    t0 = time.process_time()
-    v1_point, v1_fp = fit_opal_v1_growth(TR)
-    v1_train_s = time.process_time() - t0
-    save_receipt(score_entrant(
-        "OPAL_V1_GROWTH", "opal_v1.models.fitness:GrowthReference (alpha=100, blind refit + k-shot)",
-        lambda lab, D: (lambda cal, ev: adapt_kshot(v1_point, cal, ev)),
-        screens, splits, prereg_sha, v1_fp, v1_train_s
-    ))
+    if want("OPAL_V1_GROWTH"):
+        t0 = time.process_time()
+        v1_point, v1_fp = fit_opal_v1_growth(TR)
+        v1_train_s = time.process_time() - t0
+        save_receipt(score_entrant(
+            "OPAL_V1_GROWTH", "opal_v1.models.fitness:GrowthReference (alpha=100, blind refit + k-shot)",
+            lambda lab, D: (lambda cal, ev: adapt_kshot(v1_point, cal, ev)),
+            screens, splits, prereg_sha, v1_fp, v1_train_s
+        ))
 
     # 2. SINGLES_RIDGE
-    t0 = time.process_time()
-    sr_point, sr_fp = fit_singles_ridge(TR)
-    sr_train_s = time.process_time() - t0
-    save_receipt(score_entrant(
-        "SINGLES_RIDGE", "opal_bench.external.singles_ridge (lam=10.0, blind refit + k-shot)",
-        lambda lab, D: (lambda cal, ev: adapt_kshot(sr_point, cal, ev)),
-        screens, splits, prereg_sha, sr_fp, sr_train_s
-    ))
+    if want("SINGLES_RIDGE"):
+        t0 = time.process_time()
+        sr_point, sr_fp = fit_singles_ridge(TR)
+        sr_train_s = time.process_time() - t0
+        save_receipt(score_entrant(
+            "SINGLES_RIDGE", "opal_bench.external.singles_ridge (lam=10.0, blind refit + k-shot)",
+            lambda lab, D: (lambda cal, ev: adapt_kshot(sr_point, cal, ev)),
+            screens, splits, prereg_sha, sr_fp, sr_train_s
+        ))
 
     # 3. FS_LIN5_LAM
-    def fs_lin5_fn(cal: pd.DataFrame, ev: pd.DataFrame) -> np.ndarray:
-        if len(cal) == 0:
-            return ev["MID"].to_numpy(dtype=np.float64)
-        return x6(ev) @ ridge_solve(x6(cal), cal["y"].to_numpy(dtype=np.float64), 0.1)
+    if want("FS_LIN5_LAM"):
+        def fs_lin5_fn(cal: pd.DataFrame, ev: pd.DataFrame) -> np.ndarray:
+            if len(cal) == 0:
+                return ev["MID"].to_numpy(dtype=np.float64)
+            return x6(ev) @ ridge_solve(x6(cal), cal["y"].to_numpy(dtype=np.float64), 0.1)
 
-    save_receipt(score_entrant(
-        "FS_LIN5_LAM", "opal_bench.fewshot:FS_LIN5_lam (lam=0.1)",
-        lambda lab, D: fs_lin5_fn,
-        screens, splits, prereg_sha, dict(n_params=6, raw_bytes=0, gzip_bytes=0), 0.0
-    ))
+        save_receipt(score_entrant(
+            "FS_LIN5_LAM", "opal_bench.fewshot:FS_LIN5_lam (lam=0.1)",
+            lambda lab, D: fs_lin5_fn,
+            screens, splits, prereg_sha, dict(n_params=6, raw_bytes=0, gzip_bytes=0), 0.0
+        ))
 
     # 4-7. Calibrated rules: ADD, MID, MIN, MAX_ABS
     rule_specs = [
@@ -348,27 +587,52 @@ def main() -> None:
          lambda d: max_abs(d["sa"].to_numpy(dtype=np.float64), d["sb"].to_numpy(dtype=np.float64))),
     ]
     for rname, rspec, rfn in rule_specs:
-        save_receipt(score_entrant(
-            rname, rspec,
-            lambda lab, D, _rfn=rfn: (lambda cal, ev: adapt_kshot(_rfn, cal, ev)),
-            screens, splits, prereg_sha, dict(n_params=6, raw_bytes=0, gzip_bytes=0), 0.0
-        ))
+        if want(rname):
+            save_receipt(score_entrant(
+                rname, rspec,
+                lambda lab, D, _rfn=rfn: (lambda cal, ev: adapt_kshot(_rfn, cal, ev)),
+                screens, splits, prereg_sha, dict(n_params=6, raw_bytes=0, gzip_bytes=0), 0.0
+            ))
 
     # 8. ZERO (uncalibrated constant 0)
-    save_receipt(score_entrant(
-        "ZERO", "constant 0.0 (uncalibrated)",
-        lambda lab, D: (lambda cal, ev: np.zeros(len(ev), dtype=np.float64)),
-        screens, splits, prereg_sha, dict(n_params=0, raw_bytes=0, gzip_bytes=0), 0.0
-    ))
+    if want("ZERO"):
+        save_receipt(score_entrant(
+            "ZERO", "constant 0.0 (uncalibrated)",
+            lambda lab, D: (lambda cal, ev: np.zeros(len(ev), dtype=np.float64)),
+            screens, splits, prereg_sha, dict(n_params=0, raw_bytes=0, gzip_bytes=0), 0.0
+        ))
 
     # 9. TRAIN_MEAN (uncalibrated constant mean)
-    w_tr = row_weights(TR)
-    tr_mean = float(np.sum(TR["y"].to_numpy(dtype=np.float64) * w_tr) / np.sum(w_tr))
-    save_receipt(score_entrant(
-        "TRAIN_MEAN", "lab-balanced train mean at k=0; cal mean at k>0 (uncalibrated)",
-        lambda lab, D: (lambda cal, ev: np.full(len(ev), float(np.mean(cal["y"])) if len(cal) else tr_mean, dtype=np.float64)),
-        screens, splits, prereg_sha, dict(n_params=1, raw_bytes=0, gzip_bytes=0), 0.0
-    ))
+    if want("TRAIN_MEAN"):
+        w_tr = row_weights(TR)
+        tr_mean = float(np.sum(TR["y"].to_numpy(dtype=np.float64) * w_tr) / np.sum(w_tr))
+        save_receipt(score_entrant(
+            "TRAIN_MEAN", "lab-balanced train mean at k=0; cal mean at k>0 (uncalibrated)",
+            lambda lab, D: (lambda cal, ev: np.full(len(ev), float(np.mean(cal["y"])) if len(cal) else tr_mean, dtype=np.float64)),
+            screens, splits, prereg_sha, dict(n_params=1, raw_bytes=0, gzip_bytes=0), 0.0
+        ))
+
+    # 10-17. Cross-track entrants (blind refit on gene-purged training + k-shot ridge)
+    cross_specs = [
+        ("BLISS_EXPR", "emeraldbay:BlissExprBaseline (1-param saturating Bliss + k-shot)", fit_bliss_expr),
+        ("LOEWE_EXPR", "emeraldbay:LoeweExprBaseline (2-param norm-weighted isobole + k-shot)", fit_loewe_expr),
+        ("PCA_LINEAR_RIDGE", "norman:PCALinearRidgeBaseline (1-D rank=1 collapse, lam=50 + k-shot)", fit_pca_linear_ridge),
+        ("SCLAMBDA_LATENT_CPU", "norman:ScLambdaLatentCPU (1-D rank=1 collapse, lam=50 + k-shot)", fit_sclambda_latent),
+        ("COMBOSC_STYLE", "emeraldbay:ComboSCStyleBaseline (1-D rank=1 collapse, lam=30 + k-shot)", fit_combosc_style),
+        ("CPA_BIOLORD_CPU", "norman:CPABiolordCPU (1-D rank=1 collapse, lam=50 + k-shot)", fit_cpa_biolord),
+        ("CPA_STYLE", "emeraldbay:CPAStyleBaseline (1-D rank=1 direct target ridge, lam=20 + k-shot)", fit_cpa_style),
+        ("GEARS_LITE_CPU", "norman:GearsLiteCPU (1-D identity-graph 2-layer tanh MLP + k-shot)", fit_gears_lite),
+    ]
+    for cname, cspec, cfit in cross_specs:
+        if want(cname):
+            t0 = time.process_time()
+            pt_fn, fp = cfit(TR)
+            tr_s = time.process_time() - t0
+            save_receipt(score_entrant(
+                cname, cspec,
+                lambda lab, D, _pt=pt_fn: (lambda cal, ev: adapt_kshot(_pt, cal, ev)),
+                screens, splits, prereg_sha, fp, tr_s
+            ))
 
     LEDGER_PATH.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8", newline="\n")
     print("Wrote SPENT_HOLDOUT_LEDGER.json with", len(ledger), "entries.")
