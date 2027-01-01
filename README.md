@@ -6,7 +6,7 @@
 
 <div align="center">
   <a href="https://thetinyintelligencelab.vercel.app/"><img src="images/lab_badge.svg" alt="The Tiny Intelligence Lab" /></a>
-  <a href="https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.1.0"><img src="https://img.shields.io/badge/release-v2.1.0-blue" alt="Release v2.1.0" /></a>
+  <a href="https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.2.0"><img src="https://img.shields.io/badge/release-v2.2.0-blue" alt="Release v2.2.0" /></a>
   <a href="LICENSE"><img src="images/license_badge.svg" alt="Growth benchmark code license: Apache-2.0" /></a>
   <a href="DATA_LICENSES.md"><img src="images/data_badge.svg" alt="Data: per-source licenses" /></a>
 </div>
@@ -86,7 +86,7 @@ The growth benchmark, scorer and release retain their Apache-2.0 licence. The ex
 
 ## Install
 
-Download the wheel, source distribution and SHA-256 checksums from the [Opal-Bench v2.1.0 release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.1.0). To build the published environment from source, create a Python 3.14.0 virtual environment, then run:
+Download the wheel, source distribution and SHA-256 checksums from the [Opal-Bench v2.2.0 release](https://github.com/TheTinyIntelLab/opal-bench/releases/tag/v2.2.0). To build the published environment from source, create a Python 3.14.0 virtual environment, then run:
 
 ```bash
 git clone https://github.com/TheTinyIntelLab/opal-bench.git

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Opal-Bench versioning and release policy
 
-Opal-Bench versions denote the benchmark protocol and publication. An entrant's model version is separate. The current multi-track benchmark release is v2.1.0. The legacy growth-only benchmark remains available at v1.6.0. The `growth-blind` track was renamed `growth` and the retired `growth` track renamed `growth-legacy` on 31 December 2026, after v2.1.0; see the [rename note](tracks/TRACK_RENAME.md). An entrant's model version never tracks the benchmark version.
+Opal-Bench versions denote the benchmark protocol and publication. An entrant's model version is separate. The current multi-track benchmark release is v2.2.0. The legacy growth-only benchmark remains available at v1.6.0. The `growth-blind` track was renamed `growth` and the retired `growth` track renamed `growth-legacy` on 31 December 2026, after v2.1.0; see the [rename note](tracks/TRACK_RENAME.md). An entrant's model version never tracks the benchmark version.
 
 | Release | Changes allowed |
 | --- | --- |
@@ -29,6 +29,14 @@ The [public ledger](tracks/SPENT_HOLDOUT_LEDGER.md) records known attempts, miss
 ## v2.1 protocol amendments
 
 The [v2.1 errata](tracks/V2_1_ERRATA.md) records the EmeraldBay listing floor, shared MAX_ABS tie rule, EmeraldBay resource measurement changes, separate external-asset provenance status, numerical-thread pinning, additive receipt environment records, the EmeraldBay replay-drift findings, and the EmeraldBay footprint undercount corrected for CPA_BIOLORD_CPU and GEARS_LITE_CPU. Two score-moving EmeraldBay corrections remain pending a future release with a full re-score. The published version and all frozen scores and receipts remain accessible at [v2.0.0](https://github.com/TheTinyIntelLab/opal-bench/tree/v2.0.0). Replays are recorded in the public ledger under their own phases.
+
+## v2.2 accessions
+
+v2.2.0 publishes the sealed accessions that complete the combined board. Every entrant holding a sealed receipt on all three of `growth`, `norman-expression` and `emeraldbay-chem` now appears there, and those below the v2.1 floor are listed as unranked comparisons with their reason. Each accession ran under the protocol its track had already registered, so no split, preregistration, anchor, scoring formula or eligibility rule moved, and no score published before this release changed. This is also the first release carrying the `growth` and `growth-legacy` names.
+
+The normalized footprint gained a `measurement_scope` field, so each EmeraldBay row states whether its resources cover the frozen v2.0.0 Track A scope or the full A-D process-CPU harness. The field is additive and frozen receipts keep their bytes.
+
+The EmeraldBay footprint undercount for `CPA_BIOLORD_CPU` and `GEARS_LITE_CPU` is fixed for future runs and recorded in [`tracks/emeraldbay_footprint_corrections.json`](tracks/emeraldbay_footprint_corrections.json), which carries the prior receipt hashes, the replayed footprints and the evidence that scores and prediction hashes are unchanged. The sealed receipts keep their published bytes and the boards state the undercount where the affected numbers are read. The two score-moving EmeraldBay corrections named in the v2.1 errata remain deferred: v2.2.0 carries no re-score.
 
 ## Proposed future protocol work
 
