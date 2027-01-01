@@ -148,6 +148,45 @@ The following EmeraldBay replays differed in headline score, prediction bytes, o
 | `OPAL_V1_EMERALDBAY` | dev | 207.02883663506873 | 207.0391169160996 | 0/7 |
 | `SINGLES_RIDGE` | dev | 243.4822902399112 | 243.48229023991126 | 0/7 |
 
+## EmeraldBay footprint undercount (CPA_BIOLORD_CPU, GEARS_LITE_CPU)
+
+**Found 1 January 2027, after the cross-track round was published.** Two of the seven
+cross-track entrants omitted a learned array from their footprint map, so their published
+parameter counts and serialized sizes understate the model.
+
+`CPABiolordBaseline.predict` divides by `self.scale` and `GearsLiteBaseline.predict`
+divides by `self.H_scale` (`emeraldbay-chem/baselines.py`). Both are fitted from training
+data with `np.std`, and both are part of the inference state that
+`emeraldbay-chem/harness.py` requires a footprint to cover. Neither footprint map listed
+them, so each entrant omitted exactly 20 learned values and the 80 raw bytes that hold
+them. No other entrant is affected; the remaining five cross-track footprints already
+listed every array `predict` reads.
+
+**The footprint maps are corrected for future runs.** Under the immutability rule in
+[`VERSIONING.md`](../VERSIONING.md) the sealed receipt bytes are unchanged, so the
+leaderboards and the benchmark report continue to show the frozen receipt values. The
+[machine-readable correction record](emeraldbay_footprint_corrections.json) is the
+successor record and carries the prior receipt hashes, both footprints in full, and the
+prediction hashes.
+
+A sealed replay under the corrected code confirms that nothing but the footprint moves.
+Both published scores and all seven prediction hashes per entrant are bit-identical, so
+no score, ratio, interval, rank or qualification status changes:
+
+| Entrant | Sealed score | Prediction hashes | Parameters | Raw bytes | Gzip bytes |
+| --- | --- | --- | ---: | ---: | ---: |
+| `CPA_BIOLORD_CPU` | 199.6165030901963 unchanged | 7/7 unchanged | 23,124 → 23,144 | 96,592 → 96,672 | 90,355 → 90,432 |
+| `GEARS_LITE_CPU` | 185.3621094926658 unchanged | 7/7 unchanged | 23,676 → 23,696 | 98,800 → 98,880 | 92,444 → 92,524 |
+
+The undercount is 0.09% of the parameter count for both. Neither entrant is near a
+resource cap, and both sit below the EmeraldBay qualification floor on score, so the
+correction moves no listing decision.
+
+The replay ran on a different runtime from the v2.1 replays above (Python 3.12.7,
+NumPy 2.6.0), recorded in the correction record. Its timings therefore describe a
+different runtime and cannot be read against the frozen timings as a speedup or
+regression.
+
 ## Numerical drift findings
 
 Follow-up runs compared fits across BLAS kernels and platforms to explain the replay differences above. No finding changes a published score, frozen receipt or leaderboard value.

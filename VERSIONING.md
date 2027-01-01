@@ -28,7 +28,7 @@ The [public ledger](tracks/SPENT_HOLDOUT_LEDGER.md) records known attempts, miss
 
 ## v2.1 protocol amendments
 
-The [v2.1 errata](tracks/V2_1_ERRATA.md) records the EmeraldBay listing floor, shared MAX_ABS tie rule, EmeraldBay resource measurement changes, separate external-asset provenance status, numerical-thread pinning, additive receipt environment records, and the EmeraldBay replay-drift findings. Two score-moving EmeraldBay corrections remain pending a future release with a full re-score. The published version and all frozen scores and receipts remain accessible at [v2.0.0](https://github.com/TheTinyIntelLab/opal-bench/tree/v2.0.0). Replays are recorded in the public ledger under their own phases.
+The [v2.1 errata](tracks/V2_1_ERRATA.md) records the EmeraldBay listing floor, shared MAX_ABS tie rule, EmeraldBay resource measurement changes, separate external-asset provenance status, numerical-thread pinning, additive receipt environment records, the EmeraldBay replay-drift findings, and the EmeraldBay footprint undercount corrected for CPA_BIOLORD_CPU and GEARS_LITE_CPU. Two score-moving EmeraldBay corrections remain pending a future release with a full re-score. The published version and all frozen scores and receipts remain accessible at [v2.0.0](https://github.com/TheTinyIntelLab/opal-bench/tree/v2.0.0). Replays are recorded in the public ledger under their own phases.
 
 ## Proposed future protocol work
 
