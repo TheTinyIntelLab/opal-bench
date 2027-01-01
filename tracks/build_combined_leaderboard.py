@@ -18,6 +18,21 @@ ENTRANT_IDS = {
     "MAX_ABS": ("MAX_ABS", "MAX_ABS", "MAX_ABS"),
     "ZERO": ("ZERO", "ZERO", "ZERO"),
 }
+INELIGIBILITY_REASONS = {
+    "CHEMCPA_STYLE": (
+        "Modality-ineligible (chem-only): requires RDKit small-molecule chemical fingerprints (SMILES) "
+        "and Hill drug doses, which do not exist on CRISPR gene-perturbation tracks (growth, norman-expression). "
+        "Zeroing those inputs would collapse it into PCA_LINEAR_RIDGE."
+    ),
+    "DEEPCE_MULTIDCP_STYLE": (
+        "Modality-ineligible (chem-only): requires RDKit small-molecule chemical fingerprints (SMILES) "
+        "gated against multi-cell-line basal context expression, which do not exist on growth or single-context K562 norman-expression."
+    ),
+}
+FORMULA_LINE = (
+    "**Formula:** `Combined Score = (growth * norman-expression * emeraldbay-chem) ** (1 / 3)` "
+    "(equally weighted geometric mean of the three sealed blind track indices; higher is better)."
+)
 CAVEAT = (
     "Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone "
     "tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive "
@@ -27,7 +42,10 @@ BLIND_GROWTH_NOTE = (
     "Growth uses `tracks/growth`, an architecture-exposed, gene-disjoint refit evaluation "
     "(0 lab overlap, 0 gene overlap, 0 pair-key overlap; all weights refitted from scratch on 96,978 "
     "gene-purged pairs, while the four held-out screens belonged to the `clean16` architecture-design pool). "
-    "Opal v1 uses blind sealed-split refits on all three tracks."
+    "Opal v1 uses blind sealed-split refits on all three tracks. "
+    "The `Qualification` column records each entrant's v2.1 status (v2.1 requires the EmeraldBay component "
+    "to beat ZERO with positive Track A k = 0 Pearson delta correlation, and prospective entrants to beat "
+    "zero-shot MID on growth and ADD on all Norman sub-scores)."
 )
 
 
@@ -45,7 +63,6 @@ def build_leaderboard():
     emeraldbay = read_json(TRACKS / "emeraldbay-chem/leaderboard.json")
 
     growth_rows = {row["name"]: row for row in growth_board["sealed"]}
-    # Frozen sealed receipts keep the pre-rename score field. See TRACK_RENAME.md.
     growth_scores = {k: r["growth_blind_score"] for k, r in growth_rows.items()}
     norman_rows = {row["name"]: row["holdout_fewshot"] for row in norman["holdout"]}
     norman_scores = {name: metrics["norman_score"] for name, metrics in norman_rows.items()}
@@ -75,6 +92,7 @@ def build_leaderboard():
                 "combined_score": None,
                 "comparison_score": None,
                 "emeraldbay_qualification_status": None,
+                "ineligibility_reason": None,
             })
             if row["entrant_ids"][track] is not None:
                 raise ValueError(f"Duplicate {track} entrant mapping for {model}: {source_id}")
@@ -88,10 +106,13 @@ def build_leaderboard():
                 row["growth_symmetry_max_diff"] = growth_rows[source_id].get("symmetry_max_diff")
 
     grandfathered = {"ADD", "MID", "MAX_ABS", "ZERO", "Singles-ridge", "Opal v1"}
-    eligible, unqualified, incomplete = [], [], []
+    combined, eligible, unqualified, incomplete = [], [], [], []
     for row in entrants.values():
         g, n, e = row["track_scores"].values()
         if None in (g, n, e):
+            row["ineligibility_reason"] = INELIGIBILITY_REASONS.get(
+                row["model"], "Missing one or more sealed track evaluations."
+            )
             incomplete.append(row)
             continue
 
@@ -105,30 +126,40 @@ def build_leaderboard():
             norman_rows[row["entrant_ids"]["norman-expression"]][metric] >= 100.0
             for metric in ("norman_score", "score_all", "score_de20")
         ):
-            row["qualification_status"] = "qualified_legacy_symmetry" if (row["growth_symmetry_max_diff"] or 0.0) > 1e-10 else "qualified"
+            row["qualification_status"] = (
+                "qualified_legacy_symmetry" if (row["growth_symmetry_max_diff"] or 0.0) > 1e-10 else "qualified"
+            )
         else:
             row["qualification_status"] = "below_prospective_floor"
 
+        row["combined_score"] = score
+        combined.append(row)
         if row["qualification_status"].startswith("below_"):
             row["comparison_score"] = score
-            unqualified.append(row)
+            unqualified.append(dict(row))
         else:
-            row["combined_score"] = score
-            eligible.append(row)
+            eligible.append(dict(row))
 
+    combined.sort(key=lambda row: (-row["combined_score"], row["model"]))
+    for rank, row in enumerate(combined, start=1):
+        row["rank"] = rank
     eligible.sort(key=lambda row: (-row["combined_score"], row["model"]))
     for rank, row in enumerate(eligible, start=1):
         row["rank"] = rank
     unqualified.sort(key=lambda row: (-row["comparison_score"], row["model"]))
+    for row in unqualified:
+        row["rank"] = None
     incomplete.sort(key=lambda row: row["model"])
 
     return {
         "benchmark": "Opal-Bench",
+        "formula": "(growth * norman-expression * emeraldbay-chem) ** (1 / 3)",
         "spec_sha256": spec["sha256"],
         "qualification_amendment": "V2_1_ERRATA.md#emeraldbay-qualification",
         "growth_source": "tracks/growth/leaderboard.json",
         "growth_preregistration_sha256": growth_board["preregistration_sha256"],
         "caveat": CAVEAT,
+        "combined": combined,
         "eligible": eligible,
         "unqualified": unqualified,
         "ineligible": incomplete,
@@ -139,23 +170,33 @@ def format_score(score):
     return "—" if score is None else f"{score:.3f}"
 
 
-def render_table(rows, *, unqualified=False):
+def render_table(rows, *, show_reason=False):
     names = {
         "sealed_blind": "sealed blind",
         "registered": "registered",
         "post_hoc": "post-hoc",
     }
-    extra = " Unranked comparison |" if unqualified else ""
+    if show_reason:
+        lines = [
+            "| Rank | Entrant | growth | norman-expression | emeraldbay-chem | Combined | Reason |",
+            "| ---: | --- | ---: | ---: | ---: | ---: | --- |",
+        ]
+        for row in rows:
+            cells = [str(row["rank"] or "—"), row["model"]]
+            cells.extend(format_score(row["track_scores"][track]) for track in TRACK_NAMES)
+            cells.append(format_score(row["combined_score"]))
+            cells.append(row.get("ineligibility_reason") or "—")
+            lines.append("| " + " | ".join(cells) + " |")
+        return "\n".join(lines)
+
     lines = [
-        f"| Rank | Entrant | growth | norman-expression | emeraldbay-chem | Combined |{extra} Growth protocol | Qualification |",
-        "| ---: | --- | ---: | ---: | ---: | ---: |" + (" ---: |" if extra else "") + " --- | --- |",
+        "| Rank | Entrant | growth | norman-expression | emeraldbay-chem | Combined | Growth protocol | Qualification |",
+        "| ---: | --- | ---: | ---: | ---: | ---: | --- | --- |",
     ]
     for row in rows:
         cells = [str(row["rank"] or "—"), row["model"]]
         cells.extend(format_score(row["track_scores"][track]) for track in TRACK_NAMES)
-        cells.append(format_score(row["combined_score"]))
-        if unqualified:
-            cells.append(format_score(row["comparison_score"]))
+        cells.append(f"**{format_score(row['combined_score'])}**" if row["combined_score"] is not None else "—")
         cells.append(names.get(row["growth_protocol"], "—"))
         cells.append(row["qualification_status"])
         lines.append("| " + " | ".join(cells) + " |")
@@ -163,17 +204,20 @@ def render_table(rows, *, unqualified=False):
 
 
 def render_summary(board):
-    return "\n\n".join((
+    parts = [
+        FORMULA_LINE,
         CAVEAT,
-        "**Retrospective suite-level leaderboard (descriptive point ranks; architecture-exposed growth refit)**",
-        render_table(board["eligible"]),
+        "**Main Opal-Bench combined leaderboard (all 3-track entrants; descriptive point ranks)**",
+        render_table(board["combined"]),
         BLIND_GROWTH_NOTE,
-        "**Complete entries below the qualification floor**",
-        "v2.1 requires the EmeraldBay component to beat ZERO with positive Track A k = 0 Pearson delta correlation. "
-        "The unranked comparisons retain the same geometric mean. "
-        "[v2.0.0 combined board](https://github.com/TheTinyIntelLab/opal-bench/blob/v2.0.0/tracks/combined_leaderboard.md)",
-        render_table(board["unqualified"], unqualified=True),
-    ))
+    ]
+    if board["ineligible"]:
+        parts.extend((
+            "**Entrants genuinely ineligible for a combined score**",
+            "An em dash marks a missing track. These entrants require chemical-structure or multi-cell-line inputs that do not exist on the CRISPR gene-perturbation tracks and are never imputed.",
+            render_table(board["ineligible"], show_reason=True),
+        ))
+    return "\n\n".join(parts)
 
 
 def main():
@@ -185,9 +229,6 @@ def main():
         "# Main Opal-Bench score",
         "[Combined score specification (retrospective)](COMBINED_SCORE_SPEC.md) · [Machine-readable leaderboard](combined_leaderboard.json)",
         render_summary(board),
-        "## Entrants without an eligible combined score",
-        "An em dash marks a missing track. Growth uses `tracks/growth`; Norman and EmeraldBay use their sealed headline scores.",
-        render_table(board["ineligible"]),
     ))
     outputs = {
         "combined_leaderboard.json": json.dumps(board, indent=2, ensure_ascii=False),
