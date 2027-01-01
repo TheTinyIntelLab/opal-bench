@@ -112,7 +112,11 @@ def render(payload):
         else:
             lines.extend(["The table below uses frozen v2.0.0 resources: Track A fit, Track A k=0 inference, "
                           "and first fitted state before adaptation. See [v2.1 errata](V2_1_ERRATA.md#emeraldbay-resource-measurements) "
-                          "for both scopes and all measured values.", ""])
+                          "for both scopes and all measured values. The cross-track entrants added on "
+                           "1 January 2027 (TRAIN_MEAN, MIN, FS_LIN5_LAM, PCA_LINEAR_RIDGE, SCLAMBDA_LATENT_CPU, "
+                           "CPA_BIOLORD_CPU, GEARS_LITE_CPU) instead carry the full A-D scope "
+                           "(`full-a-d-process-cpu-v1`, recorded per row as `resource_measurement_scope` in `emeraldbay-chem/leaderboard.json`), so their "
+                           "fit, inference, parameter and gzip values are not directly comparable with the frozen rows.", ""])
         lines.extend([
             "| Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",

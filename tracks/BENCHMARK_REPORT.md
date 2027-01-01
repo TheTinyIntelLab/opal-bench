@@ -318,7 +318,7 @@ The seen-gene regimes use the full DEV fit. Full LOCO is the separate leave-one-
 
 Against ADD use the registered Track A k=0 rule: ratio at most 0.900 and upper 95% bound below 1. Against ZERO or another entrant, require a paired cell-line interval on the MSE difference excluding zero and inspect Tracks B/C/D separately. Marginal ADD intervals alone cannot test that comparison.
 
-The table below uses frozen v2.0.0 resources: Track A fit, Track A k=0 inference, and first fitted state before adaptation. See [v2.1 errata](V2_1_ERRATA.md#emeraldbay-resource-measurements) for both scopes and all measured values.
+The table below uses frozen v2.0.0 resources: Track A fit, Track A k=0 inference, and first fitted state before adaptation. See [v2.1 errata](V2_1_ERRATA.md#emeraldbay-resource-measurements) for both scopes and all measured values. The cross-track entrants added on 1 January 2027 (TRAIN_MEAN, MIN, FS_LIN5_LAM, PCA_LINEAR_RIDGE, SCLAMBDA_LATENT_CPU, CPA_BIOLORD_CPU, GEARS_LITE_CPU) instead carry the full A-D scope (`full-a-d-process-cpu-v1`, recorded per row as `resource_measurement_scope` in `emeraldbay-chem/leaderboard.json`), so their fit, inference, parameter and gzip values are not directly comparable with the frozen rows.
 
 | Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

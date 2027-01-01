@@ -6,6 +6,8 @@ The v2.1 qualification floor requires a sealed score strictly above the unrounde
 
 The resource columns below are frozen v2.0.0 measurements. Fit covers Track A, inference covers Track A k = 0, and parameters and gzip bytes describe the first fitted model before adaptation. See the errata for the full-scope replay measurements.
 
+The cross-track entrants added on 1 January 2027 (TRAIN_MEAN, MIN, FS_LIN5_LAM, PCA_LINEAR_RIDGE, SCLAMBDA_LATENT_CPU, CPA_BIOLORD_CPU, GEARS_LITE_CPU) were scored by the current harness, which records the full A-D scope (`full-a-d-process-cpu-v1`): fit and inference CPU cover Tracks A-D, and parameters and gzip bytes include the adapted state. Their resource columns are therefore not directly comparable with the frozen v2.0.0 columns of the other rows. The `resource_measurement_scope` field in the JSON leaderboard marks each row.
+
 `EmeraldBay-Chem Score = 100 / geom_mean(Track A MSE / ADD at k = 0, 2, 5, 10)` on the 12 sealed cell lines (1,024 vehicle-selected genes). Higher is better and `ADD` = 100.00.
 
 **ADD is a weak anchor on this track.** Adding two single-drug effects also adds their vehicle noise, so the predict-nothing `ZERO` baseline scores 208.31. Read every score against `ZERO` (208.31) and the strongest frontier baseline `CPA_STYLE` (361.88), not against `ADD` alone.
