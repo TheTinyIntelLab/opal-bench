@@ -115,7 +115,8 @@ def render(payload):
                           "and the first fitted state before adaptation; see [v2.1 errata](V2_1_ERRATA.md#emeraldbay-resource-measurements) "
                           "for their full-scope replay measurements. `full-a-d-process-cpu-v1` rows report Tracks A-D fit and "
                           "inference, with the adapted state counted in parameters and gzip bytes. Compare resources only "
-                          "within one scope.", ""])
+                          "within one scope.", "",
+                          "`CPA_BIOLORD_CPU` and `GEARS_LITE_CPU` each omit 20 learned values from the published parameter count and serialized size below, because one normalization array their `predict` reads was missing from the footprint map. The receipts keep the published figures; the corrected sizes are in the [footprint correction](V2_1_ERRATA.md#emeraldbay-footprint-undercount).", ""])
         if track == "emeraldbay-chem":
             lines.extend([
                 "| Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair | Resource scope |",

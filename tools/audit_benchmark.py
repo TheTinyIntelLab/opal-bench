@@ -14,8 +14,9 @@ import pandas as pd
 from submissions.validate_submission import check_restricted, is_link, validate, validate_numerical_environment
 from tracks.build_spent_ledger import legacy_events
 from tracks.governance import (
-    LEGACY_HOLDOUT_LABS, PREREG, ROOT, SPLITS, V21_REPLAYS, frozen_footprint, published_score,
-    read_json, receipt_paths, require, sha256, verified_replay_score, verify_measurements,
+    FOOTPRINT_CORRECTIONS, LEGACY_HOLDOUT_LABS, PREREG, ROOT, SPLITS, V21_REPLAYS,
+    frozen_footprint, published_score, read_json, receipt_paths, require, sha256,
+    verified_replay_score, verify_measurements,
 )
 
 # The handoff records original hashes. Pin the corresponding checkout files, including the v2.1 scorer amendments
@@ -303,12 +304,55 @@ def audit_replays(root):
     require(seen == expected, "v2.1 replay evidence is incomplete")
 
 
+def audit_footprint_corrections(root):
+    """Check the footprint correction record against the sealed receipts it corrects.
+
+    The sealed receipts keep the published undercount, so the record is the only place the
+    corrected sizes exist. Verify it still describes those exact receipts, that it claims no
+    scoring change, and that every correction is the omitted array and nothing else.
+    """
+    record = read_json(root / FOOTPRINT_CORRECTIONS)
+    require(record["replays"], "Empty footprint correction record")
+    seen = set()
+    for entry in record["replays"]:
+        track, path = entry["track"], root / entry["frozen_receipt"]
+        require(track == "emeraldbay-chem" and entry["split"] == "sealed"
+                and path.parent == root / "tracks" / track / "receipts"
+                and entry["entrant"] not in seen,
+                f"Unexpected footprint correction source: {path}")
+        seen.add(entry["entrant"])
+        verify_hash(path, entry["frozen_receipt_sha256"])
+        frozen = read_json(path)
+        before, after = entry["footprint_before"], entry["footprint_after"]
+        require(entry["entrant"] == frozen["entrant"] and entry["split"] == frozen["split"]
+                and before == frozen["footprint"],
+                f"Footprint correction does not match its receipt: {path}")
+        # A footprint-only correction must leave every scored quantity untouched.
+        require(entry["score_before"] == entry["score_after"] == published_score(track, frozen)
+                and not entry["metric_changes"]
+                and entry["prediction_hashes_before"] == frozen["receipt_hashes"]["predictions_sha256"]
+                and entry["prediction_hashes_after"] == entry["prediction_hashes_before"],
+                f"Footprint correction changes a scored value: {path}")
+        omitted = entry["omitted_values"]
+        require(type(omitted) is int and omitted > 0
+                and after["n_params"] - before["n_params"] == omitted
+                and after["raw_bytes"] - before["raw_bytes"] == omitted * 4
+                and after["gzip_bytes"] > before["gzip_bytes"]
+                and after["measurement_scope"] == before["measurement_scope"],
+                f"Footprint correction size does not match the omitted array: {path}")
+        verify_measurements({key: after[key] for key in ("n_params", "raw_bytes", "gzip_bytes")})
+        require(entry["entrant_code_sha256_before"] != entry["entrant_code_sha256_after"]
+                and entry["entrant_code_sha256_before"] == frozen["receipt_hashes"]["code_sha256"],
+                f"Footprint correction code identity mismatch: {path}")
+
+
 def audit(root=ROOT, *, assets=None):
     audit_data(root)
     audit_splits(root)
     audit_locks(root)
     audit_receipts(root)
     audit_replays(root)
+    audit_footprint_corrections(root)
     legacy_events(root)
     submissions = root / "submissions"
     example_dirs = sorted((submissions / "examples").iterdir())

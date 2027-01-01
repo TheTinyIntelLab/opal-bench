@@ -320,6 +320,8 @@ Against ADD use the registered Track A k=0 rule: ratio at most 0.900 and upper 9
 
 The resource scope column states what each row's resources measure. `v2.0.0-track-a` rows report frozen v2.0.0 resources: Track A fit, Track A k=0 inference, and the first fitted state before adaptation; see [v2.1 errata](V2_1_ERRATA.md#emeraldbay-resource-measurements) for their full-scope replay measurements. `full-a-d-process-cpu-v1` rows report Tracks A-D fit and inference, with the adapted state counted in parameters and gzip bytes. Compare resources only within one scope.
 
+`CPA_BIOLORD_CPU` and `GEARS_LITE_CPU` each omit 20 learned values from the published parameter count and serialized size below, because one normalization array their `predict` reads was missing from the footprint map. The receipts keep the published figures; the corrected sizes are in the [footprint correction](V2_1_ERRATA.md#emeraldbay-footprint-undercount).
+
 | Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair | Resource scope |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | ADD | 100 | 0 | 0.000 | 0.000 | 0.0000 | — | 304.65 | 0 | — | — | 0.0161 | v2.0.0-track-a |

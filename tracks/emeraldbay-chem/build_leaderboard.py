@@ -28,6 +28,8 @@ The v2.1 qualification floor requires a sealed score strictly above the unrounde
 
 The `Resource scope` column states which measurement scope each row's resource columns carry; the JSON leaderboard repeats it per row as `resource_measurement_scope`. `v2.0.0-track-a` rows carry the frozen v2.0.0 measurements: fit covers Track A, inference covers Track A k = 0, and parameters and gzip bytes describe the first fitted model before adaptation, with the full-scope replay measurements in the [errata](../V2_1_ERRATA.md#emeraldbay-resource-measurements). `full-a-d-process-cpu-v1` rows were scored by the current harness: fit and inference CPU cover Tracks A-D, and parameters and gzip bytes include the adapted state. Compare resources only within one scope.
 
+`CPA_BIOLORD_CPU` and `GEARS_LITE_CPU` each omit 20 learned values from the published parameter count and serialized size below, because one normalization array their `predict` reads was missing from the footprint map. The receipts keep the published figures; the corrected sizes are in the [footprint correction](../V2_1_ERRATA.md#emeraldbay-footprint-undercount).
+
 `EmeraldBay-Chem Score = 100 / geom_mean(Track A MSE / ADD at k = 0, 2, 5, 10)` on the 12 sealed cell lines (1,024 vehicle-selected genes). Higher is better and `ADD` = 100.00.
 
 **ADD is a weak anchor on this track.** Adding two single-drug effects also adds their vehicle noise, so the predict-nothing `ZERO` baseline scores {zero:.2f}. Read every score against `ZERO` ({zero:.2f}) and the strongest frontier baseline `CPA_STYLE` ({cpa:.2f}), not against `ADD` alone.

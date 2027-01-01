@@ -12,8 +12,12 @@ import pytest
 
 from submissions.validate_submission import check_training, validate, validate_schema
 from tools import audit_benchmark
-from tools.audit_benchmark import audit, audit_receipts, audit_splits, verify_hash
-from tracks.governance import ROOT, SPLITS, TRACKS, frozen_footprint, read_json, sha256
+from tools.audit_benchmark import (
+    audit, audit_footprint_corrections, audit_receipts, audit_splits, verify_hash,
+)
+from tracks.governance import (
+    FOOTPRINT_CORRECTIONS, ROOT, SPLITS, TRACKS, frozen_footprint, read_json, sha256,
+)
 
 EXAMPLE = ROOT / "submissions/examples/norman_additive_example"
 
@@ -337,6 +341,44 @@ def test_frozen_audit_rejects_modified_receipts_and_missing_footprint(tmp_path):
     write_json(dev, original)
     with pytest.raises(ValueError, match="Receipt split hash mismatch"):
         audit_receipts(tmp_path)
+
+
+# The sealed receipts keep the published undercount, so this record is the only place the
+# corrected sizes exist. Each case is a way the record could drift away from the receipts.
+@pytest.mark.parametrize("mutate,message", [
+    (lambda e: e.update(omitted_values=e["omitted_values"] - 1), "size does not match"),
+    (lambda e: e["footprint_after"].update(n_params=e["footprint_after"]["n_params"] + 1), "size does not match"),
+    (lambda e: e["footprint_after"].update(gzip_bytes=e["footprint_before"]["gzip_bytes"]), "size does not match"),
+    (lambda e: e["footprint_after"].update(measurement_scope="v2.0.0-track-a"), "size does not match"),
+    (lambda e: e.update(score_after=e["score_after"] + 1), "changes a scored value"),
+    (lambda e: e.update(metric_changes=[["/emeraldbay_chem_score", 1, 2]]), "changes a scored value"),
+    (lambda e: e.update(prediction_hashes_after={"A_k0": "0" * 64}), "changes a scored value"),
+    (lambda e: e["footprint_before"].update(n_params=1), "does not match its receipt"),
+    (lambda e: e.update(entrant="ZERO"), "does not match its receipt"),
+    (lambda e: e.update(frozen_receipt_sha256="0" * 64), "SHA-256 mismatch"),
+    (lambda e: e.update(split="dev"), "Unexpected footprint correction source"),
+])
+def test_footprint_correction_audit_rejects_drift(tmp_path, mutate, message):
+    for name in (FOOTPRINT_CORRECTIONS, "tracks/emeraldbay-chem/receipts"):
+        source, dest = ROOT / name, tmp_path / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(source, dest) if source.is_dir() else shutil.copyfile(source, dest)
+    audit_footprint_corrections(tmp_path)
+
+    record = read_json(tmp_path / FOOTPRINT_CORRECTIONS)
+    mutate(record["replays"][0])
+    write_json(tmp_path / FOOTPRINT_CORRECTIONS, record)
+    with pytest.raises(ValueError, match=message):
+        audit_footprint_corrections(tmp_path)
+
+
+def test_footprint_correction_record_covers_both_affected_entrants():
+    record = read_json(ROOT / FOOTPRINT_CORRECTIONS)
+    assert {entry["entrant"] for entry in record["replays"]} == {"CPA_BIOLORD_CPU", "GEARS_LITE_CPU"}
+    for entry in record["replays"]:
+        # Each predict() reads one learned 20-value normalization array the footprint map omitted.
+        assert entry["omitted_values"] == 20
+        assert entry["omitted_inference_array"] in ("scale", "H_scale")
 
 
 def test_hash_lock_rejects_changed_bytes(tmp_path):

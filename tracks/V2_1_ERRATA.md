@@ -148,7 +148,7 @@ The following EmeraldBay replays differed in headline score, prediction bytes, o
 | `OPAL_V1_EMERALDBAY` | dev | 207.02883663506873 | 207.0391169160996 | 0/7 |
 | `SINGLES_RIDGE` | dev | 243.4822902399112 | 243.48229023991126 | 0/7 |
 
-## EmeraldBay footprint undercount (CPA_BIOLORD_CPU, GEARS_LITE_CPU)
+## EmeraldBay footprint undercount
 
 **Found 1 January 2027, after the cross-track round was published.** Two of the seven
 cross-track entrants omitted a learned array from their footprint map, so their published
@@ -167,7 +167,8 @@ listed every array `predict` reads.
 leaderboards and the benchmark report continue to show the frozen receipt values. The
 [machine-readable correction record](emeraldbay_footprint_corrections.json) is the
 successor record and carries the prior receipt hashes, both footprints in full, and the
-prediction hashes.
+prediction hashes. `tools/audit_benchmark.py` checks it against those receipts on every run,
+so the record cannot drift away from the bytes it corrects.
 
 A sealed replay under the corrected code confirms that nothing but the footprint moves.
 Both published scores and all seven prediction hashes per entrant are bit-identical, so

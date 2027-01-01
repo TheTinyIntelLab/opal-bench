@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TRACKS = ROOT / "tracks"
 V21_REPLAYS = "tracks/v2_1_replays.json"
+FOOTPRINT_CORRECTIONS = "tracks/emeraldbay_footprint_corrections.json"
 RESTRICTED = re.compile(
     r"(?<![A-Z0-9])(?:ABBVIE25|KLINGBEIL24|SCHEMATIC25|DU17|HAN17|PARPI25|RAS\+|CHEMOGENIX)(?![A-Z0-9])",
     re.IGNORECASE | re.ASCII,
