@@ -7,7 +7,7 @@
     "sealed_score_strictly_above": 208.30669452440466,
     "track_A_k0_pearson_delta_strictly_above": 0
   },
-  "resource_measurement_scope": "v2.0.0: Track A fit, Track A k=0 inference, first fit before adaptation",
+  "resource_measurement_scope": "Stated per row. v2.0.0-track-a: Track A fit, Track A k=0 inference, first fit before adaptation. full-a-d-process-cpu-v1: Tracks A-D fit and inference, adapted state included in parameters and gzip bytes.",
   "splits_sha256": "2b39ce2d92f04dded7c34d7bb9c21b95769370f504bdaa3994e265a37865e6d5",
   "bench_preregistration_sha256": "180f7d292c3b28159a1e9119da8e5da15f17d509443e97cd90ceb09764292944",
   "sealed": [
