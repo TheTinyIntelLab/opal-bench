@@ -68,7 +68,7 @@ c2cd048234f44f4808fc26ba4ae62b7f925a8982da41156f2852f4db0a9cfc8e  ./requirements
 3d393efa635f13788293ae939d4fec99a7b5faa6dfa691ee0daa77af7d38085a  ./src/data.py
 3ef5bd5927917077cdbf330d9565919b338acbc5775ffb43898735cc294480db  ./src/embedding_heads.py
 e74c23987fbfcf70977ba9a3d01e725f1c3cd919b56d029ea62a6f28a5cc8b43  ./src/evaluate.py
-55f2db52ba29cf28ea2eb6ce94f883431b6c75809520255ae304bf397ae5d4df  ./src/external/MODEL_CARDS.md
+bc80f43f27ee24b55fd47b869921b65a2a7b5401b6f152d29f71103f3a22867b  ./src/external/MODEL_CARDS.md
 32668874e3549287f33844fd491fd3d93bf7b189bc7b34f90a45b7d39e2d8928  ./src/external/__init__.py
 43ac4b8e73a3e3e39bddcbedc073c33db8caeacf251e6e79259550c3e082c1c0  ./src/external/ae_linear/__init__.py
 09e789eab9bae5b4e1e82aca027b7a3d264646bd62232275a9706cf7183dffc5  ./src/external/ae_multifm_ridge/__init__.py

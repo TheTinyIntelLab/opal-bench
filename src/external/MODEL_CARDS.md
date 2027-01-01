@@ -3,9 +3,20 @@
 
 One card per external adapter in `src/external/`: what it computes, the licence and
 provenance of its code and assets, and the dependencies it declares beyond the base
-install. Install them with the `external` extra in [`pyproject.toml`](../../pyproject.toml),
-pinned by [`requirements.lock`](../../requirements.lock) and
-[`requirements-scoring.lock`](../../requirements-scoring.lock).
+install.
+
+The `external` extra in [`pyproject.toml`](../../pyproject.toml) covers the shared
+dependencies — `scipy`, `scikit-learn`, `psutil`, `safetensors` and `threadpoolctl` —
+pinned for scoring by [`requirements.lock`](../../requirements.lock) and
+[`requirements-scoring.lock`](../../requirements-scoring.lock), which also pins `torch`
+for GEARS-fitness and scLAMBDA-fitness. Three dependencies are outside both and need a
+separate step:
+
+| Dependency | Needed by | How to install |
+| --- | --- | --- |
+| `lightgbm` | TL-iGeneCombo | `pip install lightgbm`; no version is pinned, so record the installed version with any result |
+| `opal-research==1.0.0` | Opal-v1-API-K562 | the [v1.0.0 wheel](https://github.com/TheTinyIntelLab/opal/releases/tag/v1.0.0), with the pinned growth bundle passed as `--opal-v1 DIR` |
+| `torch` | GEARS-fitness, scLAMBDA-fitness | in `requirements-scoring.lock`, not in the `external` extra |
 
 ## How these adapters are scored
 
