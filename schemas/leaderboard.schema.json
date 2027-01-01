@@ -675,6 +675,12 @@
             "infer_ms_per_pair": {
               "type": "number",
               "minimum": 0
+            },
+            "measurement_scope": {
+              "enum": [
+                "v2.0.0-track-a",
+                "full-a-d-process-cpu-v1"
+              ]
             }
           },
           "required": [
@@ -685,7 +691,8 @@
             "infer_cpu_s",
             "peak_ram_mb",
             "symmetry_max_abs_diff",
-            "infer_ms_per_pair"
+            "infer_ms_per_pair",
+            "measurement_scope"
           ],
           "additionalProperties": false
         },

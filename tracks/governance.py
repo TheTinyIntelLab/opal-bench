@@ -42,6 +42,9 @@ FOOTPRINT_FIELDS = (
     "n_params", "raw_bytes", "gzip_bytes", "fit_cpu_s", "infer_cpu_s",
     "peak_ram_mb", "symmetry_max_abs_diff",
 )
+# EmeraldBay receipts written before the v2.1 replay carry no scope field. Their fit and
+# inference measurements cover Track A only, under the field name fit_cpu_s_trackA.
+LEGACY_CHEM_SCOPE = "v2.0.0-track-a"
 
 
 def read_json(path):
@@ -100,6 +103,9 @@ def frozen_footprint(track, receipt):
         result.update(fit_cpu_s=fp["fit_cpu_s_trackA"] if "fit_cpu_s_trackA" in fp else fp["fit_cpu_s"], infer_ms_per_pair=fp["infer_ms_per_pair"],
                       peak_ram_mb=fp["peak_ram_mb"], symmetry_max_abs_diff=fp["symmetry_max_abs_diff"])
     verify_measurements(result)
+    if track == "emeraldbay-chem":
+        # Keep the scope with the numbers: the two scopes measure different workloads.
+        result["measurement_scope"] = fp.get("measurement_scope", LEGACY_CHEM_SCOPE)
     return {**dict.fromkeys(FOOTPRINT_FIELDS), **result}
 
 

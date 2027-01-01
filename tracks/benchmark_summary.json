@@ -3428,7 +3428,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 304.65,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0161
+            "infer_ms_per_pair": 0.0161,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {
@@ -3544,7 +3545,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 304.66,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0125
+            "infer_ms_per_pair": 0.0125,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {
@@ -3660,7 +3662,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 320.73,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0173
+            "infer_ms_per_pair": 0.0173,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {
@@ -3776,7 +3779,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 393.85,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0129
+            "infer_ms_per_pair": 0.0129,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {
@@ -3892,7 +3896,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 396.96,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.080624
+            "infer_ms_per_pair": 0.080624,
+            "measurement_scope": "full-a-d-process-cpu-v1"
           },
           "track_a": {
             "k=0": {
@@ -4008,7 +4013,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 322.68,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0141
+            "infer_ms_per_pair": 0.0141,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {
@@ -4124,7 +4130,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 328.02,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0194
+            "infer_ms_per_pair": 0.0194,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {
@@ -4240,7 +4247,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 383.13,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.112874
+            "infer_ms_per_pair": 0.112874,
+            "measurement_scope": "full-a-d-process-cpu-v1"
           },
           "track_a": {
             "k=0": {
@@ -4356,7 +4364,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 397.63,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.102124
+            "infer_ms_per_pair": 0.102124,
+            "measurement_scope": "full-a-d-process-cpu-v1"
           },
           "track_a": {
             "k=0": {
@@ -4472,7 +4481,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 305.52,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0144
+            "infer_ms_per_pair": 0.0144,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {
@@ -4588,7 +4598,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 304.77,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0346
+            "infer_ms_per_pair": 0.0346,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {
@@ -4704,7 +4715,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 294.18,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0179
+            "infer_ms_per_pair": 0.0179,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {
@@ -4820,7 +4832,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 347.29,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.005375
+            "infer_ms_per_pair": 0.005375,
+            "measurement_scope": "full-a-d-process-cpu-v1"
           },
           "track_a": {
             "k=0": {
@@ -4936,7 +4949,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 336.82,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0988
+            "infer_ms_per_pair": 0.0988,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {
@@ -5052,7 +5066,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 396.32,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.048375
+            "infer_ms_per_pair": 0.048375,
+            "measurement_scope": "full-a-d-process-cpu-v1"
           },
           "track_a": {
             "k=0": {
@@ -5168,7 +5183,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 396.07,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.080624
+            "infer_ms_per_pair": 0.080624,
+            "measurement_scope": "full-a-d-process-cpu-v1"
           },
           "track_a": {
             "k=0": {
@@ -5284,7 +5300,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 305.57,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0114
+            "infer_ms_per_pair": 0.0114,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {
@@ -5400,7 +5417,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 347.5,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.005375
+            "infer_ms_per_pair": 0.005375,
+            "measurement_scope": "full-a-d-process-cpu-v1"
           },
           "track_a": {
             "k=0": {
@@ -5516,7 +5534,8 @@
             "infer_cpu_s": null,
             "peak_ram_mb": 298.53,
             "symmetry_max_abs_diff": 0.0,
-            "infer_ms_per_pair": 0.0004
+            "infer_ms_per_pair": 0.0004,
+            "measurement_scope": "v2.0.0-track-a"
           },
           "track_a": {
             "k=0": {

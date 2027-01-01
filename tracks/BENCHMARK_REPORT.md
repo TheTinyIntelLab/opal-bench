@@ -318,29 +318,29 @@ The seen-gene regimes use the full DEV fit. Full LOCO is the separate leave-one-
 
 Against ADD use the registered Track A k=0 rule: ratio at most 0.900 and upper 95% bound below 1. Against ZERO or another entrant, require a paired cell-line interval on the MSE difference excluding zero and inspect Tracks B/C/D separately. Marginal ADD intervals alone cannot test that comparison.
 
-The table below uses frozen v2.0.0 resources: Track A fit, Track A k=0 inference, and first fitted state before adaptation. See [v2.1 errata](V2_1_ERRATA.md#emeraldbay-resource-measurements) for both scopes and all measured values. The cross-track entrants added on 1 January 2027 (TRAIN_MEAN, MIN, FS_LIN5_LAM, PCA_LINEAR_RIDGE, SCLAMBDA_LATENT_CPU, CPA_BIOLORD_CPU, GEARS_LITE_CPU) instead carry the full A-D scope (`full-a-d-process-cpu-v1`, recorded per row as `resource_measurement_scope` in `emeraldbay-chem/leaderboard.json`), so their fit, inference, parameter and gzip values are not directly comparable with the frozen rows.
+The resource scope column states what each row's resources measure. `v2.0.0-track-a` rows report frozen v2.0.0 resources: Track A fit, Track A k=0 inference, and the first fitted state before adaptation; see [v2.1 errata](V2_1_ERRATA.md#emeraldbay-resource-measurements) for their full-scope replay measurements. `full-a-d-process-cpu-v1` rows report Tracks A-D fit and inference, with the adapted state counted in parameters and gzip bytes. Compare resources only within one scope.
 
-| Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ADD | 100 | 0 | 0.000 | 0.000 | 0.0000 | — | 304.65 | 0 | — | — | 0.0161 |
-| BLISS_EXPR | 101.132 | 1 | 0.004 | 0.023 | 0.0314 | — | 304.66 | 0 | — | — | 0.0125 |
-| CHEMCPA_STYLE | 244.089 | 39,192 | 153.094 | 140.607 | 0.2307 | — | 320.73 | 0 | — | — | 0.0173 |
-| COMBOSC_STYLE | 236.577 | 35,872 | 140.125 | 130.340 | 0.8974 | — | 393.85 | 0 | — | — | 0.0129 |
-| CPA_BIOLORD_CPU | 199.617 | 23,124 | 94.328 | 88.237 | 13.2656 | — | 396.96 | 0 | — | — | 0.0806 |
-| CPA_STYLE | 361.877 | 51,744 | 202.125 | 188.176 | 0.4368 | — | 322.68 | 0 | — | — | 0.0141 |
-| DEEPCE_MULTIDCP_STYLE | 247.082 | 61,528 | 240.344 | 221.823 | 0.3996 | — | 328.02 | 0 | — | — | 0.0194 |
-| FS_LIN5_LAM | 267.93 | 7,168 | 32.000 | 30.346 | 2.7656 | — | 383.13 | 0 | — | — | 0.1129 |
-| GEARS_LITE_CPU | 185.362 | 23,676 | 96.484 | 90.277 | 14.6719 | — | 397.63 | 0 | — | — | 0.1021 |
-| LOEWE_EXPR | 232.985 | 2 | 0.008 | 0.027 | 0.0693 | — | 305.52 | 0 | — | — | 0.0144 |
-| MAX_ABS | 124.399 | 0 | 0.000 | 0.000 | 0.0000 | — | 304.77 | 0 | — | — | 0.0346 |
-| MID | 200.141 | 0 | 0.000 | 0.000 | 0.0000 | — | 294.18 | 0 | — | — | 0.0179 |
-| MIN | 163.902 | 0 | 0.000 | 0.000 | 0.0000 | — | 347.29 | 0 | — | — | 0.0054 |
-| OPAL_V1_EMERALDBAY | 231.138 | 1,864,704 | 7284.000 | 6755.984 | 0.1282 | — | 336.82 | 0 | — | — | 0.0988 |
-| PCA_LINEAR_RIDGE | 216.489 | 51,200 | 204.000 | 190.016 | 7.1875 | — | 396.32 | 0 | — | — | 0.0484 |
-| SCLAMBDA_LATENT_CPU | 206.122 | 27,352 | 110.844 | 103.613 | 9.5469 | — | 396.07 | 0 | — | — | 0.0806 |
-| SINGLES_RIDGE | 251.036 | 3,072 | 12.000 | 11.209 | 0.0504 | — | 305.57 | 0 | — | — | 0.0114 |
-| TRAIN_MEAN | 230.172 | 1,024 | 4.000 | 3.748 | 0.0469 | — | 347.50 | 0 | — | — | 0.0054 |
-| ZERO | 208.307 | 0 | 0.000 | 0.000 | 0.0000 | — | 298.53 | 0 | — | — | 0.0004 |
+| Entrant | Published score | Params | Raw KB | Gzip KB | Fit CPU s | Infer/Score CPU s | Peak RAM MB | Symmetry max abs Δ | Combined CPU s | Peak traced MiB | Infer ms/pair | Resource scope |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| ADD | 100 | 0 | 0.000 | 0.000 | 0.0000 | — | 304.65 | 0 | — | — | 0.0161 | v2.0.0-track-a |
+| BLISS_EXPR | 101.132 | 1 | 0.004 | 0.023 | 0.0314 | — | 304.66 | 0 | — | — | 0.0125 | v2.0.0-track-a |
+| CHEMCPA_STYLE | 244.089 | 39,192 | 153.094 | 140.607 | 0.2307 | — | 320.73 | 0 | — | — | 0.0173 | v2.0.0-track-a |
+| COMBOSC_STYLE | 236.577 | 35,872 | 140.125 | 130.340 | 0.8974 | — | 393.85 | 0 | — | — | 0.0129 | v2.0.0-track-a |
+| CPA_BIOLORD_CPU | 199.617 | 23,124 | 94.328 | 88.237 | 13.2656 | — | 396.96 | 0 | — | — | 0.0806 | full-a-d-process-cpu-v1 |
+| CPA_STYLE | 361.877 | 51,744 | 202.125 | 188.176 | 0.4368 | — | 322.68 | 0 | — | — | 0.0141 | v2.0.0-track-a |
+| DEEPCE_MULTIDCP_STYLE | 247.082 | 61,528 | 240.344 | 221.823 | 0.3996 | — | 328.02 | 0 | — | — | 0.0194 | v2.0.0-track-a |
+| FS_LIN5_LAM | 267.93 | 7,168 | 32.000 | 30.346 | 2.7656 | — | 383.13 | 0 | — | — | 0.1129 | full-a-d-process-cpu-v1 |
+| GEARS_LITE_CPU | 185.362 | 23,676 | 96.484 | 90.277 | 14.6719 | — | 397.63 | 0 | — | — | 0.1021 | full-a-d-process-cpu-v1 |
+| LOEWE_EXPR | 232.985 | 2 | 0.008 | 0.027 | 0.0693 | — | 305.52 | 0 | — | — | 0.0144 | v2.0.0-track-a |
+| MAX_ABS | 124.399 | 0 | 0.000 | 0.000 | 0.0000 | — | 304.77 | 0 | — | — | 0.0346 | v2.0.0-track-a |
+| MID | 200.141 | 0 | 0.000 | 0.000 | 0.0000 | — | 294.18 | 0 | — | — | 0.0179 | v2.0.0-track-a |
+| MIN | 163.902 | 0 | 0.000 | 0.000 | 0.0000 | — | 347.29 | 0 | — | — | 0.0054 | full-a-d-process-cpu-v1 |
+| OPAL_V1_EMERALDBAY | 231.138 | 1,864,704 | 7284.000 | 6755.984 | 0.1282 | — | 336.82 | 0 | — | — | 0.0988 | v2.0.0-track-a |
+| PCA_LINEAR_RIDGE | 216.489 | 51,200 | 204.000 | 190.016 | 7.1875 | — | 396.32 | 0 | — | — | 0.0484 | full-a-d-process-cpu-v1 |
+| SCLAMBDA_LATENT_CPU | 206.122 | 27,352 | 110.844 | 103.613 | 9.5469 | — | 396.07 | 0 | — | — | 0.0806 | full-a-d-process-cpu-v1 |
+| SINGLES_RIDGE | 251.036 | 3,072 | 12.000 | 11.209 | 0.0504 | — | 305.57 | 0 | — | — | 0.0114 | v2.0.0-track-a |
+| TRAIN_MEAN | 230.172 | 1,024 | 4.000 | 3.748 | 0.0469 | — | 347.50 | 0 | — | — | 0.0054 | full-a-d-process-cpu-v1 |
+| ZERO | 208.307 | 0 | 0.000 | 0.000 | 0.0000 | — | 298.53 | 0 | — | — | 0.0004 | v2.0.0-track-a |
 
 ### Cell-line block-bootstrap intervals and transfer
 
