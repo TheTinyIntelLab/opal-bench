@@ -23,7 +23,7 @@ from tracks.governance import (
 # boards and ledgers from which an unreleased model's rows were withdrawn.
 CHECKOUT_HASHES = {
     "emeraldbay-chem/TRACK_SPEC.md": "6525632802b82748f62af277a262ca7ddd30ed9d0d1d87d33851b2f127156bfe",
-    "emeraldbay-chem/baselines.py": "d84c6a30a6c677cee2d888f4138337d9578d1195a21485891c4a52d58a197c09",
+    "emeraldbay-chem/baselines.py": "c13b48db960d560fef9cfba041b9edaafd5382946b1daca80c826f47817e81aa",
     "emeraldbay-chem/eb_data.py": "8f5ff2c48cc9aafffa3af83f5a130fc70e229a965487c87a67b023e91da6a3fc",
     "emeraldbay-chem/harness.py": "25dc914d9dfe532704148d2c626096d7ed0598b0aa199730bb1c60f9f89407eb",
     "emeraldbay-chem/records/RESEARCH_RECORD.md": "9c340a09cd3f6412a025b5b34faa5ee70ddf1916b30cc23d2e44b261cba2adbc",

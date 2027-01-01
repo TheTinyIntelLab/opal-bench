@@ -697,7 +697,11 @@ class CPABiolordBaseline(BaseEntrant):
         return P + self._adapt_shift if self._adapt_shift is not None else P
 
     def footprint(self) -> dict:
-        return self._footprint({"U": self.U.astype(np.float32), "W": self.W.astype(np.float32)})
+        return self._footprint({
+            "U": self.U.astype(np.float32),
+            "W": self.W.astype(np.float32),
+            "scale": self.scale.astype(np.float32),
+        })
 
 
 # 19. GEARS_LITE_CPU (top-8 cosine drug coexpression 1-hop GNN + 2-layer tanh MLP in 20-d SVD space)
@@ -817,6 +821,7 @@ class GearsLiteBaseline(BaseEntrant):
             "b1": self.b1.astype(np.float32),
             "W2": self.W2.astype(np.float32),
             "b2": self.b2.astype(np.float32),
+            "H_scale": self.H_scale.astype(np.float32),
         }
         return self._footprint(arrs)
 
