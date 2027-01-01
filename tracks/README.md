@@ -51,7 +51,7 @@ Regenerate and verify the combined board with:
 
 Each standalone track has its own splits, metrics, and leaderboard.
 
-[Benchmark spec](../BENCHMARK_SPEC.md) ? [Submissions](../SUBMISSIONS.md) ? [Release policy](../VERSIONING.md) ? [Data cards](DATA_CARDS.md) ? [Spent-holdout ledger](SPENT_HOLDOUT_LEDGER.md) ? [Benchmark report](BENCHMARK_REPORT.md) ? [Track rename](TRACK_RENAME.md)
+[Benchmark spec](../BENCHMARK_SPEC.md) · [Submissions](../SUBMISSIONS.md) · [Release policy](../VERSIONING.md) · [Data cards](DATA_CARDS.md) · [Spent-holdout ledger](SPENT_HOLDOUT_LEDGER.md) · [Benchmark report](BENCHMARK_REPORT.md) · [Track rename](TRACK_RENAME.md)
 
 **Track rename, 31 December 2026.** `growth-blind` is now `growth`, and the retired post-hoc growth track whose board is [`leaderboard/LEADERBOARD.md`](../leaderboard/LEADERBOARD.md) is now `growth-legacy`. This is a naming change only: no score, sealed receipt, split or ranking moved. Hash-locked preregistrations, splits and sealed receipts keep their original bytes and still read `growth-blind` and `growth_blind_score`. v2.0.0 and v2.1.0 are published under the old names, and links into those tags keep the names those tags use. [Rename note](TRACK_RENAME.md)
 

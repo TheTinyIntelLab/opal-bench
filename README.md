@@ -22,7 +22,7 @@
   <a href="#citation">Citation</a>
 </p>
 
-[Benchmark spec](BENCHMARK_SPEC.md) ? [Submissions](SUBMISSIONS.md) ? [Release policy](VERSIONING.md) ? [Data cards](tracks/DATA_CARDS.md) ? [Spent-holdout ledger](tracks/SPENT_HOLDOUT_LEDGER.md) ? [Benchmark report](tracks/BENCHMARK_REPORT.md)
+[Benchmark spec](BENCHMARK_SPEC.md) · [Submissions](SUBMISSIONS.md) · [Release policy](VERSIONING.md) · [Data cards](tracks/DATA_CARDS.md) · [Spent-holdout ledger](tracks/SPENT_HOLDOUT_LEDGER.md) · [Benchmark report](tracks/BENCHMARK_REPORT.md) · [External adapter model cards](src/external/MODEL_CARDS.md)
 
 ## Main Opal-Bench score
 
