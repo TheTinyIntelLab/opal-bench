@@ -1,0 +1,257 @@
+{
+  "emeraldbay_chem_score": 177.46140065615137,
+  "entrant": "GEARS_LITE_CPU",
+  "fewshot_na_note": "k=20 and k=50 are N/A on exact-matched Track A (each EmeraldBay cell line has 15-17 exact-matched pairs and <=41 total pairs).",
+  "footprint": {
+    "adapt_cpu_s": 29.515625,
+    "construct_cpu_s": 0.0,
+    "fit_cpu_s": 64.453125,
+    "gzip_bytes": 92447,
+    "infer_cpu_s": 1.046875,
+    "infer_ms_per_pair": 0.11899,
+    "infer_pairs": 8798,
+    "measurement_scope": "full-a-d-process-cpu-v1",
+    "n_params": 23676,
+    "peak_ram_mb": 507.77,
+    "raw_bytes": 98800,
+    "symmetry_max_abs_diff": 0.0,
+    "total_cpu_s": 102.8125,
+    "total_wall_s": 102.890285,
+    "within_caps": true
+  },
+  "gene_panel": 1024,
+  "numerical_environment": {
+    "builds": {
+      "numpy": {
+        "blas_lapack": {
+          "blas": {
+            "detection method": "pkgconfig",
+            "found": true,
+            "name": "scipy-openblas",
+            "openblas configuration": "USE_64BITINT=1 NO_CBLAS= NO_LAPACK= NO_LAPACKE= DYNAMIC_ARCH=ON DYNAMIC_OLDER=OFF NO_AFFINITY=1 USE_OPENMP=0 PRESCOTT MAX_THREADS=24",
+            "version": "0.3.34.481.7"
+          },
+          "lapack": {
+            "detection method": "pkgconfig",
+            "found": true,
+            "name": "scipy-openblas",
+            "openblas configuration": "USE_64BITINT=1 NO_CBLAS= NO_LAPACK= NO_LAPACKE= DYNAMIC_ARCH=ON DYNAMIC_OLDER=OFF NO_AFFINITY=1 USE_OPENMP=0 PRESCOTT MAX_THREADS=24",
+            "version": "0.3.34.481.7"
+          }
+        },
+        "compilers": {
+          "c": {
+            "name": "msvc",
+            "version": "19.44.35230"
+          },
+          "c++": {
+            "name": "msvc",
+            "version": "19.44.35230"
+          },
+          "cython": {
+            "name": "cython",
+            "version": "3.3.1"
+          }
+        },
+        "cpu_dispatch": {
+          "baseline": [
+            "X86_V2"
+          ],
+          "found": [
+            "X86_V3"
+          ],
+          "not_found": []
+        },
+        "machine": {
+          "build": {
+            "cpu": "x86_64",
+            "endian": "little",
+            "family": "x86_64",
+            "system": "windows"
+          },
+          "host": {
+            "cpu": "x86_64",
+            "endian": "little",
+            "family": "x86_64",
+            "system": "windows"
+          }
+        }
+      },
+      "scipy": null
+    },
+    "effective_threads": {
+      "numexpr": null,
+      "threadpoolctl_available": true,
+      "threadpools": [],
+      "torch": null
+    },
+    "loaded_before_pin": [],
+    "packages": {
+      "lightgbm": null,
+      "numexpr": null,
+      "numpy": "2.6.0",
+      "pandas": "3.1.2",
+      "psutil": "7.2.2",
+      "rdkit": "2026.9.3",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "torch": null
+    },
+    "pinned_before_numerical_imports": true,
+    "platform": {
+      "affinity_cpu_count": null,
+      "byteorder": "little",
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cpu_count": 28,
+      "machine": "AMD64",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "release": "10",
+      "system": "Windows",
+      "version": "10.0.19045"
+    },
+    "python": {
+      "build": [
+        "main",
+        "Oct 16 2024 00:21:24"
+      ],
+      "compiler": "MSC v.1929 64 bit (AMD64)",
+      "implementation": "cpython",
+      "version": "3.12.7"
+    },
+    "record_version": "1.0.0",
+    "requested_threads": 1,
+    "thread_environment": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "receipt_hashes": {
+    "code_sha256": "d84c6a30a6c677cee2d888f4138337d9578d1195a21485891c4a52d58a197c09",
+    "data_npz_sha256": "24bece9cf7de2dd70f9743c033f3e1607fbbd03c34531072e5ae5ed3c6191df4",
+    "predictions_sha256": {
+      "A_k0": "13298446a27da04e7c2c9149734693baf71785968fef5cf035a168904e348731",
+      "A_k10": "28018384b8ee544905f01b6fe9cdddb12ef74930c7553f0ae301b6eafad0f748",
+      "A_k2": "0eafdf11acf3625255c91c07a5a17d84f031009d82c0cdfd1defa462c5b406ba",
+      "A_k5": "db3474a8f13b1c9ecbed6edf96c83bfd440f65e37dbc5c603f19b5206fb12fc4",
+      "B": "a381ae5ec09a4aa65cbf8c5ced0cc149dd578dbeab76bec6f72278db403446e2",
+      "C": "37c487f9f42d91c2cb22c661762783e6c126e6bd989cfdc4551706149a529d6e",
+      "D": "927b02a0eda8b09439dc38558d2972121386f76f5fd88ef20abe042b72f50eda"
+    },
+    "prereg_sha256": "180f7d292c3b28159a1e9119da8e5da15f17d509443e97cd90ceb09764292944",
+    "scorer_sha256": "25dc914d9dfe532704148d2c626096d7ed0598b0aa199730bb1c60f9f89407eb",
+    "splits_sha256": "2b39ce2d92f04dded7c34d7bb9c21b95769370f504bdaa3994e265a37865e6d5"
+  },
+  "split": "dev",
+  "track_A_unseen_context": {
+    "k=0": {
+      "all_gene_mse": 0.050472935236338105,
+      "ctx_win_rate_vs_ADD": 1.0,
+      "mse_ratio_vs_ADD": 0.5830735310413034,
+      "n_contexts": 36,
+      "n_rows": 607,
+      "pearson_delta": 0.3941774750660015,
+      "ratio_ci95": [
+        0.5371320210944784,
+        0.6301150807704061
+      ],
+      "row_win_rate_vs_ADD": 0.9950576606260296,
+      "top50_de_mse": 0.16685108635196752,
+      "top50_ratio_vs_ADD": 0.3987811190368842
+    },
+    "k=10": {
+      "all_gene_mse": 0.04614975184057462,
+      "ctx_win_rate_vs_ADD": 1.0,
+      "mse_ratio_vs_ADD": 0.5403988410852517,
+      "n_contexts": 36,
+      "n_rows": 1235,
+      "pearson_delta": 0.39898382089151757,
+      "ratio_ci95": [
+        0.5020318057500729,
+        0.579892584723981
+      ],
+      "row_win_rate_vs_ADD": 0.9975708502024292,
+      "top50_de_mse": 0.16306346738188565,
+      "top50_ratio_vs_ADD": 0.3972875910801249
+    },
+    "k=2": {
+      "all_gene_mse": 0.04963594768359892,
+      "ctx_win_rate_vs_ADD": 1.0,
+      "mse_ratio_vs_ADD": 0.5748861220047291,
+      "n_contexts": 36,
+      "n_rows": 2675,
+      "pearson_delta": 0.3916411199212386,
+      "ratio_ci95": [
+        0.5303468740787055,
+        0.6209888572130658
+      ],
+      "row_win_rate_vs_ADD": 0.9951401869158879,
+      "top50_de_mse": 0.16807833299503142,
+      "top50_ratio_vs_ADD": 0.4056550497703527
+    },
+    "k=5": {
+      "all_gene_mse": 0.04789296701650812,
+      "ctx_win_rate_vs_ADD": 1.0,
+      "mse_ratio_vs_ADD": 0.556627706220343,
+      "n_contexts": 36,
+      "n_rows": 2135,
+      "pearson_delta": 0.39007247112313637,
+      "ratio_ci95": [
+        0.5144199641451384,
+        0.5986886581029393
+      ],
+      "row_win_rate_vs_ADD": 0.9981264637002342,
+      "top50_de_mse": 0.16692510582233477,
+      "top50_ratio_vs_ADD": 0.39768495854406605
+    }
+  },
+  "track_B_unseen_combination": {
+    "all_gene_mse": 0.06654229238197533,
+    "ctx_win_rate_vs_ADD": 1.0,
+    "mse_ratio_vs_ADD": 0.7687099868685211,
+    "n_contexts": 36,
+    "n_rows": 607,
+    "pearson_delta": 0.2591393192501915,
+    "ratio_ci95": [
+      0.7408561392542591,
+      0.7952955694167103
+    ],
+    "row_win_rate_vs_ADD": 0.8682042833607908,
+    "top50_de_mse": 0.2849830936998733,
+    "top50_ratio_vs_ADD": 0.6811215886991352
+  },
+  "track_C_unseen_drug": {
+    "all_gene_mse": 0.07047182367653161,
+    "ctx_win_rate_vs_ADD": 1.0,
+    "mse_ratio_vs_ADD": 0.814104725187696,
+    "n_contexts": 36,
+    "n_rows": 1214,
+    "pearson_delta": 0.26012471704336204,
+    "ratio_ci95": [
+      0.7889452153512276,
+      0.8379548177225601
+    ],
+    "row_win_rate_vs_ADD": 0.8154859967051071,
+    "top50_de_mse": 0.30833095098129737,
+    "top50_ratio_vs_ADD": 0.7369239502981427
+  },
+  "track_D_unseen_dose": {
+    "all_gene_mse": 0.05595099631591375,
+    "ctx_win_rate_vs_ADD": 1.0,
+    "mse_ratio_vs_ADD": 0.6800450270533885,
+    "n_contexts": 36,
+    "n_rows": 325,
+    "pearson_delta": 0.21966809156191797,
+    "ratio_ci95": [
+      0.658823899958071,
+      0.6990480126090395
+    ],
+    "row_win_rate_vs_ADD": 0.9415384615384615,
+    "top50_de_mse": 0.3348353216249379,
+    "top50_ratio_vs_ADD": 0.9393863382738363
+  }
+}

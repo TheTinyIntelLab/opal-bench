@@ -502,6 +502,325 @@ class ComboSCStyleBaseline(BaseEntrant):
         return self._footprint(arrs)
 
 
+
+
+# 13. TRAIN_MEAN (mean of training doubles)
+class TrainMeanBaseline(BaseEntrant):
+    def __init__(self, ds):
+        super().__init__(ds)
+        self.mu = np.zeros(ds.n_genes, dtype=np.float64)
+
+    def fit(self, train_records: list[dict]):
+        Y = np.stack([r["y"] for r in train_records], axis=0)
+        self.mu = np.mean(Y, axis=0)
+
+    def predict(self, records: list[dict]) -> np.ndarray:
+        return np.broadcast_to(self.mu[None, :], (len(records), self.ds.n_genes)).copy()
+
+    def footprint(self) -> dict:
+        return self._footprint({"mu": self.mu.astype(np.float32)})
+
+
+# 14. MIN (elementwise min(yA, yB))
+class MinBaseline(BaseEntrant):
+    def predict(self, records: list[dict]) -> np.ndarray:
+        YA, YB = _get_pair_singles_matrix(self.ds, records, dose_mode="nearest")
+        return np.minimum(YA, YB)
+
+
+# 15. FS_LIN5_LAM (per-gene 6-feature symmetric ridge [1, lo, hi, lo+hi, lo*hi, |hi-lo|], lam=0.1)
+class FSLin5LamBaseline(BaseEntrant):
+    def __init__(self, ds, lam: float = 0.1):
+        super().__init__(ds)
+        self.lam = lam
+        self.W = None
+
+    def _feats(self, YA: np.ndarray, YB: np.ndarray) -> np.ndarray:
+        lo = np.minimum(YA, YB)
+        hi = np.maximum(YA, YB)
+        ones = np.ones_like(lo)
+        return np.stack([ones, lo, hi, lo + hi, lo * hi, np.abs(hi - lo)], axis=-1)
+
+    def fit(self, train_records: list[dict]):
+        YA, YB = _get_pair_singles_matrix(self.ds, train_records, dose_mode="hill")
+        Y = np.stack([r["y"] for r in train_records], axis=0)
+        X = self._feats(YA, YB)
+        XtX = np.einsum("ngi,ngj->gij", X, X) + self.lam * np.eye(6, dtype=np.float64)[None, :, :]
+        Xty = np.einsum("ngi,ng->gi", X, Y)
+        self.W = np.linalg.solve(XtX, Xty[:, :, None])[:, :, 0]
+
+    def adapt(self, support_records: list[dict]):
+        if not support_records:
+            return
+        P = self._predict_raw(support_records)
+        Y = np.stack([r["y"] for r in support_records], axis=0)
+        k = len(support_records)
+        self._adapt_shift = (k / (k + 5.0)) * np.mean(Y - P, axis=0)
+
+    def _predict_raw(self, records: list[dict]) -> np.ndarray:
+        YA, YB = _get_pair_singles_matrix(self.ds, records, dose_mode="hill")
+        X = self._feats(YA, YB)
+        return np.einsum("ngi,gi->ng", X, self.W)
+
+    def predict(self, records: list[dict]) -> np.ndarray:
+        P = self._predict_raw(records)
+        return P + self._adapt_shift if self._adapt_shift is not None else P
+
+    def footprint(self) -> dict:
+        return self._footprint({"W": self.W.astype(np.float32)})
+
+
+# 16. PCA_LINEAR_RIDGE (rank=16 SVD of singles + [1, ua+ub, |ua-ub|] ridge on residual, lam=50.0)
+class PCALinearRidgeBaseline(BaseEntrant):
+    def __init__(self, ds, rank: int = 16, lam: float = 50.0):
+        super().__init__(ds)
+        self.rank = rank
+        self.lam = lam
+
+    def _feats(self, YA: np.ndarray, YB: np.ndarray) -> np.ndarray:
+        ua = YA @ self.U
+        ub = YB @ self.U
+        return np.hstack([np.ones((len(YA), 1)), ua + ub, np.abs(ua - ub)])
+
+    def fit(self, train_records: list[dict]):
+        YA, YB = _get_pair_singles_matrix(self.ds, train_records, dose_mode="hill")
+        Y = np.stack([r["y"] for r in train_records], axis=0)
+        _, _, Vt = np.linalg.svd(np.vstack([YA, YB]), full_matrices=False)
+        r = min(self.rank, Vt.shape[0])
+        self.U = Vt[:r].T
+        X = self._feats(YA, YB)
+        R = Y - (YA + YB)
+        self.W = np.linalg.solve(X.T @ X + self.lam * np.eye(X.shape[1]), X.T @ R)
+
+    def adapt(self, support_records: list[dict]):
+        if not support_records:
+            return
+        P = self._predict_raw(support_records)
+        Y = np.stack([r["y"] for r in support_records], axis=0)
+        k = len(support_records)
+        self._adapt_shift = (k / (k + 6.0)) * np.mean(Y - P, axis=0)
+
+    def _predict_raw(self, records: list[dict]) -> np.ndarray:
+        YA, YB = _get_pair_singles_matrix(self.ds, records, dose_mode="hill")
+        return (YA + YB) + self._feats(YA, YB) @ self.W
+
+    def predict(self, records: list[dict]) -> np.ndarray:
+        P = self._predict_raw(records)
+        return P + self._adapt_shift if self._adapt_shift is not None else P
+
+    def footprint(self) -> dict:
+        return self._footprint({"U": self.U.astype(np.float32), "W": self.W.astype(np.float32)})
+
+
+# 17. SCLAMBDA_LATENT_CPU (rank=24 SVD latent symmetric bilinear ridge on residual, lam=50.0)
+class ScLambdaLatentBaseline(BaseEntrant):
+    def __init__(self, ds, rank: int = 24, lam: float = 50.0):
+        super().__init__(ds)
+        self.rank = rank
+        self.lam = lam
+
+    def _feats(self, YA: np.ndarray, YB: np.ndarray) -> np.ndarray:
+        za = YA @ self.U
+        zb = YB @ self.U
+        return np.hstack([np.ones((len(YA), 1)), za + zb, np.abs(za - zb), za * zb])
+
+    def fit(self, train_records: list[dict]):
+        YA, YB = _get_pair_singles_matrix(self.ds, train_records, dose_mode="hill")
+        Y = np.stack([r["y"] for r in train_records], axis=0)
+        _, _, Vt = np.linalg.svd(np.vstack([YA, YB]), full_matrices=False)
+        r = min(self.rank, Vt.shape[0])
+        self.U = Vt[:r].T
+        X = self._feats(YA, YB)
+        Z = (Y - (YA + YB)) @ self.U
+        self.W = np.linalg.solve(X.T @ X + self.lam * np.eye(X.shape[1]), X.T @ Z)
+
+    def adapt(self, support_records: list[dict]):
+        if not support_records:
+            return
+        P = self._predict_raw(support_records)
+        Y = np.stack([r["y"] for r in support_records], axis=0)
+        k = len(support_records)
+        self._adapt_shift = (k / (k + 6.0)) * np.mean(Y - P, axis=0)
+
+    def _predict_raw(self, records: list[dict]) -> np.ndarray:
+        YA, YB = _get_pair_singles_matrix(self.ds, records, dose_mode="hill")
+        return (YA + YB) + (self._feats(YA, YB) @ self.W) @ self.U.T
+
+    def predict(self, records: list[dict]) -> np.ndarray:
+        P = self._predict_raw(records)
+        return P + self._adapt_shift if self._adapt_shift is not None else P
+
+    def footprint(self) -> dict:
+        return self._footprint({"U": self.U.astype(np.float32), "W": self.W.astype(np.float32)})
+
+
+# 18. CPA_BIOLORD_CPU (rank=20 SVD compositional features [1, sum, tanh(sum), min, max], lam=50.0)
+class CPABiolordBaseline(BaseEntrant):
+    def __init__(self, ds, rank: int = 20, lam: float = 50.0):
+        super().__init__(ds)
+        self.rank = rank
+        self.lam = lam
+
+    def _feats(self, YA: np.ndarray, YB: np.ndarray) -> np.ndarray:
+        za = YA @ self.U
+        zb = YB @ self.U
+        za_n = za / self.scale
+        zb_n = zb / self.scale
+        return np.hstack([np.ones((len(YA), 1)), za + zb, np.tanh(za_n + zb_n), np.minimum(za, zb), np.maximum(za, zb)])
+
+    def fit(self, train_records: list[dict]):
+        YA, YB = _get_pair_singles_matrix(self.ds, train_records, dose_mode="hill")
+        Y = np.stack([r["y"] for r in train_records], axis=0)
+        all_s = np.vstack([YA, YB])
+        _, _, Vt = np.linalg.svd(all_s, full_matrices=False)
+        r = min(self.rank, Vt.shape[0])
+        self.U = Vt[:r].T
+        self.scale = np.maximum(np.std(all_s @ self.U, axis=0, keepdims=True), 1e-6)
+        X = self._feats(YA, YB)
+        Z = (Y - (YA + YB)) @ self.U
+        self.W = np.linalg.solve(X.T @ X + self.lam * np.eye(X.shape[1]), X.T @ Z)
+
+    def adapt(self, support_records: list[dict]):
+        if not support_records:
+            return
+        P = self._predict_raw(support_records)
+        Y = np.stack([r["y"] for r in support_records], axis=0)
+        k = len(support_records)
+        self._adapt_shift = (k / (k + 6.0)) * np.mean(Y - P, axis=0)
+
+    def _predict_raw(self, records: list[dict]) -> np.ndarray:
+        YA, YB = _get_pair_singles_matrix(self.ds, records, dose_mode="hill")
+        return (YA + YB) + (self._feats(YA, YB) @ self.W) @ self.U.T
+
+    def predict(self, records: list[dict]) -> np.ndarray:
+        P = self._predict_raw(records)
+        return P + self._adapt_shift if self._adapt_shift is not None else P
+
+    def footprint(self) -> dict:
+        return self._footprint({"U": self.U.astype(np.float32), "W": self.W.astype(np.float32)})
+
+
+# 19. GEARS_LITE_CPU (top-8 cosine drug coexpression 1-hop GNN + 2-layer tanh MLP in 20-d SVD space)
+class GearsLiteBaseline(BaseEntrant):
+    def __init__(self, ds, rank: int = 20, hidden: int = 32, steps: int = 120, lr: float = 3e-3, wd: float = 1e-2, seed: int = 42):
+        super().__init__(ds)
+        self.rank = rank
+        self.hidden = hidden
+        self.steps = steps
+        self.lr = lr
+        self.wd = wd
+        self.seed = seed
+
+    def _mp(self, Z: np.ndarray) -> np.ndarray:
+        zn = Z / np.maximum(np.linalg.norm(Z, axis=1, keepdims=True), 1e-8)
+        sim = np.maximum(zn @ self.drug_zn.T, 0.0)
+        k = min(8, sim.shape[1])
+        out = np.zeros_like(Z)
+        for i in range(len(Z)):
+            top = np.argsort(-sim[i])[:k]
+            w = sim[i, top]
+            s = float(np.sum(w))
+            if s > 1e-8:
+                out[i] = 0.7 * Z[i] + 0.3 * ((w / s) @ self.drug_Z[top])
+            else:
+                out[i] = Z[i]
+        return out / self.H_scale
+
+    def _feats(self, YA: np.ndarray, YB: np.ndarray) -> np.ndarray:
+        ha = self._mp(YA @ self.U)
+        hb = self._mp(YB @ self.U)
+        return np.hstack([ha + hb, np.abs(ha - hb)])
+
+    def fit(self, train_records: list[dict]):
+        YA, YB = _get_pair_singles_matrix(self.ds, train_records, dose_mode="hill")
+        Y = np.stack([r["y"] for r in train_records], axis=0)
+        all_s = np.vstack([YA, YB])
+        _, _, Vt = np.linalg.svd(all_s, full_matrices=False)
+        r = min(self.rank, Vt.shape[0])
+        self.U = Vt[:r].T
+
+        # Build drug-level prototype profiles strictly from training records
+        by_drug: dict[str, list[np.ndarray]] = {}
+        for i, rec in enumerate(train_records):
+            by_drug.setdefault(rec["drug_a"], []).append(YA[i])
+            by_drug.setdefault(rec["drug_b"], []).append(YB[i])
+        drugs = sorted(by_drug)
+        D_mat = np.stack([np.mean(by_drug[d], axis=0) for d in drugs], axis=0)
+        self.drug_Z = D_mat @ self.U
+        self.drug_zn = self.drug_Z / np.maximum(np.linalg.norm(self.drug_Z, axis=1, keepdims=True), 1e-8)
+
+        # Compute scale on training message-passed embeddings
+        Z_all = all_s @ self.U
+        zn = Z_all / np.maximum(np.linalg.norm(Z_all, axis=1, keepdims=True), 1e-8)
+        sim = np.maximum(zn @ self.drug_zn.T, 0.0)
+        k = min(8, sim.shape[1])
+        H_raw = np.zeros_like(Z_all)
+        for i in range(len(Z_all)):
+            top = np.argsort(-sim[i])[:k]
+            w = sim[i, top]
+            s = float(np.sum(w))
+            H_raw[i] = 0.7 * Z_all[i] + 0.3 * ((w / s) @ self.drug_Z[top]) if s > 1e-8 else Z_all[i]
+        self.H_scale = np.maximum(np.std(H_raw, axis=0, keepdims=True), 1e-6)
+
+        X = self._feats(YA, YB)
+        R_lat = (Y - (YA + YB)) @ self.U
+        rng = np.random.default_rng(self.seed)
+        in_d = X.shape[1]
+        self.W1 = rng.normal(0.0, 0.1 / np.sqrt(in_d), size=(in_d, self.hidden))
+        self.b1 = np.zeros(self.hidden)
+        self.W2 = np.zeros((self.hidden, r))
+        self.b2 = np.zeros(r)
+        params = [self.W1, self.b1, self.W2, self.b2]
+        m_opt = [np.zeros_like(q) for q in params]
+        v_opt = [np.zeros_like(q) for q in params]
+        beta1, beta2, eps = 0.9, 0.999, 1e-8
+        n = len(train_records)
+        for t in range(1, self.steps + 1):
+            h = np.tanh(X @ self.W1 + self.b1)
+            pred = h @ self.W2 + self.b2
+            err = (pred - R_lat) * (2.0 / n)
+            gW2 = h.T @ err + self.wd * self.W2
+            gb2 = np.sum(err, axis=0)
+            dh = (err @ self.W2.T) * (1.0 - h * h)
+            gW1 = X.T @ dh + self.wd * self.W1
+            gb1 = np.sum(dh, axis=0)
+            for i, (q, g) in enumerate(zip(params, [gW1, gb1, gW2, gb2])):
+                m_opt[i] = beta1 * m_opt[i] + (1.0 - beta1) * g
+                v_opt[i] = beta2 * v_opt[i] + (1.0 - beta2) * (g * g)
+                mh = m_opt[i] / (1.0 - beta1 ** t)
+                vh = v_opt[i] / (1.0 - beta2 ** t)
+                q -= self.lr * mh / (np.sqrt(vh) + eps)
+
+    def adapt(self, support_records: list[dict]):
+        if not support_records:
+            return
+        P = self._predict_raw(support_records)
+        Y = np.stack([r["y"] for r in support_records], axis=0)
+        k = len(support_records)
+        self._adapt_shift = (k / (k + 6.0)) * np.mean(Y - P, axis=0)
+
+    def _predict_raw(self, records: list[dict]) -> np.ndarray:
+        YA, YB = _get_pair_singles_matrix(self.ds, records, dose_mode="hill")
+        X = self._feats(YA, YB)
+        dZ = np.tanh(X @ self.W1 + self.b1) @ self.W2 + self.b2
+        return (YA + YB) + dZ @ self.U.T
+
+    def predict(self, records: list[dict]) -> np.ndarray:
+        P = self._predict_raw(records)
+        return P + self._adapt_shift if self._adapt_shift is not None else P
+
+    def footprint(self) -> dict:
+        arrs = {
+            "U": self.U.astype(np.float32),
+            "drug_Z": self.drug_Z.astype(np.float32),
+            "W1": self.W1.astype(np.float32),
+            "b1": self.b1.astype(np.float32),
+            "W2": self.W2.astype(np.float32),
+            "b2": self.b2.astype(np.float32),
+        }
+        return self._footprint(arrs)
+
+
 REGISTRY = {
     "ZERO": ZeroBaseline,
     "ADD": AddBaseline,
@@ -515,4 +834,11 @@ REGISTRY = {
     "CHEMCPA_STYLE": ChemCPAStyleBaseline,
     "DEEPCE_MULTIDCP_STYLE": DeepCEMultiDCPBaseline,
     "COMBOSC_STYLE": ComboSCStyleBaseline,
+    "TRAIN_MEAN": TrainMeanBaseline,
+    "MIN": MinBaseline,
+    "FS_LIN5_LAM": FSLin5LamBaseline,
+    "PCA_LINEAR_RIDGE": PCALinearRidgeBaseline,
+    "SCLAMBDA_LATENT_CPU": ScLambdaLatentBaseline,
+    "CPA_BIOLORD_CPU": CPABiolordBaseline,
+    "GEARS_LITE_CPU": GearsLiteBaseline,
 }

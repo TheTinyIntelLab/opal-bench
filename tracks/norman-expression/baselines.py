@@ -430,3 +430,214 @@ def make_opal_v1_kernel(ctx): return OpalV1KernelBaseline(ctx)
 def make_sclambda_latent(ctx): return ScLambdaLatentCPU(ctx)
 def make_gears_lite(ctx): return GearsLiteCPU(ctx)
 def make_cpa_biolord(ctx): return CPABiolordCPU(ctx)
+
+
+class MinBaseline:
+    """Elementwise minimum baseline: y_hat(a, b) = min(s_a, s_b)."""
+    def __init__(self, ctx):
+        self.singles = ctx["singles"]
+    def fit(self, pairs, y):
+        return self
+    def predict(self, pairs):
+        return np.minimum(self.singles[pairs[:, 0]], self.singles[pairs[:, 1]])
+    def footprint(self):
+        return {"n_params": 0, "raw_bytes": 0, "gzip_bytes": 0}
+
+
+class FSLin5LamBaseline:
+    """Per-gene 6-feature symmetric ridge [1, lo, hi, lo+hi, lo*hi, |hi-lo|] (lam=0.1; MID at k=0)."""
+    def __init__(self, ctx, lam=0.1):
+        self.singles = ctx["singles"]
+        self.n_genes = self.singles.shape[1]
+        self.lam = lam
+        self.W = None  # (G, 6)
+
+    def _feats(self, sa, sb):
+        lo = np.minimum(sa, sb)
+        hi = np.maximum(sa, sb)
+        ones = np.ones_like(lo)
+        return np.stack([ones, lo, hi, lo + hi, lo * hi, np.abs(hi - lo)], axis=-1)  # (N, G, 6)
+
+    def fit(self, pairs, y):
+        if len(pairs) == 0:
+            self.W = None
+            return self
+        sa = self.singles[pairs[:, 0]]
+        sb = self.singles[pairs[:, 1]]
+        X = self._feats(sa, sb)  # (N, G, 6)
+        XtX = np.einsum("ngi,ngj->gij", X, X) + self.lam * np.eye(6, dtype=np.float64)[None, :, :]
+        Xty = np.einsum("ngi,ng->gi", X, y)
+        self.W = np.linalg.solve(XtX, Xty[:, :, None])[:, :, 0]
+        return self
+
+    def predict(self, pairs):
+        sa = self.singles[pairs[:, 0]]
+        sb = self.singles[pairs[:, 1]]
+        if self.W is None:
+            return 0.5 * (sa + sb)
+        X = self._feats(sa, sb)
+        return np.einsum("ngi,gi->ng", X, self.W)
+
+    def footprint(self):
+        if self.W is None:
+            return {"n_params": 0, "raw_bytes": 0, "gzip_bytes": 0}
+        return _npz_footprint({"W": self.W.astype(np.float32)}, self.W.size)
+
+
+class BlissExprBaseline:
+    """Saturating Bliss-independence expression reference (1 scalar parameter, ADD at k=0)."""
+    def __init__(self, ctx):
+        self.singles = ctx["singles"]
+        self.c = 0.0
+
+    def fit(self, pairs, y):
+        if len(pairs) == 0:
+            self.c = 0.0
+            return self
+        sa = self.singles[pairs[:, 0]]
+        sb = self.singles[pairs[:, 1]]
+        res = y - (sa + sb)
+        inter = -np.sign(sa * sb) * np.abs(sa * sb) / (1.0 + (np.abs(sa) + np.abs(sb)))
+        denom = float(np.sum(inter * inter)) + 1e-12
+        self.c = float(np.clip(np.sum(res * inter) / denom, -2.0, 5.0))
+        return self
+
+    def predict(self, pairs):
+        sa = self.singles[pairs[:, 0]]
+        sb = self.singles[pairs[:, 1]]
+        inter = -np.sign(sa * sb) * np.abs(sa * sb) / (1.0 + (np.abs(sa) + np.abs(sb)))
+        return sa + sb + self.c * inter
+
+    def footprint(self):
+        return _npz_footprint({"c": np.array([self.c], dtype=np.float32)}, 1)
+
+
+class LoeweExprBaseline:
+    """Potency-weighted Loewe isobole reference (2 scalar parameters, ADD at k=0)."""
+    def __init__(self, ctx):
+        self.singles = ctx["singles"]
+        self.w = np.array([0.0, 1.0], dtype=np.float64)
+
+    def fit(self, pairs, y):
+        if len(pairs) == 0:
+            self.w = np.array([0.0, 1.0], dtype=np.float64)
+            return self
+        sa = self.singles[pairs[:, 0]]
+        sb = self.singles[pairs[:, 1]]
+        na = np.linalg.norm(sa, axis=1, keepdims=True) + 1e-8
+        nb = np.linalg.norm(sb, axis=1, keepdims=True) + 1e-8
+        iso = (na / (na + nb)) * sa + (nb / (na + nb)) * sb
+        add = sa + sb
+        X = np.stack([iso.ravel(), add.ravel()], axis=1)
+        self.w = np.linalg.solve(X.T @ X + 1e-4 * np.eye(2), X.T @ y.ravel())
+        return self
+
+    def predict(self, pairs):
+        sa = self.singles[pairs[:, 0]]
+        sb = self.singles[pairs[:, 1]]
+        na = np.linalg.norm(sa, axis=1, keepdims=True) + 1e-8
+        nb = np.linalg.norm(sb, axis=1, keepdims=True) + 1e-8
+        iso = (na / (na + nb)) * sa + (nb / (na + nb)) * sb
+        return self.w[0] * iso + self.w[1] * (sa + sb)
+
+    def footprint(self):
+        return _npz_footprint({"w": self.w.astype(np.float32)}, 2)
+
+
+class ComboSCStyleBaseline:
+    """ComboSC-style bilinear symmetric interaction in 32-d SVD space (lam=30.0, ADD at k=0)."""
+    def __init__(self, ctx, rank=32, lam=30.0):
+        self.singles = ctx["singles"]
+        self.rank = rank
+        self.lam = lam
+        self.U = None
+        self.W = None
+
+    def _feats(self, sa, sb):
+        za = sa @ self.U
+        zb = sb @ self.U
+        return np.hstack([za + zb, np.abs(za - zb), za * zb, np.ones((len(sa), 1))])
+
+    def fit(self, pairs, y):
+        if len(pairs) == 0:
+            self.U = None
+            self.W = None
+            return self
+        sa = self.singles[pairs[:, 0]]
+        sb = self.singles[pairs[:, 1]]
+        R = y - (sa + sb)
+        _, _, Vt = np.linalg.svd(np.vstack([sa, sb, R]), full_matrices=False)
+        r = min(self.rank, Vt.shape[0])
+        self.U = Vt[:r].T
+        X = self._feats(sa, sb)
+        Z = R @ self.U
+        self.W = np.linalg.solve(X.T @ X + self.lam * np.eye(X.shape[1]), X.T @ Z)
+        return self
+
+    def predict(self, pairs):
+        sa = self.singles[pairs[:, 0]]
+        sb = self.singles[pairs[:, 1]]
+        if self.U is None:
+            return sa + sb
+        return (sa + sb) + (self._feats(sa, sb) @ self.W) @ self.U.T
+
+    def footprint(self):
+        if self.U is None:
+            return {"n_params": 0, "raw_bytes": 0, "gzip_bytes": 0}
+        return _npz_footprint(
+            {"U": self.U.astype(np.float32), "W": self.W.astype(np.float32)},
+            self.U.size + self.W.size,
+        )
+
+
+class CPAStyleBaseline:
+    """CPA-style direct SVD latent additive encoder (rank=32, lam=20.0; single-context, ADD at k=0)."""
+    def __init__(self, ctx, rank=32, lam=20.0):
+        self.singles = ctx["singles"]
+        self.rank = rank
+        self.lam = lam
+        self.U = None
+        self.W = None
+
+    def _feats(self, sa, sb):
+        za = sa @ self.U
+        zb = sb @ self.U
+        return np.hstack([za + zb, np.ones((len(sa), 1))])
+
+    def fit(self, pairs, y):
+        if len(pairs) == 0:
+            self.U = None
+            self.W = None
+            return self
+        sa = self.singles[pairs[:, 0]]
+        sb = self.singles[pairs[:, 1]]
+        _, _, Vt = np.linalg.svd(y, full_matrices=False)
+        r = min(self.rank, Vt.shape[0])
+        self.U = Vt[:r].T
+        X = self._feats(sa, sb)
+        Z = y @ self.U
+        self.W = np.linalg.solve(X.T @ X + self.lam * np.eye(X.shape[1]), X.T @ Z)
+        return self
+
+    def predict(self, pairs):
+        sa = self.singles[pairs[:, 0]]
+        sb = self.singles[pairs[:, 1]]
+        if self.U is None:
+            return sa + sb
+        return (self._feats(sa, sb) @ self.W) @ self.U.T
+
+    def footprint(self):
+        if self.U is None:
+            return {"n_params": 0, "raw_bytes": 0, "gzip_bytes": 0}
+        return _npz_footprint(
+            {"U": self.U.astype(np.float32), "W": self.W.astype(np.float32)},
+            self.U.size + self.W.size,
+        )
+
+
+def make_min(ctx): return MinBaseline(ctx)
+def make_fs_lin5_lam(ctx): return FSLin5LamBaseline(ctx)
+def make_bliss_expr(ctx): return BlissExprBaseline(ctx)
+def make_loewe_expr(ctx): return LoeweExprBaseline(ctx)
+def make_combosc_style(ctx): return ComboSCStyleBaseline(ctx)
+def make_cpa_style(ctx): return CPAStyleBaseline(ctx)
