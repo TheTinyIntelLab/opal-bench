@@ -32,6 +32,8 @@ Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after al
 
 Growth uses `tracks/growth`, an architecture-exposed, gene-disjoint refit evaluation (0 lab overlap, 0 gene overlap, 0 pair-key overlap; all weights refitted from scratch on 96,978 gene-purged pairs, while the four held-out screens belonged to the `clean16` architecture-design pool). Opal v1 uses blind sealed-split refits on all three tracks. The `Qualification` column records each entrant's v2.1 status (v2.1 requires the EmeraldBay component to beat ZERO with positive Track A k = 0 Pearson delta correlation, and prospective entrants to beat zero-shot MID on growth and ADD on all Norman sub-scores).
 
+Cross-track completions were scored on 1 January 2027, after the original sealed scores were public. All three sealed holdouts had already been spent by the original entrants, so these added evaluations are monitoring runs on spent holdouts, not fresh blind confirmations. On growth, the expression-track models are scalar adaptations of the source method: the latent-space models collapse to rank-1 features of the two single-gene growth values, and GEARS_LITE_CPU loses its coexpression graph because the held-out genes are disjoint from training. Each receipt records its adaptation in the spec field. Every score on this board is the measured sealed result, including weak ones.
+
 **Entrants genuinely ineligible for a combined score**
 
 An em dash marks a missing track. These entrants require chemical-structure or multi-cell-line inputs that do not exist on the CRISPR gene-perturbation tracks and are never imputed.
@@ -41,13 +43,23 @@ An em dash marks a missing track. These entrants require chemical-structure or m
 | — | CHEMCPA_STYLE | — | — | 244.089 | — | Modality-ineligible (chem-only): requires RDKit small-molecule chemical fingerprints (SMILES) and Hill drug doses, which do not exist on CRISPR gene-perturbation tracks (growth, norman-expression). Zeroing those inputs would collapse it into PCA_LINEAR_RIDGE. |
 | — | DEEPCE_MULTIDCP_STYLE | — | — | 247.082 | — | Modality-ineligible (chem-only): requires RDKit small-molecule chemical fingerprints (SMILES) gated against multi-cell-line basal context expression, which do not exist on growth or single-context K562 norman-expression. |
 
+Regenerate and verify the combined board with:
+
+    python tracks/build_combined_leaderboard.py --check
+
 ## Standalone tracks
 
-| Track | Endpoint | Entrants | Leaderboard | Spec & licences |
-| --- | --- | ---: | --- | --- |
-| [`growth`](growth/README.md) | Pair growth in lab-, gene-, and pair-disjoint CRISPR screens | 17 | [Growth](growth/leaderboard.md) | [Preregistration](growth/PREREGISTRATION.md) · [Data licences](growth/DATA_LICENSES.md) |
-| [`norman-expression`](norman-expression/README.md) | Gene expression after paired CRISPRa perturbations | 17 | [Norman expression](norman-expression/leaderboard.md) | [Preregistration](norman-expression/PREREGISTRATION.md) · [Data licences](norman-expression/DATA_LICENSES.md) |
-| [`emeraldbay-chem`](emeraldbay-chem/README.md) | Gene expression under drug combinations in held-out cell lines | 19 | [EmeraldBay chemistry](emeraldbay-chem/leaderboard.md) | [Track spec](emeraldbay-chem/TRACK_SPEC.md) · [Data licences](emeraldbay-chem/DATA_LICENSES.md) |
-| `growth-legacy` | Pair growth in held-out CRISPR screens (retired) | — | [Growth legacy](../leaderboard/LEADERBOARD.md#leaderboard-views) | [Benchmark spec](../BENCHMARK_SPEC.md) · [Data licences](../DATA_LICENSES.md) |
+Each standalone track has its own splits, metrics, and leaderboard.
 
-See also: [Benchmark report](BENCHMARK_REPORT.md) · [Data cards](DATA_CARDS.md) · [Spent-holdout ledger](SPENT_HOLDOUT_LEDGER.md) · [Track rename note](TRACK_RENAME.md) · [v2.1 errata](V2_1_ERRATA.md)
+[Benchmark spec](../BENCHMARK_SPEC.md) ? [Submissions](../SUBMISSIONS.md) ? [Release policy](../VERSIONING.md) ? [Data cards](DATA_CARDS.md) ? [Spent-holdout ledger](SPENT_HOLDOUT_LEDGER.md) ? [Benchmark report](BENCHMARK_REPORT.md) ? [Track rename](TRACK_RENAME.md)
+
+**Track rename, 31 December 2026.** `growth-blind` is now `growth`, and the retired post-hoc growth track whose board is [`leaderboard/LEADERBOARD.md`](../leaderboard/LEADERBOARD.md) is now `growth-legacy`. This is a naming change only: no score, sealed receipt, split or ranking moved. Hash-locked preregistrations, splits and sealed receipts keep their original bytes and still read `growth-blind` and `growth_blind_score`. v2.0.0 and v2.1.0 are published under the old names, and links into those tags keep the names those tags use. [Rename note](TRACK_RENAME.md)
+
+| Track | What it measures | Results and protocol |
+| --- | --- | --- |
+| `growth` | Architecture-exposed, gene-disjoint sealed refit holdout for double-CRISPR pair growth (0 lab/gene/pair overlap) | [Leaderboard](growth/leaderboard.md), [JSON](growth/leaderboard.json), [track guide](growth/README.md) |
+| `growth-legacy` (legacy registered) | Historical 26-method registered growth leaderboard on locked test + SHEN26 | [Registered leaderboard](../leaderboard/LEADERBOARD.md#leaderboard-views), [protocol](../README.md#how-it-works) |
+| `norman-expression` | Pair expression on the Norman sealed holdout, including unseen genes | [Leaderboard](norman-expression/leaderboard.md), [JSON](norman-expression/leaderboard.json), [track guide](norman-expression/README.md) |
+| `emeraldbay-chem` | Drug-pair expression in unseen cell lines, with separate combination, drug, and dose evaluations | [Leaderboard](emeraldbay-chem/leaderboard.md), [JSON](emeraldbay-chem/leaderboard.json), [track guide](emeraldbay-chem/README.md) |
+
+See also: [Benchmark report](BENCHMARK_REPORT.md) · [Data cards](DATA_CARDS.md) · [Spent-holdout ledger](SPENT_HOLDOUT_LEDGER.md) · [v2.1 errata](V2_1_ERRATA.md)

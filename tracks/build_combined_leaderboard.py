@@ -33,6 +33,9 @@ FORMULA_LINE = (
     "**Formula:** `Combined Score = (growth * norman-expression * emeraldbay-chem) ** (1 / 3)` "
     "(equally weighted geometric mean of the three sealed blind track indices; higher is better)."
 )
+CROSS_TRACK_NOTE = (
+    "Cross-track completions were scored on 1 January 2027, after the original sealed scores were public. All three sealed holdouts had already been spent by the original entrants, so these added evaluations are monitoring runs on spent holdouts, not fresh blind confirmations. On growth, the expression-track models are scalar adaptations of the source method: the latent-space models collapse to rank-1 features of the two single-gene growth values, and GEARS_LITE_CPU loses its coexpression graph because the held-out genes are disjoint from training. Each receipt records its adaptation in the spec field. Every score on this board is the measured sealed result, including weak ones."
+)
 CAVEAT = (
     "Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone "
     "tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive "
@@ -210,6 +213,7 @@ def render_summary(board):
         "**Main Opal-Bench combined leaderboard (all 3-track entrants; descriptive point ranks)**",
         render_table(board["combined"]),
         BLIND_GROWTH_NOTE,
+        CROSS_TRACK_NOTE,
     ]
     if board["ineligible"]:
         parts.extend((
