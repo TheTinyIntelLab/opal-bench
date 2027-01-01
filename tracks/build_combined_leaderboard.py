@@ -31,24 +31,29 @@ INELIGIBILITY_REASONS = {
 }
 FORMULA_LINE = (
     "**Formula:** `Combined Score = (growth * norman-expression * emeraldbay-chem) ** (1 / 3)` "
-    "(equally weighted geometric mean of the three sealed blind track indices; higher is better)."
+    "\u2014 the equally weighted geometric mean of the three sealed blind track scores. Higher is better."
 )
 CROSS_TRACK_NOTE = (
-    "Cross-track completions were scored on 1 January 2027, after the original sealed scores were public. All three sealed holdouts had already been spent by the original entrants, so these added evaluations are monitoring runs on spent holdouts, not fresh blind confirmations. On growth, the expression-track models are scalar adaptations of the source method: the latent-space models collapse to rank-1 features of the two single-gene growth values, and GEARS_LITE_CPU loses its coexpression graph because the held-out genes are disjoint from training. Each receipt records its adaptation in the spec field. Every score on this board is the measured sealed result, including weak ones."
+    "**Cross-track completions are monitoring runs, not fresh blind confirmations.** They were scored on "
+    "1 January 2027, after the original sealed scores were public and after every sealed holdout had already "
+    "been spent. On growth the expression-track models are scalar adaptations of their source method: the "
+    "latent-space models collapse to rank-1 features of the two single-gene growth values, and GEARS_LITE_CPU "
+    "loses its coexpression graph because the held-out genes are disjoint from training. Each receipt records "
+    "its adaptation in the spec field. Every score here is the measured sealed result, weak ones included."
 )
 CAVEAT = (
-    "Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone "
-    "tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive "
-    "across heterogeneous track protocols; the three per-track scores remain the primary result."
+    "**Read the three per-track scores first; they are the primary result.** This suite-level index was "
+    "registered retrospectively, at 13:13 IST on 31 Dec 2026, after all three tracks had been scored. Each "
+    "track was preregistered on its own. Ranks here are descriptive, because the track protocols differ."
 )
 BLIND_GROWTH_NOTE = (
-    "Growth uses `tracks/growth`, an architecture-exposed, gene-disjoint refit evaluation "
-    "(0 lab overlap, 0 gene overlap, 0 pair-key overlap; all weights refitted from scratch on 96,978 "
-    "gene-purged pairs, while the four held-out screens belonged to the `clean16` architecture-design pool). "
-    "Opal v1 uses blind sealed-split refits on all three tracks. "
-    "The `Qualification` column records each entrant's v2.1 status (v2.1 requires the EmeraldBay component "
-    "to beat ZERO with positive Track A k = 0 Pearson delta correlation, and prospective entrants to beat "
-    "zero-shot MID on growth and ADD on all Norman sub-scores)."
+    "Growth scores come from `tracks/growth`: a gene-disjoint refit with no lab, gene or pair-key overlap, "
+    "refitting every weight from scratch on 96,978 gene-purged pairs. It stays architecture-exposed, because "
+    "the four held-out screens came from the `clean16` pool the architecture was designed on. Opal v1 refits "
+    "blind on all three tracks.\n\n"
+    "`Qualification` is each entrant's v2.1 status. v2.1 asks the EmeraldBay score to beat ZERO with a "
+    "positive Track A k = 0 Pearson delta, and prospective entrants to beat zero-shot MID on growth and ADD "
+    "on every Norman sub-score."
 )
 
 

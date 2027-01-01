@@ -1,4 +1,4 @@
-"""Render the README audit from the archived external audit metadata."""
+"""Render the growth-legacy audit from the archived external audit metadata."""
 
 import argparse
 import json
@@ -49,16 +49,16 @@ def main():
             f"{summary['attempted']} attempts, including {summary['earlier_attempts']} interrupted "
             "or failed attempts before a retry. [Supplemental receipts](leaderboard/supplemental-results.json)",
         ])
-    path = ROOT / "README.md"
+    path = ROOT / "GROWTH_LEGACY.md"
     original = path.read_text(encoding="utf-8")
     before, start, rest = original.partition(BEGIN)
     _, end, after = rest.partition(END)
     if not start or not end:
-        parser.error("README audit markers are missing")
+        parser.error("GROWTH_LEGACY.md audit markers are missing")
     rendered = before + BEGIN + "\n\n" + "\n".join(parts) + "\n\n" + END + after
     if args.check:
         if rendered != original:
-            parser.error("Regenerate the README audit with python -m tools.render_readme_audit")
+            parser.error("Regenerate the audit with python -m tools.render_readme_audit")
     else:
         path.write_text(rendered, encoding="utf-8", newline="\r\n")
 

@@ -5,7 +5,7 @@
   "qualification_amendment": "V2_1_ERRATA.md#emeraldbay-qualification",
   "growth_source": "tracks/growth/leaderboard.json",
   "growth_preregistration_sha256": "a343fa6b16d14eb4e0a075c459e7ce18297a608a308def0f898f4a2b0e903524",
-  "caveat": "Retrospective suite-level index: registered at 13:13 IST on 31 Dec 2026 after all three standalone tracks were scored (standalone tracks were individually preregistered). Point ranks are descriptive across heterogeneous track protocols; the three per-track scores remain the primary result.",
+  "caveat": "**Read the three per-track scores first; they are the primary result.** This suite-level index was registered retrospectively, at 13:13 IST on 31 Dec 2026, after all three tracks had been scored. Each track was preregistered on its own. Ranks here are descriptive, because the track protocols differ.",
   "combined": [
     {
       "model": "Singles-ridge",
